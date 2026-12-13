@@ -1,3 +1,4 @@
+// @vitest-environment node
 /**
  * UADUE Phase 3.6E — Edge Function Security & Staging Readiness Adversarial Test Suite
  * Specification: UADUE-P3.6-EDGE-SEC-001 (Candidate Delivery Security Audit)

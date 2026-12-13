@@ -115,7 +115,7 @@ export class AnalyticsService {
 
     // 1. Gather competitive exam sessions from ExamSessionService
     const localExamSessions = ExamSessionService.getLocalSessions(userId);
-    const historyExamSessions = ExamService.getAttemptHistory().filter(
+    const historyExamSessions = ExamService.getAttemptHistory(undefined, userId).filter(
       (s) => !s.userId || s.userId === userId
     );
 
@@ -168,8 +168,8 @@ export class AnalyticsService {
       }
     }
 
-    // 2. Gather completed custom tests from Storage
-    const customTests = storage.getTests().filter((t) => t.lastTakenAt !== null);
+    // 2. Gather completed custom tests from Storage (user-scoped)
+    const customTests = storage.getTestsForUser(userId).filter((t) => t.lastTakenAt !== null);
 
     for (const test of customTests) {
       const correctCount = test.bestScore ?? 0;
@@ -361,17 +361,50 @@ export class AnalyticsService {
       }
     > = {};
 
-    // 1. Topic attribution from competitive exam sessions
+    // 1. Topic attribution from competitive exam sessions (deduplicated by sessionId)
     const localExamSessions = ExamSessionService.getLocalSessions(userId);
-    const historyExamSessions = ExamService.getAttemptHistory();
+    const historyExamSessions = ExamService.getAttemptHistory(undefined, userId);
     const seenExamIds = new Set(filteredRecords.filter((r) => r.isCompetitive).map((r) => r.id));
 
-    const matchedSessions = [...localExamSessions, ...historyExamSessions].filter((s) =>
-      seenExamIds.has(s.sessionId)
-    );
+    const seenMatchedIds = new Set<string>();
+    const matchedSessions: ExamTestSession[] = [];
+    for (const s of [...localExamSessions, ...historyExamSessions]) {
+      if (seenExamIds.has(s.sessionId) && !seenMatchedIds.has(s.sessionId)) {
+        seenMatchedIds.add(s.sessionId);
+        matchedSessions.push(s);
+      }
+    }
 
     for (const session of matchedSessions) {
-      if (session.result?.sectionResults) {
+      const topicResultsList = session.result?.topicResults
+        ? Object.values(session.result.topicResults)
+        : [];
+      const hasClassifiedTopics =
+        topicResultsList.length > 0 && topicResultsList.some((tr) => tr.topicId !== 'uncategorized');
+
+      if (hasClassifiedTopics) {
+        for (const tr of topicResultsList) {
+          const topicName = tr.topicName || tr.topicId;
+          if (!topicName || topicName === 'Uncategorized') continue;
+          if (!topicMap[topicName]) {
+            topicMap[topicName] = {
+              topic: topicName,
+              category: session.examId.toUpperCase(),
+              examId: session.examId,
+              total: 0,
+              attempted: 0,
+              correct: 0,
+              wrong: 0,
+              skipped: 0,
+            };
+          }
+          topicMap[topicName].total += tr.totalQuestions;
+          topicMap[topicName].attempted += tr.attempted;
+          topicMap[topicName].correct += tr.correct;
+          topicMap[topicName].wrong += tr.wrong;
+          topicMap[topicName].skipped += tr.skipped;
+        }
+      } else if (session.result?.sectionResults) {
         for (const sr of Object.values(session.result.sectionResults)) {
           const topicName = sr.sectionName || sr.sectionId;
           if (!topicMap[topicName]) {
@@ -397,7 +430,7 @@ export class AnalyticsService {
 
     // 2. Topic attribution from custom tests
     const customTestIds = new Set(filteredRecords.filter((r) => !r.isCompetitive).map((r) => r.id));
-    const matchedCustomTests = storage.getTests().filter((t) => customTestIds.has(t.id));
+    const matchedCustomTests = storage.getTestsForUser(userId).filter((t) => customTestIds.has(t.id));
 
     for (const test of matchedCustomTests) {
       const userAnswers = test.userAnswers;

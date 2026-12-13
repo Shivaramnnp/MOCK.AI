@@ -970,10 +970,13 @@
         "primaryTopicName": "Coding & Decoding",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "REVIEW_REQUIRED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "VERIFIED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0.74
-      }
+        "confidence": 0.95
+      },
+      "topicId": "coding_decoding"
     },
     {
       "id": "ssc-chsl-2019-02jul-s1-q13",
@@ -2571,10 +2574,13 @@
         "primaryTopicName": "Static GK & Current Affairs",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "REVIEW_REQUIRED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "VERIFIED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0.74
-      }
+        "confidence": 0.8
+      },
+      "topicId": "current_affairs_static_gk"
     },
     {
       "id": "ssc-chsl-2019-02jul-s1-q41",
@@ -3081,9 +3087,23 @@
       "questionNumber": 51,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "",
-      "contentBlocks": null,
-      "contentTypes": null,
+      "questionText": "If \\(a^2 + 4b^2 + 49c^2 + 18 = 2(2b + 28c - a)\\), then the value of \\((3a + 2b + 7c)\\) is:",
+      "contentBlocks": [
+        {
+          "type": "text",
+          "content": "If \\(a^2 + 4b^2 + 49c^2 + 18 = 2(2b + 28c - a)\\), then the value of \\((3a + 2b + 7c)\\) is:",
+          "confidence": "VERIFIED"
+        },
+        {
+          "type": "diagram",
+          "assetUrl": "/exam-assets/ssc/chsl/2019/ssc-chsl-2019-02jul-s1/q51_diag.png",
+          "confidence": "VERIFIED"
+        }
+      ],
+      "contentTypes": [
+        "diagram",
+        "text"
+      ],
       "options": [
         "",
         "",
@@ -3172,8 +3192,10 @@
       "correctAnswer": "A",
       "correctAnswerIndex": 0,
       "explanation": "The official answer key provided by Staff Selection Commission is Option (A).",
-      "diagramUrl": null,
-      "diagramUrls": null,
+      "diagramUrl": "/exam-assets/ssc/chsl/2019/ssc-chsl-2019-02jul-s1/q51_diag.png",
+      "diagramUrls": [
+        "/exam-assets/ssc/chsl/2019/ssc-chsl-2019-02jul-s1/q51_diag.png"
+      ],
       "questionAssets": null,
       "marks": 2,
       "negativeMarks": 0.5,
@@ -3183,17 +3205,20 @@
       "shift": "Shift 1",
       "tier": "Tier 1",
       "language": "English",
-      "verificationStatus": "REVIEW_REQUIRED",
-      "topic": "Uncategorized",
+      "verificationStatus": "VERIFIED",
+      "topic": "Algebra",
       "topicMetadata": {
-        "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicId": "algebra",
+        "primaryTopicName": "Algebra",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "VERIFIED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.95
+      },
+      "topicId": "algebra"
     },
     {
       "id": "ssc-chsl-2019-02jul-s1-q52",
@@ -3910,16 +3935,20 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "VERIFIED",
-      "topic": "Uncategorized",
+      "topic": "Geometry",
       "topicMetadata": {
-        "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicId": "geometry",
+        "primaryTopicName": "Geometry",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "VERIFIED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.8,
+        "reviewNotes": "Diagram-based geometric figure"
+      },
+      "topicId": "geometry"
     },
     {
       "id": "ssc-chsl-2019-02jul-s1-q61",
@@ -4092,16 +4121,20 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "REVIEW_REQUIRED",
-      "topic": "Uncategorized",
+      "topic": "Uncategorized (OCR Blank - Manual Review)",
       "topicMetadata": {
         "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicName": "Uncategorized (OCR Blank - Manual Review)",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "REVIEW_REQUIRED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.0,
+        "reviewNotes": "OCR_BLANK_STEM_REQUIRES_MANUAL_RECOVERY"
+      },
+      "topicId": "uncategorized"
     },
     {
       "id": "ssc-chsl-2019-02jul-s1-q63",
@@ -4558,16 +4591,20 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "VERIFIED",
-      "topic": "Uncategorized",
+      "topic": "Data Interpretation",
       "topicMetadata": {
-        "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicId": "data_interpretation",
+        "primaryTopicName": "Data Interpretation",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "VERIFIED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.85,
+        "reviewNotes": "Diagram-based Data Interpretation chart"
+      },
+      "topicId": "data_interpretation"
     },
     {
       "id": "ssc-chsl-2019-02jul-s1-q68",
@@ -5038,16 +5075,20 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "REVIEW_REQUIRED",
-      "topic": "Uncategorized",
+      "topic": "Geometry",
       "topicMetadata": {
-        "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicId": "geometry",
+        "primaryTopicName": "Geometry",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "VERIFIED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.8,
+        "reviewNotes": "Diagram-based geometric figure"
+      },
+      "topicId": "geometry"
     },
     {
       "id": "ssc-chsl-2019-02jul-s1-q72",
@@ -5329,16 +5370,19 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "REVIEW_REQUIRED",
-      "topic": "Uncategorized",
+      "topic": "Algebra",
       "topicMetadata": {
-        "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicId": "algebra",
+        "primaryTopicName": "Algebra",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "VERIFIED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.95
+      },
+      "topicId": "algebra"
     },
     {
       "id": "ssc-chsl-2019-02jul-s1-q75",
@@ -5386,16 +5430,20 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "VERIFIED",
-      "topic": "Uncategorized",
+      "topic": "Data Interpretation",
       "topicMetadata": {
-        "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicId": "data_interpretation",
+        "primaryTopicName": "Data Interpretation",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "VERIFIED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.85,
+        "reviewNotes": "Diagram-based Data Interpretation chart"
+      },
+      "topicId": "data_interpretation"
     },
     {
       "id": "ssc-chsl-2019-02jul-s1-q76",

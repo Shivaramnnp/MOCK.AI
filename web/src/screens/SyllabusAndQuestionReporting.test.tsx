@@ -136,12 +136,12 @@ describe('MOCK.AI — Syllabus Access & In-Test Question Reporting', () => {
     });
 
     it('6. Shows correct empty state when exam syllabus data is not available', () => {
-      const ecetExam = ExamService.getExamById('ecet')!;
+      const mtsExam = ExamService.getExamById('ssc-mts')!;
       render(
         <SyllabusModal
           isOpen={true}
           onClose={vi.fn()}
-          exam={ecetExam}
+          exam={mtsExam}
         />
       );
 

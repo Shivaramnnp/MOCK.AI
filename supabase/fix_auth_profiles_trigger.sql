@@ -36,24 +36,72 @@ DROP POLICY IF EXISTS "Users can insert their own profile" ON public.profiles;
 DROP POLICY IF EXISTS "Enable insert for authenticated users and triggers" ON public.profiles;
 DROP POLICY IF EXISTS "Allow profile creation" ON public.profiles;
 
--- Allow authenticated users to view profiles
-CREATE POLICY "Profiles are viewable by authenticated users"
+-- Allow authenticated users to view their own profile (or staff for moderation)
+CREATE POLICY "Profiles are viewable by owner or staff"
   ON public.profiles FOR SELECT
   TO authenticated
-  USING (true);
+  USING (auth.uid() = id OR public.check_is_staff(auth.uid()));
 
--- Allow profile creation during registration/triggers
+-- Allow profile creation strictly for own authenticated UID or service_role triggers
 CREATE POLICY "Allow profile creation"
   ON public.profiles FOR INSERT
-  TO authenticated, anon, service_role
-  WITH CHECK (true);
+  TO authenticated, service_role
+  WITH CHECK (
+    auth.uid() = id
+    OR current_setting('request.jwt.claim.role', true) = 'service_role'
+  );
 
--- Allow users to update only their own profile
+-- Allow users to update only their own profile (role escalation blocked by trigger below)
 CREATE POLICY "Users can update their own profile"
   ON public.profiles FOR UPDATE
   TO authenticated
   USING (auth.uid() = id)
   WITH CHECK (auth.uid() = id);
+
+CREATE OR REPLACE FUNCTION public.protect_profile_role_on_self_update()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, auth, pg_temp
+AS $$
+BEGIN
+  IF NEW.role IS DISTINCT FROM OLD.role
+     AND current_setting('request.jwt.claim.role', true) <> 'service_role'
+     AND NOT public.check_is_staff(auth.uid(), ARRAY['ADMIN', 'SUPER_ADMIN']) THEN
+    NEW.role := OLD.role;
+  END IF;
+  RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_protect_profile_role ON public.profiles;
+CREATE TRIGGER trg_protect_profile_role
+  BEFORE UPDATE ON public.profiles
+  FOR EACH ROW EXECUTE FUNCTION public.protect_profile_role_on_self_update();
+
+-- Boolean-only phone uniqueness check (avoids exposing public.profiles rows via SELECT)
+CREATE OR REPLACE FUNCTION public.check_phone_exists(p_phone TEXT)
+RETURNS BOOLEAN
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $$
+DECLARE
+  v_clean TEXT;
+BEGIN
+  v_clean := regexp_replace(COALESCE(p_phone, ''), '\s+', '', 'g');
+  IF v_clean = '' THEN
+    RETURN FALSE;
+  END IF;
+  RETURN EXISTS (
+    SELECT 1 FROM public.profiles
+    WHERE regexp_replace(COALESCE(phone_number, ''), '\s+', '', 'g') = v_clean
+  );
+END;
+$$;
+
+REVOKE ALL ON FUNCTION public.check_phone_exists(TEXT) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.check_phone_exists(TEXT) TO anon, authenticated, service_role;
 
 -- 4. Create resilient handle_new_user function
 -- Uses SECURITY DEFINER with explicit search_path and exception fallback

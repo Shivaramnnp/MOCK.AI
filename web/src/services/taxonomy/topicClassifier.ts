@@ -19,6 +19,36 @@ import {
   TopicDefinition,
 } from './topicTaxonomy';
 import { TopicClassificationStore } from './topicClassificationStore';
+import gateDaMappingRegistryJson from '../../data/topics/gate-da-mapping-registry.json';
+
+export interface GateDaRegistryMapping {
+  questionId: string;
+  paperId: string;
+  questionNumber: number;
+  existingModule: string;
+  proposedLeafTopicId: string;
+  proposedLeafTopicName: string;
+  parentSubjectId: string;
+  parentSubjectName: string;
+  sectionId: string;
+  sectionName: string;
+  evidence: string;
+  confidence: number;
+  reviewDecision: string;
+  reviewStatus: string;
+  secondaryTopics: string[];
+  mappingProvenance: string;
+  mappingVersion: string;
+}
+
+export const GATE_DA_REGISTRY_MAP = new Map<string, GateDaRegistryMapping>();
+if (gateDaMappingRegistryJson && Array.isArray((gateDaMappingRegistryJson as any).mappings)) {
+  for (const m of (gateDaMappingRegistryJson as any).mappings) {
+    if (m.questionId) {
+      GATE_DA_REGISTRY_MAP.set(m.questionId.toLowerCase(), m);
+    }
+  }
+}
 
 export interface TopicProgressSummary {
   topicId: string;
@@ -126,7 +156,8 @@ export function getQuestionSearchableText(question: QuestionInput): string {
 
   return parts
     .join(' ')
-    .replace(/<\/?(?:u|b|i|strong|em|code)(?:\s+[^>]*)?>/gi, ' ')
+    .replace(/<\/?(?:u|b|i|strong|em|code|mark|span)(?:\s+[^>]*)?>/gi, ' ')
+    .replace(/(?:^|(?<=\s))_{3,}(?=\s|[.,;?!:]|$)/g, ' blanktoken ')
     .replace(/_+/g, ' ')
     .replace(/[\r\n\t]+/g, ' ')
     .replace(/\s+/g, ' ')
@@ -159,10 +190,19 @@ export function getQuestionTopicMetadata(
   examId?: string,
   sectionIdentifier?: string
 ): QuestionTopicMetadata {
-  // 0. Empty or whitespace-only stem safety invariant:
-  // If effective stem (from questionText, stem, or prompt) is empty or whitespace-only,
-  // return canonical UNCLASSIFIED/UNCATEGORIZED with confidence 0.
-  // Options must not independently trigger a topic classification.
+  // 0a. Check persisted staff override first (authoritative staff decisions take precedence,
+  // including manual classifications on diagram-only or OCR-blank UNCLASSIFIED questions)
+  if (question.id) {
+    const staffOverride = TopicClassificationStore.getOverride(question.id);
+    if (staffOverride) {
+      return staffOverride;
+    }
+  }
+
+  // 0b. Empty or whitespace-only stem safety invariant:
+  // If effective stem (from questionText, stem, or prompt) is empty or whitespace-only
+  // and no authoritative staff override exists, return canonical UNCLASSIFIED/UNCATEGORIZED with confidence 0.
+  // Options must not independently trigger automated topic classification.
   const effectiveStem = extractQuestionStem(question);
   if (effectiveStem.length === 0) {
     return {
@@ -176,24 +216,39 @@ export function getQuestionTopicMetadata(
     };
   }
 
-  // 0b. Check persisted staff override first (authoritative staff decisions take precedence)
-  if (question.id) {
-    const staffOverride = TopicClassificationStore.getOverride(question.id);
-    if (staffOverride) {
-      return staffOverride;
+  // 0c. GATE DA Fine-Grained Topic Registry Overlay (Phase 10E):
+  // When examId is 'gate-da', map authentic GATE DA questions directly to their
+  // official 196 fine-grained syllabus topics without modifying source exam files.
+  const normExamId = (examId || '').toLowerCase();
+  if (normExamId === 'gate-da' && question.id) {
+    const qIdKey = question.id.toLowerCase();
+    const regEntry = GATE_DA_REGISTRY_MAP.get(qIdKey);
+    if (regEntry) {
+      const isAccepted = regEntry.reviewStatus === 'ACCEPTED_PROVISIONAL';
+      return {
+        primaryTopicId: regEntry.proposedLeafTopicId,
+        primaryTopicName: regEntry.proposedLeafTopicName,
+        secondaryTopicIds: regEntry.secondaryTopics || [],
+        secondaryTopicNames: [],
+        classificationStatus: isAccepted ? 'PROVISIONAL_RULE' : 'REVIEW_REQUIRED',
+        classificationSource: 'RULE_BASED',
+        confidence: regEntry.confidence,
+      };
     }
   }
 
   // 1. Check existing topicMetadata on the question (fail closed if status/source invalid)
   const VALID_STATUSES = new Set([
     'VERIFIED',
+    'STAFF_CLASSIFIED',
     'PENDING_REVIEW',
     'REVIEW_REQUIRED',
     'UNCLASSIFIED',
     'UNCATEGORIZED',
     'REJECTED',
+    'PROVISIONAL_RULE',
   ]);
-  const VALID_SOURCES = new Set(['OFFICIAL', 'STAFF', 'RULE_BASED', 'AI_ASSISTED', 'MANUAL']);
+  const VALID_SOURCES = new Set(['OFFICIAL', 'STAFF', 'MANUAL_STAFF', 'RULE_BASED', 'AI_ASSISTED', 'MANUAL']);
 
   if (question.topicMetadata && isTopicMetadataObject(question.topicMetadata)) {
     const statusValid = VALID_STATUSES.has(question.topicMetadata.classificationStatus);
@@ -210,6 +265,36 @@ export function getQuestionTopicMetadata(
         classificationStatus: 'REVIEW_REQUIRED',
         classificationSource: 'RULE_BASED',
         confidence: 0,
+      };
+    }
+
+    // Tier 1 vs Tier 2 isolation invariant:
+    // If a question is from an SSC CHSL Tier 1 paper, it cannot be classified under Tier 2-only topics.
+    // Such records indicate a cross-tier classification defect and must be quarantined for staff review.
+    const qIdLower = (question.id || '').toLowerCase();
+    const isSscTier1 =
+      (qIdLower.startsWith('ssc-chsl-') || examId === 'ssc-chsl-tier1') &&
+      !qIdLower.includes('tier2') &&
+      !qIdLower.includes('tier-2');
+
+    const SSC_TIER2_ONLY_TOPICS = new Set([
+      'computer_basics',
+      'operating_systems',
+      'ms_office',
+      'networking_internet',
+      'cybersecurity',
+      'essay_writing',
+      'letter_application_writing',
+    ]);
+
+    if (
+      isSscTier1 &&
+      question.topicMetadata.primaryTopicId &&
+      SSC_TIER2_ONLY_TOPICS.has(question.topicMetadata.primaryTopicId.toLowerCase())
+    ) {
+      return {
+        ...question.topicMetadata,
+        classificationStatus: 'REVIEW_REQUIRED',
       };
     }
 
@@ -282,7 +367,27 @@ export function getQuestionTopicMetadata(
   }
 
   // 4. Deterministic syllabus matching
-  const targetExamId = examId || question.examId || 'ssc-chsl';
+  let targetExamId = examId || question.examId;
+  if (!targetExamId && question.id) {
+    const qLower = question.id.toLowerCase();
+    if (qLower.startsWith('gate-')) targetExamId = 'gate';
+    else if (qLower.startsWith('ap-ecet-')) targetExamId = 'ap-ecet';
+    else if (qLower.startsWith('tg-ecet-') || qLower.startsWith('ts-ecet-')) targetExamId = 'tg-ecet';
+    else if (qLower.startsWith('ecet-')) targetExamId = 'ecet';
+    else if (qLower.startsWith('ap-eapcet-') || qLower.startsWith('ap-eamcet-')) targetExamId = 'ap-eapcet';
+    else if (qLower.startsWith('tg-eapcet-') || qLower.startsWith('ts-eapcet-') || qLower.startsWith('tg-eamcet-') || qLower.startsWith('ts-eamcet-')) targetExamId = 'tg-eapcet';
+    else if (qLower.startsWith('eapcet-') || qLower.startsWith('eamcet-')) targetExamId = 'eapcet';
+    else if (qLower.startsWith('ssc-chsl-') || qLower.startsWith('chsl-')) targetExamId = 'ssc-chsl';
+    else if (qLower.startsWith('ssc-cgl-') || qLower.startsWith('cgl-')) targetExamId = 'ssc-cgl';
+    else if (qLower.startsWith('ssc-mts-') || qLower.startsWith('mts-')) targetExamId = 'ssc-mts';
+    else if (qLower.startsWith('rrb-ntpc-') || qLower.startsWith('ntpc-')) targetExamId = 'rrb-ntpc';
+    else if (qLower.startsWith('upsc-cse-') || qLower.startsWith('upsc-')) targetExamId = 'upsc-cse';
+    else if (qLower.startsWith('banking-')) targetExamId = 'banking-po';
+    else if (qLower.startsWith('cgpdtm-')) targetExamId = 'cgpdtm';
+  }
+  if (!targetExamId) {
+    targetExamId = 'ssc-chsl';
+  }
   const examTaxonomy = getExamTaxonomy(targetExamId);
 
   const sectionName = sectionIdentifier || question.sectionName || question.sectionId || '';

@@ -105,7 +105,7 @@ export class OptionClassifier {
       visitedNodes.add(node.nodeId);
 
       let hasVisualAsset = false;
-      let hasMathematics = false;
+      let hasMathematics = /[$\\=×÷√±∑∫^_{}]|\b(?:sin|cos|tan|log|lim)\b/i.test(text);
 
       if (remainderText && remainderText.trim().length > 0) {
         // Combined marker + text in same node
@@ -133,6 +133,9 @@ export class OptionClassifier {
             if (candText.length > 0 || candNode.nodeType === 'RASTER_IMAGE' || candNode.nodeType === 'VECTOR_PATH') {
               contentNodeIds.push(candNode.nodeId);
             }
+            if (/[$\\=×÷√±∑∫^_{}]/.test(candText)) {
+              hasMathematics = true;
+            }
             if (candNode.nodeType === 'RASTER_IMAGE' || candNode.nodeType === 'VECTOR_PATH') {
               hasVisualAsset = true;
             }
@@ -147,6 +150,9 @@ export class OptionClassifier {
                 const candText = (candNode.textContent || '').trim();
                 if (candText.length > 0 || candNode.nodeType === 'RASTER_IMAGE' || candNode.nodeType === 'VECTOR_PATH') {
                   contentNodeIds.push(candNode.nodeId);
+                }
+                if (/[$\\=×÷√±∑∫^_{}]/.test(candText)) {
+                  hasMathematics = true;
                 }
                 if (candNode.nodeType === 'RASTER_IMAGE' || candNode.nodeType === 'VECTOR_PATH') {
                   hasVisualAsset = true;
@@ -175,14 +181,25 @@ export class OptionClassifier {
       }
 
       // Determine multi-column option alignment
-      const colZone = graph.columns.find((c) => c.pageNumber === node.pageNumber && c.elementIds.includes(node.nodeId));
-      const isMultiColumnOption = (graph.columns.filter((c) => c.pageNumber === node.pageNumber).length > 1);
+      const pageCols = graph.columns.filter((c) => c.pageNumber === node.pageNumber);
+      let colZone = pageCols.find((c) => c.elementIds.includes(node.nodeId));
+      if (!colZone && pageCols.length > 1) {
+        colZone = pageCols.find((col) => {
+          const b = (col as any).bounds || (col as any).bbox;
+          const minX = b ? (b.minX ?? b.x0 ?? 0) : 0;
+          const maxX = b ? (b.maxX ?? b.x1 ?? 600) : 600;
+          return node.bbox.x0 >= minX - 10.0 && node.bbox.x0 <= maxX + 10.0;
+        });
+      }
+      const optionColIndex = colZone ? colZone.columnIndex : 0;
+      const isMultiColumnOption = pageCols.length > 1;
 
       // Evaluate explicit ownership hypotheses across all candidate question anchors
       const candidateOwners: OptionOwnershipCandidate[] = OptionClassifier.evaluateOwnershipHypotheses(
         node,
         questionAnchors,
-        rawMarker
+        rawMarker,
+        isMultiColumnOption ? optionColIndex : undefined
       );
 
       // Determine observation state:
@@ -231,16 +248,28 @@ export class OptionClassifier {
   private static evaluateOwnershipHypotheses(
     optionMarkerNode: DocumentGraphNode,
     questionAnchors: QuestionAnchor[],
-    markerLabel: string
+    markerLabel: string,
+    optionColIndex?: number
   ): OptionOwnershipCandidate[] {
     const candidates: OptionOwnershipCandidate[] = [];
     const optY = optionMarkerNode.bbox.y0;
     const optPage = optionMarkerNode.pageNumber;
 
     // Filter anchors: Enforce P0 Page Isolation. Cross-page options allowed ONLY for multi-page questions.
-    const relevantAnchors = questionAnchors.filter(
-      (a) => a.pageNumber === optPage || (a.isMultiPage && a.pageNumber === optPage - 1)
-    );
+    // When multi-column layout is detected, restrict same-page anchors to matching column when present.
+    const samePageColAnchors =
+      optionColIndex !== undefined
+        ? questionAnchors.filter((a) => a.pageNumber === optPage && a.columnIndex === optionColIndex)
+        : [];
+    const relevantAnchors = questionAnchors.filter((a) => {
+      if (a.pageNumber === optPage) {
+        if (samePageColAnchors.length > 0 && optionColIndex !== undefined) {
+          return a.columnIndex === optionColIndex;
+        }
+        return true;
+      }
+      return Boolean(a.isMultiPage && a.pageNumber === optPage - 1);
+    });
 
     for (let idx = 0; idx < relevantAnchors.length; idx++) {
       const anchor = relevantAnchors[idx];

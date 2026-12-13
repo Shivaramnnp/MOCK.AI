@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import {
   ArrowLeft,
   Bookmark,
@@ -50,16 +50,34 @@ export const TestPlayerScreen: React.FC<TestPlayerScreenProps> = ({
   const [showAntiCheatAlert, setShowAntiCheatAlert] = useState(false);
   const [isReportModalOpen, setIsReportModalOpen] = useState(false);
   const [zoomImageUrl, setZoomImageUrl] = useState<string | null>(null);
+  const hasSubmittedRef = useRef(false);
+  const latestStateRef = useRef({
+    currentIndex,
+    userAnswers,
+    bookmarkedIndices,
+    elapsedSeconds,
+  });
+  latestStateRef.current = {
+    currentIndex,
+    userAnswers,
+    bookmarkedIndices,
+    elapsedSeconds,
+  };
+  const onSubmitRef = useRef(onSubmit);
+  onSubmitRef.current = onSubmit;
 
   // Timer countdown
   useEffect(() => {
     if (timerDurationSeconds <= 0) return; // untimed
 
     const timer = setInterval(() => {
+      if (hasSubmittedRef.current) {
+        clearInterval(timer);
+        return;
+      }
       setTimeRemaining((prev) => {
         if (prev <= 1) {
           clearInterval(timer);
-          handleAutoSubmit();
           return 0;
         }
         return prev - 1;
@@ -87,34 +105,31 @@ export const TestPlayerScreen: React.FC<TestPlayerScreenProps> = ({
   }, []);
 
   const handleAutoSubmit = useCallback(() => {
+    if (hasSubmittedRef.current) return;
+    hasSubmittedRef.current = true;
+    const latest = latestStateRef.current;
     const session: TestSessionState = {
       testId,
       title,
       category,
       questions,
-      currentIndex,
-      userAnswers,
-      bookmarkedIndices,
+      currentIndex: latest.currentIndex,
+      userAnswers: latest.userAnswers,
+      bookmarkedIndices: latest.bookmarkedIndices,
       isSubmitted: true,
       timeRemainingSeconds: 0,
-      elapsedSeconds,
+      elapsedSeconds: latest.elapsedSeconds,
       timerDurationSeconds,
       assignmentId,
     };
-    onSubmit(session);
-  }, [
-    testId,
-    title,
-    category,
-    questions,
-    currentIndex,
-    userAnswers,
-    bookmarkedIndices,
-    elapsedSeconds,
-    timerDurationSeconds,
-    assignmentId,
-    onSubmit,
-  ]);
+    onSubmitRef.current(session);
+  }, [testId, title, category, questions, timerDurationSeconds, assignmentId]);
+
+  useEffect(() => {
+    if (timerDurationSeconds > 0 && timeRemaining <= 0 && !hasSubmittedRef.current) {
+      handleAutoSubmit();
+    }
+  }, [timerDurationSeconds, timeRemaining, handleAutoSubmit]);
 
   const handleSelectOption = (optionIndex: number) => {
     setUserAnswers((prev) => ({
@@ -132,7 +147,17 @@ export const TestPlayerScreen: React.FC<TestPlayerScreenProps> = ({
   // Keyboard navigation shortcuts
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (showExitConfirm || showSubmitConfirm) return;
+      if (showExitConfirm || showSubmitConfirm || isReportModalOpen || zoomImageUrl) return;
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
 
       if (e.key === '1' || e.key === 'a' || e.key === 'A') handleSelectOption(0);
       else if (e.key === '2' || e.key === 'b' || e.key === 'B') handleSelectOption(1);
@@ -149,7 +174,7 @@ export const TestPlayerScreen: React.FC<TestPlayerScreenProps> = ({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [currentIndex, questions.length, showExitConfirm, showSubmitConfirm]);
+  }, [currentIndex, questions.length, showExitConfirm, showSubmitConfirm, isReportModalOpen, zoomImageUrl]);
 
   const currentQuestion = questions[currentIndex];
   const answeredCount = Object.keys(userAnswers).length;
@@ -162,6 +187,8 @@ export const TestPlayerScreen: React.FC<TestPlayerScreenProps> = ({
   };
 
   const handleFinalSubmit = () => {
+    if (hasSubmittedRef.current) return;
+    hasSubmittedRef.current = true;
     const session: TestSessionState = {
       testId,
       title,
@@ -363,7 +390,7 @@ export const TestPlayerScreen: React.FC<TestPlayerScreenProps> = ({
 
         {/* Desktop Keyboard Hints */}
         <div className="hidden sm:flex items-center justify-between text-[11px] text-surface-muted dark:text-darkSurface-muted pt-4 border-t border-surface-border dark:border-darkSurface-border font-mono">
-          <span>Shortcuts: Press [1-4] or [A-D] to pick • [B] to bookmark</span>
+          <span>Shortcuts: Press [1-4] or [A-D] to pick • [M] to bookmark</span>
           <span>[← / →] to navigate</span>
         </div>
       </div>

@@ -34,6 +34,9 @@ export const ExamAsset: React.FC<ExamAssetProps> = ({
   // Derive local static fallback path if url is a local path or Supabase CDN URL
   const localFallbackSrc = useMemo(() => {
     if (!url) return null;
+    if (url.startsWith('data:') || url.startsWith('blob:')) {
+      return null;
+    }
     if (url.startsWith('http://') || url.startsWith('https://')) {
       const storagePrefix = 'storage/v1/object/public/exam-assets/';
       const idx = url.indexOf(storagePrefix);

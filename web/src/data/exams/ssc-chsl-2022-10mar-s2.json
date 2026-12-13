@@ -98,10 +98,13 @@
         "primaryTopicName": "Vocabulary",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "REVIEW_REQUIRED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "VERIFIED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0.71
-      }
+        "confidence": 0.98
+      },
+      "topicId": "vocabulary"
     },
     {
       "id": "ssc-chsl-2022-10mar-s2-q2",
@@ -342,16 +345,19 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "VERIFIED",
-      "topic": "Comprehension",
+      "topic": "Comprehension & Cloze Test",
       "topicMetadata": {
         "primaryTopicId": "comprehension",
-        "primaryTopicName": "Comprehension",
+        "primaryTopicName": "Comprehension & Cloze Test",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "REVIEW_REQUIRED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "VERIFIED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0.71
-      }
+        "confidence": 0.95
+      },
+      "topicId": "comprehension"
     },
     {
       "id": "ssc-chsl-2022-10mar-s2-q7",
@@ -896,16 +902,19 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "VERIFIED",
-      "topic": "Comprehension",
+      "topic": "Comprehension & Cloze Test",
       "topicMetadata": {
         "primaryTopicId": "comprehension",
-        "primaryTopicName": "Comprehension",
+        "primaryTopicName": "Comprehension & Cloze Test",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "REVIEW_REQUIRED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "VERIFIED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0.71
-      }
+        "confidence": 0.95
+      },
+      "topicId": "comprehension"
     },
     {
       "id": "ssc-chsl-2022-10mar-s2-q18",
@@ -1366,16 +1375,19 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "VERIFIED",
-      "topic": "Uncategorized",
+      "topic": "Logical Reasoning",
       "topicMetadata": {
-        "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicId": "logical_reasoning",
+        "primaryTopicName": "Logical Reasoning",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "REVIEW_REQUIRED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.7
+      },
+      "topicId": "logical_reasoning"
     },
     {
       "id": "ssc-chsl-2022-10mar-s2-q27",
@@ -1466,16 +1478,19 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "VERIFIED",
-      "topic": "Uncategorized",
+      "topic": "Logical Reasoning",
       "topicMetadata": {
-        "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicId": "logical_reasoning",
+        "primaryTopicName": "Logical Reasoning",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "VERIFIED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.8
+      },
+      "topicId": "logical_reasoning"
     },
     {
       "id": "ssc-chsl-2022-10mar-s2-q29",
@@ -1516,16 +1531,19 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "VERIFIED",
-      "topic": "Uncategorized",
+      "topic": "Analogy",
       "topicMetadata": {
-        "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicId": "analogy",
+        "primaryTopicName": "Analogy",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "VERIFIED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.85
+      },
+      "topicId": "analogy"
     },
     {
       "id": "ssc-chsl-2022-10mar-s2-q30",
@@ -1763,16 +1781,20 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "VERIFIED",
-      "topic": "Uncategorized",
+      "topic": "Spatial & Visual Reasoning",
       "topicMetadata": {
-        "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicId": "spatial_visual",
+        "primaryTopicName": "Spatial & Visual Reasoning",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "VERIFIED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.85,
+        "reviewNotes": "Diagram-based stem in reasoning section"
+      },
+      "topicId": "spatial_visual"
     },
     {
       "id": "ssc-chsl-2022-10mar-s2-q33",
@@ -1813,16 +1835,19 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "VERIFIED",
-      "topic": "Uncategorized",
+      "topic": "Logical Reasoning",
       "topicMetadata": {
-        "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicId": "logical_reasoning",
+        "primaryTopicName": "Logical Reasoning",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "REVIEW_REQUIRED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.7
+      },
+      "topicId": "logical_reasoning"
     },
     {
       "id": "ssc-chsl-2022-10mar-s2-q34",
@@ -1967,16 +1992,19 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "VERIFIED",
-      "topic": "Uncategorized",
+      "topic": "Logical Reasoning",
       "topicMetadata": {
-        "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicId": "logical_reasoning",
+        "primaryTopicName": "Logical Reasoning",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "REVIEW_REQUIRED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.7
+      },
+      "topicId": "logical_reasoning"
     },
     {
       "id": "ssc-chsl-2022-10mar-s2-q37",
@@ -2220,16 +2248,19 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "VERIFIED",
-      "topic": "Uncategorized",
+      "topic": "Analogy",
       "topicMetadata": {
-        "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicId": "analogy",
+        "primaryTopicName": "Analogy",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "VERIFIED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.85
+      },
+      "topicId": "analogy"
     },
     {
       "id": "ssc-chsl-2022-10mar-s2-q40",
@@ -2676,16 +2707,19 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "VERIFIED",
-      "topic": "Uncategorized",
+      "topic": "Analogy",
       "topicMetadata": {
-        "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicId": "analogy",
+        "primaryTopicName": "Analogy",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "VERIFIED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.95
+      },
+      "topicId": "analogy"
     },
     {
       "id": "ssc-chsl-2022-10mar-s2-q45",
@@ -2973,16 +3007,20 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "VERIFIED",
-      "topic": "Uncategorized",
+      "topic": "Spatial & Visual Reasoning",
       "topicMetadata": {
-        "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicId": "spatial_visual",
+        "primaryTopicName": "Spatial & Visual Reasoning",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "VERIFIED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.85,
+        "reviewNotes": "Diagram-based stem in reasoning section"
+      },
+      "topicId": "spatial_visual"
     },
     {
       "id": "ssc-chsl-2022-10mar-s2-q49",
@@ -3036,16 +3074,19 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "VERIFIED",
-      "topic": "Uncategorized",
+      "topic": "Spatial & Visual Reasoning",
       "topicMetadata": {
-        "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicId": "spatial_visual",
+        "primaryTopicName": "Spatial & Visual Reasoning",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "VERIFIED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.8
+      },
+      "topicId": "spatial_visual"
     },
     {
       "id": "ssc-chsl-2022-10mar-s2-q50",
@@ -3193,16 +3234,20 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "VERIFIED",
-      "topic": "Uncategorized",
+      "topic": "Geometry",
       "topicMetadata": {
-        "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicId": "geometry",
+        "primaryTopicName": "Geometry",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "VERIFIED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.8,
+        "reviewNotes": "Diagram-based geometric figure"
+      },
+      "topicId": "geometry"
     },
     {
       "id": "ssc-chsl-2022-10mar-s2-q53",
@@ -3243,16 +3288,19 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "VERIFIED",
-      "topic": "Uncategorized",
+      "topic": "Mensuration",
       "topicMetadata": {
-        "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicId": "mensuration",
+        "primaryTopicName": "Mensuration",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "VERIFIED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.95
+      },
+      "topicId": "mensuration"
     },
     {
       "id": "ssc-chsl-2022-10mar-s2-q54",
@@ -3483,16 +3531,19 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "VERIFIED",
-      "topic": "Uncategorized",
+      "topic": "Algebra",
       "topicMetadata": {
-        "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicId": "algebra",
+        "primaryTopicName": "Algebra",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "VERIFIED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.95
+      },
+      "topicId": "algebra"
     },
     {
       "id": "ssc-chsl-2022-10mar-s2-q57",
@@ -3600,16 +3651,19 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "VERIFIED",
-      "topic": "Uncategorized",
+      "topic": "Arithmetic",
       "topicMetadata": {
-        "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicId": "arithmetic",
+        "primaryTopicName": "Arithmetic",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "VERIFIED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.8
+      },
+      "topicId": "arithmetic"
     },
     {
       "id": "ssc-chsl-2022-10mar-s2-q59",
@@ -3840,16 +3894,19 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "VERIFIED",
-      "topic": "Uncategorized",
+      "topic": "Arithmetic",
       "topicMetadata": {
-        "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicId": "arithmetic",
+        "primaryTopicName": "Arithmetic",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "VERIFIED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.95
+      },
+      "topicId": "arithmetic"
     },
     {
       "id": "ssc-chsl-2022-10mar-s2-q62",
@@ -3903,16 +3960,19 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "VERIFIED",
-      "topic": "Uncategorized",
+      "topic": "Arithmetic",
       "topicMetadata": {
-        "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicId": "arithmetic",
+        "primaryTopicName": "Arithmetic",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "REVIEW_REQUIRED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.7
+      },
+      "topicId": "arithmetic"
     },
     {
       "id": "ssc-chsl-2022-10mar-s2-q63",
@@ -3953,16 +4013,19 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "VERIFIED",
-      "topic": "Uncategorized",
+      "topic": "Arithmetic",
       "topicMetadata": {
-        "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicId": "arithmetic",
+        "primaryTopicName": "Arithmetic",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "REVIEW_REQUIRED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.7
+      },
+      "topicId": "arithmetic"
     },
     {
       "id": "ssc-chsl-2022-10mar-s2-q64",
@@ -4147,16 +4210,19 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "VERIFIED",
-      "topic": "Uncategorized",
+      "topic": "Number System",
       "topicMetadata": {
-        "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicId": "number_system",
+        "primaryTopicName": "Number System",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "VERIFIED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.8
+      },
+      "topicId": "number_system"
     },
     {
       "id": "ssc-chsl-2022-10mar-s2-q66",
@@ -4197,16 +4263,19 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "VERIFIED",
-      "topic": "Uncategorized",
+      "topic": "Arithmetic",
       "topicMetadata": {
-        "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicId": "arithmetic",
+        "primaryTopicName": "Arithmetic",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "VERIFIED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.95
+      },
+      "topicId": "arithmetic"
     },
     {
       "id": "ssc-chsl-2022-10mar-s2-q67",
@@ -4466,10 +4535,13 @@
         "primaryTopicName": "Arithmetic",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "REVIEW_REQUIRED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "VERIFIED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0.74
-      }
+        "confidence": 0.8
+      },
+      "topicId": "arithmetic"
     },
     {
       "id": "ssc-chsl-2022-10mar-s2-q72",
@@ -4650,16 +4722,19 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "VERIFIED",
-      "topic": "Uncategorized",
+      "topic": "Geometry",
       "topicMetadata": {
-        "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicId": "geometry",
+        "primaryTopicName": "Geometry",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "VERIFIED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.8
+      },
+      "topicId": "geometry"
     },
     {
       "id": "ssc-chsl-2022-10mar-s2-q74",
@@ -4700,16 +4775,19 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "VERIFIED",
-      "topic": "Uncategorized",
+      "topic": "Arithmetic",
       "topicMetadata": {
-        "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicId": "arithmetic",
+        "primaryTopicName": "Arithmetic",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "VERIFIED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.8
+      },
+      "topicId": "arithmetic"
     },
     {
       "id": "ssc-chsl-2022-10mar-s2-q75",
@@ -5000,16 +5078,19 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "VERIFIED",
-      "topic": "Uncategorized",
+      "topic": "Spatial & Visual Reasoning",
       "topicMetadata": {
-        "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicId": "spatial_visual",
+        "primaryTopicName": "Spatial & Visual Reasoning",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "VERIFIED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.8
+      },
+      "topicId": "spatial_visual"
     },
     {
       "id": "ssc-chsl-2022-10mar-s2-q81",
@@ -5104,16 +5185,19 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "VERIFIED",
-      "topic": "Uncategorized",
+      "topic": "Computer Basics & Hardware",
       "topicMetadata": {
-        "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicId": "computer_basics",
+        "primaryTopicName": "Computer Basics & Hardware",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "VERIFIED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.95
+      },
+      "topicId": "computer_basics"
     },
     {
       "id": "ssc-chsl-2022-10mar-s2-q83",
@@ -5254,16 +5338,19 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "VERIFIED",
-      "topic": "Uncategorized",
+      "topic": "Static GK & Current Affairs",
       "topicMetadata": {
-        "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicId": "current_affairs_static_gk",
+        "primaryTopicName": "Static GK & Current Affairs",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "REVIEW_REQUIRED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.7
+      },
+      "topicId": "current_affairs_static_gk"
     },
     {
       "id": "ssc-chsl-2022-10mar-s2-q86",
@@ -5408,16 +5495,19 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "VERIFIED",
-      "topic": "Uncategorized",
+      "topic": "Polity & Constitution",
       "topicMetadata": {
-        "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicId": "polity",
+        "primaryTopicName": "Polity & Constitution",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "VERIFIED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.95
+      },
+      "topicId": "polity"
     },
     {
       "id": "ssc-chsl-2022-10mar-s2-q89",
@@ -5508,16 +5598,19 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "VERIFIED",
-      "topic": "Uncategorized",
+      "topic": "Static GK & Current Affairs",
       "topicMetadata": {
-        "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicId": "current_affairs_static_gk",
+        "primaryTopicName": "Static GK & Current Affairs",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "REVIEW_REQUIRED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.7
+      },
+      "topicId": "current_affairs_static_gk"
     },
     {
       "id": "ssc-chsl-2022-10mar-s2-q91",
@@ -5558,16 +5651,19 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "VERIFIED",
-      "topic": "Uncategorized",
+      "topic": "Static GK & Current Affairs",
       "topicMetadata": {
-        "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicId": "current_affairs_static_gk",
+        "primaryTopicName": "Static GK & Current Affairs",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "REVIEW_REQUIRED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.7
+      },
+      "topicId": "current_affairs_static_gk"
     },
     {
       "id": "ssc-chsl-2022-10mar-s2-q92",
@@ -5664,16 +5760,19 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "VERIFIED",
-      "topic": "Uncategorized",
+      "topic": "Static GK & Current Affairs",
       "topicMetadata": {
-        "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicId": "current_affairs_static_gk",
+        "primaryTopicName": "Static GK & Current Affairs",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "REVIEW_REQUIRED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.7
+      },
+      "topicId": "current_affairs_static_gk"
     },
     {
       "id": "ssc-chsl-2022-10mar-s2-q94",
@@ -5914,16 +6013,19 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "VERIFIED",
-      "topic": "Uncategorized",
+      "topic": "Static GK & Current Affairs",
       "topicMetadata": {
-        "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicId": "current_affairs_static_gk",
+        "primaryTopicName": "Static GK & Current Affairs",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "REVIEW_REQUIRED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.7
+      },
+      "topicId": "current_affairs_static_gk"
     },
     {
       "id": "ssc-chsl-2022-10mar-s2-q99",
@@ -5964,16 +6066,19 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "VERIFIED",
-      "topic": "Uncategorized",
+      "topic": "Static GK & Current Affairs",
       "topicMetadata": {
-        "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicId": "current_affairs_static_gk",
+        "primaryTopicName": "Static GK & Current Affairs",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "REVIEW_REQUIRED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.7
+      },
+      "topicId": "current_affairs_static_gk"
     },
     {
       "id": "ssc-chsl-2022-10mar-s2-q100",
@@ -6014,16 +6119,19 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "VERIFIED",
-      "topic": "Uncategorized",
+      "topic": "Static GK & Current Affairs",
       "topicMetadata": {
-        "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicId": "current_affairs_static_gk",
+        "primaryTopicName": "Static GK & Current Affairs",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "REVIEW_REQUIRED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.7
+      },
+      "topicId": "current_affairs_static_gk"
     }
   ]
 }

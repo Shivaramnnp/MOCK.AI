@@ -72,22 +72,56 @@ export interface PdfSourceScanResult {
   findings: string[];
 }
 
-function tryDecompressFlate(bytes: Uint8Array): Uint8Array | undefined {
+const MAX_FLATE_OUTPUT_BYTES = 50 * 1024 * 1024; // 50MB zip-bomb guard
+
+async function tryDecompressFlate(bytes: Uint8Array): Promise<Uint8Array | undefined> {
   try {
-    // Attempt Node.js zlib decompression if available
+    // Attempt Node.js zlib decompression if available (supports both CJS require and ESM dynamic import)
     if (typeof process !== 'undefined' && process.versions && process.versions.node) {
-      // Dynamic require / import
-      const req = typeof require !== 'undefined' ? require : undefined;
-      if (req) {
-        const zlib = req('node:zlib') || req('zlib');
-        if (zlib && zlib.inflateSync) {
-          const buf = zlib.inflateSync(Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength));
-          return new Uint8Array(buf.buffer, buf.byteOffset, buf.byteLength);
+      let zlib: any;
+      if (typeof require !== 'undefined') {
+        zlib = require('node:zlib') || require('zlib');
+      } else {
+        zlib = await import('node:zlib');
+      }
+      if (zlib && zlib.inflateSync) {
+        const buf = zlib.inflateSync(Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength), {
+          maxOutputLength: MAX_FLATE_OUTPUT_BYTES,
+        });
+        if (buf.byteLength > MAX_FLATE_OUTPUT_BYTES) {
+          return undefined;
         }
+        return new Uint8Array(buf.buffer, buf.byteOffset, buf.byteLength);
       }
     }
+    // Browser / Edge Web Streams DecompressionStream fallback
+    if (typeof DecompressionStream !== 'undefined') {
+      const ds = new DecompressionStream('deflate');
+      const writer = ds.writable.getWriter();
+      writer.write(new Uint8Array(bytes));
+      writer.close();
+      const reader = ds.readable.getReader();
+      const chunks: Uint8Array[] = [];
+      let total = 0;
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        if (value) {
+          total += value.byteLength;
+          if (total > MAX_FLATE_OUTPUT_BYTES) return undefined;
+          chunks.push(value);
+        }
+      }
+      const out = new Uint8Array(total);
+      let offset = 0;
+      for (const c of chunks) {
+        out.set(c, offset);
+        offset += c.byteLength;
+      }
+      return out;
+    }
   } catch {
-    // Return undefined if decompression fails or is unsupported
+    // Return undefined if decompression fails, hits maxOutputLength, or is unsupported
   }
   return undefined;
 }
@@ -223,7 +257,7 @@ export class PdfSourceScanner {
             decodedStreamBytes = rawStreamBytes;
             decodedStreamSha256 = rawStreamSha256;
           } else if (filterChain.includes('/FlateDecode')) {
-            const decompressed = tryDecompressFlate(rawStreamBytes);
+            const decompressed = await tryDecompressFlate(rawStreamBytes);
             if (decompressed) {
               decodedStreamBytes = decompressed;
               decodedStreamSha256 = await computeSha256(decompressed);
@@ -281,19 +315,51 @@ export class PdfSourceScanner {
       }
     }
 
-    // 4. Resolve Page Tree
+    // 4. Resolve Page Tree (prefer Catalog -> /Pages -> /Kids tree order; fallback to startOffset)
     const pages: ScannedPdfPage[] = [];
 
-    // Find all /Type /Page objects
-    const pageObjects: ScannedPdfIndirectObject[] = [];
+    const pageObjectsByNum = new Map<number, ScannedPdfIndirectObject>();
     for (const [, obj] of objects) {
       if (obj.type === 'Page') {
-        pageObjects.push(obj);
+        pageObjectsByNum.set(obj.objectNumber, obj);
       }
     }
 
-    // Sort page objects by appearance order in /Kids or object sequence
-    pageObjects.sort((a, b) => a.startOffset - b.startOffset);
+    const orderedPageObjects: ScannedPdfIndirectObject[] = [];
+    const visitedKids = new Set<number>();
+
+    const walkPagesTree = (nodeObjNum: number): void => {
+      if (visitedKids.has(nodeObjNum)) return;
+      visitedKids.add(nodeObjNum);
+      const nodeObj = objects.get(nodeObjNum);
+      if (!nodeObj) return;
+      if (nodeObj.type === 'Page') {
+        orderedPageObjects.push(nodeObj);
+        return;
+      }
+      const kidsMatch = nodeObj.dictText?.match(/\/Kids\s*\[([^\]]+)\]/);
+      if (kidsMatch) {
+        const refs = kidsMatch[1].match(/(\d+)\s+\d+\s+R/g) || [];
+        for (const r of refs) {
+          const childNum = parseInt(r.split(/\s+/)[0], 10);
+          if (!isNaN(childNum)) walkPagesTree(childNum);
+        }
+      }
+    };
+
+    if (rootObjectNumber !== undefined) {
+      const catalog = objects.get(rootObjectNumber);
+      const pagesRootMatch = catalog?.dictText?.match(/\/Pages\s+(\d+)\s+\d+\s+R/);
+      if (pagesRootMatch) {
+        walkPagesTree(parseInt(pagesRootMatch[1], 10));
+      }
+    }
+    // Fallback / completeness: append any orphan /Page objects not reached by /Kids traversal
+    const includedSet = new Set(orderedPageObjects.map((p) => p.objectNumber));
+    const remainingPages = Array.from(pageObjectsByNum.values())
+      .filter((p) => !includedSet.has(p.objectNumber))
+      .sort((a, b) => a.startOffset - b.startOffset);
+    const pageObjects = [...orderedPageObjects, ...remainingPages];
 
     for (let pIdx = 0; pIdx < pageObjects.length; pIdx++) {
       const pObj = pageObjects[pIdx];
@@ -348,14 +414,32 @@ export class PdfSourceScanner {
         rotationDeg = parseInt(rotMatch[1], 10);
       }
 
-      // /Resources -> /Font and /XObject
+      // /Resources (supports inline <<...>> or indirect R reference) -> /Font and /XObject
       const fontObjectMap: Record<string, number> = {};
       const xobjectMap: Record<string, number> = {};
 
-      // Match /Font << /F1 5 0 R >>
-      const fontDictMatch = pDict.match(/\/Font\s*<<([^>]+)>>/);
+      let resourceDictText = pDict;
+      const resRefMatch = pDict.match(/\/Resources\s+(\d+)\s+\d+\s+R/);
+      if (resRefMatch) {
+        const resObj = objects.get(parseInt(resRefMatch[1], 10));
+        if (resObj?.dictText) {
+          resourceDictText = resObj.dictText;
+        }
+      }
+
+      // Resolve inline or indirect /Font dictionary
+      let fontEntriesText: string | undefined;
+      const fontDictMatch = resourceDictText.match(/\/Font\s*<<([^>]+)>>/);
       if (fontDictMatch) {
-        const fontEntries = fontDictMatch[1].match(/\/([A-Za-z0-9_]+)\s+(\d+)\s+\d+\s+R/g);
+        fontEntriesText = fontDictMatch[1];
+      } else {
+        const fontRefMatch = resourceDictText.match(/\/Font\s+(\d+)\s+\d+\s+R/);
+        if (fontRefMatch) {
+          fontEntriesText = objects.get(parseInt(fontRefMatch[1], 10))?.dictText;
+        }
+      }
+      if (fontEntriesText) {
+        const fontEntries = fontEntriesText.match(/\/([A-Za-z0-9_]+)\s+(\d+)\s+\d+\s+R/g);
         if (fontEntries) {
           for (const fe of fontEntries) {
             const m = fe.match(/\/([A-Za-z0-9_]+)\s+(\d+)\s+\d+\s+R/);
@@ -366,10 +450,19 @@ export class PdfSourceScanner {
         }
       }
 
-      // Match /XObject << /Im1 6 0 R >>
-      const xobjDictMatch = pDict.match(/\/XObject\s*<<([^>]+)>>/);
+      // Resolve inline or indirect /XObject dictionary
+      let xobjEntriesText: string | undefined;
+      const xobjDictMatch = resourceDictText.match(/\/XObject\s*<<([^>]+)>>/);
       if (xobjDictMatch) {
-        const xEntries = xobjDictMatch[1].match(/\/([A-Za-z0-9_]+)\s+(\d+)\s+\d+\s+R/g);
+        xobjEntriesText = xobjDictMatch[1];
+      } else {
+        const xobjRefMatch = resourceDictText.match(/\/XObject\s+(\d+)\s+\d+\s+R/);
+        if (xobjRefMatch) {
+          xobjEntriesText = objects.get(parseInt(xobjRefMatch[1], 10))?.dictText;
+        }
+      }
+      if (xobjEntriesText) {
+        const xEntries = xobjEntriesText.match(/\/([A-Za-z0-9_]+)\s+(\d+)\s+\d+\s+R/g);
         if (xEntries) {
           for (const xe of xEntries) {
             const m = xe.match(/\/([A-Za-z0-9_]+)\s+(\d+)\s+\d+\s+R/);

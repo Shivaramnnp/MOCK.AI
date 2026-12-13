@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   FileText,
   FileCode,
@@ -12,6 +12,7 @@ import {
   Code2,
   X,
   Sparkles,
+  ChevronDown,
 } from 'lucide-react';
 import { InputSourceType } from '../types';
 
@@ -40,8 +41,11 @@ export const SourceSelectorModal: React.FC<SourceSelectorModalProps> = ({
   const pdfInputRef = useRef<HTMLInputElement>(null);
   const docxInputRef = useRef<HTMLInputElement>(null);
   const imageInputRef = useRef<HTMLInputElement>(null);
+  const [showMoreSources, setShowMoreSources] = useState(false);
 
   if (!isOpen) return null;
+
+  const primaryTypes: InputSourceType[] = ['Topic', 'PDF', 'YouTube'];
 
   const sources: SourceOption[] = [
     {
@@ -202,51 +206,108 @@ export const SourceSelectorModal: React.FC<SourceSelectorModalProps> = ({
           </button>
         </div>
 
-        {/* 10 Ingestion Options Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6">
-          {sources.map((src) => {
-            const Icon = src.icon;
-            return (
-              <button
-                key={src.type}
-                onClick={() => {
-                  if (src.type === 'PDF') {
-                    if (onOpenPairingModal) {
-                      onOpenPairingModal();
-                      onClose();
+        {/* Primary 3 Everyday Options */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6">
+          {sources
+            .filter((s) => primaryTypes.includes(s.type))
+            .map((src) => {
+              const Icon = src.icon;
+              return (
+                <button
+                  key={src.type}
+                  onClick={() => {
+                    if (src.type === 'PDF') {
+                      if (onOpenPairingModal) {
+                        onOpenPairingModal();
+                        onClose();
+                      } else {
+                        pdfInputRef.current?.click();
+                      }
                     } else {
-                      pdfInputRef.current?.click();
+                      onSelectSource(src.type);
+                      onClose();
                     }
-                  } else if (src.type === 'Docx') {
-                    docxInputRef.current?.click();
-                  } else if (src.type === 'Image') {
-                    imageInputRef.current?.click();
-                  } else {
-                    onSelectSource(src.type);
-                    onClose();
-                  }
-                }}
-                className="group relative flex items-center gap-4 p-3.5 rounded-2xl border border-surface-border dark:border-darkSurface-border bg-surface-elev1 dark:bg-darkSurface-elev2 hover:border-brand-primary hover:shadow-md active:scale-[0.98] transition-all text-left"
-              >
-                <div
-                  className={`w-12 h-12 rounded-xl flex items-center justify-center border font-semibold text-lg shrink-0 ${src.color}`}
+                  }}
+                  className="group relative flex flex-col items-start gap-3 p-4 rounded-2xl border border-surface-border dark:border-darkSurface-border bg-surface-elev1 dark:bg-darkSurface-elev2 hover:border-brand-primary hover:shadow-md active:scale-[0.98] transition-all text-left"
                 >
-                  <Icon className="w-6 h-6" />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-1.5">
-                    <span className="font-bold text-sm text-surface-text dark:text-darkSurface-text group-hover:text-brand-primary transition-colors">
-                      {src.title}
-                    </span>
-                    <span className="text-xs">{src.emoji}</span>
+                  <div
+                    className={`w-11 h-11 rounded-xl flex items-center justify-center border font-semibold text-lg shrink-0 ${src.color}`}
+                  >
+                    <Icon className="w-5 h-5" />
                   </div>
-                  <p className="text-xs text-surface-muted dark:text-darkSurface-muted truncate mt-0.5">
-                    {src.description}
-                  </p>
-                </div>
-              </button>
-            );
-          })}
+                  <div className="min-w-0 w-full">
+                    <div className="flex items-center gap-1.5">
+                      <span className="font-bold text-sm text-surface-text dark:text-darkSurface-text group-hover:text-brand-primary transition-colors">
+                        {src.title}
+                      </span>
+                      <span className="text-xs">{src.emoji}</span>
+                    </div>
+                    <p className="text-xs text-surface-muted dark:text-darkSurface-muted mt-0.5 line-clamp-2">
+                      {src.description}
+                    </p>
+                  </div>
+                </button>
+              );
+            })}
+        </div>
+
+        {/* Toggle for Remaining Advanced Formats */}
+        <div className="mt-5 pt-4 border-t border-surface-border/70 dark:border-darkSurface-border/70">
+          <button
+            type="button"
+            aria-expanded={showMoreSources}
+            onClick={() => setShowMoreSources((prev) => !prev)}
+            className="w-full flex items-center justify-between px-4 py-2.5 rounded-xl bg-surface-elev2/50 dark:bg-darkSurface-elev2/50 hover:bg-surface-elev2 dark:hover:bg-darkSurface-elev2 text-xs font-semibold text-surface-muted dark:text-darkSurface-muted hover:text-surface-text dark:hover:text-darkSurface-text transition-colors"
+          >
+            <span>More input formats (Word, Web URL, Photo, Camera, Audio, Manual, JSON)</span>
+            <span className="inline-flex items-center gap-1 text-brand-primary font-bold shrink-0 ml-2">
+              <span>{showMoreSources ? 'Hide' : 'Show (7)'}</span>
+              <ChevronDown className={`w-4 h-4 transition-transform ${showMoreSources ? 'rotate-180' : ''}`} />
+            </span>
+          </button>
+
+          {showMoreSources && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3 animate-in fade-in duration-150">
+              {sources
+                .filter((s) => !primaryTypes.includes(s.type))
+                .map((src) => {
+                  const Icon = src.icon;
+                  return (
+                    <button
+                      key={src.type}
+                      onClick={() => {
+                        if (src.type === 'Docx') {
+                          docxInputRef.current?.click();
+                        } else if (src.type === 'Image') {
+                          imageInputRef.current?.click();
+                        } else {
+                          onSelectSource(src.type);
+                          onClose();
+                        }
+                      }}
+                      className="group relative flex items-center gap-4 p-3.5 rounded-2xl border border-surface-border dark:border-darkSurface-border bg-surface-elev1 dark:bg-darkSurface-elev2 hover:border-brand-primary hover:shadow-md active:scale-[0.98] transition-all text-left"
+                    >
+                      <div
+                        className={`w-11 h-11 rounded-xl flex items-center justify-center border font-semibold text-lg shrink-0 ${src.color}`}
+                      >
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-1.5">
+                          <span className="font-bold text-sm text-surface-text dark:text-darkSurface-text group-hover:text-brand-primary transition-colors">
+                            {src.title}
+                          </span>
+                          <span className="text-xs">{src.emoji}</span>
+                        </div>
+                        <p className="text-xs text-surface-muted dark:text-darkSurface-muted truncate mt-0.5">
+                          {src.description}
+                        </p>
+                      </div>
+                    </button>
+                  );
+                })}
+            </div>
+          )}
         </div>
       </div>
     </div>

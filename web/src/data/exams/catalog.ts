@@ -1,4 +1,7 @@
-import { CompetitiveExam, ExamPaper } from '../../types';
+import { CompetitiveExam, ExamPaper, ExamSyllabus } from '../../types';
+import { ECET_BRANCHES, type EcetBranchMeta } from './ecetMetadata';
+
+export { ECET_BRANCHES, type EcetBranchMeta };
 
 export const COMPETITIVE_EXAMS_CATALOG: CompetitiveExam[] = [
   {
@@ -186,9 +189,9 @@ export const COMPETITIVE_EXAMS_CATALOG: CompetitiveExam[] = [
     organization: 'Staff Selection Commission (SSC)',
     category: 'SSC / Government',
     description: 'National level exam for recruitment into Group B and Group C Gazetted and Non-Gazetted positions in Ministries and Departments of the Government of India.',
-    status: 'COMING_SOON',
-    availableYears: [2025, 2024],
-    paperCount: 0,
+    status: 'AVAILABLE',
+    availableYears: [2025],
+    paperCount: 46,
     tier: 'Tier 1 & Tier 2',
     defaultPattern: {
       durationMinutes: 60,
@@ -204,6 +207,93 @@ export const COMPETITIVE_EXAMS_CATALOG: CompetitiveExam[] = [
         'General Awareness',
         'Quantitative Aptitude',
         'English Comprehension',
+      ],
+    },
+    highlights: [
+      'Verified Official 2025 Tier 1 (45 Shifts: 12 Sep – 26 Sep 2025) & Tier 2 (19 Jan 2026 Paper I) Papers',
+      '100% Visual & Official Green/Yellow Answer Key Audited',
+      'Accurate +2/-0.5 (Tier 1) & +3/-1 (Tier 2) Scoring & Section Timing',
+      'Preserved Tables, Highlighted Target Spans, Diagrams & KaTeX Equations',
+    ],
+    syllabus: {
+      officialNoticeRef: 'SSC CGL Official Examination Notice',
+      sections: [
+        {
+          title: 'General Intelligence & Reasoning',
+          description: 'Verbal and non-verbal reasoning, analogies, series, coding-decoding, syllogism, blood relations, and visual spatial deduction.',
+          topics: [
+            {
+              name: 'Verbal, Symbolic & Analytical Reasoning',
+              subtopics: [
+                'Semantic, Symbolic & Number Analogy',
+                'Letter & Number Series, Odd One Out',
+                'Coding-Decoding & Mathematical Operations',
+                'Blood Relations, Direction Sense & Seating Arrangement',
+                'Address Matching, Date & City Matching',
+              ],
+            },
+          ],
+        },
+        {
+          title: 'General Awareness',
+          description: 'History, Polity, Geography, Economy, General Science, Art & Culture, and Current Events.',
+          topics: [
+            {
+              name: 'Core GK & Current Affairs',
+              subtopics: [
+                'Indian Polity, Constitution & Legislation',
+                'History, Culture, Heritage & Folk Traditions',
+                'Geography, Ecology & General Science',
+                'National & International Current Affairs',
+              ],
+            },
+          ],
+        },
+        {
+          title: 'Quantitative Aptitude',
+          description: 'Computation of whole numbers, fractions, percentages, ratios, algebra, geometry, mensuration, and data interpretation.',
+          topics: [
+            {
+              name: 'Arithmetic, Algebra & Mensuration',
+              subtopics: [
+                'Number Systems, Fractions & Algebraic Identities',
+                'Percentages, Profit & Loss, Discount & Partnership',
+                'Compound Interest, Mixtures, Time & Work, Time & Distance',
+                'Mensuration (2D/3D), Coordinate Geometry & Data Interpretation Tables',
+              ],
+            },
+          ],
+        },
+        {
+          title: 'English Comprehension',
+          description: 'Vocabulary, grammar, sentence improvement, active/passive voice, direct/indirect speech, and reading comprehension.',
+          topics: [
+            {
+              name: 'Vocabulary, Grammar & Comprehension',
+              subtopics: [
+                'Synonyms, Antonyms, Spellings, Idioms & One-Word Substitution',
+                'Fill in the Blanks, Error Detection & Sentence Improvement',
+                'Active/Passive Voice, Direct/Indirect Speech & Para Jumbles',
+                'Reading Comprehension Passages',
+              ],
+            },
+          ],
+        },
+        {
+          title: 'Computer Knowledge',
+          description: 'Tier 2 Paper I module covering computer basics, operating systems, MS Office, networking, and cybersecurity.',
+          topics: [
+            {
+              name: 'Hardware, Office Suite & Networks',
+              subtopics: [
+                'Computer Basics, CPU, Memory, I/O Ports & Storage',
+                'MS Word, Excel Formulas/Filters & PowerPoint Slide Design',
+                'OSI Model, TCP/IP Networking & Internet Protocols',
+                'Cybersecurity, Encryption & Malware Defense',
+              ],
+            },
+          ],
+        },
       ],
     },
   },
@@ -543,16 +633,20 @@ export const COMPETITIVE_EXAMS_CATALOG: CompetitiveExam[] = [
     },
   },
   {
-    id: 'ecet',
-    name: 'TS / AP ECET',
-    fullName: 'Engineering Common Entrance Test (Diploma Holders)',
-    organization: 'State Councils of Higher Education (TS & AP)',
+    id: 'ap-ecet',
+    name: 'AP ECET',
+    fullName: 'Andhra Pradesh Engineering Common Entrance Test (Diploma Lateral Entry)',
+    organization: 'APSCHE / JNTU Anantapur',
     category: 'State Entrance',
-    description: 'Lateral entry entrance examination for Diploma holders seeking direct admission into 2nd year B.Tech / B.E. degree programs.',
-    status: 'COMING_SOON',
-    availableYears: [2025],
+    description: 'Andhra Pradesh state-level lateral entry entrance examination for Diploma holders seeking direct admission into 2nd year B.Tech / B.E. degree programs (MPC + Core Engineering Branch).',
+    status: 'AVAILABLE',
+    availableYears: [2025, 2024],
     paperCount: 0,
     tier: 'Single Stage',
+    highlights: [
+      'MPC (100Q) + Core Engineering Branch 100Q (CSE, ECE, EEE, MECH, CIVIL)',
+      '200 MCQs • 180 Mins • Zero Negative Marking (+1 / 0)',
+    ],
     defaultPattern: {
       durationMinutes: 180,
       totalQuestions: 200,
@@ -569,11 +663,208 @@ export const COMPETITIVE_EXAMS_CATALOG: CompetitiveExam[] = [
         'Core Engineering Branch',
       ],
     },
+    syllabus: buildEcetSyllabus('AP ECET'),
+  },
+  {
+    id: 'tg-ecet',
+    name: 'TG ECET',
+    fullName: 'Telangana Engineering Common Entrance Test (Diploma Lateral Entry)',
+    organization: 'TGCHE / Osmania University',
+    category: 'State Entrance',
+    description: 'Telangana state-level lateral entry entrance examination (formerly TS ECET) for Diploma holders seeking direct admission into 2nd year B.Tech / B.E. degree programs (MPC + Core Engineering Branch).',
+    status: 'AVAILABLE',
+    availableYears: [2025, 2024],
+    paperCount: 0,
+    tier: 'Single Stage',
+    highlights: [
+      'MPC (100Q) + Core Engineering Branch 100Q (CSE, ECE, EEE, MECH, CIVIL)',
+      '200 MCQs • 180 Mins • Zero Negative Marking (+1 / 0)',
+    ],
+    defaultPattern: {
+      durationMinutes: 180,
+      totalQuestions: 200,
+      totalMarks: 200,
+      markingScheme: {
+        marksPerCorrect: 1.0,
+        negativeMarks: 0.0,
+        unansweredMarks: 0.0,
+      },
+      sections: [
+        'Mathematics',
+        'Physics',
+        'Chemistry',
+        'Core Engineering Branch',
+      ],
+    },
+    syllabus: buildEcetSyllabus('TG ECET'),
+  },
+  {
+    id: 'ap-eapcet',
+    name: 'AP EAPCET',
+    fullName: 'Andhra Pradesh Engineering, Agriculture & Pharmacy Common Entrance Test (MPC)',
+    organization: 'APSCHE / JNTU Kakinada',
+    category: 'State Entrance',
+    description: 'Andhra Pradesh state-level entrance examination for 10+2 MPC students seeking admission into B.Tech / B.E. Engineering degree programs (Mathematics 80Q, Physics 40Q, Chemistry 40Q).',
+    status: 'AVAILABLE',
+    availableYears: [2025, 2024],
+    paperCount: 0,
+    tier: 'Engineering (MPC)',
+    highlights: [
+      'Mathematics (80Q) • Physics (40Q) • Chemistry (40Q)',
+      '160 MCQs • 180 Mins • Zero Negative Marking (+1 / 0)',
+    ],
+    defaultPattern: {
+      durationMinutes: 180,
+      totalQuestions: 160,
+      totalMarks: 160,
+      markingScheme: {
+        marksPerCorrect: 1.0,
+        negativeMarks: 0.0,
+        unansweredMarks: 0.0,
+      },
+      sections: [
+        'Mathematics',
+        'Physics',
+        'Chemistry',
+      ],
+    },
+    syllabus: buildEapcetSyllabus('AP EAPCET'),
+  },
+  {
+    id: 'tg-eapcet',
+    name: 'TG EAPCET',
+    fullName: 'Telangana Engineering, Agriculture & Pharmacy Common Entrance Test (MPC)',
+    organization: 'TGCHE / JNTUH Hyderabad',
+    category: 'State Entrance',
+    description: 'Telangana state-level entrance examination (formerly TS EAMCET) for 10+2 MPC students seeking admission into B.Tech / B.E. Engineering degree programs (Mathematics 80Q, Physics 40Q, Chemistry 40Q).',
+    status: 'AVAILABLE',
+    availableYears: [2025, 2024],
+    paperCount: 0,
+    tier: 'Engineering (MPC)',
+    highlights: [
+      'Mathematics (80Q) • Physics (40Q) • Chemistry (40Q)',
+      '160 MCQs • 180 Mins • Zero Negative Marking (+1 / 0)',
+    ],
+    defaultPattern: {
+      durationMinutes: 180,
+      totalQuestions: 160,
+      totalMarks: 160,
+      markingScheme: {
+        marksPerCorrect: 1.0,
+        negativeMarks: 0.0,
+        unansweredMarks: 0.0,
+      },
+      sections: [
+        'Mathematics',
+        'Physics',
+        'Chemistry',
+      ],
+    },
+    syllabus: buildEapcetSyllabus('TG EAPCET'),
   },
 ];
 
-// Map of supported papers by paperId (automatically imports all SSC CHSL and GATE papers)
-const paperModules = import.meta.glob<{ default: ExamPaper }>(['./ssc-chsl-*.json', './gate-*.json'], { eager: true });
+function buildEcetSyllabus(examTitle: string): ExamSyllabus {
+  return {
+    lastUpdated: '2025',
+    officialNoticeRef: `${examTitle} Official Lateral Entry Diploma Syllabus (200 MCQs • 180 Mins • +1 / 0)`,
+    sections: [
+      {
+        title: 'Mathematics (50 Questions • 50 Marks)',
+        description: 'Diploma engineering mathematics common to all branches.',
+        topics: [
+          { name: 'Matrices & Determinants', subtopics: ['Types of matrices', 'Cramer’s rule', 'Rank of a matrix', 'Eigenvalues & system of linear equations'] },
+          { name: 'Trigonometry', subtopics: ['Compound, multiple & sub-multiple angles', 'Trigonometric equations', 'Inverse trigonometric functions', 'Heights & distances'] },
+          { name: 'Analytical Geometry', subtopics: ['Straight lines', 'Circles', 'Conic sections (parabola, ellipse, hyperbola)'] },
+          { name: 'Differential & Integral Calculus', subtopics: ['Limits & continuity', 'Differentiation & maxima/minima', 'Indefinite & definite integrals', 'Areas & Differential Equations (1st/2nd order ODE, Laplace transforms)'] },
+        ],
+      },
+      {
+        title: 'Physics (25 Questions • 25 Marks)',
+        description: 'Applied diploma physics.',
+        topics: [
+          { name: 'Units, Dimensions & Vectors', subtopics: ['SI units & dimensional analysis', 'Scalar & vector resolution', 'Projectile & circular motion'] },
+          { name: 'Mechanics, Work, Power & Energy', subtopics: ['Newton’s laws & friction', 'Conservation of energy & momentum', 'Simple Harmonic Motion & acoustics'] },
+          { name: 'Properties of Matter, Heat & Thermodynamics', subtopics: ['Elasticity, surface tension & viscosity', 'Gas laws & first/second laws of thermodynamics'] },
+          { name: 'Electricity, Magnetism & Modern Physics', subtopics: ['Ohm’s & Kirchhoff’s laws', 'Capacitors & electromagnetism', 'Photoelectric effect & optical fibers'] },
+        ],
+      },
+      {
+        title: 'Chemistry (25 Questions • 25 Marks)',
+        description: 'Engineering & applied diploma chemistry.',
+        topics: [
+          { name: 'Atomic Structure & Chemical Bonding', subtopics: ['Quantum numbers & electronic configuration', 'Ionic, covalent & coordinate bonds', 'Acids, bases & pH solutions'] },
+          { name: 'Electrochemistry & Corrosion', subtopics: ['Electrolytes & Faraday’s laws', 'Galvanic cells & corrosion prevention'] },
+          { name: 'Water Technology & Environmental Chemistry', subtopics: ['Hardness of water & softening', 'Air/water pollutants'] },
+          { name: 'Engineering Materials & Polymers', subtopics: ['Metallurgy & alloys', 'Plastics, elastomers, fuels & lubricants'] },
+        ],
+      },
+      {
+        title: 'Core Engineering Branch (100 Questions • 100 Marks)',
+        description: 'Branch-specific engineering subject (CSE, ECE, EEE, MECH, or CIVIL).',
+        topics: [
+          { name: 'CSE Stream', subtopics: ['Digital Electronics & Microprocessors', 'C / C++ / Python Programming & Data Structures', 'Computer Networks & OS', 'DBMS, Web Technologies & Software Engineering'] },
+          { name: 'ECE Stream', subtopics: ['Electronic Devices & Analog Circuits', 'Digital Circuits & Microcontrollers', 'Signals, Systems & Analog/Digital Communication', 'Industrial & Microwave/Radar Systems'] },
+          { name: 'EEE Stream', subtopics: ['DC & AC Circuits & Measuring Instruments', 'DC/AC Machines & Transformers', 'Power Generation, Transmission & Protection', 'Power Electronics & Control Systems'] },
+          { name: 'MECH Stream', subtopics: ['Engineering Mechanics & Strength of Materials', 'Thermodynamics, IC Engines & Heat Transfer', 'Fluid Mechanics & Hydraulic Machines', 'Theory of Machines, Metallurgy & Manufacturing'] },
+          { name: 'CIVIL Stream', subtopics: ['Strength of Materials & Theory of Structures', 'RCC Design & Surveying', 'Fluid Mechanics, Hydraulics & Geotechnical', 'Transportation & Environmental Engineering'] },
+        ],
+      },
+    ],
+  };
+}
+
+function buildEapcetSyllabus(examTitle: string): ExamSyllabus {
+  return {
+    lastUpdated: '2025',
+    officialNoticeRef: `${examTitle} Official Engineering (MPC) Syllabus (160 MCQs • 180 Mins • +1 / 0)`,
+    sections: [
+      {
+        title: 'Mathematics (80 Questions • 80 Marks)',
+        description: '10+2 Intermediate MPC Mathematics.',
+        topics: [
+          { name: 'Algebra & Matrices', subtopics: ['Complex numbers & De Moivre’s theorem', 'Quadratic equations & Theory of equations', 'Permutations, combinations & Binomial theorem', 'Matrices & Determinants'] },
+          { name: 'Trigonometry & Vectors', subtopics: ['Trigonometric ratios, identities & equations', 'Properties of triangles', 'Addition of vectors, scalar & vector products'] },
+          { name: 'Coordinate Geometry (2D & 3D)', subtopics: ['Locus, Straight lines & Pair of straight lines', 'Circle, Parabola, Ellipse & Hyperbola', '3D Direction cosines, planes & straight lines'] },
+          { name: 'Calculus & Probability', subtopics: ['Limits, continuity & differentiation applications', 'Indefinite & definite integration', 'Differential equations', 'Measures of dispersion & Probability'] },
+        ],
+      },
+      {
+        title: 'Physics (40 Questions • 40 Marks)',
+        description: '10+2 Intermediate MPC Physics.',
+        topics: [
+          { name: 'Mechanics & Gravitation', subtopics: ['Units, dimensions & kinematics', 'Laws of motion, work, energy & rotational dynamics', 'Oscillations, waves & gravitation'] },
+          { name: 'Thermal Physics & Properties of Matter', subtopics: ['Mechanical properties of solids/fluids', 'Thermal properties, kinetic theory & thermodynamics'] },
+          { name: 'Electricity, Magnetism & Optics', subtopics: ['Electrostatics & Current electricity', 'Moving charges, EM induction & AC circuits', 'Ray & wave optics'] },
+          { name: 'Modern Physics & Electronics', subtopics: ['Dual nature of radiation & atoms/nuclei', 'Semiconductor electronics & communication systems'] },
+        ],
+      },
+      {
+        title: 'Chemistry (40 Questions • 40 Marks)',
+        description: '10+2 Intermediate MPC Chemistry.',
+        topics: [
+          { name: 'Physical Chemistry', subtopics: ['Atomic structure & chemical bonding', 'States of matter, thermodynamics & chemical equilibrium', 'Solutions, electrochemistry & chemical kinetics'] },
+          { name: 'Inorganic Chemistry', subtopics: ['Periodic classification', 's-, p-, d- and f-block elements', 'Coordination compounds & metallurgy'] },
+          { name: 'Organic Chemistry & Biomolecules', subtopics: ['GOC & hydrocarbons', 'Haloalkanes, alcohols, aldehydes, ketones & carboxylic acids', 'Amines, biomolecules & polymers'] },
+        ],
+      },
+    ],
+  };
+}
+
+// Map of supported papers by paperId (automatically imports all SSC CHSL, SSC CGL, GATE, ECET, and EAPCET papers)
+const paperModules = import.meta.glob<{ default: ExamPaper }>(
+  [
+    './ssc-chsl-*.json',
+    './ssc-cgl-*.json',
+    './gate-*.json',
+    './ap-ecet-*.json',
+    './tg-ecet-*.json',
+    './ap-eapcet-*.json',
+    './tg-eapcet-*.json',
+  ],
+  { eager: true }
+);
 
 export const EXAM_PAPERS_MAP: Record<string, ExamPaper> = {};
 
@@ -584,10 +875,183 @@ for (const module of Object.values(paperModules)) {
   }
 }
 
-// Return all papers for a specific exam
-export function getPapersForExam(examId: string): ExamPaper[] {
-  return Object.values(EXAM_PAPERS_MAP).filter((p) => p.examId === examId);
+// Sync discovered paper counts and availableYears for dynamically ingested SSC CGL, ECET, and EAPCET exams
+for (const exam of COMPETITIVE_EXAMS_CATALOG) {
+  if (['ssc-cgl', 'ap-ecet', 'tg-ecet', 'ap-eapcet', 'tg-eapcet'].includes(exam.id)) {
+    const matchingPapers = Object.values(EXAM_PAPERS_MAP).filter((p) => p.examId === exam.id);
+    exam.paperCount = matchingPapers.length;
+    if (matchingPapers.length > 0) {
+      const years = new Set<number>(matchingPapers.map((p) => p.editionYear));
+      exam.availableYears = Array.from(years).sort((a, b) => b - a);
+    }
+  }
 }
+
+// Return all papers for a specific exam, discipline, branch, or tier
+export function getPapersForExam(examId: string): ExamPaper[] {
+  const normalized = examId.toLowerCase();
+
+  // Specific GATE discipline e.g. 'gate-da', 'gate-cs', 'gate-ec'
+  if (normalized.startsWith('gate-') && normalized !== 'gate') {
+    const disc = normalized.replace('gate-', '');
+    const discPapers = Object.values(EXAM_PAPERS_MAP).filter((p) => {
+      if (p.examId !== 'gate') return false;
+      const m = p.id.match(/^gate-\d{4}-([a-z]{2})(?:-.*)?$/);
+      return m && m[1] === disc;
+    });
+    if (discPapers.length > 0) return discPapers;
+  }
+
+  // Specific ECET branch e.g. 'ap-ecet-cse', 'tg-ecet-mech'
+  const ecetBranchMatch = normalized.match(/^(ap-ecet|ts-ecet|tg-ecet)-([a-z]+)$/);
+  if (ecetBranchMatch) {
+    const baseId = ecetBranchMatch[1].replace(/^ts-/, 'tg-');
+    const branch = ecetBranchMatch[2];
+    const branchPapers = Object.values(EXAM_PAPERS_MAP).filter((p) => {
+      if (p.examId.toLowerCase() !== baseId) return false;
+      const pid = p.id.toLowerCase();
+      const pcode = (p.paperCode || '').toLowerCase();
+      const disc = (p.discipline || '').toLowerCase();
+      return (
+        pid.includes(`-${branch}`) ||
+        pcode === branch ||
+        pcode.startsWith(`${branch}-`) ||
+        disc === branch ||
+        disc.includes(branch)
+      );
+    });
+    if (branchPapers.length > 0) return branchPapers;
+  }
+
+  // Specific SSC CGL tier e.g. 'ssc-cgl-tier1', 'ssc-cgl-tier2'
+  if (normalized === 'ssc-cgl-tier1' || normalized === 'ssc-cgl-tier-1') {
+    const t1Papers = Object.values(EXAM_PAPERS_MAP).filter((p) => {
+      if (p.examId !== 'ssc-cgl') return false;
+      return !p.tier || p.tier.includes('1') || !p.tier.includes('2');
+    });
+    if (t1Papers.length > 0) return t1Papers;
+  }
+  if (normalized === 'ssc-cgl-tier2' || normalized === 'ssc-cgl-tier-2') {
+    const t2Papers = Object.values(EXAM_PAPERS_MAP).filter((p) => {
+      if (p.examId !== 'ssc-cgl') return false;
+      return Boolean(p.tier && p.tier.includes('2'));
+    });
+    if (t2Papers.length > 0) return t2Papers;
+  }
+
+  // Specific SSC CHSL tier e.g. 'ssc-chsl-tier1', 'ssc-chsl-tier2'
+  if (normalized === 'ssc-chsl-tier1' || normalized === 'ssc-chsl-tier-1' || normalized === 'tier1' || normalized === 'tier-1') {
+    const t1Papers = Object.values(EXAM_PAPERS_MAP).filter((p) => {
+      if (p.examId !== 'ssc-chsl') return false;
+      return !p.tier || p.tier.includes('1') || !p.tier.includes('2');
+    });
+    if (t1Papers.length > 0) return t1Papers;
+  }
+  if (normalized === 'ssc-chsl-tier2' || normalized === 'ssc-chsl-tier-2' || normalized === 'tier2' || normalized === 'tier-2') {
+    const t2Papers = Object.values(EXAM_PAPERS_MAP).filter((p) => {
+      if (p.examId !== 'ssc-chsl') return false;
+      return Boolean(p.tier && p.tier.includes('2'));
+    });
+    if (t2Papers.length > 0) return t2Papers;
+  }
+
+  // Legacy / alternate exam aliases
+  if (normalized === 'ts-ecet') {
+    return Object.values(EXAM_PAPERS_MAP).filter((p) => p.examId.toLowerCase() === 'tg-ecet');
+  }
+  if (normalized === 'ecet') {
+    return Object.values(EXAM_PAPERS_MAP).filter((p) =>
+      ['ap-ecet', 'tg-ecet'].includes(p.examId.toLowerCase())
+    );
+  }
+  if (normalized === 'ap-eamcet') {
+    return Object.values(EXAM_PAPERS_MAP).filter((p) => p.examId.toLowerCase() === 'ap-eapcet');
+  }
+  if (normalized === 'ts-eapcet' || normalized === 'ts-eamcet' || normalized === 'tg-eamcet') {
+    return Object.values(EXAM_PAPERS_MAP).filter((p) => p.examId.toLowerCase() === 'tg-eapcet');
+  }
+  if (normalized === 'eapcet' || normalized === 'eamcet') {
+    return Object.values(EXAM_PAPERS_MAP).filter((p) =>
+      ['ap-eapcet', 'tg-eapcet'].includes(p.examId.toLowerCase())
+    );
+  }
+
+  return Object.values(EXAM_PAPERS_MAP).filter((p) => p.examId.toLowerCase() === normalized);
+}
+
+export interface SscChslTierMeta {
+  tierId: 'ssc-chsl-tier1' | 'ssc-chsl-tier2';
+  name: string;
+  shortLabel: string;
+  description: string;
+  paperCount: number;
+  durationMinutes: number;
+  totalMarks: number;
+  markingScheme: string;
+}
+
+export const SSC_CHSL_TIERS: SscChslTierMeta[] = [
+  {
+    tierId: 'ssc-chsl-tier1',
+    name: 'Tier 1: Computer-Based Examination',
+    shortLabel: 'Tier 1 (CBT)',
+    description: '100 Objective Questions covering English Language, General Intelligence & Reasoning, Quantitative Aptitude, and General Awareness.',
+    paperCount: 196,
+    durationMinutes: 60,
+    totalMarks: 200,
+    markingScheme: '+2.0 correct | -0.50 negative',
+  },
+  {
+    tierId: 'ssc-chsl-tier2',
+    name: 'Tier 2: Computer Knowledge & Descriptive',
+    shortLabel: 'Tier 2 (CBT & Descriptive)',
+    description: 'Objective Session I (Mathematical Abilities, Reasoning, English, GA, Computer Knowledge Module) & Session II Descriptive Writing.',
+    paperCount: 10,
+    durationMinutes: 135,
+    totalMarks: 360,
+    markingScheme: '+3.0 correct | -1.00 negative',
+  },
+];
+
+export interface GateDisciplineMeta {
+  code: string;
+  examId: string;
+  name: string;
+  paperCount: number;
+}
+
+export const GATE_DISCIPLINES: GateDisciplineMeta[] = [
+  { code: 'da', examId: 'gate-da', name: 'Data Science and Artificial Intelligence', paperCount: 3 },
+  { code: 'cs', examId: 'gate-cs', name: 'Computer Science and Information Technology', paperCount: 5 },
+  { code: 'ec', examId: 'gate-ec', name: 'Electronics and Communication Engineering', paperCount: 3 },
+  { code: 'ee', examId: 'gate-ee', name: 'Electrical Engineering', paperCount: 3 },
+  { code: 'me', examId: 'gate-me', name: 'Mechanical Engineering', paperCount: 3 },
+  { code: 'ce', examId: 'gate-ce', name: 'Civil Engineering', paperCount: 6 },
+  { code: 'in', examId: 'gate-in', name: 'Instrumentation Engineering', paperCount: 3 },
+  { code: 'ae', examId: 'gate-ae', name: 'Aerospace Engineering', paperCount: 3 },
+  { code: 'ag', examId: 'gate-ag', name: 'Agricultural Engineering', paperCount: 3 },
+  { code: 'ar', examId: 'gate-ar', name: 'Architecture and Planning', paperCount: 3 },
+  { code: 'bm', examId: 'gate-bm', name: 'Biomedical Engineering', paperCount: 3 },
+  { code: 'bt', examId: 'gate-bt', name: 'Biotechnology', paperCount: 3 },
+  { code: 'ch', examId: 'gate-ch', name: 'Chemical Engineering', paperCount: 3 },
+  { code: 'cy', examId: 'gate-cy', name: 'Chemistry', paperCount: 3 },
+  { code: 'es', examId: 'gate-es', name: 'Environmental Science and Engineering', paperCount: 3 },
+  { code: 'ey', examId: 'gate-ey', name: 'Ecology and Evolution', paperCount: 3 },
+  { code: 'ge', examId: 'gate-ge', name: 'Geomatics Engineering', paperCount: 3 },
+  { code: 'gg', examId: 'gate-gg', name: 'Geology and Geophysics', paperCount: 6 },
+  { code: 'ma', examId: 'gate-ma', name: 'Mathematics', paperCount: 3 },
+  { code: 'mn', examId: 'gate-mn', name: 'Mining Engineering', paperCount: 3 },
+  { code: 'mt', examId: 'gate-mt', name: 'Metallurgical Engineering', paperCount: 3 },
+  { code: 'nm', examId: 'gate-nm', name: 'Naval Architecture and Marine Engineering', paperCount: 3 },
+  { code: 'pe', examId: 'gate-pe', name: 'Petroleum Engineering', paperCount: 3 },
+  { code: 'ph', examId: 'gate-ph', name: 'Physics', paperCount: 3 },
+  { code: 'pi', examId: 'gate-pi', name: 'Production and Industrial Engineering', paperCount: 3 },
+  { code: 'st', examId: 'gate-st', name: 'Statistics', paperCount: 3 },
+  { code: 'tf', examId: 'gate-tf', name: 'Textile Engineering and Fibre Science', paperCount: 3 },
+  { code: 'xe', examId: 'gate-xe', name: 'Engineering Sciences', paperCount: 3 },
+  { code: 'xh', examId: 'gate-xh', name: 'Humanities and Social Sciences', paperCount: 13 },
+  { code: 'xl', examId: 'gate-xl', name: 'Life Sciences', paperCount: 3 },
+];
 
 // Return a specific paper by its unique deterministic ID
 export function getPaperById(paperId: string): ExamPaper | undefined {

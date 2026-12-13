@@ -63,8 +63,9 @@ DROP POLICY IF EXISTS "Allow create classes" ON public.classes;
 DROP POLICY IF EXISTS "Allow update classes" ON public.classes;
 DROP POLICY IF EXISTS "Allow delete classes" ON public.classes;
 
--- Authenticated users can view classes they teach, attend, or discover via join code
-CREATE POLICY "View enrolled, taught, or joinable classes"
+-- Authenticated users can view only classes they teach or attend (no global join_code enumeration)
+DROP POLICY IF EXISTS "View enrolled, taught, or joinable classes" ON public.classes;
+CREATE POLICY "View enrolled or taught classes"
     ON public.classes FOR SELECT
     TO authenticated
     USING (
@@ -73,7 +74,6 @@ CREATE POLICY "View enrolled, taught, or joinable classes"
             SELECT 1 FROM public.class_members
             WHERE class_id = public.classes.id AND student_id = auth.uid()::text
         )
-        OR join_code IS NOT NULL
     );
 
 -- Only verified teachers can create classes with their own teacher_id
@@ -165,21 +165,21 @@ CREATE POLICY "Instructors create assignments"
         )
     );
 
--- Instructors can update assignments, or enrolled students can update their submissions
-CREATE POLICY "Instructors or students update assignments"
+-- Only instructors can update assignment definitions (students submit via scoped RPC below)
+DROP POLICY IF EXISTS "Instructors or students update assignments" ON public.assignments;
+CREATE POLICY "Instructors update own assignments"
     ON public.assignments FOR UPDATE
     TO authenticated
     USING (
         EXISTS (
             SELECT 1 FROM public.classes
-            WHERE id = public.assignments.class_id
-            AND (
-                teacher_id = auth.uid()::text
-                OR EXISTS (
-                    SELECT 1 FROM public.class_members
-                    WHERE class_id = public.assignments.class_id AND student_id = auth.uid()::text
-                )
-            )
+            WHERE id = public.assignments.class_id AND teacher_id = auth.uid()::text
+        )
+    )
+    WITH CHECK (
+        EXISTS (
+            SELECT 1 FROM public.classes
+            WHERE id = public.assignments.class_id AND teacher_id = auth.uid()::text
         )
     );
 
@@ -193,3 +193,126 @@ CREATE POLICY "Instructors delete assignments"
             WHERE id = public.assignments.class_id AND teacher_id = auth.uid()::text
         )
     );
+
+-- RPC: Join class by exact 6-character join_code without exposing global class roster
+CREATE OR REPLACE FUNCTION public.join_class_by_code(
+    p_join_code TEXT,
+    p_student_name TEXT DEFAULT ''
+)
+RETURNS JSONB
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, auth, pg_temp
+AS $$
+DECLARE
+    v_uid TEXT;
+    v_clean_code TEXT;
+    v_class RECORD;
+    v_student_name TEXT;
+BEGIN
+    v_uid := auth.uid()::text;
+    IF v_uid IS NULL THEN
+        RETURN jsonb_build_object('success', false, 'message', 'Authentication required.');
+    END IF;
+
+    v_clean_code := UPPER(BTRIM(COALESCE(p_join_code, '')));
+    IF v_clean_code = '' THEN
+        RETURN jsonb_build_object('success', false, 'message', 'Invalid join code.');
+    END IF;
+
+    SELECT * INTO v_class
+    FROM public.classes
+    WHERE UPPER(BTRIM(join_code)) = v_clean_code
+    LIMIT 1;
+
+    IF v_class IS NULL THEN
+        RETURN jsonb_build_object('success', false, 'message', 'Class not found. Please verify the code with your instructor.');
+    END IF;
+
+    IF v_class.teacher_id = v_uid THEN
+        RETURN jsonb_build_object('success', false, 'message', 'You are the instructor of this class.');
+    END IF;
+
+    v_student_name := COALESCE(NULLIF(BTRIM(p_student_name), ''), 'Scholar ' || RIGHT(v_uid, 4));
+
+    INSERT INTO public.class_members (class_id, student_id, student_name)
+    VALUES (v_class.id, v_uid, v_student_name)
+    ON CONFLICT (class_id, student_id) DO UPDATE
+    SET student_name = EXCLUDED.student_name;
+
+    RETURN jsonb_build_object(
+        'success', true,
+        'message', 'Successfully enrolled in ' || v_class.name || '!',
+        'class', jsonb_build_object(
+            'classId', v_class.id,
+            'name', v_class.name,
+            'teacherId', v_class.teacher_id,
+            'teacherName', v_class.teacher_name,
+            'joinCode', v_class.join_code,
+            'createdAt', FLOOR(EXTRACT(EPOCH FROM v_class.created_at) * 1000)
+        )
+    );
+END;
+$$;
+
+-- RPC: Enrolled students atomically submit only their own submission key
+CREATE OR REPLACE FUNCTION public.submit_classroom_assignment(
+    p_assignment_id TEXT,
+    p_score NUMERIC,
+    p_total NUMERIC,
+    p_student_name TEXT DEFAULT ''
+)
+RETURNS JSONB
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, auth, pg_temp
+AS $$
+DECLARE
+    v_uid TEXT;
+    v_asg RECORD;
+    v_enrolled BOOLEAN;
+    v_pct INT;
+    v_submission JSONB;
+BEGIN
+    v_uid := auth.uid()::text;
+    IF v_uid IS NULL THEN
+        RAISE EXCEPTION '401: Authentication required';
+    END IF;
+
+    SELECT * INTO v_asg FROM public.assignments WHERE id = p_assignment_id;
+    IF v_asg IS NULL THEN
+        RAISE EXCEPTION '404: Assignment not found';
+    END IF;
+
+    SELECT EXISTS (
+        SELECT 1 FROM public.class_members
+        WHERE class_id = v_asg.class_id AND student_id = v_uid
+    ) INTO v_enrolled;
+
+    IF NOT v_enrolled THEN
+        RAISE EXCEPTION '403: Not enrolled in this class';
+    END IF;
+
+    v_pct := CASE WHEN p_total > 0 THEN ROUND((p_score * 100.0) / p_total)::int ELSE 0 END;
+    v_submission := jsonb_build_object(
+        'status', 'SUBMITTED',
+        'score', p_score,
+        'total', p_total,
+        'scorePercent', v_pct,
+        'submittedAt', FLOOR(EXTRACT(EPOCH FROM now()) * 1000),
+        'studentName', NULLIF(BTRIM(COALESCE(p_student_name, '')), '')
+    );
+
+    UPDATE public.assignments
+    SET student_submissions = jsonb_set(COALESCE(student_submissions, '{}'::jsonb), ARRAY[v_uid], v_submission, true)
+    WHERE id = p_assignment_id;
+
+    RETURN jsonb_build_object('success', true, 'submission', v_submission);
+END;
+$$;
+
+REVOKE ALL ON FUNCTION public.join_class_by_code(TEXT, TEXT) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.join_class_by_code(TEXT, TEXT) TO authenticated, service_role;
+
+REVOKE ALL ON FUNCTION public.submit_classroom_assignment(TEXT, NUMERIC, NUMERIC, TEXT) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.submit_classroom_assignment(TEXT, NUMERIC, NUMERIC, TEXT) TO authenticated, service_role;

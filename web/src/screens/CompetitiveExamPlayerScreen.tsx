@@ -18,7 +18,9 @@ import {
   X,
   LayoutGrid,
   Flag,
+  Info,
 } from 'lucide-react';
+import { getClassificationTrustLevel } from '../services/practice/topicPracticeService';
 import {
   ExamPaper,
   ExamPresentationPaper,
@@ -158,6 +160,14 @@ export const CompetitiveExamPlayerScreen: React.FC<CompetitiveExamPlayerScreenPr
   const [terminalError, setTerminalError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const isSubmittingRef = useRef<boolean>(false);
+  const hasAutoSubmittedRef = useRef<boolean>(false);
+  const handleFinalSubmitRef = useRef<() => Promise<void> | void>(() => {});
+  const pendingNatDispatchRef = useRef<{
+    qId: string;
+    value: string;
+    timer: ReturnType<typeof setTimeout>;
+  } | null>(null);
 
   // SEC-003: Sanitize questions in memory to withhold answer keys, options, and explanations during the active test session
   const sanitizedQuestions: CompetitiveQuestion[] = useMemo(() => {
@@ -195,7 +205,13 @@ export const CompetitiveExamPlayerScreen: React.FC<CompetitiveExamPlayerScreenPr
     };
 
     window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+      if (pendingNatDispatchRef.current) {
+        clearTimeout(pendingNatDispatchRef.current.timer);
+        pendingNatDispatchRef.current = null;
+      }
+    };
   }, []);
 
   // Subscribe to autosave status
@@ -278,7 +294,7 @@ export const CompetitiveExamPlayerScreen: React.FC<CompetitiveExamPlayerScreenPr
       mergedAnswers,
       bookmarksRecord,
       paper.examId,
-      currentSection.id
+      currentSection?.id || 'general'
     );
   }, [
     questions,
@@ -310,6 +326,7 @@ export const CompetitiveExamPlayerScreen: React.FC<CompetitiveExamPlayerScreenPr
   }, [sectionTopics, selectedTopicId]);
 
   const currentQuestionTopic = useMemo(() => {
+    if (!currentQuestion) return null;
     return getQuestionTopicMetadata(currentQuestion, paper.examId, currentQuestion.sectionName);
   }, [currentQuestion, paper.examId]);
 
@@ -406,19 +423,20 @@ export const CompetitiveExamPlayerScreen: React.FC<CompetitiveExamPlayerScreenPr
     }
 
     const timer = setInterval(() => {
-      const remaining = ExamSessionService.calculateRemainingSeconds(session);
+      const remaining = ExamSessionService.calculateRemainingSeconds(stateRef.current.session);
       const safeRemaining = Number.isFinite(remaining) ? remaining : 0;
       setTimeRemaining(safeRemaining);
       setElapsedSeconds((prev) => prev + 1);
 
-      if (safeRemaining <= 0) {
+      if (safeRemaining <= 0 && !hasAutoSubmittedRef.current) {
+        hasAutoSubmittedRef.current = true;
         clearInterval(timer);
-        handleFinalSubmit();
+        handleFinalSubmitRef.current();
       }
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [session, (paper as any).isUntimed]);
+  }, [session.sessionId, (paper as any).isUntimed]);
 
   // Scalable adaptive heartbeat: 60 seconds with ±10s randomized jitter (ONLY fires if isDirty === true)
   useEffect(() => {
@@ -455,9 +473,64 @@ export const CompetitiveExamPlayerScreen: React.FC<CompetitiveExamPlayerScreenPr
     }
   };
 
+  const dispatchNatToApi = useCallback(
+    (qId: string, rawValue: string) => {
+      if (!deliveryApiClient || !qId) return Promise.resolve();
+      const trimmed = rawValue.trim();
+      setDeliverySyncStatus('PENDING');
+      setPendingSyncCount((prev) => prev + 1);
+
+      const dispatchPromise =
+        trimmed !== ''
+          ? deliveryApiClient.recordNatAnswer(qId, trimmed)
+          : deliveryApiClient.clearOption(qId);
+
+      return dispatchPromise
+        .then(() => {
+          const count = deliveryApiClient.getPendingAnswersCount();
+          setPendingSyncCount(count);
+          if (count === 0) {
+            setDeliverySyncStatus('SYNCED');
+          }
+        })
+        .catch((err) => {
+          if (CandidateApiClient.isTerminalError(err)) {
+            setTerminalError(err.message || 'Session lease revoked or expired.');
+            setDeliverySyncStatus('TERMINAL');
+          } else {
+            setDeliverySyncStatus('PENDING');
+            setPendingSyncCount(deliveryApiClient.getPendingAnswersCount());
+          }
+        });
+    },
+    [deliveryApiClient]
+  );
+
+  const flushPendingNatDispatch = useCallback(async () => {
+    const pending = pendingNatDispatchRef.current;
+    if (pending) {
+      clearTimeout(pending.timer);
+      pendingNatDispatchRef.current = null;
+      await dispatchNatToApi(pending.qId, pending.value);
+    }
+  }, [dispatchNatToApi]);
+
+  const computeStatusWithAnswer = (
+    prevStatus: QuestionAttemptStatus | undefined,
+    hasAnswer: boolean
+  ): QuestionAttemptStatus => {
+    const isMarked =
+      prevStatus === 'MARKED_FOR_REVIEW' || prevStatus === 'ANSWERED_AND_MARKED_FOR_REVIEW';
+    if (hasAnswer) {
+      return isMarked ? 'ANSWERED_AND_MARKED_FOR_REVIEW' : 'ANSWERED';
+    }
+    return isMarked ? 'MARKED_FOR_REVIEW' : 'NOT_ANSWERED';
+  };
+
   // Question navigation handler
   const jumpToQuestion = (targetIndex: number, currentStatusesMap?: Record<number, QuestionAttemptStatus>) => {
     if (targetIndex < 0 || targetIndex >= questions.length) return;
+    void flushPendingNatDispatch();
 
     const baseStatuses = currentStatusesMap || statuses;
     let nextStatuses = baseStatuses;
@@ -528,11 +601,16 @@ export const CompetitiveExamPlayerScreen: React.FC<CompetitiveExamPlayerScreenPr
           }
         });
     }
-    setUserAnswers((prev) => {
-      const next = { ...prev, [currentIndex]: optionIndex };
-      ExamSessionService.saveSessionLocal(getCurrentSessionSnapshot({ userAnswers: next }));
-      return next;
-    });
+    const updatedAnswers = { ...stateRef.current.userAnswers, [currentIndex]: optionIndex };
+    const nextStatuses: Record<number, QuestionAttemptStatus> = {
+      ...stateRef.current.statuses,
+      [currentIndex]: computeStatusWithAnswer(stateRef.current.statuses[currentIndex], true),
+    };
+    setUserAnswers(updatedAnswers);
+    setStatuses(nextStatuses);
+    ExamSessionService.saveSessionLocal(
+      getCurrentSessionSnapshot({ userAnswers: updatedAnswers, questionStatuses: nextStatuses })
+    );
   };
 
   // Toggle MSQ option
@@ -542,17 +620,25 @@ export const CompetitiveExamPlayerScreen: React.FC<CompetitiveExamPlayerScreenPr
       return;
     }
     ExamSessionService.markDirty();
-    const current = userMsqAnswers[currentIndex] || [];
+    const current = stateRef.current.userMsqAnswers[currentIndex] || [];
     const exists = current.includes(optionIndex);
     const updatedSelection = exists
       ? current.filter((i) => i !== optionIndex)
       : [...current, optionIndex].sort((a, b) => a - b);
 
-    setUserMsqAnswers((prev) => {
-      const updated = { ...prev, [currentIndex]: updatedSelection };
-      ExamSessionService.saveSessionLocal(getCurrentSessionSnapshot({ userMsqAnswers: updated }));
-      return updated;
-    });
+    const updatedMsq = { ...stateRef.current.userMsqAnswers, [currentIndex]: updatedSelection };
+    const nextStatuses: Record<number, QuestionAttemptStatus> = {
+      ...stateRef.current.statuses,
+      [currentIndex]: computeStatusWithAnswer(
+        stateRef.current.statuses[currentIndex],
+        updatedSelection.length > 0
+      ),
+    };
+    setUserMsqAnswers(updatedMsq);
+    setStatuses(nextStatuses);
+    ExamSessionService.saveSessionLocal(
+      getCurrentSessionSnapshot({ userMsqAnswers: updatedMsq, questionStatuses: nextStatuses })
+    );
 
     const q = questions[currentIndex];
     if (deliveryApiClient && q?.id) {
@@ -595,43 +681,39 @@ export const CompetitiveExamPlayerScreen: React.FC<CompetitiveExamPlayerScreenPr
       return;
     }
     ExamSessionService.markDirty();
-    setUserNatAnswers((prev) => {
-      const updated = {
-        ...prev,
-        [currentIndex]: value,
-      };
-      ExamSessionService.saveSessionLocal(getCurrentSessionSnapshot({ userNatAnswers: updated }));
-      return updated;
-    });
+    const updatedNat = {
+      ...stateRef.current.userNatAnswers,
+      [currentIndex]: value,
+    };
+    const hasNatValue = value.trim().length > 0;
+    const nextStatuses: Record<number, QuestionAttemptStatus> = {
+      ...stateRef.current.statuses,
+      [currentIndex]: computeStatusWithAnswer(stateRef.current.statuses[currentIndex], hasNatValue),
+    };
+    setUserNatAnswers(updatedNat);
+    setStatuses(nextStatuses);
+    ExamSessionService.saveSessionLocal(
+      getCurrentSessionSnapshot({ userNatAnswers: updatedNat, questionStatuses: nextStatuses })
+    );
 
     const q = questions[currentIndex];
     if (deliveryApiClient && q?.id) {
-      const trimmed = value.trim();
       setDeliverySyncStatus('PENDING');
-      setPendingSyncCount((prev) => prev + 1);
-
-      const dispatchPromise =
-        trimmed !== ''
-          ? deliveryApiClient.recordNatAnswer(q.id, trimmed)
-          : deliveryApiClient.clearOption(q.id);
-
-      dispatchPromise
-        .then(() => {
-          const count = deliveryApiClient.getPendingAnswersCount();
-          setPendingSyncCount(count);
-          if (count === 0) {
-            setDeliverySyncStatus('SYNCED');
-          }
-        })
-        .catch((err) => {
-          if (CandidateApiClient.isTerminalError(err)) {
-            setTerminalError(err.message || 'Session lease revoked or expired.');
-            setDeliverySyncStatus('TERMINAL');
-          } else {
-            setDeliverySyncStatus('PENDING');
-            setPendingSyncCount(deliveryApiClient.getPendingAnswersCount());
-          }
-        });
+      if (pendingNatDispatchRef.current) {
+        const prevPending = pendingNatDispatchRef.current;
+        clearTimeout(prevPending.timer);
+        if (prevPending.qId !== q.id) {
+          void dispatchNatToApi(prevPending.qId, prevPending.value);
+        }
+      }
+      const qId = q.id;
+      const timer = setTimeout(() => {
+        if (pendingNatDispatchRef.current?.timer === timer) {
+          pendingNatDispatchRef.current = null;
+        }
+        void dispatchNatToApi(qId, value);
+      }, 350);
+      pendingNatDispatchRef.current = { qId, value, timer };
     }
   };
 
@@ -655,11 +737,13 @@ export const CompetitiveExamPlayerScreen: React.FC<CompetitiveExamPlayerScreenPr
   const handleClearResponse = () => {
     if (terminalError) return;
     ExamSessionService.markDirty();
-    let updatedAnswers = userAnswers;
-    let updatedMsq = userMsqAnswers;
-    let updatedNat = userNatAnswers;
 
     const q = questions[currentIndex];
+    if (pendingNatDispatchRef.current && q?.id && pendingNatDispatchRef.current.qId === q.id) {
+      clearTimeout(pendingNatDispatchRef.current.timer);
+      pendingNatDispatchRef.current = null;
+    }
+
     if (deliveryApiClient && q?.id) {
       setDeliverySyncStatus('PENDING');
       setPendingSyncCount((prev) => prev + 1);
@@ -683,29 +767,24 @@ export const CompetitiveExamPlayerScreen: React.FC<CompetitiveExamPlayerScreenPr
         });
     }
 
-    setUserAnswers((prev) => {
-      const next = { ...prev };
-      delete next[currentIndex];
-      updatedAnswers = next;
-      return next;
-    });
-    setUserMsqAnswers((prev) => {
-      const next = { ...prev };
-      delete next[currentIndex];
-      updatedMsq = next;
-      return next;
-    });
-    setUserNatAnswers((prev) => {
-      const next = { ...prev };
-      delete next[currentIndex];
-      updatedNat = next;
-      return next;
-    });
+    const updatedAnswers = { ...stateRef.current.userAnswers };
+    delete updatedAnswers[currentIndex];
+    const updatedMsq = { ...stateRef.current.userMsqAnswers };
+    delete updatedMsq[currentIndex];
+    const updatedNat = { ...stateRef.current.userNatAnswers };
+    delete updatedNat[currentIndex];
+    const updatedDescriptive = { ...stateRef.current.descriptiveAnswers };
+    delete updatedDescriptive[currentIndex];
 
     const nextStatuses: Record<number, QuestionAttemptStatus> = {
-      ...statuses,
-      [currentIndex]: 'NOT_ANSWERED',
+      ...stateRef.current.statuses,
+      [currentIndex]: computeStatusWithAnswer(stateRef.current.statuses[currentIndex], false),
     };
+
+    setUserAnswers(updatedAnswers);
+    setUserMsqAnswers(updatedMsq);
+    setUserNatAnswers(updatedNat);
+    setDescriptiveAnswers(updatedDescriptive);
     setStatuses(nextStatuses);
 
     ExamSessionService.saveSessionLocal(
@@ -713,6 +792,7 @@ export const CompetitiveExamPlayerScreen: React.FC<CompetitiveExamPlayerScreenPr
         userAnswers: updatedAnswers,
         userMsqAnswers: updatedMsq,
         userNatAnswers: updatedNat,
+        userDescriptiveAnswers: updatedDescriptive,
         questionStatuses: nextStatuses,
       })
     );
@@ -854,75 +934,98 @@ export const CompetitiveExamPlayerScreen: React.FC<CompetitiveExamPlayerScreenPr
 
   // Final Submission
   const handleFinalSubmit = useCallback(async () => {
-    const snapshot = getCurrentSessionSnapshot();
+    if (isSubmittingRef.current) return;
+    isSubmittingRef.current = true;
+    setIsSubmitting(true);
 
-    if (isAuthoritativeMode) {
-      if (!deliveryApiClient) {
-        setSubmitError(
-          'AUTHORITATIVE_DELIVERY_REQUIRED: This exam attempt was initiated under Server-Authoritative delivery. Silent fallback to client-side scoring is strictly prohibited. Your responses are preserved in the authoritative cloud ledger. Please contact administrator or re-enable authoritative delivery.'
-        );
-        return;
-      }
-      if (terminalError) {
-        setSubmitError(
-          `Cannot submit: Examination session is locked due to terminal condition (${terminalError}).`
-        );
-        return;
-      }
+    try {
+      const snapshot = getCurrentSessionSnapshot();
 
-      setIsSubmitting(true);
-      setSubmitError(null);
-      try {
-        await deliveryApiClient.submitExam();
-        const authoritativeResult = await deliveryApiClient.getResult();
-        snapshot.result = authoritativeResult;
-        snapshot.status = 'COMPLETED';
-        snapshot.completedAt = Date.now();
-        setIsSubmitting(false);
-        setShowSubmitModal(false);
-        onSubmit(snapshot);
-        return;
-      } catch (err: any) {
-        setIsSubmitting(false);
-        if (CandidateApiClient.isTerminalError(err)) {
-          const errMsg = err.message || 'Session terminated on server.';
-          setTerminalError(errMsg);
-          setDeliverySyncStatus('TERMINAL');
-          setSubmitError(`Session error: ${errMsg}`);
-        } else {
-          setSubmitError(
-            `Submission synchronization failed: ${err.message || 'Network error'}. Your local answers are preserved. Please verify network connectivity and click Retry Submission.`
-          );
+      if (isAuthoritativeMode) {
+        if (pendingNatDispatchRef.current) {
+          await flushPendingNatDispatch();
         }
-        return;
-      }
-    }
+        if (!deliveryApiClient) {
+          isSubmittingRef.current = false;
+          setIsSubmitting(false);
+          setSubmitError(
+            'AUTHORITATIVE_DELIVERY_REQUIRED: This exam attempt was initiated under Server-Authoritative delivery. Silent fallback to client-side scoring is strictly prohibited. Your responses are preserved in the authoritative cloud ledger. Please contact administrator or re-enable authoritative delivery.'
+          );
+          return;
+        }
+        if (terminalError) {
+          isSubmittingRef.current = false;
+          setIsSubmitting(false);
+          setSubmitError(
+            `Cannot submit: Examination session is locked due to terminal condition (${terminalError}).`
+          );
+          return;
+        }
 
-    const completed = ExamService.submitExamSession(snapshot, paper);
-    setShowSubmitModal(false);
-    onSubmit(completed);
-  }, [getCurrentSessionSnapshot, paper, onSubmit, deliveryApiClient, isAuthoritativeMode, terminalError]);
+        setSubmitError(null);
+        try {
+          await deliveryApiClient.submitExam();
+          const authoritativeResult = await deliveryApiClient.getResult();
+          snapshot.result = authoritativeResult;
+          snapshot.status = 'COMPLETED';
+          snapshot.completedAt = Date.now();
+          setIsSubmitting(false);
+          setShowSubmitModal(false);
+          onSubmit(snapshot);
+          return;
+        } catch (err: any) {
+          isSubmittingRef.current = false;
+          setIsSubmitting(false);
+          if (CandidateApiClient.isTerminalError(err)) {
+            const errMsg = err.message || 'Session terminated on server.';
+            setTerminalError(errMsg);
+            setDeliverySyncStatus('TERMINAL');
+            setSubmitError(`Session error: ${errMsg}`);
+          } else {
+            setSubmitError(
+              `Submission synchronization failed: ${err.message || 'Network error'}. Your local answers are preserved. Please verify network connectivity and click Retry Submission.`
+            );
+          }
+          return;
+        }
+      }
+
+      const completed = ExamService.submitExamSession(snapshot, paper);
+      setIsSubmitting(false);
+      setShowSubmitModal(false);
+      onSubmit(completed);
+    } catch (err: any) {
+      isSubmittingRef.current = false;
+      setIsSubmitting(false);
+      setSubmitError(err?.message || 'Unexpected error during submission.');
+    }
+  }, [getCurrentSessionSnapshot, flushPendingNatDispatch, paper, onSubmit, deliveryApiClient, isAuthoritativeMode, terminalError]);
+
+  handleFinalSubmitRef.current = handleFinalSubmit;
 
   // Save & Exit handler: Flushes pending changes, sets status to 'PAUSED', persists and exits
   const handleSaveAndExit = useCallback(async () => {
     setIsSavingExit(true);
     setSaveExitError(null);
     try {
+      await flushPendingNatDispatch();
       if (isAuthoritativeMode && deliveryApiClient) {
         try {
           await deliveryApiClient.pauseSession();
         } catch (pauseErr: any) {
+          setIsSavingExit(false);
           if (CandidateApiClient.isTerminalError(pauseErr)) {
             if (pauseErr.message?.includes('PAUSE_LIMIT_EXCEEDED') || pauseErr.code === 'PAUSE_LIMIT_EXCEEDED') {
-              setIsSavingExit(false);
               setSaveExitError('Pause limit exceeded: Maximum 3 pauses allowed for this official exam.');
               return;
             }
-            setIsSavingExit(false);
             setSaveExitError(`Cannot pause session: ${pauseErr.message || 'Session locked'}`);
             return;
           }
-          console.warn('Authoritative pause sync deferred due to network:', pauseErr);
+          setSaveExitError(
+            `Cannot pause authoritative exam timer on server (${pauseErr?.message || 'network unavailable'}). Retry or stay in exam so your timer is not lost.`
+          );
+          return;
         }
       }
       const snapshot = getCurrentSessionSnapshot();
@@ -956,6 +1059,27 @@ export const CompetitiveExamPlayerScreen: React.FC<CompetitiveExamPlayerScreenPr
 
     return { answered, notAnswered, notVisited, markedForReview, answeredAndMarked };
   }, [statuses, questions.length]);
+
+  if (!currentQuestion || questions.length === 0) {
+    return (
+      <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B0F19] text-surface-text dark:text-darkSurface-text flex items-center justify-center p-6">
+        <div className="max-w-md w-full rounded-2xl bg-white dark:bg-darkSurface border border-surface-border dark:border-darkSurface-border p-6 text-center space-y-4 shadow-card">
+          <AlertTriangle className="w-10 h-10 text-amber-500 mx-auto" />
+          <h2 className="text-lg font-bold">No Questions Available in This Paper</h2>
+          <p className="text-xs text-surface-muted dark:text-darkSurface-muted">
+            The selected paper currently contains zero playable questions. Please return to the exam catalog and choose another paper.
+          </p>
+          <button
+            type="button"
+            onClick={onExit}
+            className="px-4 py-2 rounded-xl bg-brand-primary text-white text-xs font-bold hover:bg-brand-primary/90 transition-colors"
+          >
+            Go Back
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B0F19] text-surface-text dark:text-darkSurface-text flex flex-col select-none overflow-x-hidden">
@@ -1133,6 +1257,14 @@ export const CompetitiveExamPlayerScreen: React.FC<CompetitiveExamPlayerScreenPr
         </div>
       </div>
 
+      {/* ── Provisional Practice Notice Banner ── */}
+      {((paper as any).isProvisionalPractice || paper.questions.some((q) => getClassificationTrustLevel(q.topicMetadata) === 'RULE_BASED_PROVISIONAL')) && (
+        <div className="bg-amber-50 dark:bg-amber-950/40 border-b border-amber-200 dark:border-amber-800/60 px-4 py-2 text-xs text-amber-900 dark:text-amber-200 flex items-center gap-2" data-testid="player-provisional-banner">
+          <Info className="w-4 h-4 text-amber-600 shrink-0" />
+          <span>This test includes accepted provisional questions. Their classification has not necessarily received staff verification.</span>
+        </div>
+      )}
+
       {/* ── Main Examination Workspace (Two Columns) ─────────────────── */}
       <main className="flex-1 max-w-7xl w-full mx-auto p-4 grid grid-cols-1 lg:grid-cols-4 gap-6 lg:items-start">
         {/* Left 3 Columns: Active Question Area */}
@@ -1241,15 +1373,23 @@ export const CompetitiveExamPlayerScreen: React.FC<CompetitiveExamPlayerScreenPr
                   value={descriptiveAnswers[currentIndex] || ''}
                   onChange={(e) => {
                     const text = e.target.value;
-                    setDescriptiveAnswers((prev) => {
-                      const next = { ...prev, [currentIndex]: text };
-                      syncToStorage({ userDescriptiveAnswers: next });
-                      return next;
-                    });
-                    setStatuses((prev) => ({
-                      ...prev,
-                      [currentIndex]: text.trim().length > 0 ? 'ANSWERED' : 'NOT_ANSWERED',
-                    }));
+                    ExamSessionService.markDirty();
+                    const nextDesc = { ...stateRef.current.descriptiveAnswers, [currentIndex]: text };
+                    const nextStatuses: Record<number, QuestionAttemptStatus> = {
+                      ...stateRef.current.statuses,
+                      [currentIndex]: computeStatusWithAnswer(
+                        stateRef.current.statuses[currentIndex],
+                        text.trim().length > 0
+                      ),
+                    };
+                    setDescriptiveAnswers(nextDesc);
+                    setStatuses(nextStatuses);
+                    ExamSessionService.saveSessionLocal(
+                      getCurrentSessionSnapshot({
+                        userDescriptiveAnswers: nextDesc,
+                        questionStatuses: nextStatuses,
+                      })
+                    );
                   }}
                   placeholder="Type your formal essay / letter response here in English. Use clear paragraphs, appropriate formal address, and structured arguments..."
                   className="w-full h-72 sm:h-80 p-4 rounded-xl border border-surface-border dark:border-darkSurface-border bg-surface-base dark:bg-darkSurface-base text-surface-text dark:text-darkSurface-text font-serif text-sm sm:text-base leading-relaxed focus:outline-none focus:ring-2 focus:ring-brand-primary resize-y"
@@ -1305,6 +1445,24 @@ export const CompetitiveExamPlayerScreen: React.FC<CompetitiveExamPlayerScreenPr
                         {currentQuestionTopic.primaryTopicName}
                       </span>
                     )}
+                    {(() => {
+                      const trust = getClassificationTrustLevel(currentQuestionTopic || currentQuestion.topicMetadata);
+                      if (trust === 'STAFF_VERIFIED') {
+                        return (
+                          <span className="px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold border border-emerald-200/60 dark:border-emerald-800/60" data-testid="player-trust-badge">
+                            Verified
+                          </span>
+                        );
+                      }
+                      if (trust === 'RULE_BASED_PROVISIONAL') {
+                        return (
+                          <span className="px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 text-[11px] font-bold border border-amber-200/60 dark:border-amber-800/60" data-testid="player-trust-badge">
+                            Provisional
+                          </span>
+                        );
+                      }
+                      return null;
+                    })()}
                     {currentQuestion.questionType && (
                       <span
                         className={`px-2 py-0.5 rounded-md text-[11px] font-bold ${
@@ -1862,7 +2020,11 @@ export const CompetitiveExamPlayerScreen: React.FC<CompetitiveExamPlayerScreenPr
                         let ans = 0;
                         let rev = 0;
                         for (let i = sec.startIndex; i <= sec.endIndex; i++) {
-                          if (statuses[i] === 'ANSWERED') ans++;
+                          if (
+                            statuses[i] === 'ANSWERED' ||
+                            statuses[i] === 'ANSWERED_AND_MARKED_FOR_REVIEW'
+                          )
+                            ans++;
                           if (
                             statuses[i] === 'MARKED_FOR_REVIEW' ||
                             statuses[i] === 'ANSWERED_AND_MARKED_FOR_REVIEW'

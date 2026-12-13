@@ -91,6 +91,21 @@ ALTER TABLE public.staff_notes ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.community_audit_logs ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.community_notifications ENABLE ROW LEVEL SECURITY;
 
+-- Helper function: Verify whether caller is executing with service_role authority
+CREATE OR REPLACE FUNCTION public.is_service_role_caller()
+RETURNS BOOLEAN
+LANGUAGE plpgsql
+STABLE
+AS $$
+BEGIN
+  IF CURRENT_USER IN ('postgres', 'supabase_admin', 'service_role')
+     OR pg_has_role(CURRENT_USER, 'service_role', 'MEMBER') THEN
+    RETURN TRUE;
+  END IF;
+  RETURN current_setting('request.jwt.claim.role', true) = 'service_role';
+END;
+$$;
+
 -- Helper function: Check if user has staff privileges
 CREATE OR REPLACE FUNCTION public.check_is_staff(
   p_user_id UUID,
@@ -99,7 +114,7 @@ CREATE OR REPLACE FUNCTION public.check_is_staff(
 RETURNS BOOLEAN
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = public, auth
+SET search_path = public, auth, pg_temp
 AS $$
 DECLARE
   v_role TEXT;
@@ -202,13 +217,19 @@ CREATE OR REPLACE FUNCTION public.get_staff_auth_status(p_user_id UUID)
 RETURNS JSONB
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = public, auth
+SET search_path = public, auth, pg_temp
 AS $$
 DECLARE
   v_role TEXT;
   v_perms JSONB;
 BEGIN
   IF p_user_id IS NULL THEN
+    RETURN jsonb_build_object('isStaff', FALSE, 'role', NULL, 'permissions', '[]'::jsonb);
+  END IF;
+
+  -- Restrict staff-status queries to self, service_role, or verified staff
+  IF NOT public.is_service_role_caller()
+     AND (auth.uid() IS NULL OR (auth.uid() IS DISTINCT FROM p_user_id AND NOT public.check_is_staff(auth.uid()))) THEN
     RETURN jsonb_build_object('isStaff', FALSE, 'role', NULL, 'permissions', '[]'::jsonb);
   END IF;
 
@@ -240,7 +261,7 @@ CREATE OR REPLACE FUNCTION public.staff_update_post_status(
 RETURNS JSONB
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = public, auth
+SET search_path = public, auth, pg_temp
 AS $$
 DECLARE
   v_caller_id UUID;
@@ -257,8 +278,11 @@ DECLARE
   v_notif_title TEXT;
   v_notif_body TEXT;
 BEGIN
-  -- Determine caller: auth.uid() takes priority, fallback to p_staff_user_id if service role
-  v_caller_id := COALESCE(auth.uid(), p_staff_user_id);
+  -- Strictly derive caller from auth.uid(); honor p_staff_user_id ONLY when invoked by service_role
+  v_caller_id := COALESCE(
+    auth.uid(),
+    CASE WHEN public.is_service_role_caller() THEN p_staff_user_id ELSE NULL END
+  );
 
   IF v_caller_id IS NULL OR NOT public.check_is_staff(v_caller_id, ARRAY['CONTENT_REVIEWER', 'MODERATOR', 'ADMIN', 'SUPER_ADMIN']) THEN
     RAISE EXCEPTION '403: Forbidden - Only verified Mock.AI Staff may update post status or resolution';
@@ -411,7 +435,7 @@ CREATE OR REPLACE FUNCTION public.staff_moderate_post(
 RETURNS JSONB
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = public, auth
+SET search_path = public, auth, pg_temp
 AS $$
 DECLARE
   v_caller_id UUID;
@@ -420,7 +444,10 @@ DECLARE
   v_old_pinned BOOLEAN;
   v_old_status TEXT;
 BEGIN
-  v_caller_id := COALESCE(auth.uid(), p_staff_user_id);
+  v_caller_id := COALESCE(
+    auth.uid(),
+    CASE WHEN public.is_service_role_caller() THEN p_staff_user_id ELSE NULL END
+  );
 
   IF v_caller_id IS NULL OR NOT public.check_is_staff(v_caller_id, ARRAY['MODERATOR', 'ADMIN', 'SUPER_ADMIN']) THEN
     RAISE EXCEPTION '403: Forbidden - Only verified Mock.AI Moderators may perform this moderation action';
@@ -495,14 +522,17 @@ CREATE OR REPLACE FUNCTION public.staff_post_official_comment(
 RETURNS JSONB
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = public, auth
+SET search_path = public, auth, pg_temp
 AS $$
 DECLARE
   v_caller_id UUID;
   v_staff_name TEXT;
   v_comment_id TEXT;
 BEGIN
-  v_caller_id := COALESCE(auth.uid(), p_staff_user_id);
+  v_caller_id := COALESCE(
+    auth.uid(),
+    CASE WHEN public.is_service_role_caller() THEN p_staff_user_id ELSE NULL END
+  );
 
   IF v_caller_id IS NULL OR NOT public.check_is_staff(v_caller_id) THEN
     RAISE EXCEPTION '403: Forbidden - Only verified Mock.AI Staff can post with official badge';
@@ -537,10 +567,7 @@ BEGIN
     FALSE
   );
 
-  -- Increment comment count on post
-  UPDATE public.community_posts
-  SET comment_count = comment_count + 1, updated_at = NOW()
-  WHERE id = p_post_id;
+  -- Note: trg_sync_community_comment_count on community_comments automatically increments comment_count
 
   -- Audit log
   INSERT INTO public.community_audit_logs (
@@ -579,14 +606,17 @@ CREATE OR REPLACE FUNCTION public.staff_restrict_user(
 RETURNS JSONB
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = public, auth
+SET search_path = public, auth, pg_temp
 AS $$
 DECLARE
   v_caller_id UUID;
   v_staff_name TEXT;
   v_expires_at TIMESTAMPTZ;
 BEGIN
-  v_caller_id := COALESCE(auth.uid(), p_staff_user_id);
+  v_caller_id := COALESCE(
+    auth.uid(),
+    CASE WHEN public.is_service_role_caller() THEN p_staff_user_id ELSE NULL END
+  );
 
   IF v_caller_id IS NULL OR NOT public.check_is_staff(v_caller_id, ARRAY['MODERATOR', 'ADMIN', 'SUPER_ADMIN']) THEN
     RAISE EXCEPTION '403: Forbidden - Only verified Mock.AI Moderators may restrict user community access';
@@ -651,12 +681,17 @@ CREATE OR REPLACE FUNCTION public.is_user_community_restricted(p_user_id UUID)
 RETURNS JSONB
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = public, auth
+SET search_path = public, auth, pg_temp
 AS $$
 DECLARE
   v_record RECORD;
 BEGIN
   IF p_user_id IS NULL THEN
+    RETURN jsonb_build_object('restricted', FALSE);
+  END IF;
+
+  IF NOT public.is_service_role_caller()
+     AND (auth.uid() IS NULL OR (auth.uid() IS DISTINCT FROM p_user_id AND NOT public.check_is_staff(auth.uid()))) THEN
     RETURN jsonb_build_object('restricted', FALSE);
   END IF;
 
@@ -681,12 +716,26 @@ BEGIN
 END;
 $$;
 
--- 7. Seed Initial Super Admin Role (Platform Owner)
-INSERT INTO public.staff_roles (user_id, role, permissions)
-VALUES (
-  '6b8a0849-2827-4a8a-9967-7364bb7b8d18',
-  'SUPER_ADMIN',
-  '["ALL"]'::jsonb
-)
-ON CONFLICT (user_id) DO UPDATE
-SET role = 'SUPER_ADMIN', permissions = '["ALL"]'::jsonb, updated_at = NOW();
+-- Least-privilege execution grants on staff moderation RPCs
+REVOKE ALL ON FUNCTION public.is_service_role_caller() FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.check_is_staff(UUID, TEXT[]) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.get_staff_auth_status(UUID) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.staff_update_post_status(TEXT, TEXT, TEXT, TEXT, UUID, TEXT) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.staff_moderate_post(TEXT, TEXT, TEXT, TEXT, UUID) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.staff_post_official_comment(TEXT, TEXT, TEXT, UUID) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.staff_restrict_user(UUID, TEXT, TEXT, INT, UUID) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.is_user_community_restricted(UUID) FROM PUBLIC, anon;
+
+GRANT EXECUTE ON FUNCTION public.check_is_staff(UUID, TEXT[]) TO authenticated, service_role;
+GRANT EXECUTE ON FUNCTION public.get_staff_auth_status(UUID) TO authenticated, service_role;
+GRANT EXECUTE ON FUNCTION public.staff_update_post_status(TEXT, TEXT, TEXT, TEXT, UUID, TEXT) TO authenticated, service_role;
+GRANT EXECUTE ON FUNCTION public.staff_moderate_post(TEXT, TEXT, TEXT, TEXT, UUID) TO authenticated, service_role;
+GRANT EXECUTE ON FUNCTION public.staff_post_official_comment(TEXT, TEXT, TEXT, UUID) TO authenticated, service_role;
+GRANT EXECUTE ON FUNCTION public.staff_restrict_user(UUID, TEXT, TEXT, INT, UUID) TO authenticated, service_role;
+GRANT EXECUTE ON FUNCTION public.is_user_community_restricted(UUID) TO authenticated, service_role;
+
+-- 7. Super Admin Provisioning (Run manually with your own verified auth.users UUID; never hardcode principals)
+-- INSERT INTO public.staff_roles (user_id, role, permissions)
+-- VALUES ('<ADMIN_AUTH_USER_UUID>', 'SUPER_ADMIN', '["ALL"]'::jsonb)
+-- ON CONFLICT (user_id) DO UPDATE
+-- SET role = 'SUPER_ADMIN', permissions = '["ALL"]'::jsonb, updated_at = NOW();

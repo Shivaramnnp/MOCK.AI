@@ -35,16 +35,26 @@ export function checkMathSyntax(text: string): QualityIssue[] {
   const issues: QualityIssue[] = [];
   if (!text) return issues;
 
-  // 1. Check dollar signs ($) - count unescaped single dollars
+  // 1. Check dollar signs ($) and display blocks ($$) parity
   let singleDollarCount = 0;
+  let doubleDollarCount = 0;
   for (let i = 0; i < text.length; i++) {
     if (text[i] === '$' && (i === 0 || text[i - 1] !== '\\')) {
       if (text[i + 1] === '$') {
+        doubleDollarCount++;
         i++; // skip $$
       } else {
         singleDollarCount++;
       }
     }
+  }
+  if (doubleDollarCount % 2 !== 0) {
+    issues.push({
+      code: 'UNCLOSED_DISPLAY_MATH',
+      field: 'math',
+      message: 'Found odd number of "$$" delimiters (unclosed display LaTeX block).',
+      severity: 'REVIEW_REQUIRED',
+    });
   }
   if (singleDollarCount % 2 !== 0) {
     issues.push({
@@ -333,7 +343,13 @@ export function evaluateQualityGate(
   }
 
   // 5. Assets validation
-  if (q.diagramUrl && !q.diagramUrl.startsWith('http') && !q.diagramUrl.startsWith('/')) {
+  if (
+    q.diagramUrl &&
+    !q.diagramUrl.startsWith('http') &&
+    !q.diagramUrl.startsWith('/') &&
+    !q.diagramUrl.startsWith('data:image/') &&
+    !q.diagramUrl.startsWith('blob:')
+  ) {
     issues.push({
       code: 'MALFORMED_DIAGRAM_URL',
       field: 'diagramUrl',

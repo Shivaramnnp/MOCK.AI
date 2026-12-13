@@ -38,16 +38,42 @@ const LOCAL_SUPPORTS_KEY = 'mockai_community_supports_cache';
 const RATE_LIMIT_KEY = 'mockai_community_ratelimit';
 
 /**
- * Basic input sanitizer to prevent XSS and HTML/script injection.
+ * Basic input sanitizer to prevent XSS and HTML/script injection
+ * without corrupting ordinary text (like "only=", "once=", "online=").
  */
 export function sanitizeInput(text: string): string {
   if (!text) return '';
   return text
     .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
     .replace(/<iframe\b[^<]*(?:(?!<\/iframe>)<[^<]*)*<\/iframe>/gi, '')
-    .replace(/javascript:[^"'\s]+/gi, '')
-    .replace(/on\w+\s*=/gi, '')
+    .replace(/<\s*\/?[a-z][^>]*>/gi, (tag) => tag.replace(/\bon\w+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, ''))
+    .replace(/\bon(?:click|dblclick|mouse\w+|key\w+|load|unload|error|focus\w*|blur|submit|change|input|contextmenu|touch\w+|pointer\w+|drag\w+|drop|scroll|wheel|resize|paste|copy|cut|animation\w+|transition\w+|toggle|select)\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]*)/gi, '')
+    .replace(/(?:javascript|vbscript|data):[^"'\s]*/gi, '')
     .trim();
+}
+
+/**
+ * Strictly validates external link URLs so non-HTTP schemes (e.g. javascript:, data:)
+ * cannot cause stored XSS in community posts or staff moderation views.
+ */
+export function sanitizeExternalUrl(raw?: string | null): string | undefined {
+  if (!raw || typeof raw !== 'string') return undefined;
+  const trimmed = raw.trim();
+  if (!trimmed) return undefined;
+  const withScheme = /^https?:\/\//i.test(trimmed)
+    ? trimmed
+    : trimmed.includes(':')
+    ? trimmed
+    : `https://${trimmed}`;
+  try {
+    const parsed = new URL(withScheme);
+    if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+      return parsed.toString();
+    }
+    return undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 /**
@@ -287,6 +313,7 @@ class CommunityService {
     limit?: number;
     offset?: number;
     userId?: string;
+    includeHidden?: boolean;
   }): Promise<{ posts: CommunityPost[]; total: number }> {
     const client = supabaseService.getClient();
     let posts: CommunityPost[] = [];
@@ -296,14 +323,28 @@ class CommunityService {
       try {
         let query = client
           .from('community_posts')
-          .select('*', { count: 'exact' })
-          .eq('is_hidden', false);
+          .select('*', { count: 'exact' });
+
+        if (!options?.includeHidden) {
+          query = query.eq('is_hidden', false);
+        }
 
         if (options?.type && options.type !== 'ALL') {
           query = query.eq('type', options.type);
         }
         if (options?.status && options.status !== 'ALL') {
           query = query.eq('status', options.status);
+        }
+        if (options?.examId && options.examId !== 'ALL') {
+          query = query.eq('metadata->>examId', options.examId);
+        }
+        if (options?.search?.trim()) {
+          const safeTerm = options.search.trim().replace(/[%_,()]/g, ' ').trim();
+          if (safeTerm) {
+            query = query.or(
+              `title.ilike.%${safeTerm}%,description.ilike.%${safeTerm}%,custom_exam_name.ilike.%${safeTerm}%,custom_exam_authority.ilike.%${safeTerm}%`
+            );
+          }
         }
 
         // Sorting
@@ -361,15 +402,23 @@ class CommunityService {
           // Synchronize local cache with latest authoritative remote data
           this.syncLocalCacheWithRemote(remotePosts);
 
-          // Merge local posts (only user-created posts created locally that are not yet in remote)
-          const localList = this.getLocalPosts().filter((p) => !p.isHidden && !this.deletedPostIds.has(p.id));
+          // Only merge unsynced offline local drafts on unfiltered page 1; never resurrect hidden/deleted remote posts
+          const localList = (!options?.offset && !options?.includeHidden)
+            ? this.getLocalPosts().filter(
+                (p) =>
+                  !p.isHidden &&
+                  !this.deletedPostIds.has(p.id) &&
+                  (p as any)._pendingRemoteSync === true
+              )
+            : [];
           const remoteIds = new Set(remotePosts.map((p) => p.id));
           const merged: CommunityPost[] = [...remotePosts];
           for (const lp of localList) {
-            if (!remoteIds.has(lp.id) && !this.deletedPostIds.has(lp.id)) {
+            if (!remoteIds.has(lp.id)) {
               if (
                 (!options?.type || options.type === 'ALL' || lp.type === options.type) &&
-                (!options?.status || options.status === 'ALL' || lp.status === options.status)
+                (!options?.status || options.status === 'ALL' || lp.status === options.status) &&
+                (!options?.examId || options.examId === 'ALL' || lp.metadata?.examId === options.examId)
               ) {
                 merged.unshift(lp);
               }
@@ -395,8 +444,7 @@ class CommunityService {
             }
           }
 
-          // If search was provided, filter results
-          if (options?.search?.trim()) {
+          if (options?.search?.trim() && localList.length > 0) {
             const q = options.search.trim().toLowerCase();
             posts = posts.filter(
               (p) =>
@@ -421,7 +469,9 @@ class CommunityService {
     }
 
     // 2. Fallback to Local Storage (Client cache)
-    posts = this.getLocalPosts().filter((p) => !p.isHidden && !this.deletedPostIds.has(p.id));
+    posts = this.getLocalPosts().filter(
+      (p) => (options?.includeHidden || !p.isHidden) && !this.deletedPostIds.has(p.id)
+    );
 
     if (options?.type && options.type !== 'ALL') {
       posts = posts.filter((p) => p.type === options.type);
@@ -564,7 +614,7 @@ class CommunityService {
             .eq('is_hidden', false)
             .order('created_at', { ascending: true });
 
-          const rawComments: CommunityComment[] = (commentsData || []).map((c: any) => ({
+          const remoteComments: CommunityComment[] = (commentsData || []).map((c: any) => ({
             id: c.id,
             postId: c.post_id,
             parentCommentId: c.parent_comment_id,
@@ -578,7 +628,9 @@ class CommunityService {
             updatedAt: c.updated_at,
           }));
 
-          const nestedComments = this.nestComments(rawComments);
+          const remoteCommentIds = new Set(remoteComments.map((c) => c.id));
+          const localComments = this.getLocalComments(postId).filter((c) => !remoteCommentIds.has(c.id));
+          const nestedComments = this.nestComments([...remoteComments, ...localComments]);
           return { post, comments: nestedComments };
         }
       } catch (err) {
@@ -783,6 +835,8 @@ class CommunityService {
 
     const cleanMeta: CommunityPostMetadata = {
       ...params.metadata,
+      sourceUrl: sanitizeExternalUrl(params.metadata?.sourceUrl),
+      supportingSource: sanitizeExternalUrl(params.metadata?.supportingSource),
       isCustomExam,
       customExamName: customExamName || undefined,
       customExamNormalized: customExamNormalized || undefined,
@@ -828,6 +882,7 @@ class CommunityService {
     };
 
     const client = supabaseService.getClient();
+    let syncedRemote = false;
     if (client && params.user?.uid) {
       try {
         const insertPayload: any = {
@@ -854,15 +909,25 @@ class CommunityService {
         const { error } = await client.from('community_posts').insert(insertPayload);
 
         if (!error) {
+          syncedRemote = true;
           // Author support record
           await client.from('community_supports').insert({
             post_id: newPost.id,
             user_id: params.user.uid,
           });
+        } else if (error.code === '42501' || error.message?.includes('row-level security')) {
+          throw new Error('Permission denied while creating community post.');
+        } else {
+          console.warn('[CommunityService] Remote insert error, queueing local draft:', error.message);
         }
-      } catch (err) {
+      } catch (err: any) {
+        if (err?.message?.includes('Permission denied')) throw err;
         console.warn('[CommunityService] Remote insert failed, saving locally:', err);
       }
+    }
+
+    if (!syncedRemote) {
+      (newPost as any)._pendingRemoteSync = true;
     }
 
     // Save to local storage as well
@@ -979,17 +1044,24 @@ class CommunityService {
     const client = supabaseService.getClient();
     if (client && params.user?.uid) {
       try {
-        await client.from('community_comments').insert({
+        const { error } = await client.from('community_comments').insert({
           id: newComment.id,
           post_id: newComment.postId,
           parent_comment_id: newComment.parentCommentId,
           author_id: newComment.authorId,
           author_name: newComment.authorName,
           author_role: newComment.authorRole,
-          is_official_response: newComment.isOfficialResponse,
+          is_official_response: false,
           content: newComment.content,
         });
-      } catch (err) {
+        if (error) {
+          if (error.code === '42501' || error.message?.includes('row-level security')) {
+            throw new Error('Permission denied while posting comment.');
+          }
+          console.warn('[CommunityService] Remote comment insert error:', error.message);
+        }
+      } catch (err: any) {
+        if (err?.message?.includes('Permission denied')) throw err;
         console.warn('[CommunityService] Remote comment insert failed, saving locally:', err);
       }
     }
@@ -1277,6 +1349,10 @@ class CommunityService {
     const cleanMeta: CommunityPostMetadata = {
       ...existingPost.metadata,
       ...params.metadata,
+      sourceUrl: sanitizeExternalUrl(params.metadata?.sourceUrl ?? existingPost.metadata?.sourceUrl),
+      supportingSource: sanitizeExternalUrl(
+        params.metadata?.supportingSource ?? existingPost.metadata?.supportingSource
+      ),
       isCustomExam,
       customExamName: customExamName || undefined,
       customExamNormalized: customExamNormalized || undefined,

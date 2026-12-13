@@ -26,8 +26,8 @@ export function normalizeQuestionText(text: string): string {
   if (!text) return '';
   return text
     .toLowerCase()
-    .replace(/[\$\{\}\\\(\)\[\]_^\+\-\*\/=]/g, ' ')
-    .replace(/[^\w\s]/g, '')
+    .replace(/[\$\{\}\\\(\)\[\]_^]/g, ' ')
+    .replace(/[^\w\s+\-*/=]/g, '')
     .replace(/\s+/g, ' ')
     .trim();
 }

@@ -216,7 +216,69 @@ class UniversalExamRegistry {
       },
     });
 
-    // 6. University / College Academic Paper
+    // 6. AP & TG ECET / EAPCET State Engineering Entrances
+    const ecetBranchMap: Record<string, string> = {
+      CSE: 'Computer Science & Engineering',
+      ECE: 'Electronics & Communication Engineering',
+      EEE: 'Electrical & Electronics Engineering',
+      MECH: 'Mechanical Engineering',
+      CIVIL: 'Civil Engineering',
+    };
+    for (const [id, name, patterns] of [
+      ['ap-ecet', 'AP ECET', [/\bAP\s*ECET\b/i, /\bAPECET\b/i, /\bAPSCHE.*ECET\b/i]],
+      ['tg-ecet', 'TG ECET', [/\b(?:TG|TS)\s*ECET\b/i, /\b(?:TGECET|TSECET)\b/i, /\b(?:TGCHE|TSCHE).*ECET\b/i]],
+      ['ts-ecet', 'TG ECET', [/\bTS\s*ECET\b/i, /\bTSECET\b/i]],
+      ['ecet', 'ECET', [/\bECET\b/i]],
+    ] as Array<[string, string, RegExp[]]>) {
+      this.register({
+        id,
+        name,
+        category: 'ENGINEERING',
+        supportedQuestionTypes: ['MCQ'],
+        defaultDurationMinutes: 180,
+        defaultTotalQuestions: 200,
+        defaultTotalMarks: 200,
+        headerPatterns: patterns,
+        paperCodeMap: ecetBranchMap,
+        scoringConfig: {
+          examId: id,
+          scoringStatus: 'CONFIGURED',
+          defaultMarks: 1,
+          defaultNegativeMarks: 0.0,
+          typeRules: {
+            MCQ: [{ marks: 1, negativeMarks: 0.0, scoringRuleName: 'ECET_MCQ_ZERO_NEG' }],
+          },
+        },
+      });
+    }
+
+    for (const [id, name, patterns] of [
+      ['ap-eapcet', 'AP EAPCET', [/\bAP\s*(?:EAPCET|EAMCET)\b/i, /\b(?:APEAPCET|APEAMCET)\b/i]],
+      ['tg-eapcet', 'TG EAPCET', [/\b(?:TG|TS)\s*(?:EAPCET|EAMCET)\b/i, /\b(?:TGEAPCET|TSEAPCET|TSEAMCET|TGEAMCET)\b/i]],
+      ['eapcet', 'EAPCET', [/\bEAPCET\b/i, /\bEAMCET\b/i]],
+    ] as Array<[string, string, RegExp[]]>) {
+      this.register({
+        id,
+        name,
+        category: 'ENGINEERING',
+        supportedQuestionTypes: ['MCQ'],
+        defaultDurationMinutes: 180,
+        defaultTotalQuestions: 160,
+        defaultTotalMarks: 160,
+        headerPatterns: patterns,
+        scoringConfig: {
+          examId: id,
+          scoringStatus: 'CONFIGURED',
+          defaultMarks: 1,
+          defaultNegativeMarks: 0.0,
+          typeRules: {
+            MCQ: [{ marks: 1, negativeMarks: 0.0, scoringRuleName: 'EAPCET_MCQ_ZERO_NEG' }],
+          },
+        },
+      });
+    }
+
+    // 7. University / College Academic Paper
     this.register({
       id: 'academic',
       name: 'Academic / University',

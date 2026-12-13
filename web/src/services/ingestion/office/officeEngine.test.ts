@@ -62,6 +62,7 @@ async function createMockDocxZip(options?: {
     '(B) Linear Regression',
     '(C) Principal Component Analysis',
     '(D) Apriori Algorithm',
+    'Ans: (B)',
   ];
 
   for (const p of paras) {

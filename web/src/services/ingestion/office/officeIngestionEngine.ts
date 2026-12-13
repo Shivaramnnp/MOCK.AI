@@ -152,7 +152,12 @@ export async function ingestOfficeDocument(
     message: `Evaluating quality gate across ${canonicalQuestions.length} questions...`,
   });
 
-  const evaluations = canonicalQuestions.map((q) => evaluateQualityGate(q));
+  const evaluations = canonicalQuestions.map((q) => {
+    const evalRes = evaluateQualityGate(q);
+    q.verificationStatus = evalRes.status;
+    q.verificationReasons = evalRes.reasons;
+    return evalRes;
+  });
   const verified = evaluations.filter((e) => e.status === 'VERIFIED').length;
   const partial = evaluations.filter((e) => e.status === 'PARTIAL').length;
   const reviewRequired = evaluations.filter((e) => e.status === 'REVIEW_REQUIRED').length;

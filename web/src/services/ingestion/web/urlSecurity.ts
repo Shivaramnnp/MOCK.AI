@@ -40,8 +40,13 @@ const BLOCKED_HOSTS = new Set([
  * Validates whether an IP address belongs to private, loopback, link-local, or cloud metadata ranges.
  */
 export function isPrivateOrReservedIp(ip: string): { isPrivate: boolean; reason?: string } {
+  const cleanIp = ip.trim().replace(/^\[|\]$/g, '').replace(/\.$/, '').toLowerCase();
+
+  // Strip IPv6 zone ID if present (e.g., fe80::1%eth0)
+  const ipNoZone = cleanIp.split('%')[0];
+
   // IPv4 validation
-  const ipv4Match = ip.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
+  const ipv4Match = ipNoZone.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
   if (ipv4Match) {
     const o1 = parseInt(ipv4Match[1], 10);
     const o2 = parseInt(ipv4Match[2], 10);
@@ -92,15 +97,34 @@ export function isPrivateOrReservedIp(ip: string): { isPrivate: boolean; reason?
     }
   }
 
-  // IPv6 validation
-  const lowerIp = ip.toLowerCase();
-  if (lowerIp === '::1' || lowerIp === '0:0:0:0:0:0:0:1') {
-    return { isPrivate: true, reason: 'Access to IPv6 loopback (::1) is prohibited.' };
+  // IPv4-mapped IPv6 addresses (::ffff:127.0.0.1 or ::ffff:7f00:1)
+  if (ipNoZone.startsWith('::ffff:')) {
+    const suffix = ipNoZone.slice('::ffff:'.length);
+    if (suffix.includes('.')) {
+      return isPrivateOrReservedIp(suffix);
+    }
+    const hexMatch = suffix.match(/^([0-9a-f]{1,4}):([0-9a-f]{1,4})$/);
+    if (hexMatch) {
+      const hi = parseInt(hexMatch[1], 16);
+      const lo = parseInt(hexMatch[2], 16);
+      const mappedIpv4 = `${(hi >> 8) & 0xff}.${hi & 0xff}.${(lo >> 8) & 0xff}.${lo & 0xff}`;
+      return isPrivateOrReservedIp(mappedIpv4);
+    }
   }
-  if (lowerIp.startsWith('fc00:') || lowerIp.startsWith('fd00:')) {
+
+  // IPv6 validation (loopback, unspecified, ULA fc00::/7, link-local fe80::/10)
+  if (
+    ipNoZone === '::1' ||
+    ipNoZone === '::' ||
+    ipNoZone === '0:0:0:0:0:0:0:1' ||
+    ipNoZone === '0:0:0:0:0:0:0:0'
+  ) {
+    return { isPrivate: true, reason: 'Access to IPv6 loopback/unspecified address is prohibited.' };
+  }
+  if (/^f[cd][0-9a-f]{2}:/.test(ipNoZone)) {
     return { isPrivate: true, reason: 'Access to IPv6 Unique Local Address range (fc00::/7) is prohibited.' };
   }
-  if (lowerIp.startsWith('fe80:')) {
+  if (/^fe[89ab][0-9a-f]:/.test(ipNoZone)) {
     return { isPrivate: true, reason: 'Access to IPv6 Link-Local range (fe80::/10) is prohibited.' };
   }
 
@@ -155,7 +179,16 @@ export function validateWebUrl(urlString: string): UrlSecurityCheckResult {
       };
     }
 
-    const host = parsed.hostname.toLowerCase();
+    const host = parsed.hostname.toLowerCase().replace(/^\[|\]$/g, '').replace(/\.$/, '');
+
+    // Reject embedded credentials (userinfo@host)
+    if (parsed.username || parsed.password) {
+      return {
+        safe: false,
+        isSsrfAttempt: true,
+        reason: 'URLs containing embedded user credentials are not permitted.',
+      };
+    }
 
     // 3. Block loopback, cloud metadata, and internal hostnames
     if (BLOCKED_HOSTS.has(host)) {

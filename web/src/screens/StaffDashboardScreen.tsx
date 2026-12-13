@@ -44,6 +44,8 @@ import {
   AlertCircle,
   FileCheck,
   BookOpen,
+  Briefcase,
+  Crown,
 } from 'lucide-react';
 import {
   UserProfile,
@@ -56,11 +58,17 @@ import {
   CommunityReport,
   CommunityUserRestrictionStatus,
   AppRoute,
+  StaffWorkAssignment,
+  WorkAssignmentStatus,
+  StaffQuestionDefect,
+  StaffDefectStatus,
 } from '../types';
 import { staffService } from '../services/staffService';
-import { communityService } from '../services/communityService';
+import { superAdminService } from '../services/superAdminService';
+import { communityService, sanitizeExternalUrl } from '../services/communityService';
 import { StaffPaperTestingCentre } from '../components/staff/StaffPaperTestingCentre';
 import { TopicReviewQueue } from '../components/staff/TopicReviewQueue';
+import { StaffReportedQuestionsPanel } from '../components/staff/StaffReportedQuestionsPanel';
 
 interface StaffDashboardScreenProps {
   user: UserProfile | null;
@@ -82,13 +90,17 @@ export const StaffDashboardScreen: React.FC<StaffDashboardScreenProps> = ({
   const [isVerifyingAuth, setIsVerifyingAuth] = useState(true);
 
   // Active Tab
-  const [activeTab, setActiveTab] = useState<'queue' | 'reports' | 'restrictions' | 'audit' | 'uadue_review' | 'paper_testing' | 'topic_review'>(() => {
+  const [activeTab, setActiveTab] = useState<'queue' | 'reports' | 'restrictions' | 'audit' | 'uadue_review' | 'paper_testing' | 'topic_review' | 'assigned_work' | 'staff_defects'>(() => {
     if (initialPaperId) return 'paper_testing';
     if (typeof window !== 'undefined') {
       const hash = window.location.hash.toLowerCase();
       if (hash.includes('paper-testing') || hash.includes('paper_testing') || hash.includes('testing')) {
         return 'paper_testing';
       }
+      if (hash.includes('staff-defects') || hash.includes('staff_defects') || hash.includes('reported-questions')) {
+        return 'staff_defects';
+      }
+      if (hash.includes('assigned')) return 'assigned_work';
       if (hash.includes('topic') || hash.includes('classification')) return 'topic_review';
       if (hash.includes('uadue')) return 'uadue_review';
       if (hash.includes('audit')) return 'audit';
@@ -128,6 +140,10 @@ export const StaffDashboardScreen: React.FC<StaffDashboardScreenProps> = ({
           } else {
             setSelectedStaffPaperId(null);
           }
+        } else if (hash.includes('staff-defects') || hash.includes('staff_defects') || hash.includes('reported-questions')) {
+          setActiveTab((prev) => (prev === 'staff_defects' ? prev : 'staff_defects'));
+        } else if (hash.includes('assigned')) {
+          setActiveTab((prev) => (prev === 'assigned_work' ? prev : 'assigned_work'));
         } else if (hash.includes('uadue')) {
           setActiveTab((prev) => (prev === 'uadue_review' ? prev : 'uadue_review'));
         } else if (hash.includes('audit')) {
@@ -196,6 +212,18 @@ export const StaffDashboardScreen: React.FC<StaffDashboardScreenProps> = ({
   const [auditLogs, setAuditLogs] = useState<CommunityAuditLog[]>([]);
   const [isLoadingAudit, setIsLoadingAudit] = useState(false);
 
+  // My Assigned Work State
+  const [myAssignments, setMyAssignments] = useState<StaffWorkAssignment[]>([]);
+  const [isLoadingMyWork, setIsLoadingMyWork] = useState(false);
+  const [myWorkError, setMyWorkError] = useState<string | null>(null);
+  const [updatingWorkId, setUpdatingWorkId] = useState<string | null>(null);
+
+  // Staff Reported Questions (Stage 1 Defects) State
+  const [staffDefects, setStaffDefects] = useState<StaffQuestionDefect[]>([]);
+  const [isLoadingStaffDefects, setIsLoadingStaffDefects] = useState(false);
+  const [staffDefectsError, setStaffDefectsError] = useState<string | null>(null);
+  const [updatingDefectId, setUpdatingDefectId] = useState<string | null>(null);
+
   // User Restriction Modal / Form State
   const [restrictionModalOpen, setRestrictionModalOpen] = useState(false);
   const [restrictUserId, setRestrictUserId] = useState('');
@@ -234,6 +262,7 @@ export const StaffDashboardScreen: React.FC<StaffDashboardScreenProps> = ({
         search: searchQuery,
         sort: 'recent',
         userId: user?.uid,
+        includeHidden: true,
       });
       setPosts(res.posts);
       // Sync selected post if open
@@ -302,6 +331,91 @@ export const StaffDashboardScreen: React.FC<StaffDashboardScreenProps> = ({
       fetchReviewQueue();
     }
   }, [authStatus?.isStaff, activeTab, fetchReviewQueue]);
+
+  // 5b. Fetch My Assigned Work for logged-in staff member
+  const fetchMyAssignments = useCallback(async () => {
+    if (!user?.uid) return;
+    setIsLoadingMyWork(true);
+    setMyWorkError(null);
+    try {
+      const res = await superAdminService.listMyWorkAssignments(user.uid);
+      if (res.success && res.data) {
+        setMyAssignments(res.data);
+      } else if (activeTab === 'assigned_work' && res.error) {
+        setMyWorkError(res.error);
+      }
+    } finally {
+      setIsLoadingMyWork(false);
+    }
+  }, [user?.uid, activeTab]);
+
+  useEffect(() => {
+    if (authStatus?.isStaff) {
+      fetchMyAssignments();
+    }
+  }, [authStatus?.isStaff, fetchMyAssignments]);
+
+  const handleUpdateMyAssignmentStatus = async (
+    assignmentId: string,
+    nextStatus: WorkAssignmentStatus
+  ) => {
+    if (!user?.uid) return;
+    setUpdatingWorkId(assignmentId);
+    setMyWorkError(null);
+    try {
+      const res = await superAdminService.updateWorkAssignmentStatus({
+        actorUserId: user.uid,
+        assignmentId,
+        status: nextStatus,
+      });
+      if (!res.success) {
+        setMyWorkError(res.error || 'Could not update assignment status.');
+      } else {
+        await fetchMyAssignments();
+      }
+    } finally {
+      setUpdatingWorkId(null);
+    }
+  };
+
+  // 5c. Fetch Staff Reported Questions (Stage 1 Defects across all papers)
+  const fetchStaffDefects = useCallback(async () => {
+    setIsLoadingStaffDefects(true);
+    setStaffDefectsError(null);
+    try {
+      const data = await staffService.getAllStaffDefects();
+      setStaffDefects(data);
+    } catch (err: any) {
+      setStaffDefectsError(err?.message || 'Failed to load staff reported questions.');
+    } finally {
+      setIsLoadingStaffDefects(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (authStatus?.isStaff) {
+      fetchStaffDefects();
+    }
+  }, [authStatus?.isStaff, activeTab, fetchStaffDefects]);
+
+  const handleUpdateStaffDefectStatus = async (
+    defectId: string,
+    nextStatus: StaffDefectStatus
+  ) => {
+    if (!user?.uid) return;
+    setUpdatingDefectId(defectId);
+    setStaffDefectsError(null);
+    try {
+      const ok = await staffService.updateDefectStatus(defectId, nextStatus, user.uid);
+      if (!ok) {
+        setStaffDefectsError('Could not update defect status. Verify your staff session or database access.');
+      } else {
+        await fetchStaffDefects();
+      }
+    } finally {
+      setUpdatingDefectId(null);
+    }
+  };
 
   const handleResolveReviewItem = async (
     itemId: string,
@@ -464,7 +578,11 @@ export const StaffDashboardScreen: React.FC<StaffDashboardScreenProps> = ({
     status: 'REVIEWED' | 'ACTIONED' | 'DISMISSED'
   ) => {
     try {
-      await staffService.updateReportStatus(reportId, status);
+      const updated = await staffService.updateReportStatus(reportId, status);
+      if (!updated) {
+        alert('Failed to update report status.');
+        return;
+      }
       await fetchReports();
     } catch {
       alert('Failed to update report status.');
@@ -545,6 +663,17 @@ export const StaffDashboardScreen: React.FC<StaffDashboardScreenProps> = ({
         </div>
 
         <div className="flex items-center gap-3">
+          {authStatus.role === 'SUPER_ADMIN' && (
+            <button
+              type="button"
+              onClick={() => onNavigate('super_admin')}
+              data-testid="staff-portal-open-super-admin-btn"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 text-xs font-bold border border-amber-500/30 transition-all"
+            >
+              <Crown className="w-4 h-4 text-amber-500" />
+              <span>Super Admin</span>
+            </button>
+          )}
           <button
             type="button"
             onClick={() => onNavigate('community')}
@@ -559,6 +688,12 @@ export const StaffDashboardScreen: React.FC<StaffDashboardScreenProps> = ({
               if (activeTab === 'queue') fetchQueue();
               if (activeTab === 'reports') fetchReports();
               if (activeTab === 'audit') fetchAuditLogs();
+              if (activeTab === 'uadue_review') fetchReviewQueue();
+              if (activeTab === 'assigned_work') fetchMyAssignments();
+              if (activeTab === 'staff_defects') fetchStaffDefects();
+              if (activeTab === 'paper_testing' || activeTab === 'topic_review') {
+                staffService.getStaffAuthStatus(user?.uid).then(setAuthStatus);
+              }
             }}
             className="p-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition-all shadow-glow"
             title="Refresh current view"
@@ -615,6 +750,23 @@ export const StaffDashboardScreen: React.FC<StaffDashboardScreenProps> = ({
           <span className="px-1.5 py-0.5 rounded text-[10px] bg-emerald-500/20 text-emerald-800 dark:text-emerald-200 font-extrabold uppercase tracking-wider">
             Stage 1
           </span>
+        </button>
+
+        <button
+          type="button"
+          data-testid="staff-portal-tab-staff-defects"
+          onClick={() => {
+            if (typeof window !== 'undefined') window.location.hash = 'staff#reported-questions';
+            setActiveTab('staff_defects');
+          }}
+          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+            activeTab === 'staff_defects'
+              ? 'bg-red-600 text-white shadow-glow'
+              : 'text-red-700 dark:text-red-300 bg-red-500/10 hover:bg-red-500/20 border border-red-500/25'
+          }`}
+        >
+          <Bug className="w-4 h-4" />
+          <span>Staff Reported Questions ({staffDefects.length})</span>
         </button>
 
         <button
@@ -711,6 +863,25 @@ export const StaffDashboardScreen: React.FC<StaffDashboardScreenProps> = ({
         >
           <History className="w-4 h-4" />
           <span>Immutable Audit Log</span>
+        </button>
+
+        <button
+          type="button"
+          data-testid="staff-portal-tab-assigned-work"
+          onClick={() => {
+            if (typeof window !== 'undefined') window.location.hash = 'staff#assigned-work';
+            setActiveTab('assigned_work');
+          }}
+          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+            activeTab === 'assigned_work'
+              ? 'bg-indigo-600 text-white shadow-glow'
+              : 'text-surface-muted dark:text-darkSurface-muted hover:text-surface-text dark:hover:text-darkSurface-text hover:bg-surface-elev2 dark:hover:bg-darkSurface-elev2'
+          }`}
+        >
+          <Briefcase className="w-4 h-4 text-indigo-400" />
+          <span>
+            Assigned to Me ({myAssignments.filter((a) => a.status !== 'COMPLETED' && a.status !== 'CANCELLED').length})
+          </span>
         </button>
       </div>
 
@@ -876,9 +1047,9 @@ export const StaffDashboardScreen: React.FC<StaffDashboardScreenProps> = ({
                           Question #: <span className="font-bold text-surface-text dark:text-darkSurface-text">Q{selectedPost.metadata.questionNumber}</span>
                         </p>
                       )}
-                      {selectedPost.metadata.supportingSource && (
+                      {sanitizeExternalUrl(selectedPost.metadata.supportingSource) && (
                         <a
-                          href={selectedPost.metadata.supportingSource}
+                          href={sanitizeExternalUrl(selectedPost.metadata.supportingSource)}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1 text-[11px] text-blue-500 hover:underline pt-1"
@@ -929,9 +1100,9 @@ export const StaffDashboardScreen: React.FC<StaffDashboardScreenProps> = ({
                           </p>
                         </div>
                       )}
-                      {selectedPost.metadata?.sourceUrl && (
+                      {sanitizeExternalUrl(selectedPost.metadata?.sourceUrl) && (
                         <a
-                          href={selectedPost.metadata.sourceUrl}
+                          href={sanitizeExternalUrl(selectedPost.metadata?.sourceUrl)}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1 text-[11px] text-blue-500 hover:underline pt-0.5"
@@ -1563,6 +1734,132 @@ export const StaffDashboardScreen: React.FC<StaffDashboardScreenProps> = ({
         <TopicReviewQueue
           reviewerId={user?.uid || null}
           isVerifiedStaff={Boolean(authStatus?.isStaff)}
+        />
+      )}
+
+      {/* ── Tab 8: My Assigned Work Queue ──────────────────────────────── */}
+      {activeTab === 'assigned_work' && (
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-white dark:bg-darkSurface-elev1 border border-surface-border dark:border-darkSurface-border shadow-sm">
+            <div>
+              <h2 className="font-display font-black text-base text-surface-text dark:text-darkSurface-text flex items-center gap-2">
+                <Briefcase className="w-4 h-4 text-indigo-500" />
+                <span>My Assigned Work Queue</span>
+              </h2>
+              <p className="text-xs text-surface-muted dark:text-darkSurface-muted">
+                Tasks assigned to you by Super Admin. Update progress or jump straight into Paper Testing Centre.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={fetchMyAssignments}
+              disabled={isLoadingMyWork}
+              className="px-3.5 py-2 rounded-xl bg-surface-elev2 dark:bg-darkSurface-elev2 text-xs font-bold text-surface-text dark:text-darkSurface-text border border-surface-border dark:border-darkSurface-border"
+            >
+              {isLoadingMyWork ? 'Refreshing...' : 'Refresh Queue'}
+            </button>
+          </div>
+
+          {myWorkError && (
+            <div className="p-3.5 rounded-2xl bg-red-500/10 border border-red-500/30 text-xs text-red-600 dark:text-red-300">
+              {myWorkError}
+            </div>
+          )}
+
+          {myAssignments.length === 0 ? (
+            <div className="p-10 rounded-2xl bg-white dark:bg-darkSurface-elev1 border border-surface-border dark:border-darkSurface-border text-center text-xs text-surface-muted dark:text-darkSurface-muted">
+              No tasks are currently assigned to your account.
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {myAssignments.map((task) => (
+                <div
+                  key={task.id}
+                  data-testid={`my-assignment-card-${task.id}`}
+                  className="p-5 rounded-2xl bg-white dark:bg-darkSurface-elev1 border border-surface-border dark:border-darkSurface-border shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                >
+                  <div className="space-y-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-500 text-[10px] font-bold uppercase">
+                        {task.status.replace('_', ' ')}
+                      </span>
+                      <span className="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-500 text-[10px] font-bold uppercase">
+                        {task.priority}
+                      </span>
+                      <span className="px-2 py-0.5 rounded bg-surface-elev2 dark:bg-darkSurface-elev2 text-[10px] font-mono text-surface-muted">
+                        {task.taskType}
+                      </span>
+                    </div>
+                    <h3 className="font-bold text-sm text-surface-text dark:text-darkSurface-text">
+                      {task.title}
+                    </h3>
+                    {task.description && (
+                      <p className="text-xs text-surface-muted dark:text-darkSurface-muted">
+                        {task.description}
+                      </p>
+                    )}
+                    <div className="flex flex-wrap gap-3 text-[11px] text-surface-muted">
+                      {task.assignedByName && <span>Assigned by {task.assignedByName}</span>}
+                      {task.targetPaperId && <span className="font-mono">Paper: {task.targetPaperId}</span>}
+                      {task.targetQuestionId && <span className="font-mono">Q: {task.targetQuestionId}</span>}
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    {task.targetPaperId && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setActiveTab('paper_testing');
+                          handlePaperTestingNavigate(task.targetPaperId!);
+                        }}
+                        className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-500 text-xs font-bold"
+                      >
+                        <span>Open Paper</span>
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </button>
+                    )}
+                    {task.status === 'ASSIGNED' && (
+                      <button
+                        type="button"
+                        disabled={updatingWorkId === task.id}
+                        onClick={() => handleUpdateMyAssignmentStatus(task.id, 'IN_PROGRESS')}
+                        className="px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold disabled:opacity-50"
+                      >
+                        Start Work
+                      </button>
+                    )}
+                    {task.status !== 'COMPLETED' && task.status !== 'CANCELLED' && (
+                      <button
+                        type="button"
+                        disabled={updatingWorkId === task.id}
+                        onClick={() => handleUpdateMyAssignmentStatus(task.id, 'COMPLETED')}
+                        className="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold disabled:opacity-50"
+                      >
+                        Mark Completed
+                      </button>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* ── Tab 9: Staff Reported Questions (Stage 1 Defects) ─────────── */}
+      {activeTab === 'staff_defects' && (
+        <StaffReportedQuestionsPanel
+          defects={staffDefects}
+          isLoading={isLoadingStaffDefects}
+          error={staffDefectsError}
+          updatingDefectId={updatingDefectId}
+          onRefresh={fetchStaffDefects}
+          onUpdateStatus={handleUpdateStaffDefectStatus}
+          onOpenInPaperTesting={(paperId) => {
+            setActiveTab('paper_testing');
+            handlePaperTestingNavigate(paperId);
+          }}
         />
       )}
 

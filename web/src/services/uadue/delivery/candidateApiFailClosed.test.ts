@@ -1,3 +1,4 @@
+// @vitest-environment node
 /**
  * UADUE Phase 3.6C — Candidate Delivery API Fail-Closed & Fallback Removal Test Battery
  * Specification: UADUE-P3.6-FAILCLOSED-001 (Authoritative Delivery Integrity & Terminal Locking)

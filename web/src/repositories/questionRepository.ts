@@ -100,7 +100,7 @@ function mapRowToQuestion(
     sectionId: row.section_id ?? 'general',
     sectionName: (raw.sectionName as string) ?? row.section_id ?? '',
     questionText: row.question_text,
-    questionType: (row.question_type === 'DESCRIPTIVE' ? undefined : row.question_type) as 'MCQ' | 'MSQ' | 'NAT' | undefined,
+    questionType: row.question_type as CompetitiveQuestion['questionType'],
     options: optionTexts,
     optionImages: hasOptionImages ? optionImages : undefined,
     correctAnswer: row.correct_answer ?? '',

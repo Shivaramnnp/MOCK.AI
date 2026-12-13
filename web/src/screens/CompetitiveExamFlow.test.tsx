@@ -27,24 +27,30 @@ describe('Competitive Exam Journey (Explore → SSC CHSL → Test → Results)',
     cleanup();
   });
 
-  it('1. ExploreScreen should display SSC CHSL and GATE as Available with paper counts', () => {
+  it('1. ExploreScreen should display SSC CHSL, SSC CGL, and GATE as Available with paper counts', () => {
     const handleSelectExam = vi.fn();
     render(<ExploreScreen onSelectExam={handleSelectExam} />);
 
     expect(screen.getByText('Competitive Examinations Hub')).toBeDefined();
     expect(screen.getByText('SSC CHSL')).toBeDefined();
     expect(screen.getByText(/Available \(204 Papers\)/i)).toBeDefined();
+    expect(screen.getByText('SSC CGL')).toBeDefined();
+    expect(screen.getByText(/Available \(46 Papers\)/i)).toBeDefined();
     expect(screen.getByText('GATE')).toBeDefined();
     expect(screen.getByText(/Available \(76 Papers\)/i)).toBeDefined();
 
     // Click on SSC CHSL (Full Mock Papers CTA for Whole Mock Test mode)
     const viewButtons = screen.getAllByText('Full Mock Papers');
-    expect(viewButtons.length).toBe(2);
+    expect(viewButtons.length).toBe(3);
     fireEvent.click(viewButtons[0]);
     expect(handleSelectExam).toHaveBeenCalledWith('ssc-chsl');
 
-    // Click on GATE
+    // Click on SSC CGL
     fireEvent.click(viewButtons[1]);
+    expect(handleSelectExam).toHaveBeenCalledWith('ssc-cgl');
+
+    // Click on GATE
+    fireEvent.click(viewButtons[2]);
     expect(handleSelectExam).toHaveBeenCalledWith('gate');
   });
 

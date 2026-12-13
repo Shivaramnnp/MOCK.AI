@@ -21,20 +21,42 @@ import {
 import { BoundingBox2D } from '../contracts/evidence';
 import { UadueSourceAdapter, SourceValidationResult, AdapterExtractionOptions } from './SourceAdapterInterface';
 import { ommlToLatex } from '../../ingestion/office/ommlToLatex';
+import { computeSha256 } from './PdfNativeSourceAdapter';
 
-async function computeSha256(data: Uint8Array): Promise<string> {
-  if (typeof crypto !== 'undefined' && crypto.subtle) {
-    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-    return Array.from(new Uint8Array(hashBuffer))
-      .map((b) => b.toString(16).padStart(2, '0'))
-      .join('');
+function parseImageDimensions(bytes: Uint8Array, mimeType: string): { width: number; height: number } | null {
+  if (mimeType === 'image/png' && bytes.length >= 24) {
+    if (bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47) {
+      const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+      const width = view.getUint32(16, false);
+      const height = view.getUint32(20, false);
+      if (width > 0 && height > 0) return { width, height };
+    }
+  } else if (mimeType === 'image/jpeg' && bytes.length >= 4 && bytes[0] === 0xff && bytes[1] === 0xd8) {
+    let offset = 2;
+    while (offset + 9 < bytes.length) {
+      if (bytes[offset] !== 0xff) break;
+      const marker = bytes[offset + 1];
+      const segLen = (bytes[offset + 2] << 8) | bytes[offset + 3];
+      if ((marker >= 0xc0 && marker <= 0xc3) && offset + 9 < bytes.length) {
+        const height = (bytes[offset + 5] << 8) | bytes[offset + 6];
+        const width = (bytes[offset + 7] << 8) | bytes[offset + 8];
+        if (width > 0 && height > 0) return { width, height };
+        break;
+      }
+      if (segLen < 2) break;
+      offset += 2 + segLen;
+    }
   }
-  let hash = 0;
-  for (let i = 0; i < data.length; i++) {
-    hash = (hash << 5) - hash + data[i];
-    hash |= 0;
+  return null;
+}
+
+function isDescendantOfTag(el: Element | null, tagName: string): boolean {
+  let curr = el?.parentNode as Element | null;
+  while (curr) {
+    if (curr.tagName === tagName) return true;
+    curr = curr.parentNode as Element | null;
   }
-  return Math.abs(hash).toString(16).padStart(64, '0');
+  return false;
 }
 
 function detectMimeType(fileName: string): string {
@@ -179,12 +201,13 @@ async function parseXmlString(xml: string): Promise<Document> {
         const base64 = uint8ArrayToBase64(mediaBytes);
         const dataUrl = `data:${mimeType};base64,${base64}`;
 
+        const dims = parseImageDimensions(mediaBytes, mimeType);
         const asset: DocumentIRMediaAsset = {
           assetId,
           mimeType,
           sha256: mediaHash,
-          widthPx: 600,
-          heightPx: 400,
+          widthPx: dims?.width ?? 0,
+          heightPx: dims?.height ?? 0,
           originalFileName: mediaFileName,
           dataUrl,
         };
@@ -253,8 +276,15 @@ async function parseXmlString(xml: string): Promise<Document> {
       const node = childNodes[nodeIdx] as Element;
       if (node.nodeType !== 1) continue; // Skip non-element nodes
 
-      // A. Section Break or Page Break Check
-      const hasPageBreak = node.querySelector?.('w\\:br[w\\:type="page"], br[type="page"]');
+      // A. Section Break or Page Break Check (works cleanly with xmldom without querySelector)
+      const brNodes = node.getElementsByTagName ? node.getElementsByTagName('w:br') : [];
+      let hasPageBreak = false;
+      for (let brIdx = 0; brIdx < brNodes.length; brIdx++) {
+        if (brNodes[brIdx].getAttribute('w:type') === 'page') {
+          hasPageBreak = true;
+          break;
+        }
+      }
       if (hasPageBreak && currentElements.length > 0) {
         await commitPage();
       }
@@ -301,7 +331,6 @@ async function parseXmlString(xml: string): Promise<Document> {
             readingOrder.push(elementId);
             currentY += mathHeight + 8;
           }
-          continue;
         }
 
         // 2. Check for drawing / images
@@ -343,10 +372,9 @@ async function parseXmlString(xml: string): Promise<Document> {
               currentY += imgHeight + 8;
             }
           }
-          continue;
         }
 
-        // 3. Regular text paragraph
+        // 3. Regular text runs (preserving prose even in mixed math/image paragraphs)
         const textRuns = node.getElementsByTagName('w:r');
         let paraText = '';
         let isBold = false;
@@ -354,9 +382,12 @@ async function parseXmlString(xml: string): Promise<Document> {
 
         for (let rIdx = 0; rIdx < textRuns.length; rIdx++) {
           const run = textRuns[rIdx];
-          const textEl = run.getElementsByTagName('w:t')[0];
-          if (textEl && textEl.textContent) {
-            paraText += textEl.textContent;
+          if (isDescendantOfTag(run, 'm:oMath')) continue;
+          const tNodes = run.getElementsByTagName('w:t');
+          for (let tIdx = 0; tIdx < tNodes.length; tIdx++) {
+            if (tNodes[tIdx].textContent) {
+              paraText += tNodes[tIdx].textContent;
+            }
           }
           if (run.getElementsByTagName('w:b').length > 0) isBold = true;
           if (run.getElementsByTagName('w:i').length > 0) isItalic = true;

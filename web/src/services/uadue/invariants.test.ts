@@ -362,6 +362,12 @@ describe('UADUE Invariant Validation Engine', () => {
       const mathReport = reports.find((r) => r.invariantName === 'OCR_MATH_CORRUPTION_DETECTED');
       expect(mathReport?.passed).toBe(false);
     });
+
+    it('allows legitimate symbolic reasoning tuples like (23, V, @)', () => {
+      const reports = checkEncodingAndMojibakeInvariants('Choose the odd one out: (17, P, #), (13, J, !), (19, R, %), (23, V, @)');
+      const mathReport = reports.find((r) => r.invariantName === 'OCR_MATH_CORRUPTION_DETECTED');
+      expect(mathReport?.passed).toBe(true);
+    });
   });
 
   describe('Stem Completeness & Placeholder Invariants', () => {

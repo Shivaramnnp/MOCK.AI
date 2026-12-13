@@ -55,7 +55,18 @@ export class CandidateApiClient {
   private packageId: string | null = null;
   private clientSequenceNumber: number = 0;
   private pendingAnswers: Map<string, PendingAnswerRecord> = new Map();
+  private questionDispatchQueues: Map<string, Promise<unknown>> = new Map();
   private terminalError: Error | null = null;
+
+  private enqueueQuestionDispatch<T>(
+    canonicalQuestionId: string,
+    task: () => Promise<T>
+  ): Promise<T> {
+    const prev = this.questionDispatchQueues.get(canonicalQuestionId) || Promise.resolve();
+    const next = prev.catch(() => undefined).then(() => task());
+    this.questionDispatchQueues.set(canonicalQuestionId, next);
+    return next;
+  }
 
   constructor(config: CandidateClientConfig) {
     this.api = config.api;
@@ -269,54 +280,61 @@ export class CandidateApiClient {
       throw new Error('Cannot record answer: No active exam session.');
     }
 
-    let record = this.pendingAnswers.get(canonicalQuestionId);
-    if (
-      !record ||
-      record.selectedOptionId !== selectedOptionId ||
-      record.selectedOptionIds !== undefined ||
-      record.enteredValue !== undefined
-    ) {
-      this.clientSequenceNumber += 1;
-      const clientEventId = `evt_${this.candidateId}_${this.clientSequenceNumber}_${Date.now()}`;
-      record = {
-        canonicalQuestionId,
-        selectedOptionId,
-        selectedOptionIds: undefined,
-        enteredValue: undefined,
-        clientEventId,
-        clientSequenceNumber: this.clientSequenceNumber,
-        status: 'PENDING',
-      };
-      this.pendingAnswers.set(canonicalQuestionId, record);
-    }
+    return this.enqueueQuestionDispatch(canonicalQuestionId, async () => {
+      if (this.terminalError) throw this.terminalError;
+      if (!this.activeSessionId) {
+        throw new Error('Cannot record answer: No active exam session.');
+      }
 
-    const auth = this.getAuthPrincipal();
-    try {
-      const res = await this.api.recordAnswerSelection(
-        {
-          examSessionId: this.activeSessionId,
-          canonicalQuestionId: record.canonicalQuestionId,
-          selectedOptionId: record.selectedOptionId,
-          clientEventId: record.clientEventId,
-          clientSequenceNumber: record.clientSequenceNumber,
-          deviceLeaseId: this.deviceLeaseId,
-        },
-        auth
-      );
-      record.status = 'SYNCED';
-      record.lastAttemptAt = Date.now();
-      delete record.lastError;
-      return res;
-    } catch (err: any) {
-      record.lastAttemptAt = Date.now();
-      record.lastError = err?.message || String(err);
-      if (CandidateApiClient.isTerminalError(err)) {
-        this.terminalError = err instanceof Error ? err : new Error(String(err));
+      let record = this.pendingAnswers.get(canonicalQuestionId);
+      if (
+        !record ||
+        record.selectedOptionId !== selectedOptionId ||
+        record.selectedOptionIds !== undefined ||
+        record.enteredValue !== undefined
+      ) {
+        this.clientSequenceNumber += 1;
+        const clientEventId = `evt_${this.candidateId}_${this.clientSequenceNumber}_${Date.now()}`;
+        record = {
+          canonicalQuestionId,
+          selectedOptionId,
+          selectedOptionIds: undefined,
+          enteredValue: undefined,
+          clientEventId,
+          clientSequenceNumber: this.clientSequenceNumber,
+          status: 'PENDING',
+        };
+        this.pendingAnswers.set(canonicalQuestionId, record);
+      }
+
+      const auth = this.getAuthPrincipal();
+      try {
+        const res = await this.api.recordAnswerSelection(
+          {
+            examSessionId: this.activeSessionId,
+            canonicalQuestionId: record.canonicalQuestionId,
+            selectedOptionId: record.selectedOptionId,
+            clientEventId: record.clientEventId,
+            clientSequenceNumber: record.clientSequenceNumber,
+            deviceLeaseId: this.deviceLeaseId,
+          },
+          auth
+        );
+        record.status = 'SYNCED';
+        record.lastAttemptAt = Date.now();
+        delete record.lastError;
+        return res;
+      } catch (err: any) {
+        record.lastAttemptAt = Date.now();
+        record.lastError = err?.message || String(err);
+        if (CandidateApiClient.isTerminalError(err)) {
+          this.terminalError = err instanceof Error ? err : new Error(String(err));
+          throw err;
+        }
+        record.status = 'FAILED_TRANSIENT';
         throw err;
       }
-      record.status = 'FAILED_TRANSIENT';
-      throw err;
-    }
+    });
   }
 
   /**
@@ -339,57 +357,64 @@ export class CandidateApiClient {
       return this.clearOption(canonicalQuestionId);
     }
 
-    let record = this.pendingAnswers.get(canonicalQuestionId);
-    const isSame =
-      Boolean(record) &&
-      Array.isArray(record?.selectedOptionIds) &&
-      record!.selectedOptionIds!.length === sortedOptionIds.length &&
-      record!.selectedOptionIds!.every((id, i) => id === sortedOptionIds[i]) &&
-      record?.selectedOptionId === undefined &&
-      record?.enteredValue === undefined;
+    return this.enqueueQuestionDispatch(canonicalQuestionId, async () => {
+      if (this.terminalError) throw this.terminalError;
+      if (!this.activeSessionId) {
+        throw new Error('Cannot record answer: No active exam session.');
+      }
 
-    if (!record || !isSame) {
-      this.clientSequenceNumber += 1;
-      const clientEventId = `evt_${this.candidateId}_${this.clientSequenceNumber}_${Date.now()}`;
-      record = {
-        canonicalQuestionId,
-        selectedOptionId: undefined,
-        selectedOptionIds: sortedOptionIds,
-        enteredValue: undefined,
-        clientEventId,
-        clientSequenceNumber: this.clientSequenceNumber,
-        status: 'PENDING',
-      };
-      this.pendingAnswers.set(canonicalQuestionId, record);
-    }
+      let record = this.pendingAnswers.get(canonicalQuestionId);
+      const isSame =
+        Boolean(record) &&
+        Array.isArray(record?.selectedOptionIds) &&
+        record!.selectedOptionIds!.length === sortedOptionIds.length &&
+        record!.selectedOptionIds!.every((id, i) => id === sortedOptionIds[i]) &&
+        record?.selectedOptionId === undefined &&
+        record?.enteredValue === undefined;
 
-    const auth = this.getAuthPrincipal();
-    try {
-      const res = await this.api.recordAnswerSelection(
-        {
-          examSessionId: this.activeSessionId,
-          canonicalQuestionId: record.canonicalQuestionId,
-          selectedOptionIds: record.selectedOptionIds,
-          clientEventId: record.clientEventId,
-          clientSequenceNumber: record.clientSequenceNumber,
-          deviceLeaseId: this.deviceLeaseId,
-        },
-        auth
-      );
-      record.status = 'SYNCED';
-      record.lastAttemptAt = Date.now();
-      delete record.lastError;
-      return res;
-    } catch (err: any) {
-      record.lastAttemptAt = Date.now();
-      record.lastError = err?.message || String(err);
-      if (CandidateApiClient.isTerminalError(err)) {
-        this.terminalError = err instanceof Error ? err : new Error(String(err));
+      if (!record || !isSame) {
+        this.clientSequenceNumber += 1;
+        const clientEventId = `evt_${this.candidateId}_${this.clientSequenceNumber}_${Date.now()}`;
+        record = {
+          canonicalQuestionId,
+          selectedOptionId: undefined,
+          selectedOptionIds: sortedOptionIds,
+          enteredValue: undefined,
+          clientEventId,
+          clientSequenceNumber: this.clientSequenceNumber,
+          status: 'PENDING',
+        };
+        this.pendingAnswers.set(canonicalQuestionId, record);
+      }
+
+      const auth = this.getAuthPrincipal();
+      try {
+        const res = await this.api.recordAnswerSelection(
+          {
+            examSessionId: this.activeSessionId,
+            canonicalQuestionId: record.canonicalQuestionId,
+            selectedOptionIds: record.selectedOptionIds,
+            clientEventId: record.clientEventId,
+            clientSequenceNumber: record.clientSequenceNumber,
+            deviceLeaseId: this.deviceLeaseId,
+          },
+          auth
+        );
+        record.status = 'SYNCED';
+        record.lastAttemptAt = Date.now();
+        delete record.lastError;
+        return res;
+      } catch (err: any) {
+        record.lastAttemptAt = Date.now();
+        record.lastError = err?.message || String(err);
+        if (CandidateApiClient.isTerminalError(err)) {
+          this.terminalError = err instanceof Error ? err : new Error(String(err));
+          throw err;
+        }
+        record.status = 'FAILED_TRANSIENT';
         throw err;
       }
-      record.status = 'FAILED_TRANSIENT';
-      throw err;
-    }
+    });
   }
 
   /**
@@ -412,55 +437,62 @@ export class CandidateApiClient {
       return this.clearOption(canonicalQuestionId);
     }
 
-    let record = this.pendingAnswers.get(canonicalQuestionId);
-    const isSame =
-      Boolean(record) &&
-      record?.enteredValue === trimmed &&
-      record?.selectedOptionId === undefined &&
-      record?.selectedOptionIds === undefined;
+    return this.enqueueQuestionDispatch(canonicalQuestionId, async () => {
+      if (this.terminalError) throw this.terminalError;
+      if (!this.activeSessionId) {
+        throw new Error('Cannot record answer: No active exam session.');
+      }
 
-    if (!record || !isSame) {
-      this.clientSequenceNumber += 1;
-      const clientEventId = `evt_${this.candidateId}_${this.clientSequenceNumber}_${Date.now()}`;
-      record = {
-        canonicalQuestionId,
-        selectedOptionId: undefined,
-        selectedOptionIds: undefined,
-        enteredValue: trimmed,
-        clientEventId,
-        clientSequenceNumber: this.clientSequenceNumber,
-        status: 'PENDING',
-      };
-      this.pendingAnswers.set(canonicalQuestionId, record);
-    }
+      let record = this.pendingAnswers.get(canonicalQuestionId);
+      const isSame =
+        Boolean(record) &&
+        record?.enteredValue === trimmed &&
+        record?.selectedOptionId === undefined &&
+        record?.selectedOptionIds === undefined;
 
-    const auth = this.getAuthPrincipal();
-    try {
-      const res = await this.api.recordAnswerSelection(
-        {
-          examSessionId: this.activeSessionId,
-          canonicalQuestionId: record.canonicalQuestionId,
-          enteredValue: record.enteredValue,
-          clientEventId: record.clientEventId,
-          clientSequenceNumber: record.clientSequenceNumber,
-          deviceLeaseId: this.deviceLeaseId,
-        },
-        auth
-      );
-      record.status = 'SYNCED';
-      record.lastAttemptAt = Date.now();
-      delete record.lastError;
-      return res;
-    } catch (err: any) {
-      record.lastAttemptAt = Date.now();
-      record.lastError = err?.message || String(err);
-      if (CandidateApiClient.isTerminalError(err)) {
-        this.terminalError = err instanceof Error ? err : new Error(String(err));
+      if (!record || !isSame) {
+        this.clientSequenceNumber += 1;
+        const clientEventId = `evt_${this.candidateId}_${this.clientSequenceNumber}_${Date.now()}`;
+        record = {
+          canonicalQuestionId,
+          selectedOptionId: undefined,
+          selectedOptionIds: undefined,
+          enteredValue: trimmed,
+          clientEventId,
+          clientSequenceNumber: this.clientSequenceNumber,
+          status: 'PENDING',
+        };
+        this.pendingAnswers.set(canonicalQuestionId, record);
+      }
+
+      const auth = this.getAuthPrincipal();
+      try {
+        const res = await this.api.recordAnswerSelection(
+          {
+            examSessionId: this.activeSessionId,
+            canonicalQuestionId: record.canonicalQuestionId,
+            enteredValue: record.enteredValue,
+            clientEventId: record.clientEventId,
+            clientSequenceNumber: record.clientSequenceNumber,
+            deviceLeaseId: this.deviceLeaseId,
+          },
+          auth
+        );
+        record.status = 'SYNCED';
+        record.lastAttemptAt = Date.now();
+        delete record.lastError;
+        return res;
+      } catch (err: any) {
+        record.lastAttemptAt = Date.now();
+        record.lastError = err?.message || String(err);
+        if (CandidateApiClient.isTerminalError(err)) {
+          this.terminalError = err instanceof Error ? err : new Error(String(err));
+          throw err;
+        }
+        record.status = 'FAILED_TRANSIENT';
         throw err;
       }
-      record.status = 'FAILED_TRANSIENT';
-      throw err;
-    }
+    });
   }
 
   /**
@@ -477,57 +509,64 @@ export class CandidateApiClient {
       throw new Error('Cannot record answer: No active exam session.');
     }
 
-    let record = this.pendingAnswers.get(canonicalQuestionId);
-    const isAlreadyCleared =
-      Boolean(record) &&
-      record?.selectedOptionId === undefined &&
-      record?.selectedOptionIds === undefined &&
-      record?.enteredValue === undefined;
+    return this.enqueueQuestionDispatch(canonicalQuestionId, async () => {
+      if (this.terminalError) throw this.terminalError;
+      if (!this.activeSessionId) {
+        throw new Error('Cannot record answer: No active exam session.');
+      }
 
-    if (!record || !isAlreadyCleared) {
-      this.clientSequenceNumber += 1;
-      const clientEventId = `evt_${this.candidateId}_${this.clientSequenceNumber}_${Date.now()}`;
-      record = {
-        canonicalQuestionId,
-        selectedOptionId: undefined,
-        selectedOptionIds: undefined,
-        enteredValue: undefined,
-        clientEventId,
-        clientSequenceNumber: this.clientSequenceNumber,
-        status: 'PENDING',
-      };
-      this.pendingAnswers.set(canonicalQuestionId, record);
-    }
+      let record = this.pendingAnswers.get(canonicalQuestionId);
+      const isAlreadyCleared =
+        Boolean(record) &&
+        record?.selectedOptionId === undefined &&
+        record?.selectedOptionIds === undefined &&
+        record?.enteredValue === undefined;
 
-    const auth = this.getAuthPrincipal();
-    try {
-      const res = await this.api.recordAnswerSelection(
-        {
-          examSessionId: this.activeSessionId,
-          canonicalQuestionId: record.canonicalQuestionId,
+      if (!record || !isAlreadyCleared) {
+        this.clientSequenceNumber += 1;
+        const clientEventId = `evt_${this.candidateId}_${this.clientSequenceNumber}_${Date.now()}`;
+        record = {
+          canonicalQuestionId,
           selectedOptionId: undefined,
           selectedOptionIds: undefined,
           enteredValue: undefined,
-          clientEventId: record.clientEventId,
-          clientSequenceNumber: record.clientSequenceNumber,
-          deviceLeaseId: this.deviceLeaseId,
-        },
-        auth
-      );
-      record.status = 'SYNCED';
-      record.lastAttemptAt = Date.now();
-      delete record.lastError;
-      return res;
-    } catch (err: any) {
-      record.lastAttemptAt = Date.now();
-      record.lastError = err?.message || String(err);
-      if (CandidateApiClient.isTerminalError(err)) {
-        this.terminalError = err instanceof Error ? err : new Error(String(err));
+          clientEventId,
+          clientSequenceNumber: this.clientSequenceNumber,
+          status: 'PENDING',
+        };
+        this.pendingAnswers.set(canonicalQuestionId, record);
+      }
+
+      const auth = this.getAuthPrincipal();
+      try {
+        const res = await this.api.recordAnswerSelection(
+          {
+            examSessionId: this.activeSessionId,
+            canonicalQuestionId: record.canonicalQuestionId,
+            selectedOptionId: undefined,
+            selectedOptionIds: undefined,
+            enteredValue: undefined,
+            clientEventId: record.clientEventId,
+            clientSequenceNumber: record.clientSequenceNumber,
+            deviceLeaseId: this.deviceLeaseId,
+          },
+          auth
+        );
+        record.status = 'SYNCED';
+        record.lastAttemptAt = Date.now();
+        delete record.lastError;
+        return res;
+      } catch (err: any) {
+        record.lastAttemptAt = Date.now();
+        record.lastError = err?.message || String(err);
+        if (CandidateApiClient.isTerminalError(err)) {
+          this.terminalError = err instanceof Error ? err : new Error(String(err));
+          throw err;
+        }
+        record.status = 'FAILED_TRANSIENT';
         throw err;
       }
-      record.status = 'FAILED_TRANSIENT';
-      throw err;
-    }
+    });
   }
 
   /**
@@ -541,39 +580,50 @@ export class CandidateApiClient {
       throw new Error('Cannot flush answers: No active exam session.');
     }
 
+    await Promise.allSettled(Array.from(this.questionDispatchQueues.values()));
+    if (this.terminalError) {
+      throw this.terminalError;
+    }
+
     let synced = 0;
     let failed = 0;
     const auth = this.getAuthPrincipal();
 
-    for (const record of this.pendingAnswers.values()) {
+    for (const [qId, record] of Array.from(this.pendingAnswers.entries())) {
       if (record.status !== 'SYNCED') {
-        try {
-          await this.api.recordAnswerSelection(
-            {
-              examSessionId: this.activeSessionId,
-              canonicalQuestionId: record.canonicalQuestionId,
-              selectedOptionId: record.selectedOptionId,
-              selectedOptionIds: record.selectedOptionIds,
-              enteredValue: record.enteredValue,
-              clientEventId: record.clientEventId,
-              clientSequenceNumber: record.clientSequenceNumber,
-              deviceLeaseId: this.deviceLeaseId,
-            },
-            auth
-          );
-          record.status = 'SYNCED';
-          record.lastAttemptAt = Date.now();
-          delete record.lastError;
-          synced += 1;
-        } catch (err: any) {
-          failed += 1;
-          record.lastAttemptAt = Date.now();
-          record.lastError = err?.message || String(err);
-          if (CandidateApiClient.isTerminalError(err)) {
-            this.terminalError = err instanceof Error ? err : new Error(String(err));
-            throw err;
+        await this.enqueueQuestionDispatch(qId, async () => {
+          const latest = this.pendingAnswers.get(qId);
+          if (!latest || latest.status === 'SYNCED' || !this.activeSessionId) return;
+          try {
+            await this.api.recordAnswerSelection(
+              {
+                examSessionId: this.activeSessionId,
+                canonicalQuestionId: latest.canonicalQuestionId,
+                selectedOptionId: latest.selectedOptionId,
+                selectedOptionIds: latest.selectedOptionIds,
+                enteredValue: latest.enteredValue,
+                clientEventId: latest.clientEventId,
+                clientSequenceNumber: latest.clientSequenceNumber,
+                deviceLeaseId: this.deviceLeaseId,
+              },
+              auth
+            );
+            latest.status = 'SYNCED';
+            latest.lastAttemptAt = Date.now();
+            delete latest.lastError;
+            synced += 1;
+          } catch (err: any) {
+            failed += 1;
+            latest.lastAttemptAt = Date.now();
+            latest.lastError = err?.message || String(err);
+            if (CandidateApiClient.isTerminalError(err)) {
+              this.terminalError = err instanceof Error ? err : new Error(String(err));
+              throw err;
+            }
           }
-        }
+        }).catch((err) => {
+          if (CandidateApiClient.isTerminalError(err)) throw err;
+        });
       }
     }
 
@@ -641,6 +691,11 @@ export class CandidateApiClient {
       throw new Error('Cannot submit: No active exam session.');
     }
 
+    await Promise.allSettled(Array.from(this.questionDispatchQueues.values()));
+    if (this.terminalError) {
+      throw this.terminalError;
+    }
+
     // Attempt flush if any pending answers remain
     if (this.getPendingAnswersCount() > 0) {
       try {
@@ -660,7 +715,10 @@ export class CandidateApiClient {
 
     const auth = this.getAuthPrincipal();
     try {
-      const res = await this.api.submitAttempt({ examSessionId: this.activeSessionId }, auth);
+      const res = await this.api.submitAttempt(
+        { examSessionId: this.activeSessionId, deviceLeaseId: this.deviceLeaseId },
+        auth
+      );
       // Clean up sessionStorage upon terminal completion
       if (this.packageId) {
         CandidateApiClient.clearStoredSession(this.packageId, this.candidateId);

@@ -233,27 +233,23 @@ export class QuestionGraphBuilder {
         (opt) => opt.resolvedOwnerQuestionId === qId || (opt.candidateOwners.length > 0 && opt.candidateOwners[0].questionCandidateId === qId)
       );
 
-      // Find referenced shared stimuli
-      const matchedStimuli = stimuli.filter((stim) => {
-        // Check if stimulus was declared for this question number or immediately precedes it
-        const qNum = boundary.identityCandidate.detectedNumber;
-        if (qNum !== undefined) {
-          return stim.supportedQuestionCandidateIds.includes(qId);
+      // Find referenced shared stimuli (explicit range match preferred; unranged fallback scoped to same page & column)
+      const qNum = boundary.identityCandidate.detectedNumber;
+      const qStartNodeForStim = documentGraph.nodes.get(boundary.startNodeId);
+      const allLinkedStimuli = stimuli.filter((stim) => {
+        if (stim.supportedQuestionCandidateIds.includes(qId)) {
+          return true;
         }
-        return false;
-      });
-
-      // Link question to preceding stimulus if on same page and before this question
-      const precedingStimuli = stimuli.filter((stim) => {
+        const range = stim.targetQuestionRange;
+        if (range && range.startQ !== undefined && range.endQ !== undefined) {
+          return qNum !== undefined && qNum >= range.startQ && qNum <= range.endQ;
+        }
         const stimFirstNode = documentGraph.nodes.get(stim.physicalNodeIds[0]);
-        const qStartNode = documentGraph.nodes.get(boundary.startNodeId);
-        if (stimFirstNode && qStartNode && stimFirstNode.pageNumber === qStartNode.pageNumber) {
-          return stimFirstNode.bbox.y1 <= qStartNode.bbox.y0 + 10.0;
+        if (stimFirstNode && qStartNodeForStim && stimFirstNode.pageNumber === qStartNodeForStim.pageNumber) {
+          return stimFirstNode.bbox.y1 <= qStartNodeForStim.bbox.y0 + 10.0;
         }
         return false;
       });
-
-      const allLinkedStimuli = Array.from(new Set([...matchedStimuli, ...precedingStimuli]));
       for (const stim of allLinkedStimuli) {
         if (!stim.supportedQuestionCandidateIds.includes(qId)) {
           stim.supportedQuestionCandidateIds.push(qId);
@@ -317,6 +313,17 @@ export class QuestionGraphBuilder {
       const cleanStemNodeIds = boundary.stemNodeIds.filter((id) => !sharedStimNodeIds.has(id));
       const cleanBodyNodeIds = boundary.bodyNodeIds.filter((id) => !sharedStimNodeIds.has(id));
 
+      const detectedScript = context.pageLanguageScript.get(boundary.startPageNumber) || 'OTHER';
+      const initialRep: LanguageRepresentationCandidate = {
+        languageScript: detectedScript,
+        pageNumber: boundary.startPageNumber,
+        sourceQuestionNumber: boundary.identityCandidate.sourcePrintedLabel,
+        numberNodeId: boundary.numberNodeId,
+        stemNodeIds: cleanStemNodeIds,
+        bodyNodeIds: cleanBodyNodeIds,
+        optionCandidateIds: ownedOptions.map((o) => o.optionCandidateId),
+      };
+
       const questionCandidate: QuestionCandidate = {
         candidateId: qId,
         physicalInstanceId: boundary.identityCandidate.physicalInstanceId,
@@ -338,6 +345,7 @@ export class QuestionGraphBuilder {
         diagramCandidateIds: associatedDiagrams.map((d) => d.diagramCandidateId),
         mathCandidateIds: associatedMath.map((m) => m.mathCandidateId),
         codeCandidateIds: [],
+        languageRepresentations: [initialRep],
         observationState: boundary.observationState,
         verificationStatus: boundary.verificationStatus,
         confidenceScore: boundary.confidence,

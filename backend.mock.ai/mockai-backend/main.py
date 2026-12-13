@@ -27,10 +27,10 @@ logger = logging.getLogger("mockai_logger")
 
 app = FastAPI(title="Mock.AI Backend")
 
-# Register middleware (order matters: outermost first)
-app.add_middleware(GlobalErrorMiddleware)
-app.add_middleware(RateLimitMiddleware)
+# Register middleware (Starlette wraps LIFO, so last added runs outermost)
 app.add_middleware(RequestLoggingMiddleware)
+app.add_middleware(RateLimitMiddleware)
+app.add_middleware(GlobalErrorMiddleware)
 
 # Performance Metrics Global
 performance_metrics = {
@@ -211,7 +211,8 @@ async def generate_questions(request_data: QuestionRequest, request: Request = N
         db_status = "Failed"
         gen_time = (datetime.now() - request_time).total_seconds()
         update_metrics(False, retries_used, val_failures, q_rejections, gen_time)
-        raise HTTPException(status_code=500, detail={"status": "error", "message": error_msg})
+        logger.error(f"Unhandled generation failure: {error_msg}")
+        raise HTTPException(status_code=500, detail={"status": "error", "message": "Internal question generation error"})
     
     finally:
         log_request(
@@ -262,8 +263,11 @@ async def generate_next_topic(request: NextTopicRequest):
             "topic_info": topic_data,
             "generated_questions": result
         }
+    except HTTPException:
+        raise
     except Exception as e:
-        raise HTTPException(status_code=500, detail={"status": "error", "message": str(e)})
+        logger.error(f"Unhandled error in /generate-next-topic: {e}")
+        raise HTTPException(status_code=500, detail={"status": "error", "message": "Internal server error"})
 
 @app.post("/submit-test")
 async def submit_test(request: SubmitTestRequest):
@@ -274,7 +278,38 @@ async def submit_test(request: SubmitTestRequest):
     if total == 0:
         raise HTTPException(status_code=400, detail="No answers provided.")
         
-    correct = sum(1 for a in request.answers if a.selected_answer.strip().lower() == a.correct_answer.strip().lower())
+    correct = 0
+    # Prefer authoritative DB answer lookup by question hash over client-supplied correct_answer
+    from database import connection_pool
+    import hashlib
+
+    db_answers = {}
+    if connection_pool:
+        conn = None
+        try:
+            conn = connection_pool.getconn()
+            hashes = [hashlib.sha256(a.question.encode("utf-8")).hexdigest() for a in request.answers if a.question]
+            if hashes:
+                with conn.cursor() as cur:
+                    cur.execute(
+                        "SELECT question_hash, answer FROM questions WHERE question_hash = ANY(%s);",
+                        (hashes,)
+                    )
+                    for row in cur.fetchall():
+                        db_answers[row[0]] = row[1]
+        except Exception as e:
+            logger.warning(f"Could not verify /submit-test answers against DB: {e}")
+        finally:
+            if conn:
+                connection_pool.putconn(conn)
+
+    for a in request.answers:
+        sel = a.selected_answer.strip().lower()
+        q_hash = hashlib.sha256(a.question.encode("utf-8")).hexdigest() if a.question else ""
+        actual_raw = db_answers.get(q_hash) or a.correct_answer
+        actual = (actual_raw or "").strip().lower()
+        if sel and actual and sel == actual:
+            correct += 1
     
     await asyncio.to_thread(
         update_user_performance, 
@@ -345,8 +380,11 @@ async def adaptive_test(request: AdaptiveTestRequest):
             "adaptive_info": adaptive_data,
             "questions": result
         }
+    except HTTPException:
+        raise
     except Exception as e:
-        raise HTTPException(status_code=500, detail={"status": "error", "message": str(e)})
+        logger.error(f"Unhandled error in /generate-next-topic: {e}")
+        raise HTTPException(status_code=500, detail={"status": "error", "message": "Internal server error"})
 
 @app.get("/user-stats")
 async def user_stats(user_id: str):

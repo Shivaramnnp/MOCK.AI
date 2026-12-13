@@ -3,18 +3,26 @@ from psycopg2 import pool
 import logging
 import hashlib
 import json
+import os
 
 logger = logging.getLogger("mockai_logger")
 
 DB_CONFIG = {
-    "dbname": "mockai",
-    "user": "postgres",
-    "host": "localhost",
-    "port": 5432
+    "dbname": os.environ.get("PGDATABASE", os.environ.get("DB_NAME", "mockai")),
+    "user": os.environ.get("PGUSER", os.environ.get("DB_USER", "postgres")),
+    "host": os.environ.get("PGHOST", os.environ.get("DB_HOST", "localhost")),
+    "port": int(os.environ.get("PGPORT", os.environ.get("DB_PORT", "5432"))),
 }
+_db_password = os.environ.get("PGPASSWORD", os.environ.get("DB_PASSWORD"))
+if _db_password:
+    DB_CONFIG["password"] = _db_password
 
 try:
-    connection_pool = psycopg2.pool.ThreadedConnectionPool(1, 10, **DB_CONFIG)
+    database_url = os.environ.get("DATABASE_URL")
+    if database_url:
+        connection_pool = psycopg2.pool.ThreadedConnectionPool(1, 10, dsn=database_url)
+    else:
+        connection_pool = psycopg2.pool.ThreadedConnectionPool(1, 10, **DB_CONFIG)
     if connection_pool:
         logger.info("Connection pool created successfully")
 except Exception as e:

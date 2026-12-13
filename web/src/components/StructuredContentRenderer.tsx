@@ -61,7 +61,26 @@ export function splitTableRow(line: string): string[] {
       continue;
     }
     if (ch === '$' && prev !== '\\' && !inDoubleDollar) {
-      inInlineMath = !inInlineMath;
+      if (inInlineMath) {
+        inInlineMath = false;
+      } else {
+        // Only enter inline math mode if not currency followed directly by digits before separator/space
+        // and a matching closing unescaped single-$ exists later in the row.
+        const rest = clean.slice(i + 1);
+        const looksLikeCurrency = /^\d[\d,.]*(?:\s*(?:\||$))/.test(rest);
+        let hasClosingDollar = false;
+        if (!looksLikeCurrency) {
+          for (let j = i + 1; j < clean.length; j++) {
+            if (clean[j] === '$' && clean[j - 1] !== '\\' && clean[j + 1] !== '$' && clean[j - 1] !== '$') {
+              hasClosingDollar = true;
+              break;
+            }
+          }
+        }
+        if (hasClosingDollar) {
+          inInlineMath = true;
+        }
+      }
       current += '$';
       continue;
     }

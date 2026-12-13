@@ -161,7 +161,8 @@ export class CanonicalValidationEngine {
       passedInvariantCount: passedCount,
       failedInvariantCount: failedCount,
       totalCanonicalQuestions: pkg.canonicalQuestions.length,
-      validCanonicalQuestions: pkg.canonicalQuestions.length - (failedCount > 0 ? failedCount : 0),
+      validCanonicalQuestions:
+        failedCount > 0 ? Math.max(0, pkg.canonicalQuestions.length - failedCount) : pkg.canonicalQuestions.length,
       quarantinedQuestions: pkg.canonicalQuestions.filter((q) =>
         q.representations.some((r) =>
           r.stemAST.some((node) => !node.isSemanticInterpretationResolved)
@@ -175,7 +176,7 @@ export class CanonicalValidationEngine {
       conflictedAnswerCount: conflictedCount,
       discrepancyCount,
       validationFingerprint,
-      validatedAt: Date.now(),
+      validatedAt: 0,
     };
   }
 

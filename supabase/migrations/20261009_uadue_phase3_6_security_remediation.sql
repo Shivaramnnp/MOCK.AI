@@ -108,7 +108,14 @@ CREATE POLICY p_canonical_logical_families_select ON public.canonical_logical_fa
 
 DROP POLICY IF EXISTS p_canonical_logical_families_insert ON public.canonical_logical_families;
 CREATE POLICY p_canonical_logical_families_insert ON public.canonical_logical_families
-    FOR INSERT WITH CHECK (uadue_is_service_role() OR uadue_current_tenant_id() IS NOT NULL);
+    FOR INSERT WITH CHECK (
+        uadue_is_service_role() OR
+        EXISTS (
+            SELECT 1 FROM public.canonical_package_tenancy t
+            WHERE t.package_id = canonical_logical_families.package_id
+              AND t.tenant_id = uadue_current_tenant_id()
+        )
+    );
 
 -- Table 2: canonical_relationship_evaluations
 DROP POLICY IF EXISTS p_canonical_relationship_evals_select ON public.canonical_relationship_evaluations;
@@ -127,7 +134,14 @@ CREATE POLICY p_canonical_relationship_evals_select ON public.canonical_relation
 
 DROP POLICY IF EXISTS p_canonical_relationship_evals_insert ON public.canonical_relationship_evaluations;
 CREATE POLICY p_canonical_relationship_evals_insert ON public.canonical_relationship_evaluations
-    FOR INSERT WITH CHECK (uadue_is_service_role() OR uadue_current_tenant_id() IS NOT NULL);
+    FOR INSERT WITH CHECK (
+        uadue_is_service_role() OR
+        EXISTS (
+            SELECT 1 FROM public.canonical_package_tenancy t
+            WHERE t.package_id = canonical_relationship_evaluations.package_id
+              AND t.tenant_id = uadue_current_tenant_id()
+        )
+    );
 
 -- Table 3: canonical_family_memberships
 DROP POLICY IF EXISTS p_canonical_family_memberships_select ON public.canonical_family_memberships;
@@ -146,7 +160,14 @@ CREATE POLICY p_canonical_family_memberships_select ON public.canonical_family_m
 
 DROP POLICY IF EXISTS p_canonical_family_memberships_insert ON public.canonical_family_memberships;
 CREATE POLICY p_canonical_family_memberships_insert ON public.canonical_family_memberships
-    FOR INSERT WITH CHECK (uadue_is_service_role() OR uadue_current_tenant_id() IS NOT NULL);
+    FOR INSERT WITH CHECK (
+        uadue_is_service_role() OR
+        EXISTS (
+            SELECT 1 FROM public.canonical_package_tenancy t
+            WHERE t.package_id = canonical_family_memberships.package_id
+              AND t.tenant_id = uadue_current_tenant_id()
+        )
+    );
 
 -- Table 4: canonical_quarantined_relationships
 DROP POLICY IF EXISTS p_canonical_quarantined_rels_select ON public.canonical_quarantined_relationships;
@@ -165,7 +186,14 @@ CREATE POLICY p_canonical_quarantined_rels_select ON public.canonical_quarantine
 
 DROP POLICY IF EXISTS p_canonical_quarantined_rels_insert ON public.canonical_quarantined_relationships;
 CREATE POLICY p_canonical_quarantined_rels_insert ON public.canonical_quarantined_relationships
-    FOR INSERT WITH CHECK (uadue_is_service_role() OR uadue_current_tenant_id() IS NOT NULL);
+    FOR INSERT WITH CHECK (
+        uadue_is_service_role() OR
+        EXISTS (
+            SELECT 1 FROM public.canonical_package_tenancy t
+            WHERE t.package_id = canonical_quarantined_relationships.package_id
+              AND t.tenant_id = uadue_current_tenant_id()
+        )
+    );
 
 -- 3. Define Policy for Table 5: canonical_package_supersessions
 DROP POLICY IF EXISTS p_canonical_supersessions_select ON public.canonical_package_supersessions;
@@ -185,7 +213,21 @@ CREATE POLICY p_canonical_supersessions_select ON public.canonical_package_super
 
 DROP POLICY IF EXISTS p_canonical_supersessions_insert ON public.canonical_package_supersessions;
 CREATE POLICY p_canonical_supersessions_insert ON public.canonical_package_supersessions
-    FOR INSERT WITH CHECK (uadue_is_service_role() OR uadue_current_tenant_id() IS NOT NULL);
+    FOR INSERT WITH CHECK (
+        uadue_is_service_role() OR
+        (
+            EXISTS (
+                SELECT 1 FROM public.canonical_package_tenancy t
+                WHERE t.package_id = canonical_package_supersessions.predecessor_package_id
+                  AND t.tenant_id = uadue_current_tenant_id()
+            )
+            AND EXISTS (
+                SELECT 1 FROM public.canonical_package_tenancy t2
+                WHERE t2.package_id = canonical_package_supersessions.successor_package_id
+                  AND t2.tenant_id = uadue_current_tenant_id()
+            )
+        )
+    );
 
 -- 4. Define Policy for Table 6: canonical_assets
 -- Assets are content-addressed by SHA-256 (CAS).

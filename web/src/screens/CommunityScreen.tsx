@@ -93,7 +93,9 @@ export const CommunityScreen: React.FC<CommunityScreenProps> = ({
   const fetchRequestIdRef = useRef(0);
 
   // Modals & Action State
-  const [createModalOpen, setCreateModalOpen] = useState(Boolean(initialContext));
+  const [createModalOpen, setCreateModalOpen] = useState(
+    Boolean(initialContext && !initialContext.postId)
+  );
   const [editingPost, setEditingPost] = useState<CommunityPost | null>(null);
   const [deletingPost, setDeletingPost] = useState<CommunityPost | null>(null);
   const [activePostId, setActivePostId] = useState<string | null>(null);
@@ -178,7 +180,9 @@ export const CommunityScreen: React.FC<CommunityScreenProps> = ({
         fetched = fetched.filter((p) => Boolean(p.customExamName || p.metadata?.customExamName));
       }
       setPosts(fetched);
-      setTotalCount(res.total);
+      setTotalCount(
+        selectedExam === 'CUSTOM_EXAMS' ? fetched.length : res.total
+      );
     } catch (err: any) {
       if (currentReqId !== fetchRequestIdRef.current) return;
       console.error('[CommunityScreen] Failed to load posts:', err);

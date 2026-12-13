@@ -24,9 +24,7 @@ export const AdSlot: React.FC<AdSlotProps> = ({
 
   // 1. Evaluate AdPolicy invariant: ACTIVE MOCK TEST = STRICTLY AD-FREE
   const policyResult = canShow(placement);
-  if (!policyResult.allowed) {
-    return null;
-  }
+  const isAllowed = policyResult.allowed && config.enabled;
 
   const slotConfig = config.slots[placement] || {
     format: propFormat || 'responsive',
@@ -38,11 +36,10 @@ export const AdSlot: React.FC<AdSlotProps> = ({
   const slotId = propSlotId || slotConfig.slotId;
   const minHeight = slotConfig.dimensions.minHeight || 90;
 
-  // 2. IntersectionObserver for lazy loading (starts loading when within 200px of viewport)
+  // 2. IntersectionObserver for lazy loading (unconditional hook order; no-op when disallowed)
   useEffect(() => {
-    if (!containerRef.current) return;
+    if (!isAllowed || !containerRef.current) return;
 
-    // Check if IntersectionObserver is available (e.g. In standard browser or mocked test)
     if (typeof IntersectionObserver === 'undefined') {
       setIsVisible(true);
       return;
@@ -64,11 +61,11 @@ export const AdSlot: React.FC<AdSlotProps> = ({
     return () => {
       observer.disconnect();
     };
-  }, []);
+  }, [isAllowed]);
 
-  // 3. Render and Push AdSense when visible
+  // 3. Render and Push AdSense when visible (unconditional hook order)
   useEffect(() => {
-    if (!isVisible || isRendered) return;
+    if (!isAllowed || !isVisible || isRendered) return;
 
     adAnalytics.trackSlotRequested({
       placement,
@@ -77,12 +74,14 @@ export const AdSlot: React.FC<AdSlotProps> = ({
       clientId: config.clientId,
     });
 
+    let pushSucceeded = true;
     if (!config.testMode && typeof window !== 'undefined') {
       try {
         const adsbygoogle = (window as unknown as { adsbygoogle?: unknown[] }).adsbygoogle || [];
         adsbygoogle.push({});
         (window as unknown as { adsbygoogle: unknown[] }).adsbygoogle = adsbygoogle;
       } catch (err) {
+        pushSucceeded = false;
         adAnalytics.trackFailed({
           placement,
           format,
@@ -94,19 +93,25 @@ export const AdSlot: React.FC<AdSlotProps> = ({
     }
 
     setIsRendered(true);
-    adAnalytics.trackSlotRendered({
-      placement,
-      format,
-      route: currentRoute,
-      clientId: config.clientId,
-    });
-    adAnalytics.trackImpression({
-      placement,
-      format,
-      route: currentRoute,
-      clientId: config.clientId,
-    });
-  }, [isVisible, isRendered, placement, format, currentRoute, config.clientId, config.testMode]);
+    if (pushSucceeded) {
+      adAnalytics.trackSlotRendered({
+        placement,
+        format,
+        route: currentRoute,
+        clientId: config.clientId,
+      });
+      adAnalytics.trackImpression({
+        placement,
+        format,
+        route: currentRoute,
+        clientId: config.clientId,
+      });
+    }
+  }, [isAllowed, isVisible, isRendered, placement, format, currentRoute, config.clientId, config.testMode]);
+
+  if (!isAllowed) {
+    return null;
+  }
 
   return (
     <div

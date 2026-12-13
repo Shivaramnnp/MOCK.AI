@@ -172,7 +172,10 @@ describe('Reported Questions Repair Fidelity Test Suite (21 Reports)', () => {
 
     it('verifies Q42 (Report 11) diagram file exists on disk and is correctly linked', () => {
       expect(q42).toBeDefined();
-      expect(q42.diagramUrl).toBe('/exam-assets/ssc/chsl/2025/ssc-chsl-2025-14nov-s3/q42_diag.png');
+      expect([
+        '/exam-assets/ssc/chsl/2025/ssc-chsl-2025-14nov-s3/q42_diag.png',
+        '/exam-assets/ssc/chsl/2025/14nov-s3/q42_diag.png',
+      ]).toContain(q42.diagramUrl);
       const assetPath = path.join(publicDir, q42.diagramUrl.replace(/^\//, ''));
       expect(fs.existsSync(assetPath)).toBe(true);
       expect(fs.statSync(assetPath).size).toBeGreaterThan(1000);

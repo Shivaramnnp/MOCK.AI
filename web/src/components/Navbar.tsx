@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import {
-  Sparkles,
   Flame,
   Sun,
   Moon,
@@ -8,12 +7,12 @@ import {
   User,
   Settings,
   LogOut,
-  BookOpen,
   School,
-  LineChart,
-  Compass,
+  MessageSquare,
+  ChevronDown,
   ShieldCheck,
   FileCheck,
+  Crown,
 } from 'lucide-react';
 import { AppRoute, UserRole, UserProfile } from '../types';
 import { NotificationBell } from './NotificationBell';
@@ -30,6 +29,7 @@ interface NavbarProps {
   userName?: string;
   onSignOut?: () => void;
   isStaff?: boolean;
+  isSuperAdmin?: boolean;
   user?: UserProfile | null;
   onNavigateToCommunityPost?: (postId: string) => void;
 }
@@ -46,10 +46,12 @@ export const Navbar: React.FC<NavbarProps> = ({
   userName = 'Scholar',
   onSignOut,
   isStaff = false,
+  isSuperAdmin = false,
   user = null,
   onNavigateToCommunityPost,
 }) => {
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
+  const [moreDropdownOpen, setMoreDropdownOpen] = useState(false);
 
   const getInitials = (name?: string) => {
     if (!name) return 'SC';
@@ -99,7 +101,11 @@ export const Navbar: React.FC<NavbarProps> = ({
         {/* Desktop Primary Navigation Links */}
         <nav className="hidden md:flex items-center gap-1">
           <button
-            onClick={() => onNavigate('home')}
+            onClick={() => {
+              setMoreDropdownOpen(false);
+              setProfileDropdownOpen(false);
+              onNavigate('home');
+            }}
             className={`px-3.5 py-1.5 rounded-xl text-sm font-semibold transition-all ${
               currentRoute === 'home'
                 ? 'bg-brand-primary/10 text-brand-primary shadow-sm'
@@ -110,9 +116,17 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
 
           <button
-            onClick={() => onNavigate('explore')}
+            onClick={() => {
+              setMoreDropdownOpen(false);
+              setProfileDropdownOpen(false);
+              onNavigate('explore');
+            }}
             className={`px-3.5 py-1.5 rounded-xl text-sm font-semibold transition-all ${
-              currentRoute === 'explore' || currentRoute === 'explore_exam' || currentRoute === 'exam_results' || currentRoute === 'topic_practice'
+              currentRoute === 'explore' ||
+              currentRoute === 'explore_exam' ||
+              currentRoute === 'exam_results' ||
+              currentRoute === 'topic_practice' ||
+              currentRoute === 'gate_da_prep'
                 ? 'bg-brand-primary/10 text-brand-primary shadow-sm'
                 : 'text-surface-muted dark:text-darkSurface-muted hover:text-surface-text dark:hover:text-darkSurface-text hover:bg-surface-elev2/60 dark:hover:bg-darkSurface-elev2/60'
             }`}
@@ -121,29 +135,11 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
 
           <button
-            onClick={() => onNavigate('community')}
-            className={`px-3.5 py-1.5 rounded-xl text-sm font-semibold transition-all ${
-              currentRoute === 'community'
-                ? 'bg-brand-primary/10 text-brand-primary shadow-sm'
-                : 'text-surface-muted dark:text-darkSurface-muted hover:text-surface-text dark:hover:text-darkSurface-text hover:bg-surface-elev2/60 dark:hover:bg-darkSurface-elev2/60'
-            }`}
-          >
-            Community
-          </button>
-
-          <button
-            onClick={() => onNavigate('classroom')}
-            className={`px-3.5 py-1.5 rounded-xl text-sm font-semibold transition-all ${
-              currentRoute === 'classroom'
-                ? 'bg-brand-primary/10 text-brand-primary shadow-sm'
-                : 'text-surface-muted dark:text-darkSurface-muted hover:text-surface-text dark:hover:text-darkSurface-text hover:bg-surface-elev2/60 dark:hover:bg-darkSurface-elev2/60'
-            }`}
-          >
-            Classroom
-          </button>
-
-          <button
-            onClick={() => onNavigate('analytics')}
+            onClick={() => {
+              setMoreDropdownOpen(false);
+              setProfileDropdownOpen(false);
+              onNavigate('analytics');
+            }}
             className={`px-3.5 py-1.5 rounded-xl text-sm font-semibold transition-all ${
               currentRoute === 'analytics'
                 ? 'bg-brand-primary/10 text-brand-primary shadow-sm'
@@ -153,26 +149,112 @@ export const Navbar: React.FC<NavbarProps> = ({
             Analytics
           </button>
 
+          {/* Compact "More" dropdown for Community & Classroom */}
+          <div className="relative">
+            <button
+              type="button"
+              aria-expanded={moreDropdownOpen}
+              aria-haspopup="menu"
+              onClick={() => {
+                setProfileDropdownOpen(false);
+                setMoreDropdownOpen((prev) => !prev);
+              }}
+              className={`px-3.5 py-1.5 rounded-xl text-sm font-semibold flex items-center gap-1 transition-all ${
+                currentRoute === 'community' || currentRoute === 'classroom' || moreDropdownOpen
+                  ? 'bg-brand-primary/10 text-brand-primary shadow-sm'
+                  : 'text-surface-muted dark:text-darkSurface-muted hover:text-surface-text dark:hover:text-darkSurface-text hover:bg-surface-elev2/60 dark:hover:bg-darkSurface-elev2/60'
+              }`}
+            >
+              <span>More</span>
+              <ChevronDown className={`w-3.5 h-3.5 transition-transform ${moreDropdownOpen ? 'rotate-180' : ''}`} />
+            </button>
+
+            {moreDropdownOpen && (
+              <div
+                role="menu"
+                className="absolute left-0 mt-2 w-48 rounded-2xl bg-white dark:bg-darkSurface-elev2 shadow-xl border border-surface-border dark:border-darkSurface-border py-1.5 z-50 animate-in fade-in zoom-in-95 duration-150"
+              >
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMoreDropdownOpen(false);
+                    onNavigate('community');
+                  }}
+                  className={`w-full px-4 py-2 text-left text-xs font-semibold flex items-center gap-2.5 transition-colors ${
+                    currentRoute === 'community'
+                      ? 'text-brand-primary bg-brand-primary/10'
+                      : 'text-surface-text dark:text-darkSurface-text hover:bg-surface-elev2 dark:hover:bg-darkSurface-elev3'
+                  }`}
+                >
+                  <MessageSquare className="w-4 h-4 text-brand-primary" />
+                  <span>Community</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMoreDropdownOpen(false);
+                    onNavigate('classroom');
+                  }}
+                  className={`w-full px-4 py-2 text-left text-xs font-semibold flex items-center gap-2.5 transition-colors ${
+                    currentRoute === 'classroom'
+                      ? 'text-brand-primary bg-brand-primary/10'
+                      : 'text-surface-text dark:text-darkSurface-text hover:bg-surface-elev2 dark:hover:bg-darkSurface-elev3'
+                  }`}
+                >
+                  <School className="w-4 h-4 text-brand-variant" />
+                  <span>Classroom</span>
+                </button>
+              </div>
+            )}
+          </div>
+
           {isStaff && (
             <button
-              onClick={() => onNavigate('staff')}
-              className={`px-3.5 py-1.5 rounded-xl text-sm font-bold flex items-center gap-1.5 transition-all ${
+              onClick={() => {
+                setMoreDropdownOpen(false);
+                setProfileDropdownOpen(false);
+                onNavigate('staff');
+              }}
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all ${
                 currentRoute === 'staff'
                   ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 shadow-sm'
                   : 'text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10 border border-emerald-500/20'
               }`}
             >
-              <ShieldCheck className="w-4 h-4 text-emerald-500" />
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
               <span>Staff Portal</span>
+            </button>
+          )}
+
+          {isSuperAdmin && (
+            <button
+              onClick={() => {
+                setMoreDropdownOpen(false);
+                setProfileDropdownOpen(false);
+                onNavigate('super_admin');
+              }}
+              data-testid="navbar-super-admin-btn"
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all ${
+                currentRoute === 'super_admin'
+                  ? 'bg-amber-500/20 text-amber-600 dark:text-amber-300 border border-amber-500/40 shadow-sm'
+                  : 'text-amber-600 dark:text-amber-400 hover:bg-amber-500/10 border border-amber-500/25'
+              }`}
+            >
+              <Crown className="w-3.5 h-3.5 text-amber-500" />
+              <span>Super Admin</span>
             </button>
           )}
         </nav>
 
         {/* Right Side Actions */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-2">
           {/* Create Test CTA Button */}
           <button
-            onClick={onOpenCreateModal}
+            onClick={() => {
+              setMoreDropdownOpen(false);
+              setProfileDropdownOpen(false);
+              onOpenCreateModal();
+            }}
             className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-brand-primary to-brand-variant text-white text-xs sm:text-sm font-bold shadow-md hover:brightness-110 active:scale-95 transition-all"
           >
             <Plus className="w-4 h-4" />
@@ -182,19 +264,10 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Study Streak Badge */}
           <div
             title="Active Study Streak"
-            className="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-500 font-bold text-xs select-none"
+            className="flex items-center gap-1 px-2 py-1 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-500 font-bold text-xs select-none"
           >
-            <Flame className="w-4 h-4 fill-amber-500 text-amber-500" />
+            <Flame className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
             <span>{streakCount}d</span>
-          </div>
-
-          {/* Permanent Role Badge (Configured during account creation) */}
-          <div
-            title={`Account Role: ${badge.label} (Set during registration)`}
-            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-xl border text-xs font-semibold select-none ${badge.color}`}
-          >
-            <span>{badge.emoji}</span>
-            <span className="hidden sm:inline">{badge.label}</span>
           </div>
 
           {/* User Notification Bell */}
@@ -212,7 +285,10 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* User Profile Avatar Dropdown */}
           <div className="relative">
             <button
-              onClick={() => setProfileDropdownOpen(!profileDropdownOpen)}
+              onClick={() => {
+                setMoreDropdownOpen(false);
+                setProfileDropdownOpen(!profileDropdownOpen);
+              }}
               className="p-1 rounded-full border border-surface-border dark:border-darkSurface-border hover:border-brand-primary transition-all active:scale-95"
               aria-label="User menu"
             >
@@ -223,14 +299,22 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             {profileDropdownOpen && (
               <div
-                className="absolute right-0 mt-2 w-52 rounded-2xl bg-white dark:bg-darkSurface-elev2 shadow-xl border border-surface-border dark:border-darkSurface-border py-2 z-50 animate-in fade-in zoom-in-95 duration-150"
+                className="absolute right-0 mt-2 w-56 rounded-2xl bg-white dark:bg-darkSurface-elev2 shadow-xl border border-surface-border dark:border-darkSurface-border py-2 z-50 animate-in fade-in zoom-in-95 duration-150"
                 onClick={() => setProfileDropdownOpen(false)}
               >
-                <div className="px-4 py-2 border-b border-surface-border dark:border-darkSurface-border">
-                  <p className="font-bold text-xs text-surface-text dark:text-darkSurface-text truncate">
-                    {userName}
-                  </p>
-                  <p className="text-[11px] text-surface-muted dark:text-darkSurface-muted truncate">{userRole} Account</p>
+                <div className="px-4 py-2 border-b border-surface-border dark:border-darkSurface-border flex items-center justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="font-bold text-xs text-surface-text dark:text-darkSurface-text truncate">
+                      {userName}
+                    </p>
+                    <p className="text-[11px] text-surface-muted dark:text-darkSurface-muted truncate">{userRole} Account</p>
+                  </div>
+                  <span
+                    className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border text-[10px] font-semibold shrink-0 ${badge.color}`}
+                  >
+                    <span>{badge.emoji}</span>
+                    <span>{badge.label}</span>
+                  </span>
                 </div>
 
                 <button
@@ -271,6 +355,15 @@ export const Navbar: React.FC<NavbarProps> = ({
                       <FileCheck className="w-4 h-4 text-emerald-500" />
                       <span>Paper Testing Centre</span>
                     </button>
+                    {isSuperAdmin && (
+                      <button
+                        onClick={() => onNavigate('super_admin')}
+                        className="w-full px-4 py-1.5 text-left text-xs font-bold text-amber-600 dark:text-amber-400 flex items-center gap-2.5 hover:bg-amber-500/10 transition-colors"
+                      >
+                        <Crown className="w-4 h-4 text-amber-500" />
+                        <span>Super Admin Center</span>
+                      </button>
+                    )}
                   </div>
                 )}
 

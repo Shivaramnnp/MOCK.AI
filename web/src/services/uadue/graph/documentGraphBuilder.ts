@@ -345,15 +345,19 @@ export class DocumentGraphBuilder {
       pageLayoutResults
     );
 
-    // 6. Evaluate Cross-Page Continuations
+    // 6. Evaluate Cross-Page Continuations using ONLY valid non-degraded nodes
     const crossPageContinuations: DocumentGraph['crossPageContinuations'] = [];
     const sortedPageNums = snapshot.pageGeometries.map((p) => p.pageNumber).sort((a, b) => a - b);
 
     for (let i = 0; i < sortedPageNums.length - 1; i++) {
       const p1 = sortedPageNums[i];
       const p2 = sortedPageNums[i + 1];
-      const p1Nodes = pageNodesMap.get(p1) || [];
-      const p2Nodes = pageNodesMap.get(p2) || [];
+      const p1Nodes = (pageNodesMap.get(p1) || []).filter(
+        (n) => !n.degradationFlags?.some((f) => f.includes('INVALID') || f.includes('CORRUPT'))
+      );
+      const p2Nodes = (pageNodesMap.get(p2) || []).filter(
+        (n) => !n.degradationFlags?.some((f) => f.includes('INVALID') || f.includes('CORRUPT'))
+      );
       const p1Height = snapshot.pageGeometries.find((p) => p.pageNumber === p1)?.dimensions.height || 842;
       const p2Height = snapshot.pageGeometries.find((p) => p.pageNumber === p2)?.dimensions.height || 842;
 
@@ -374,7 +378,7 @@ export class DocumentGraphBuilder {
         identicalSnapshot: true,
         identicalAlgorithm: true,
         identicalConfig: true,
-        runtime: `Node.js ${process.version} / V8`,
+        runtime: typeof process !== 'undefined' && process.version ? `Node.js ${process.version} / V8` : 'Browser / Web Runtime',
         floatPrecision: 'IEEE_754_64BIT',
       },
     };

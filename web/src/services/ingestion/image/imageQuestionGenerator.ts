@@ -69,13 +69,25 @@ export function buildCanonicalImageQuestion(
     isCorrect: opt.isCorrect,
   }));
 
-  // 3. Determine verification status based on image quality
+  // 3. Determine verification status based on image quality and authentic answer key presence
   const isDegraded = quality.isBlurry || quality.qualityRating === 'UNUSABLE' || quality.isSeverelyDegraded;
-  const status = isDegraded ? 'REVIEW_REQUIRED' : 'VERIFIED';
+  const detectedAnswerId =
+    unit.correctAnswerId || unit.options.find((o) => o.isCorrect)?.id;
+  const resolvedCorrectIdx = detectedAnswerId
+    ? canonicalOptions.findIndex((o) => o.id === detectedAnswerId)
+    : -1;
+  const hasAnswerKey = Boolean(detectedAnswerId) && resolvedCorrectIdx >= 0;
+  const status: CanonicalQuestion['verificationStatus'] = isDegraded
+    ? 'REVIEW_REQUIRED'
+    : hasAnswerKey
+    ? 'VERIFIED'
+    : 'REVIEW_REQUIRED';
   const reasons: string[] = [];
 
   if (isDegraded) {
     reasons.push(quality.userMessage || 'Image quality is insufficient to reliably extract this question.');
+  } else if (!hasAnswerKey) {
+    reasons.push('Visual extraction completed, but an explicit answer key was not found in the image.');
   } else {
     reasons.push('Verified visual source extraction with grounded diagram and table geometry');
   }
@@ -95,9 +107,9 @@ export function buildCanonicalImageQuestion(
     options: canonicalOptions,
     answer: {
       questionType: 'MCQ',
-      correctOptionId: unit.correctAnswerId || 'A',
-      correctAnswer: unit.correctAnswerId || 'A',
-      correctOptionIndex: canonicalOptions.findIndex((o) => o.id === (unit.correctAnswerId || 'A')),
+      correctOptionId: hasAnswerKey ? detectedAnswerId : undefined,
+      correctAnswer: hasAnswerKey ? detectedAnswerId : undefined,
+      correctOptionIndex: hasAnswerKey ? resolvedCorrectIdx : undefined,
     },
     scoring: {
       marks: 1,

@@ -164,21 +164,22 @@ export class PdfSourceValidator {
       });
     }
 
-    // 5. Cross-reference type
-    // Convert full or sampled text to check for xref tables vs xref streams
-    // Sample head (first 64KB) and tail (last 64KB) for scan efficiency
-    const sampleHead = String.fromCharCode(...data.slice(0, Math.min(65536, size)));
-    const sampleTail = String.fromCharCode(...data.slice(Math.max(0, size - 65536)));
-    const combinedSample = sampleHead + '\n' + sampleTail;
+    // 5. Cross-reference & Security Checks over full decoded document (excluding binary stream payloads)
+    // Decode whole buffer with TextDecoder('latin1') so large files never stack-overflow,
+    // and strip binary stream...endstream bodies so compressed image bytes (e.g. random "/JS" bytes
+    // inside JPEG/Flate XObjects) are never misidentified as PDF security dictionary keys.
+    const fullText = new TextDecoder('latin1').decode(data);
+    const dictText = stripPdfStreamBodies(fullText);
+    const sampleHead = fullText.slice(0, Math.min(65536, size));
 
-    const hasXrefTable = /\bxref\b\s*\r?\n\s*\d+\s+\d+/.test(combinedSample);
-    const hasXrefStream = /\/Type\s*\/XRef\b/.test(combinedSample);
+    const hasXrefTable = /\bxref\b\s*\r?\n\s*\d+\s+\d+/.test(dictText);
+    const hasXrefStream = /\/Type\s*\/XRef\b/.test(dictText);
 
     // 6. Linearization check
     const isLinearized = /\/Linearized\s+\d+/.test(sampleHead);
 
     // 7. Security Checks: Encryption (/Encrypt)
-    const isEncrypted = /\/Encrypt\s+\d+\s+\d+\s+R/.test(combinedSample) || /\/Encrypt\s*<</.test(combinedSample);
+    const isEncrypted = /\/Encrypt\s+\d+\s+\d+\s+R/.test(dictText) || /\/Encrypt\s*<</.test(dictText);
     if (isEncrypted) {
       findings.push({
         code: 'ENCRYPTED_PDF',
@@ -191,43 +192,48 @@ export class PdfSourceValidator {
 
     // 8. Security Checks: Malicious Scripts (/JavaScript, /JS, /Launch)
     if (policy.pdfPolicy.disallowJavaScript) {
-      const hasJs = /\/JavaScript\b|\/JS\b/.test(combinedSample);
+      const hasJs = /\/JavaScript\b|\/JS\b/.test(dictText);
       if (hasJs) {
         findings.push({
           code: 'EMBEDDED_JAVASCRIPT_DETECTED',
           category: 'SECURITY',
-          severity: 'WARNING',
-          message: 'PDF contains /JavaScript or /JS dictionary. Script execution will be suppressed.',
+          severity: 'FATAL',
+          message: 'PDF contains /JavaScript or /JS dictionary. Active scripts violate PDF security policy.',
         });
+        securityViolations.push('Embedded /JavaScript or /JS dictionary violates disallowJavaScript policy.');
       }
     }
 
     if (policy.pdfPolicy.disallowExternalLaunch) {
-      const hasLaunch = /\/Launch\b/.test(combinedSample);
+      const hasLaunch = /\/Launch\b/.test(dictText);
       if (hasLaunch) {
         findings.push({
           code: 'LAUNCH_ACTION_DETECTED',
           category: 'SECURITY',
-          severity: 'WARNING',
-          message: 'PDF contains /Launch action. External execution blocked by policy.',
+          severity: 'FATAL',
+          message: 'PDF contains /Launch action. External command execution blocked by policy.',
         });
+        securityViolations.push('External /Launch action violates disallowExternalLaunch policy.');
       }
     }
 
     // 9. Declared Page Count Check (/Pages /Count N)
-    const countMatch = combinedSample.match(/\/Type\s*\/Pages\b[^\/]*\/Count\s+(\d+)/);
+    const countMatches = Array.from(dictText.matchAll(/\/Type\s*\/Pages\b[^\/]*\/Count\s+(\d+)/g));
     let declaredPageCount: number | undefined = undefined;
-    if (countMatch) {
-      declaredPageCount = parseInt(countMatch[1], 10);
-      if (declaredPageCount > policy.maxPageCount) {
-        securityViolations.push(`Declared page count (${declaredPageCount}) exceeds security limit of ${policy.maxPageCount} pages.`);
-        findings.push({
-          code: 'PAGE_COUNT_EXCEEDED',
-          category: 'SECURITY',
-          severity: 'FATAL',
-          message: `PDF page count (${declaredPageCount}) exceeds policy limit (${policy.maxPageCount}).`,
-        });
+    for (const cm of countMatches) {
+      const c = parseInt(cm[1], 10);
+      if (declaredPageCount === undefined || c > declaredPageCount) {
+        declaredPageCount = c;
       }
+    }
+    if (declaredPageCount !== undefined && declaredPageCount > policy.maxPageCount) {
+      securityViolations.push(`Declared page count (${declaredPageCount}) exceeds security limit of ${policy.maxPageCount} pages.`);
+      findings.push({
+        code: 'PAGE_COUNT_EXCEEDED',
+        category: 'SECURITY',
+        severity: 'FATAL',
+        message: `PDF page count (${declaredPageCount}) exceeds policy limit (${policy.maxPageCount}).`,
+      });
     }
 
     const hasFatal = findings.some((f) => f.severity === 'FATAL');
@@ -245,4 +251,45 @@ export class PdfSourceValidator {
       securityViolations,
     };
   }
+}
+
+/**
+ * Removes opaque binary `stream ... endstream` payloads in linear time so
+ * regex scans inspect object dictionaries, headers, and trailers without
+ * matching accidental byte sequences inside compressed image/font streams.
+ */
+function stripPdfStreamBodies(text: string): string {
+  const chunks: string[] = [];
+  let cursor = 0;
+
+  while (cursor < text.length) {
+    const streamIdx = text.indexOf('stream', cursor);
+    if (streamIdx === -1) {
+      chunks.push(text.slice(cursor));
+      break;
+    }
+
+    // Confirm PDF stream boundary: preceded by '>>' / whitespace and followed by CR/LF
+    const afterKeyword = streamIdx + 6;
+    const nextChar = text[afterKeyword];
+    const isLineBreakAfter = nextChar === '\r' || nextChar === '\n';
+    const prevSlice = text.slice(Math.max(cursor, streamIdx - 16), streamIdx);
+    const hasDictBefore = />>\s*$/.test(prevSlice) || /(?:^|[\r\n\s])$/.test(prevSlice);
+
+    if (!isLineBreakAfter || !hasDictBefore) {
+      chunks.push(text.slice(cursor, afterKeyword));
+      cursor = afterKeyword;
+      continue;
+    }
+
+    chunks.push(text.slice(cursor, streamIdx));
+    const endIdx = text.indexOf('endstream', afterKeyword);
+    if (endIdx === -1) {
+      break;
+    }
+    chunks.push('\n');
+    cursor = endIdx + 9;
+  }
+
+  return chunks.join('');
 }

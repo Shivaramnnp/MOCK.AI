@@ -184,9 +184,11 @@ export type AppRoute =
   | 'marketplace'
   | 'community'
   | 'staff'
+  | 'super_admin'
   | 'profile'
   | 'settings'
-  | 'source_review';
+  | 'source_review'
+  | 'gate_da_prep';
 
 // ── Competitive Exams & PYP Architecture ──────────────────────────────────────────
 
@@ -318,7 +320,7 @@ export interface CompetitiveQuestion {
   contentBlocks?: ContentBlock[];
   contentTypes?: ContentBlockType[];
   confidence?: BlockConfidence;
-  questionType?: 'MCQ' | 'MSQ' | 'NAT';
+  questionType?: 'MCQ' | 'MSQ' | 'NAT' | 'DESCRIPTIVE';
   options: string[]; // options list (empty for NAT)
   optionImages?: (string | null)[]; // optional image URLs for visual options
   richOptions?: ExamQuestionOption[];
@@ -351,6 +353,7 @@ export interface CompetitiveQuestion {
   modelSolution?: string;
   rubrics?: string[];
   verificationStatus?: VerificationStatus | 'REVIEW_REQUIRED';
+  isQuarantined?: boolean;
 }
 
 /**
@@ -444,7 +447,7 @@ export interface ExamPresentationPaper extends Omit<ExamPaper, 'questions'> {
 export interface ExamSolutionItem {
   questionId: string;
   questionNumber: number;
-  questionType?: 'MCQ' | 'MSQ' | 'NAT';
+  questionType?: 'MCQ' | 'MSQ' | 'NAT' | 'DESCRIPTIVE';
   correctAnswer: string;
   correctAnswerIndex: number;
   correctAnswerSet?: string[];
@@ -840,7 +843,7 @@ export interface CommunityAuditLog {
   staffUserId?: string | null;
   staffUserName: string;
   action: string;
-  targetType: 'POST' | 'COMMENT' | 'USER' | 'REPORT' | 'ROLE';
+  targetType: 'POST' | 'COMMENT' | 'USER' | 'REPORT' | 'ROLE' | 'WORK_ASSIGNMENT';
   targetId: string;
   previousState?: Record<string, any> | null;
   newState?: Record<string, any> | null;

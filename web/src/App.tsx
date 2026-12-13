@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useCallback, useMemo, lazy, Suspense } from 'react';
 import { Sparkles, CheckCircle2, AlertCircle, Info, X } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { BottomNav } from './components/BottomNav';
@@ -7,33 +7,36 @@ import { CameraModal } from './components/CameraModal';
 import { VoiceModal } from './components/VoiceModal';
 import { TopicModal, UrlModal, YouTubeModal, JsonModal } from './components/InputModals';
 
-// Screens
+// Screens (Eager core auth/home + Lazy secondary screens for smaller startup bundle)
 import { HomeScreen } from './screens/HomeScreen';
-import { ProcessingScreen } from './screens/ProcessingScreen';
-import { EditorScreen } from './screens/EditorScreen';
-import { TestPlayerScreen } from './screens/TestPlayerScreen';
-import { ResultsScreen } from './screens/ResultsScreen';
-import { ReviewScreen } from './screens/ReviewScreen';
-import { AnalyticsScreen } from './screens/AnalyticsScreen';
-import { ClassroomScreen } from './screens/ClassroomScreen';
-import { MarketplaceScreen } from './screens/MarketplaceScreen';
-import { ProfileScreen } from './screens/ProfileScreen';
-import { SettingsScreen } from './screens/SettingsScreen';
 import { AuthScreen } from './screens/AuthScreen';
 import { ForgotPasswordScreen } from './screens/ForgotPasswordScreen';
-import { ExploreScreen } from './screens/ExploreScreen';
-import { ExamDetailScreen } from './screens/ExamDetailScreen';
-import { TopicPracticeScreen } from './screens/TopicPracticeScreen';
-import { CompetitiveExamPlayerScreen } from './screens/CompetitiveExamPlayerScreen';
-import { CompetitiveExamResultsScreen } from './screens/CompetitiveExamResultsScreen';
-import { CommunityScreen } from './screens/CommunityScreen';
-import { StaffDashboardScreen } from './screens/StaffDashboardScreen';
-import { SourceReviewScreen } from './screens/SourceReviewScreen';
+const ProcessingScreen = lazy(() => import('./screens/ProcessingScreen').then((m) => ({ default: m.ProcessingScreen })));
+const EditorScreen = lazy(() => import('./screens/EditorScreen').then((m) => ({ default: m.EditorScreen })));
+const TestPlayerScreen = lazy(() => import('./screens/TestPlayerScreen').then((m) => ({ default: m.TestPlayerScreen })));
+const ResultsScreen = lazy(() => import('./screens/ResultsScreen').then((m) => ({ default: m.ResultsScreen })));
+const ReviewScreen = lazy(() => import('./screens/ReviewScreen').then((m) => ({ default: m.ReviewScreen })));
+const AnalyticsScreen = lazy(() => import('./screens/AnalyticsScreen').then((m) => ({ default: m.AnalyticsScreen })));
+const ClassroomScreen = lazy(() => import('./screens/ClassroomScreen').then((m) => ({ default: m.ClassroomScreen })));
+const MarketplaceScreen = lazy(() => import('./screens/MarketplaceScreen').then((m) => ({ default: m.MarketplaceScreen })));
+const ProfileScreen = lazy(() => import('./screens/ProfileScreen').then((m) => ({ default: m.ProfileScreen })));
+const SettingsScreen = lazy(() => import('./screens/SettingsScreen').then((m) => ({ default: m.SettingsScreen })));
+const ExploreScreen = lazy(() => import('./screens/ExploreScreen').then((m) => ({ default: m.ExploreScreen })));
+const ExamDetailScreen = lazy(() => import('./screens/ExamDetailScreen').then((m) => ({ default: m.ExamDetailScreen })));
+const TopicPracticeScreen = lazy(() => import('./screens/TopicPracticeScreen').then((m) => ({ default: m.TopicPracticeScreen })));
+const CompetitiveExamPlayerScreen = lazy(() => import('./screens/CompetitiveExamPlayerScreen').then((m) => ({ default: m.CompetitiveExamPlayerScreen })));
+const CompetitiveExamResultsScreen = lazy(() => import('./screens/CompetitiveExamResultsScreen').then((m) => ({ default: m.CompetitiveExamResultsScreen })));
+const CommunityScreen = lazy(() => import('./screens/CommunityScreen').then((m) => ({ default: m.CommunityScreen })));
+const StaffDashboardScreen = lazy(() => import('./screens/StaffDashboardScreen').then((m) => ({ default: m.StaffDashboardScreen })));
+const SuperAdminDashboardScreen = lazy(() => import('./screens/SuperAdminDashboardScreen').then((m) => ({ default: m.SuperAdminDashboardScreen })));
+const SourceReviewScreen = lazy(() => import('./screens/SourceReviewScreen').then((m) => ({ default: m.SourceReviewScreen })));
+const GateDaPrepContainer = lazy(() => import('./screens/gateDa/GateDaPrepContainer').then((m) => ({ default: m.GateDaPrepContainer })));
 import { SourcePairingModal } from './components/SourcePairingModal';
 import { PairingIngestionReport } from './services/ingestion/pairing/types';
 import { toLegacyQuestion } from './services/ingestion/questionMigrator';
 import { UniversalMockService } from './services/ingestion/universal/universalMockService';
 import { generateMockPaperFromQuestions } from './services/ingestion/universal/universalMockGenerator';
+import { GateDaPracticeBridge } from './services/gateDa/gateDaPracticeBridge';
 import { AdProvider } from './lib/ads/AdContext';
 
 // Services & Types
@@ -46,6 +49,7 @@ import { ExamSessionService } from './services/examSessionService';
 import { TopicPracticeCloudSync } from './services/practice/topicPracticeCloudSync';
 import { TopicPracticeService } from './services/practice/topicPracticeService';
 import { TopicClassificationStore } from './services/taxonomy/topicClassificationStore';
+import { getAllRegisteredTaxonomies } from './services/taxonomy/topicTaxonomy';
 import { clearDynamicPracticePapers } from './data/exams/catalog';
 import { ClassroomService } from './services/classroomService';
 import { ingestionService } from './services/ingestion/ingestionService';
@@ -75,7 +79,8 @@ function parseAppHash(rawHash: string): { route: AppRoute | null; subRoute?: str
 
   const pathPart = clean.split('?')[0];
   const parts = pathPart.split(/[#/]/).filter(Boolean);
-  const root = parts[0]?.toLowerCase() as AppRoute;
+  const rawRoot = parts[0]?.toLowerCase() || '';
+  const root = (rawRoot === 'super-admin' ? 'super_admin' : rawRoot) as AppRoute;
 
   const validHashRoutes: AppRoute[] = [
     'home',
@@ -86,11 +91,13 @@ function parseAppHash(rawHash: string): { route: AppRoute | null; subRoute?: str
     'exam_results',
     'community',
     'staff',
+    'super_admin',
     'marketplace',
     'classroom',
     'analytics',
     'profile',
     'settings',
+    'gate_da_prep',
   ];
 
   if (root && validHashRoutes.includes(root)) {
@@ -137,6 +144,7 @@ export const App: React.FC = () => {
   // Authentication State
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
   const [isStaff, setIsStaff] = useState<boolean>(false);
+  const [isSuperAdmin, setIsSuperAdmin] = useState<boolean>(false);
   const [isAuthLoading, setIsAuthLoading] = useState<boolean>(true);
   const [isPasswordRecoveryMode, setIsPasswordRecoveryMode] = useState<boolean>(() => {
     if (typeof window !== 'undefined') {
@@ -209,7 +217,7 @@ export const App: React.FC = () => {
     const deliveryApiUrl =
       import.meta.env.VITE_UADUE_DELIVERY_API_URL ||
       (import.meta.env.VITE_SUPABASE_STAGING_URL
-        ? `${import.meta.env.VITE_SUPABASE_STAGING_URL}/functions/v1/delivery-api`
+        ? `${import.meta.env.VITE_SUPABASE_STAGING_URL}/functions/v1/candidate-delivery`
         : '/api/uadue/delivery');
 
     const adapter = new HttpCandidateDeliveryAdapter({
@@ -321,11 +329,13 @@ export const App: React.FC = () => {
           TopicPracticeCloudSync.flushPendingCloudSync(user.uid).catch(() => {});
           staffService.getStaffAuthStatus(user.uid).then((res) => {
             setIsStaff(res.isStaff);
+            setIsSuperAdmin(Boolean(res.isStaff && res.role === 'SUPER_ADMIN'));
             TopicClassificationStore.setActiveStaffUser(res.isStaff ? user.uid : null);
           });
         } else {
           setIsAuthenticated(false);
           setIsStaff(false);
+          setIsSuperAdmin(false);
           TopicClassificationStore.clearSensitiveSessionState();
           refreshUserActiveSessions('guest');
         }
@@ -333,6 +343,7 @@ export const App: React.FC = () => {
         console.warn('Authentication check failed:', err);
         setIsAuthenticated(false);
         setIsStaff(false);
+        setIsSuperAdmin(false);
       } finally {
         setIsAuthLoading(false);
       }
@@ -350,7 +361,11 @@ export const App: React.FC = () => {
         TopicClassificationStore.clearSensitiveSessionState();
         clearDynamicPracticePapers();
         TopicPracticeService.clearIndexCache();
+        storage.setActiveUserId(null);
+        staffService.clearAuthCache();
+        setIsAuthenticated(false);
         setIsStaff(false);
+        setIsSuperAdmin(false);
         refreshUserActiveSessions('guest');
         return;
       }
@@ -358,8 +373,13 @@ export const App: React.FC = () => {
       TopicPracticeCloudSync.abortActiveFlushes();
       TopicClassificationStore.clearSensitiveSessionState();
       clearDynamicPracticePapers();
+      storage.setActiveUserId(user.uid);
       setProfile(user);
       setIsAuthenticated(true);
+      setTests(storage.getTests());
+      setStreak(storage.getStreak());
+      setDailyTasks(storage.getDailyTasks());
+      setSettings(storage.getSettings());
       refreshUserActiveSessions(user.uid);
       TopicPracticeCloudSync.flushPendingCloudSync(user.uid).catch(() => {});
       TopicPracticeCloudSync.hydrateVerifiedClassificationsRemote()
@@ -369,6 +389,7 @@ export const App: React.FC = () => {
         .catch(() => {});
       staffService.getStaffAuthStatus(user.uid).then((res) => {
         setIsStaff(res.isStaff);
+        setIsSuperAdmin(Boolean(res.isStaff && res.role === 'SUPER_ADMIN'));
         TopicClassificationStore.setActiveStaffUser(res.isStaff ? user.uid : null);
       });
       // Only strip URL tokens if NOT currently in password recovery mode
@@ -422,7 +443,12 @@ export const App: React.FC = () => {
     }
 
     if (paper) {
-      const resumed = await ExamSessionService.resumeSession(sess.sessionId, profile.uid);
+      const resumed = await ExamSessionService.resumeSession(sess.sessionId, activeUid);
+      if (resumed && resumed.status === 'EXPIRED') {
+        await refreshUserActiveSessions(activeUid);
+        showToast('This timed exam session has expired and can no longer be resumed.', 'info');
+        return;
+      }
       setActiveExamPaper(paper);
       setActiveExamSession(resumed || sess);
       navigateTo('exam_player');
@@ -432,8 +458,9 @@ export const App: React.FC = () => {
   };
 
   const handleDiscardExamSession = async (sessionId: string) => {
-    await ExamSessionService.discardSession(sessionId, profile.uid);
-    await refreshUserActiveSessions();
+    const activeUid = isAuthenticated ? profile.uid : 'guest';
+    await ExamSessionService.discardSession(sessionId, activeUid);
+    await refreshUserActiveSessions(activeUid);
     showToast('Test attempt discarded.', 'info');
   };
 
@@ -446,14 +473,20 @@ export const App: React.FC = () => {
       'explore',
       'community',
       'staff',
+      'super_admin',
       'marketplace',
       'classroom',
       'analytics',
       'profile',
       'settings',
+      'gate_da_prep',
     ];
     if (validHashRoutes.includes(route)) {
-      window.location.hash = route;
+      const curHash = typeof window !== 'undefined' ? window.location.hash.replace(/^#+/, '').toLowerCase() : '';
+      // Preserve explicit deep-link sub-hashes like staff#paper-testing
+      if (!(route === 'staff' && curHash.startsWith('staff#'))) {
+        window.location.hash = route;
+      }
     }
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -484,9 +517,12 @@ export const App: React.FC = () => {
     navigateTo('community');
   };
 
-  const handleNavigateToQuestion = (examId: string, paperId: string, _questionNumber?: number) => {
+  const handleNavigateToQuestion = async (examId: string, paperId: string, _questionNumber?: number) => {
     const activeUid = isAuthenticated ? profile.uid : 'guest';
-    const paper = ExamService.getPaperById(paperId, activeUid);
+    let paper = ExamService.getPaperById(paperId, activeUid);
+    if (!paper) {
+      paper = (await ExamService.getPaperByIdAsync(paperId, activeUid)) || undefined;
+    }
     if (paper) {
       setActiveExamPaper(paper);
       setActiveExamSession(null);
@@ -497,9 +533,12 @@ export const App: React.FC = () => {
     }
   };
 
-  const handleNavigateToPaper = (paperId: string) => {
+  const handleNavigateToPaper = async (paperId: string) => {
     const activeUid = isAuthenticated ? profile.uid : 'guest';
-    const paper = ExamService.getPaperById(paperId, activeUid);
+    let paper = ExamService.getPaperById(paperId, activeUid);
+    if (!paper) {
+      paper = (await ExamService.getPaperByIdAsync(paperId, activeUid)) || undefined;
+    }
     if (paper) {
       setActiveExamPaper(paper);
       setActiveExamSession(null);
@@ -532,31 +571,37 @@ export const App: React.FC = () => {
   }, [handleStaffNavigateToPaper]);
 
   const navigateBack = () => {
-    setNavigationStack((prev) => {
-      if (prev.length <= 1) {
-        setCurrentRoute('home');
-        window.location.hash = 'home';
-        return ['home'];
+    let target: AppRoute = 'home';
+    let nextStack: AppRoute[] = ['home'];
+
+    if (navigationStack.length > 1) {
+      nextStack = navigationStack.slice(0, navigationStack.length - 1);
+      // Never pop back into transient processing loader
+      while (nextStack.length > 1 && nextStack[nextStack.length - 1] === 'processing') {
+        nextStack = nextStack.slice(0, nextStack.length - 1);
       }
-      const newStack = prev.slice(0, prev.length - 1);
-      const target = newStack[newStack.length - 1];
-      setCurrentRoute(target);
-      const validHashRoutes: AppRoute[] = [
-        'home',
-        'explore',
-        'community',
-        'staff',
-        'marketplace',
-        'classroom',
-        'analytics',
-        'profile',
-        'settings',
-      ];
-      if (validHashRoutes.includes(target)) {
-        window.location.hash = target;
-      }
-      return newStack;
-    });
+      target = nextStack[nextStack.length - 1] || 'home';
+    }
+
+    setNavigationStack(nextStack);
+    setCurrentRoute(target);
+
+    const validHashRoutes: AppRoute[] = [
+      'home',
+      'explore',
+      'community',
+      'staff',
+      'super_admin',
+      'marketplace',
+      'classroom',
+      'analytics',
+      'profile',
+      'settings',
+      'gate_da_prep',
+    ];
+    if (validHashRoutes.includes(target)) {
+      window.location.hash = target;
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -1041,8 +1086,22 @@ export const App: React.FC = () => {
 
   const handleAuthSuccess = (authUser: UserProfile) => {
     storage.saveProfile(authUser);
+    storage.setActiveUserId(authUser.uid);
     setProfile(authUser);
     setIsAuthenticated(true);
+    staffService.getStaffAuthStatus(authUser.uid).then((res) => {
+      setIsStaff(res.isStaff);
+      setIsSuperAdmin(Boolean(res.isStaff && res.role === 'SUPER_ADMIN'));
+      TopicClassificationStore.setActiveStaffUser(res.isStaff ? authUser.uid : null);
+    });
+    setTests(storage.getTests());
+    setStreak(storage.getStreak());
+    setDailyTasks(storage.getDailyTasks());
+    setDailyInsight(storage.getDailyInsight());
+    setClasses(storage.getClasses());
+    setAssignments(storage.getAssignments());
+    setMarketplaceExams(storage.getMarketplaceExams());
+    setSettings(storage.getSettings());
     setCurrentRoute('home');
     showToast(`Welcome, ${authUser.fullName || 'Scholar'}!`);
   };
@@ -1059,6 +1118,7 @@ export const App: React.FC = () => {
     }
     setIsAuthenticated(false);
     setIsStaff(false);
+    setIsSuperAdmin(false);
     staffService.clearAuthCache();
     setCurrentRoute('home');
     showToast('Signed out successfully.', 'info');
@@ -1142,6 +1202,7 @@ export const App: React.FC = () => {
           userName={profile.fullName}
           onSignOut={handleSignOut}
           isStaff={isStaff}
+          isSuperAdmin={isSuperAdmin}
           user={isAuthenticated ? profile : null}
           onNavigateToCommunityPost={(postId) => {
             setCommunityInitialContext({ postId });
@@ -1152,6 +1213,7 @@ export const App: React.FC = () => {
 
       {/* ── Main Screen Viewport ───────────────────────────────────────── */}
       <main className="flex-1">
+        <Suspense fallback={<div className="max-w-7xl mx-auto px-4 py-12 text-center text-sm text-surface-muted dark:text-darkSurface-muted">Loading module...</div>}>
         {currentRoute === 'home' && (
           <HomeScreen
             tests={tests}
@@ -1180,9 +1242,22 @@ export const App: React.FC = () => {
               setTests(storage.getTests());
               showToast('Test deleted from library.', 'info');
             }}
-            onTopicPractice={() => {
-              setTopicPracticeInitialState({ examId: 'gate' });
+            onTopicPractice={(examId) => {
+              const targetExam = examId || (settings.examFocus === 'ssc-chsl' ? 'ssc-chsl' : 'gate');
+              setTopicPracticeInitialState({ examId: targetExam });
               navigateTo('topic_practice');
+            }}
+            onGateDaPrep={() => navigateTo('gate_da_prep')}
+            onBrowseExams={() => navigateTo('explore')}
+            onSelectExam={(examId) => {
+              setSelectedExamId(examId);
+              navigateTo('explore_exam');
+            }}
+            examFocus={settings.examFocus || 'all'}
+            onChangeExamFocus={(goal) => {
+              const updated = { ...settings, examFocus: goal };
+              storage.saveSettings(updated);
+              setSettings(updated);
             }}
           />
         )}
@@ -1198,12 +1273,20 @@ export const App: React.FC = () => {
               setTopicPracticeInitialState({ examId });
               navigateTo('topic_practice');
             }}
+            examFocus={settings.examFocus || 'all'}
+            onOpenGateDaPrep={() => navigateTo('gate_da_prep')}
+            onResetFocus={() => {
+              const updated = { ...settings, examFocus: 'all' as const };
+              storage.saveSettings(updated);
+              setSettings(updated);
+            }}
           />
         )}
 
         {currentRoute === 'explore_exam' && (
           <ExamDetailScreen
             examId={selectedExamId}
+            userId={isAuthenticated ? profile.uid : 'guest'}
             onBack={() => navigateTo('explore')}
             isStaff={isStaff}
             onStaffTestPaper={handleStaffNavigateToPaper}
@@ -1250,6 +1333,18 @@ export const App: React.FC = () => {
           />
         )}
 
+        {currentRoute === 'gate_da_prep' && (
+          <GateDaPrepContainer
+            userId={profile.uid}
+            onStartTest={(paper) => {
+              setActiveExamPaper(paper);
+              setActiveExamSession(null);
+              navigateTo('exam_player');
+            }}
+            onExit={() => navigateTo('home')}
+          />
+        )}
+
         {currentRoute === 'exam_player' && activeExamPaper && (
           <CompetitiveExamPlayerScreen
             paper={activeExamPaper}
@@ -1259,11 +1354,29 @@ export const App: React.FC = () => {
             deliveryApiClient={deliveryApiClient}
             onExit={() => {
               refreshUserActiveSessions();
-              navigateTo('home');
+              const isGateDaPaper =
+                activeExamPaper.examId === 'gate-da' ||
+                activeExamPaper.id.startsWith('mock_gate_da_') ||
+                activeExamPaper.id.startsWith('practice_gate_da_') ||
+                /^gate-\d{4}-da/i.test(activeExamPaper.id);
+              if (isGateDaPaper) {
+                navigateTo('gate_da_prep');
+              } else if (activeExamPaper.isTopicPractice) {
+                navigateTo('topic_practice');
+              } else {
+                navigateTo('home');
+              }
             }}
             onSubmit={(completedSession) => {
               setActiveExamSession(completedSession);
               refreshUserActiveSessions();
+              if (
+                activeExamPaper.examId === 'gate-da' ||
+                activeExamPaper.id.startsWith('mock_gate_da_') ||
+                activeExamPaper.id.startsWith('practice_gate_da_')
+              ) {
+                GateDaPracticeBridge.processCompletedSession(completedSession, activeExamPaper);
+              }
               navigateTo('exam_results');
             }}
           />
@@ -1279,7 +1392,17 @@ export const App: React.FC = () => {
             }}
             onExplore={() => {
               refreshUserActiveSessions();
-              navigateTo('explore');
+              const isGateDaPaper =
+                activeExamPaper.examId === 'gate-da' ||
+                activeExamPaper.id.startsWith('mock_gate_da_') ||
+                activeExamPaper.id.startsWith('practice_gate_da_');
+              if (isGateDaPaper) {
+                navigateTo('gate_da_prep');
+              } else if (activeExamPaper.isTopicPractice) {
+                navigateTo('topic_practice');
+              } else {
+                navigateTo('explore');
+              }
             }}
             onPracticeTopic={(topicId: string, topicName?: string) => {
               setTopicPracticeInitialState({
@@ -1297,6 +1420,37 @@ export const App: React.FC = () => {
               setActiveExamSession({ ...activeExamSession });
             }}
           />
+        )}
+
+        {((currentRoute === 'exam_player' && !activeExamPaper) ||
+          (currentRoute === 'exam_results' && (!activeExamSession || !activeExamPaper)) ||
+          (currentRoute === 'test_player' && !activeTest) ||
+          (currentRoute === 'results' && !activeSession) ||
+          (currentRoute === 'review' && !activeSession) ||
+          (currentRoute === 'source_review' && !pairingReport)) && (
+          <div className="max-w-lg mx-auto my-12 p-6 sm:p-8 rounded-2xl bg-white dark:bg-darkSurface border border-surface-border dark:border-darkSurface-border shadow-card text-center space-y-4">
+            <AlertCircle className="w-10 h-10 text-amber-500 mx-auto" />
+            <h2 className="text-lg font-bold text-slate-900 dark:text-white">Session Expired or Unavailable</h2>
+            <p className="text-sm text-slate-600 dark:text-slate-300">
+              This page lost its in-memory session after a reload or direct navigation. Return to Home or Explore to start or resume a test.
+            </p>
+            <div className="flex items-center justify-center gap-3 pt-2">
+              <button
+                type="button"
+                onClick={() => navigateTo('home')}
+                className="px-4 py-2 rounded-xl bg-brand-primary text-white text-sm font-semibold hover:bg-brand-primary/90 transition-colors"
+              >
+                Go Home
+              </button>
+              <button
+                type="button"
+                onClick={() => navigateTo('explore')}
+                className="px-4 py-2 rounded-xl border border-surface-border dark:border-darkSurface-border text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+              >
+                Explore Exams
+              </button>
+            </div>
+          </div>
         )}
 
         {currentRoute === 'processing' && (
@@ -1370,15 +1524,56 @@ export const App: React.FC = () => {
             tests={tests}
             streakCount={streak.currentStreak}
             userId={isAuthenticated ? profile.uid : 'guest'}
-            onPracticeTopic={(topic) => handleTopicSubmit(topic, 'MEDIUM', 5)}
+            onPracticeTopic={(topic) => {
+              const norm = topic.toLowerCase().replace(/[^a-z0-9]/g, '');
+              for (const tax of getAllRegisteredTaxonomies()) {
+                for (const subj of tax.subjects) {
+                  const matchedTopic = subj.topics.find(
+                    (t) =>
+                      t.id.toLowerCase().replace(/[^a-z0-9]/g, '') === norm ||
+                      t.name.toLowerCase().replace(/[^a-z0-9]/g, '') === norm
+                  );
+                  if (matchedTopic) {
+                    setSelectedExamId(tax.examId);
+                    setTopicPracticeInitialState({
+                      examId: tax.examId,
+                      subjectId: subj.id,
+                      topicId: matchedTopic.id,
+                    });
+                    navigateTo('topic_practice');
+                    return;
+                  }
+                  if (
+                    subj.id.toLowerCase().replace(/[^a-z0-9]/g, '') === norm ||
+                    subj.name.toLowerCase().replace(/[^a-z0-9]/g, '') === norm
+                  ) {
+                    setSelectedExamId(tax.examId);
+                    setTopicPracticeInitialState({
+                      examId: tax.examId,
+                      subjectId: subj.id,
+                    });
+                    navigateTo('topic_practice');
+                    return;
+                  }
+                }
+              }
+              handleTopicSubmit(topic, 'MEDIUM', 5);
+            }}
             onNavigateExplore={() => navigateTo('explore')}
-            onReviewTest={(testId, isCompetitive, paperId) => {
+            onReviewTest={async (testId, isCompetitive, paperId) => {
               if (isCompetitive && paperId) {
                 const activeUid = isAuthenticated ? profile.uid : 'guest';
-                const paper = ExamService.getPaperById(paperId, activeUid);
-                const session = ExamSessionService.getLocalSessions(activeUid).find(
-                  (s) => s.sessionId === testId
-                );
+                let paper = ExamService.getPaperById(paperId, activeUid);
+                if (!paper) {
+                  paper = (await ExamService.getPaperByIdAsync(paperId, activeUid)) || undefined;
+                }
+                const session =
+                  ExamSessionService.getLocalSessions(activeUid).find(
+                    (s) => s.sessionId === testId
+                  ) ||
+                  ExamService.getAttemptHistory(paperId, activeUid).find(
+                    (s) => s.sessionId === testId
+                  );
                 if (paper && session) {
                   setActiveExamPaper(paper);
                   setActiveExamSession(session);
@@ -1388,7 +1583,21 @@ export const App: React.FC = () => {
               }
               const target = tests.find((t) => t.id === testId);
               if (target) {
-                handleStartTest(target);
+                setActiveTest(target);
+                setActiveSession({
+                  testId: target.id,
+                  title: target.title,
+                  category: target.category,
+                  questions: target.questions,
+                  currentIndex: 0,
+                  userAnswers: target.userAnswers || {},
+                  bookmarkedIndices: [],
+                  isSubmitted: true,
+                  timeRemainingSeconds: 0,
+                  elapsedSeconds: target.lastTimeSpentSeconds || 0,
+                  timerDurationSeconds: Math.max(target.questions.length * (settings.timerSeconds || 60), 300),
+                });
+                navigateTo('results');
               }
             }}
           />
@@ -1411,6 +1620,14 @@ export const App: React.FC = () => {
             onNavigate={navigateTo}
             onNavigateToQuestion={handleStaffNavigateToQuestion}
             onNavigateToPaper={handleStaffNavigateToPaper}
+          />
+        )}
+
+        {currentRoute === 'super_admin' && (
+          <SuperAdminDashboardScreen
+            user={isAuthenticated ? profile : null}
+            onNavigate={navigateTo}
+            onOpenPaperInTestingCentre={handleStaffNavigateToPaper}
           />
         )}
 
@@ -1533,6 +1750,7 @@ export const App: React.FC = () => {
             onResetData={handleResetDemoData}
           />
         )}
+        </Suspense>
       </main>
 
       {/* ── Adaptive Mobile Bottom Navigation ─────────────────────────── */}

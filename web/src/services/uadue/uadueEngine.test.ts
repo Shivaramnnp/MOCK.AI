@@ -281,7 +281,13 @@ describe('UADUE — Universal Assessment Document Understanding Engine (Phase 1 
       const pageGraph = buildPageSpatialGraph(docIR.documentId, docIR.pages[0]);
       const pageGraphs = new Map([[1, pageGraph]]);
 
-      const result = segmenter.segmentDocument(docIR, pageGraphs);
+      // Supply verified official keys to certify, and also test zero Option-A fabrication without keys
+      const result = segmenter.segmentDocument(docIR, pageGraphs, undefined, {
+        answerKeys: {
+          1: { type: 'MCQ', correctKeys: ['A'], provenance: 'OFFICIAL_KEY' },
+          2: { type: 'MCQ', correctKeys: ['B'], provenance: 'OFFICIAL_KEY' },
+        },
+      });
 
       expect(result.totalParsed).toBe(2);
       expect(result.questions[0].sourceQuestionNumber).toBe(1);
@@ -296,6 +302,11 @@ describe('UADUE — Universal Assessment Document Understanding Engine (Phase 1 
       expect(result.questions[1].options.map((o) => o.key)).toEqual(['A', 'B', 'C', 'D', 'E']);
       expect(result.questions[1].options[4].text).toBe('None of these');
       expect(result.questions[1].verification.status).toBe('CERTIFIED');
+
+      const unkeyedResult = segmenter.segmentDocument(docIR, pageGraphs);
+      expect(unkeyedResult.questions[0].answer?.provenance).toBe('UNRESOLVED');
+      expect(unkeyedResult.questions[0].answer?.correctKeys).toBeUndefined();
+      expect(unkeyedResult.questions[0].verification.status).toBe('REVIEW_REQUIRED');
     });
 
     it('segments Numerical Answer Type (NAT) questions with 0 options without errors', () => {
@@ -333,7 +344,11 @@ describe('UADUE — Universal Assessment Document Understanding Engine (Phase 1 
       };
 
       const pageGraph = buildPageSpatialGraph(docIR.documentId, docIR.pages[0]);
-      const result = segmenter.segmentDocument(docIR, new Map([[1, pageGraph]]));
+      const result = segmenter.segmentDocument(docIR, new Map([[1, pageGraph]]), undefined, {
+        answerKeys: {
+          25: { type: 'NAT', numericValue: 42.5, provenance: 'GATE_OFFICIAL_KEY' },
+        },
+      });
 
       expect(result.totalParsed).toBe(1);
       const q = result.questions[0];
@@ -341,6 +356,11 @@ describe('UADUE — Universal Assessment Document Understanding Engine (Phase 1 
       expect(q.options.length).toBe(0);
       expect(q.scoring.negativeMarks).toBe(0.0);
       expect(q.verification.status).toBe('CERTIFIED');
+
+      const unkeyedNat = segmenter.segmentDocument(docIR, new Map([[1, pageGraph]]));
+      expect(unkeyedNat.questions[0].answer?.numericValue).toBeUndefined();
+      expect(unkeyedNat.questions[0].answer?.provenance).toBe('UNRESOLVED');
+      expect(unkeyedNat.questions[0].verification.status).toBe('REVIEW_REQUIRED');
     });
 
     it('links Stimulus / Passage blocks to child questions', () => {

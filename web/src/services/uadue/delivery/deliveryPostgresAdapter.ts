@@ -631,30 +631,41 @@ export class DeliveryPostgresAdapter {
     if (scores.length === 0) return;
     const tenantId = scores[0].tenantId;
     await this.withTransaction(tenantId, async (client) => {
-      for (const s of scores) {
-        await client.query(
-          `INSERT INTO public.candidate_question_scores (
-            question_score_id, evaluation_run_id, tenant_id, canonical_question_id,
-            candidate_response_raw, resolved_correct_key, is_correct, is_partially_correct,
-            marks_awarded, penalty_deducted, net_score, disposition, created_at
-          ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)`,
-          [
-            s.questionScoreId,
-            s.evaluationRunId,
-            s.tenantId,
-            s.canonicalQuestionId,
-            JSON.stringify(s.candidateResponseRaw),
-            JSON.stringify(s.resolvedCorrectKey),
-            s.isCorrect,
-            s.isPartiallyCorrect,
-            s.marksAwarded,
-            s.penaltyDeducted,
-            s.netScore,
-            s.disposition,
-            s.createdAt,
-          ]
+      const colsPerRow = 13;
+      const placeholders: string[] = [];
+      const values: unknown[] = [];
+
+      for (let i = 0; i < scores.length; i++) {
+        const s = scores[i];
+        const base = i * colsPerRow;
+        placeholders.push(
+          `($${base + 1}, $${base + 2}, $${base + 3}, $${base + 4}, $${base + 5}, $${base + 6}, $${base + 7}, $${base + 8}, $${base + 9}, $${base + 10}, $${base + 11}, $${base + 12}, $${base + 13})`
+        );
+        values.push(
+          s.questionScoreId,
+          s.evaluationRunId,
+          s.tenantId,
+          s.canonicalQuestionId,
+          JSON.stringify(s.candidateResponseRaw),
+          JSON.stringify(s.resolvedCorrectKey),
+          s.isCorrect,
+          s.isPartiallyCorrect,
+          s.marksAwarded,
+          s.penaltyDeducted,
+          s.netScore,
+          s.disposition,
+          s.createdAt
         );
       }
+
+      await client.query(
+        `INSERT INTO public.candidate_question_scores (
+          question_score_id, evaluation_run_id, tenant_id, canonical_question_id,
+          candidate_response_raw, resolved_correct_key, is_correct, is_partially_correct,
+          marks_awarded, penalty_deducted, net_score, disposition, created_at
+        ) VALUES ${placeholders.join(', ')}`,
+        values
+      );
     });
   }
 
@@ -1016,6 +1027,13 @@ export class PostgresCandidateSubmissionStore implements ISubmissionStore {
       examSessionId: row.examSessionId,
       clientEventId: row.clientEventId,
       responseFingerprint: row.responseFingerprint,
+      tenantId: row.tenantId,
+      packageId: row.packageId,
+      packageIntegritySeal: row.packageIntegritySeal,
+      representationId: row.representationId,
+      eventType: row.eventType,
+      candidateResponse: row.candidateResponse,
+      clientTimestamp: row.clientTimestamp,
       receipt: {
         receiptId: row.receiptId,
         examSessionId: row.examSessionId,
@@ -1036,22 +1054,22 @@ export class PostgresCandidateSubmissionStore implements ISubmissionStore {
     await this.adapter.appendSubmissionEvent({
       eventId: `sub_evt_${record.examSessionId}_${record.clientEventId}`,
       examSessionId: record.examSessionId,
-      tenantId: this.tenantId,
+      tenantId: record.tenantId || this.tenantId,
       canonicalQuestionId: record.receipt.canonicalQuestionId,
-      representationId: 'rep_default',
-      packageId: 'pkg_active',
-      packageIntegritySeal: 'seal_active',
+      representationId: record.representationId || 'rep_default',
+      packageId: record.packageId || 'pkg_active',
+      packageIntegritySeal: record.packageIntegritySeal || 'seal_active',
       clientSequenceNumber: record.receipt.clientSequenceNumber,
       serverSequenceNumber: record.receipt.serverSequenceNumber,
       clientEventId: record.clientEventId,
-      eventType: 'ANSWER_SELECTED',
-      candidateResponse: {
+      eventType: record.eventType || 'ANSWER_SELECTED',
+      candidateResponse: record.candidateResponse ?? {
         receiptId: record.receipt.receiptId,
       },
       responseFingerprint: record.responseFingerprint,
       receiptId: record.receipt.receiptId,
       serverSignature: record.receipt.serverSignature,
-      clientTimestamp: record.receipt.serverTimestamp,
+      clientTimestamp: record.clientTimestamp || record.receipt.serverTimestamp,
     });
   }
 }

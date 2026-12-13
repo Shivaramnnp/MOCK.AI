@@ -13,43 +13,39 @@ def update_user_performance(user_id: str, exam: str, subject: str, topic: str, c
         logger.error("No database connection available.")
         return
         
-    conn = connection_pool.getconn()
+    conn = None
     try:
+        conn = connection_pool.getconn()
         with conn.cursor() as cur:
-            # Check if record exists
             cur.execute("""
-                SELECT total_attempts, correct_answers 
-                FROM user_performance 
-                WHERE user_id = %s AND exam = %s AND subject = %s AND topic = %s;
-            """, (user_id, exam, subject, topic))
-            row = cur.fetchone()
-            
-            if row:
-                new_total = row[0] + total
-                new_correct = row[1] + correct
-                new_accuracy = (new_correct / new_total * 100.0) if new_total > 0 else 0.0
-                
-                cur.execute("""
-                    UPDATE user_performance 
-                    SET total_attempts = %s,
-                        correct_answers = %s,
-                        accuracy = %s,
-                        last_attempted = CURRENT_TIMESTAMP
-                    WHERE user_id = %s AND exam = %s AND subject = %s AND topic = %s;
-                """, (new_total, new_correct, new_accuracy, user_id, exam, subject, topic))
-            else:
-                accuracy = (correct / total * 100.0) if total > 0 else 0.0
-                cur.execute("""
-                    INSERT INTO user_performance (user_id, exam, subject, topic, total_attempts, correct_answers, accuracy, last_attempted)
-                    VALUES (%s, %s, %s, %s, %s, %s, %s, CURRENT_TIMESTAMP);
-                """, (user_id, exam, subject, topic, total, correct, accuracy))
-                
+                INSERT INTO user_performance (
+                    user_id, exam, subject, topic, total_attempts, correct_answers, accuracy, last_attempted
+                )
+                VALUES (
+                    %s, %s, %s, %s, %s, %s,
+                    CASE WHEN %s > 0 THEN (%s::float / %s) * 100.0 ELSE 0.0 END,
+                    CURRENT_TIMESTAMP
+                )
+                ON CONFLICT (user_id, exam, subject, topic)
+                DO UPDATE SET
+                    total_attempts = user_performance.total_attempts + EXCLUDED.total_attempts,
+                    correct_answers = user_performance.correct_answers + EXCLUDED.correct_answers,
+                    accuracy = CASE
+                        WHEN (user_performance.total_attempts + EXCLUDED.total_attempts) > 0
+                        THEN ((user_performance.correct_answers + EXCLUDED.correct_answers)::float /
+                              (user_performance.total_attempts + EXCLUDED.total_attempts)) * 100.0
+                        ELSE 0.0
+                    END,
+                    last_attempted = CURRENT_TIMESTAMP;
+            """, (user_id, exam, subject, topic, total, correct, total, correct, total))
             conn.commit()
     except Exception as e:
         logger.error(f"Failed to update user performance: {e}")
-        conn.rollback()
+        if conn:
+            conn.rollback()
     finally:
-        connection_pool.putconn(conn)
+        if conn:
+            connection_pool.putconn(conn)
 
 def get_user_weak_topics(user_id: str, exam: str, subject: str):
     """

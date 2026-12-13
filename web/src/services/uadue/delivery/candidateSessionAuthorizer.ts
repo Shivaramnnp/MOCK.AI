@@ -696,6 +696,96 @@ export class CandidateSessionAuthorizer {
   }
 
   /**
+   * Confirms the session is in a terminal state (SUBMITTED or EXPIRED) in the authoritative store.
+   */
+  public async verifySessionIsTerminal(examSessionId: string, tenantId: string): Promise<boolean> {
+    const session = await this.sessionStore.getExamSession(examSessionId, tenantId);
+    if (!session) return false;
+    return session.sessionState === 'SUBMITTED' || session.sessionState === 'EXPIRED';
+  }
+
+  /**
+   * Authorizes candidate access to a terminal session (SUBMITTED or EXPIRED) for post-exam review.
+   */
+  public async authorizeTerminalCandidateSession(
+    request: CandidateAuthorizationRequest
+  ): Promise<VerifiedCandidateSessionContext> {
+    if ((request as any).isInternalAudit !== undefined) {
+      throw new PrivilegedBypassAttemptError();
+    }
+    if (!request.examSessionId || typeof request.examSessionId !== 'string' || request.examSessionId.trim() === '') {
+      throw new CandidateAuthorizationError('EXAM_SESSION_ID_REQUIRED', 'A valid examSessionId is required.');
+    }
+    if (!request.requestedPackageId || typeof request.requestedPackageId !== 'string' || request.requestedPackageId.trim() === '') {
+      throw new CandidateAuthorizationError('PACKAGE_ID_REQUIRED', 'A valid requestedPackageId is required.');
+    }
+    if (!request.tenantId || typeof request.tenantId !== 'string' || request.tenantId.trim() === '') {
+      throw new CandidateAuthorizationError('TENANT_ID_REQUIRED', 'A valid tenantId is required.');
+    }
+
+    let principal: AuthenticatedPrincipal;
+    if (request.credentials.token) {
+      principal = await this.authAuthority.verifyCandidateToken(request.credentials.token);
+    } else if (request.credentials.principal) {
+      principal = request.credentials.principal;
+      if (!principal.candidateId || !principal.tenantId) {
+        throw new CandidateAuthenticationError('INVALID_PRINCIPAL', 'Authenticated principal must include candidateId and tenantId.');
+      }
+    } else {
+      throw new CandidateAuthenticationError('MISSING_CREDENTIALS', 'Candidate authentication proof is required.');
+    }
+
+    if (principal.tenantId !== request.tenantId) {
+      throw new TenantSessionMismatchError(request.examSessionId, principal.tenantId, request.tenantId);
+    }
+
+    const session = await this.sessionStore.getExamSession(request.examSessionId, request.tenantId);
+    if (!session) {
+      throw new CandidateAuthorizationError('SESSION_NOT_FOUND', `Exam session '${request.examSessionId}' not found.`);
+    }
+    if (session.candidateId !== principal.candidateId) {
+      throw new CandidateSessionMismatchError(request.examSessionId, session.candidateId, principal.candidateId);
+    }
+    if (session.tenantId !== request.tenantId) {
+      throw new TenantSessionMismatchError(request.examSessionId, session.tenantId, request.tenantId);
+    }
+    if (session.packageId !== request.requestedPackageId) {
+      throw new SessionPackageMismatchError(request.examSessionId, session.packageId, request.requestedPackageId);
+    }
+    if (session.sessionState !== 'SUBMITTED' && session.sessionState !== 'EXPIRED') {
+      throw new CandidateAuthorizationError(
+        'SESSION_NOT_TERMINAL',
+        `Post-exam projection requires SUBMITTED or EXPIRED session; '${request.examSessionId}' is '${session.sessionState}'.`
+      );
+    }
+
+    const now = Date.now();
+    const authorizedAt = new Date(now).toISOString();
+    const expiresAt = new Date(now + this.contextTtlSeconds * 1000).toISOString();
+    const contextSignature = this.computeContextSignature(
+      request.tenantId,
+      session.examSessionId,
+      principal.candidateId,
+      session.packageId,
+      session.packageIntegritySeal,
+      authorizedAt,
+      expiresAt
+    );
+
+    return {
+      isVerifiedCandidateContext: true,
+      tenantId: request.tenantId,
+      examSessionId: session.examSessionId,
+      candidateId: principal.candidateId,
+      packageId: session.packageId,
+      packageIntegritySeal: session.packageIntegritySeal,
+      authorizedAt,
+      expiresAt,
+      contextSignature,
+    };
+  }
+
+  /**
    * Executes an action protected by active session locking or two-phase containment.
    * Guarantees that if a session transitions or is terminated concurrently,
    * the result is discarded and an error is thrown before returning to caller.

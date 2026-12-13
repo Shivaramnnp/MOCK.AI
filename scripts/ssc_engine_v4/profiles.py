@@ -176,6 +176,22 @@ class SSCCGLTier1Profile(PaperProfile):
         )
 
 
+class SSCCGLTier2Profile(PaperProfile):
+    """Profile for SSC CGL Tier 2 CBT response sheets (150 Qs across 5 modules)."""
+    def __init__(self, year: int = 2025):
+        super().__init__(
+            profile_id=f"ssc-cgl-{year}-tier2",
+            exam_id="ssc-cgl",
+            exam_name="SSC Combined Graduate Level (CGL)",
+            tier="Tier 2",
+            year=year,
+            layout=LayoutProfile(col_bound=146.0, min_diagram_split_gap=8.0),
+            scoring=ScoringProfile(marks_correct=3.0, marks_negative=1.0, duration_minutes=135),
+            expected_questions=150,
+            section_count=5
+        )
+
+
 class SSCMTSTier1Profile(PaperProfile):
     """Profile for SSC MTS CBT response sheets."""
     def __init__(self, year: int = 2024):
@@ -204,6 +220,7 @@ class SourceAdapter:
         "ssc-chsl-2025-tier1": SSCCHSL2025Tier1Profile(),
         "ssc-cgl-2024-tier1": SSCCGLTier1Profile(2024),
         "ssc-cgl-2025-tier1": SSCCGLTier1Profile(2025),
+        "ssc-cgl-2025-tier2": SSCCGLTier2Profile(2025),
         "ssc-mts-2024-tier1": SSCMTSTier1Profile(2024),
         "ssc-mts-2025-tier1": SSCMTSTier1Profile(2025),
     }

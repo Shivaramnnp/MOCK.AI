@@ -1,0 +1,5161 @@
+{
+  "version": "1.0.0",
+  "totalConcepts": 248,
+  "concepts": [
+    {
+      "id": "concept_counting",
+      "canonicalName": "Counting",
+      "domain": "Probability and Statistics",
+      "description": "Official examination concept: Counting",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "counting",
+        "count",
+        "number of ways",
+        "pigeonhole",
+        "how many ways"
+      ],
+      "aliases": [
+        "counting",
+        "counting"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_permutations",
+      "canonicalName": "Permutations",
+      "domain": "Probability and Statistics",
+      "description": "Official examination concept: Permutations",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "permutation",
+        "arrangements",
+        "ordered selection",
+        "npr",
+        "arrange n items",
+        "permutations"
+      ],
+      "aliases": [
+        "permutations",
+        "permutations"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_combinations",
+      "canonicalName": "Combinations",
+      "domain": "Probability and Statistics",
+      "description": "Official examination concept: Combinations",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "combination",
+        "selection",
+        "ncr",
+        "choose r",
+        "binomial coefficient",
+        "combinations"
+      ],
+      "aliases": [
+        "combinations",
+        "combinations"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_probability_axioms",
+      "canonicalName": "Probability axioms",
+      "domain": "Probability and Statistics",
+      "description": "Official examination concept: Probability axioms",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "probability axioms",
+        "kolmogorov axioms",
+        "non-negativity",
+        "additivity",
+        "axiom of probability"
+      ],
+      "aliases": [
+        "probability axioms",
+        "probability axioms"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_sample_space",
+      "canonicalName": "Sample space",
+      "domain": "Probability and Statistics",
+      "description": "Official examination concept: Sample space",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "sample space",
+        "outcomes",
+        "elementary events",
+        "omega"
+      ],
+      "aliases": [
+        "sample space",
+        "sample space"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_events",
+      "canonicalName": "Events",
+      "domain": "Probability and Statistics",
+      "description": "Official examination concept: Events",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "events",
+        "union of events",
+        "intersection of events",
+        "complement event"
+      ],
+      "aliases": [
+        "events",
+        "events"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_independent_events",
+      "canonicalName": "Independent events",
+      "domain": "Probability and Statistics",
+      "description": "Official examination concept: Independent events",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "independent events",
+        "statistically independent",
+        "p(a and b) = p(a)p(b)",
+        "mutual independence"
+      ],
+      "aliases": [
+        "independent events",
+        "independent events"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_mutually_exclusive_events",
+      "canonicalName": "Mutually exclusive events",
+      "domain": "Probability and Statistics",
+      "description": "Official examination concept: Mutually exclusive events",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "mutually exclusive",
+        "disjoint events",
+        "p(a and b) = 0",
+        "cannot occur together",
+        "mutually exclusive events"
+      ],
+      "aliases": [
+        "mutually exclusive events",
+        "mutually exclusive events"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_marginal_probability",
+      "canonicalName": "Marginal probability",
+      "domain": "Probability and Statistics",
+      "description": "Official examination concept: Marginal probability",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "marginal probability",
+        "marginal distribution",
+        "sum rule of probability",
+        "marginal pmf",
+        "marginal pdf"
+      ],
+      "aliases": [
+        "marginal probability",
+        "marginal probability"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_conditional_probability",
+      "canonicalName": "Conditional probability",
+      "domain": "Probability and Statistics",
+      "description": "Official examination concept: Conditional probability",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "conditional probability",
+        "p(a|b)",
+        "given that",
+        "conditioned on",
+        "conditional distribution"
+      ],
+      "aliases": [
+        "conditional probability",
+        "conditional probability"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_joint_probability",
+      "canonicalName": "Joint probability",
+      "domain": "Probability and Statistics",
+      "description": "Official examination concept: Joint probability",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "joint probability",
+        "joint distribution",
+        "p(x, y)",
+        "joint pmf",
+        "joint pdf"
+      ],
+      "aliases": [
+        "joint probability",
+        "joint probability"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_bayes_theorem",
+      "canonicalName": "Bayes' Theorem",
+      "domain": "Probability and Statistics",
+      "description": "Official examination concept: Bayes' Theorem",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "bayes' theorem",
+        "bayes rule",
+        "posterior probability",
+        "prior probability",
+        "likelihood",
+        "bayes"
+      ],
+      "aliases": [
+        "bayes' theorem",
+        "bayes theorem"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_conditional_expectation",
+      "canonicalName": "Conditional expectation",
+      "domain": "Probability and Statistics",
+      "description": "Official examination concept: Conditional expectation",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "conditional expectation",
+        "e[x|y]",
+        "law of total expectation",
+        "conditional mean"
+      ],
+      "aliases": [
+        "conditional expectation",
+        "conditional expectation"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_conditional_variance",
+      "canonicalName": "Conditional variance",
+      "domain": "Probability and Statistics",
+      "description": "Official examination concept: Conditional variance",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "conditional variance",
+        "var(x|y)",
+        "law of total variance",
+        "eve's law"
+      ],
+      "aliases": [
+        "conditional variance",
+        "conditional variance"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_mean",
+      "canonicalName": "Mean",
+      "domain": "Probability and Statistics",
+      "description": "Official examination concept: Mean",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "mean",
+        "expected value",
+        "expectation",
+        "first moment",
+        "arithmetic mean",
+        "e[x]"
+      ],
+      "aliases": [
+        "mean",
+        "mean"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_median",
+      "canonicalName": "Median",
+      "domain": "Probability and Statistics",
+      "description": "Official examination concept: Median",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "median",
+        "50th percentile",
+        "middle value",
+        "median of distribution"
+      ],
+      "aliases": [
+        "median",
+        "median"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_mode",
+      "canonicalName": "Mode",
+      "domain": "Probability and Statistics",
+      "description": "Official examination concept: Mode",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "mode",
+        "modal value",
+        "unimodal",
+        "bimodal",
+        "highest density point"
+      ],
+      "aliases": [
+        "mode",
+        "mode"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_standard_deviation",
+      "canonicalName": "Standard deviation",
+      "domain": "Probability and Statistics",
+      "description": "Official examination concept: Standard deviation",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "standard deviation",
+        "variance",
+        "var(x)",
+        "sigma",
+        "second central moment",
+        "dispersion"
+      ],
+      "aliases": [
+        "standard deviation",
+        "standard deviation"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_correlation",
+      "canonicalName": "Correlation",
+      "domain": "Probability and Statistics",
+      "description": "Official examination concept: Correlation",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "correlation",
+        "pearson correlation",
+        "correlation coefficient",
+        "rho",
+        "spearman correlation"
+      ],
+      "aliases": [
+        "correlation",
+        "correlation"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_covariance",
+      "canonicalName": "Covariance",
+      "domain": "Probability and Statistics",
+      "description": "Official examination concept: Covariance",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "covariance",
+        "cov(x,y)",
+        "covariance matrix",
+        "uncorrelated"
+      ],
+      "aliases": [
+        "covariance",
+        "covariance"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_random_variables",
+      "canonicalName": "Random variables",
+      "domain": "Probability and Statistics",
+      "description": "Official examination concept: Random variables",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "random variables",
+        "random variable",
+        "mapping from sample space",
+        "stochastic variable"
+      ],
+      "aliases": [
+        "random variables",
+        "random variables"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_discrete_random_variables",
+      "canonicalName": "Discrete random variables",
+      "domain": "Probability and Statistics",
+      "description": "Official examination concept: Discrete random variables",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "discrete random variables",
+        "discrete random variable",
+        "countable support",
+        "integer-valued"
+      ],
+      "aliases": [
+        "discrete random variables",
+        "discrete random variables"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_probability_mass_functions_pmf",
+      "canonicalName": "Probability mass functions (PMF)",
+      "domain": "Probability and Statistics",
+      "description": "Official examination concept: Probability mass functions (PMF)",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "probability mass function",
+        "pmf",
+        "p(x = x)",
+        "probability mass",
+        "probability mass functions (pmf)"
+      ],
+      "aliases": [
+        "probability mass functions (pmf)",
+        "probability mass functions pmf"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_discrete_uniform_distribution",
+      "canonicalName": "Discrete uniform distribution",
+      "domain": "Probability and Statistics",
+      "description": "Official examination concept: Discrete uniform distribution",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "discrete uniform distribution",
+        "discrete uniform",
+        "equally likely integers"
+      ],
+      "aliases": [
+        "discrete uniform distribution",
+        "discrete uniform distribution"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_bernoulli_distribution",
+      "canonicalName": "Bernoulli distribution",
+      "domain": "Probability and Statistics",
+      "description": "Official examination concept: Bernoulli distribution",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "bernoulli distribution",
+        "bernoulli trial",
+        "bernoulli(p)",
+        "success failure indicator"
+      ],
+      "aliases": [
+        "bernoulli distribution",
+        "bernoulli distribution"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_binomial_distribution",
+      "canonicalName": "Binomial distribution",
+      "domain": "Probability and Statistics",
+      "description": "Official examination concept: Binomial distribution",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "binomial distribution",
+        "binomial(n,p)",
+        "n independent trials",
+        "binomial coefficients"
+      ],
+      "aliases": [
+        "binomial distribution",
+        "binomial distribution"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_continuous_random_variables",
+      "canonicalName": "Continuous random variables",
+      "domain": "Probability and Statistics",
+      "description": "Official examination concept: Continuous random variables",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "continuous random variables",
+        "continuous random variable",
+        "uncountable support",
+        "interval support"
+      ],
+      "aliases": [
+        "continuous random variables",
+        "continuous random variables"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_probability_density_functions_pdf",
+      "canonicalName": "Probability density functions (PDF)",
+      "domain": "Probability and Statistics",
+      "description": "Official examination concept: Probability density functions (PDF)",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "probability density function",
+        "pdf",
+        "f_x(x)",
+        "density function",
+        "probability density",
+        "probability density functions (pdf)"
+      ],
+      "aliases": [
+        "probability density functions (pdf)",
+        "probability density functions pdf"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_continuous_uniform_distribution",
+      "canonicalName": "Continuous uniform distribution",
+      "domain": "Probability and Statistics",
+      "description": "Official examination concept: Continuous uniform distribution",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "continuous uniform distribution",
+        "uniform(a,b)",
+        "continuous uniform",
+        "rectangular distribution"
+      ],
+      "aliases": [
+        "continuous uniform distribution",
+        "continuous uniform distribution"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_exponential_distribution",
+      "canonicalName": "Exponential distribution",
+      "domain": "Probability and Statistics",
+      "description": "Official examination concept: Exponential distribution",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "exponential distribution",
+        "exp(lambda)",
+        "memoryless property",
+        "hazard rate",
+        "arrival time"
+      ],
+      "aliases": [
+        "exponential distribution",
+        "exponential distribution"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_poisson_distribution",
+      "canonicalName": "Poisson distribution",
+      "domain": "Probability and Statistics",
+      "description": "Official examination concept: Poisson distribution",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "poisson distribution",
+        "poisson(lambda)",
+        "poisson process",
+        "rare events distribution"
+      ],
+      "aliases": [
+        "poisson distribution",
+        "poisson distribution"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_normal_distribution",
+      "canonicalName": "Normal distribution",
+      "domain": "Probability and Statistics",
+      "description": "Official examination concept: Normal distribution",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "normal distribution",
+        "gaussian distribution",
+        "bell-shaped curve",
+        "n(mu, sigma^2)"
+      ],
+      "aliases": [
+        "normal distribution",
+        "normal distribution"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_standard_normal_distribution",
+      "canonicalName": "Standard normal distribution",
+      "domain": "Probability and Statistics",
+      "description": "Official examination concept: Standard normal distribution",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "standard normal distribution",
+        "standard normal",
+        "n(0,1)",
+        "z-score",
+        "phi(z)"
+      ],
+      "aliases": [
+        "standard normal distribution",
+        "standard normal distribution"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_t_distribution",
+      "canonicalName": "t-distribution",
+      "domain": "Probability and Statistics",
+      "description": "Official examination concept: t-distribution",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "t-distribution",
+        "student's t",
+        "degrees of freedom",
+        "heavy-tailed"
+      ],
+      "aliases": [
+        "t-distribution",
+        "t distribution"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_chi_squared_distribution",
+      "canonicalName": "Chi-squared distribution",
+      "domain": "Probability and Statistics",
+      "description": "Official examination concept: Chi-squared distribution",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "chi-squared distribution",
+        "chi-square distribution",
+        "sum of squared standard normal",
+        "chi^2"
+      ],
+      "aliases": [
+        "chi-squared distribution",
+        "chi squared distribution"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_cumulative_distribution_function_cdf",
+      "canonicalName": "Cumulative distribution function (CDF)",
+      "domain": "Probability and Statistics",
+      "description": "Official examination concept: Cumulative distribution function (CDF)",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "cumulative distribution function",
+        "cdf",
+        "f(x) = p(x <= x)",
+        "cumulative probability",
+        "cumulative distribution function (cdf)"
+      ],
+      "aliases": [
+        "cumulative distribution function (cdf)",
+        "cumulative distribution function cdf"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_conditional_pdf",
+      "canonicalName": "Conditional PDF",
+      "domain": "Probability and Statistics",
+      "description": "Official examination concept: Conditional PDF",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "conditional pdf",
+        "conditional probability density",
+        "f(x|y)",
+        "joint over marginal"
+      ],
+      "aliases": [
+        "conditional pdf",
+        "conditional pdf"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_central_limit_theorem_clt",
+      "canonicalName": "Central Limit Theorem (CLT)",
+      "domain": "Probability and Statistics",
+      "description": "Official examination concept: Central Limit Theorem (CLT)",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "central limit theorem",
+        "clt",
+        "sum of iid random variables",
+        "asymptotic normality",
+        "central limit theorem (clt)"
+      ],
+      "aliases": [
+        "central limit theorem (clt)",
+        "central limit theorem clt"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_confidence_interval",
+      "canonicalName": "Confidence interval",
+      "domain": "Probability and Statistics",
+      "description": "Official examination concept: Confidence interval",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "confidence interval",
+        "margin of error",
+        "95% confidence",
+        "interval estimation"
+      ],
+      "aliases": [
+        "confidence interval",
+        "confidence interval"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_z_test",
+      "canonicalName": "z-test",
+      "domain": "Probability and Statistics",
+      "description": "Official examination concept: z-test",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "z-test",
+        "z statistic",
+        "known population variance test",
+        "large sample test"
+      ],
+      "aliases": [
+        "z-test",
+        "z test"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_t_test",
+      "canonicalName": "t-test",
+      "domain": "Probability and Statistics",
+      "description": "Official examination concept: t-test",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "t-test",
+        "student's t-test",
+        "one-sample t",
+        "two-sample t",
+        "paired t-test"
+      ],
+      "aliases": [
+        "t-test",
+        "t test"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_chi_squared_test",
+      "canonicalName": "Chi-squared test",
+      "domain": "Probability and Statistics",
+      "description": "Official examination concept: Chi-squared test",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "chi-squared test",
+        "chi-square test",
+        "goodness of fit test",
+        "contingency table test"
+      ],
+      "aliases": [
+        "chi-squared test",
+        "chi squared test"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_vector_spaces",
+      "canonicalName": "Vector spaces",
+      "domain": "Linear Algebra",
+      "description": "Official examination concept: Vector spaces",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "vector space",
+        "vector spaces",
+        "axioms of vector space",
+        "linear vector space"
+      ],
+      "aliases": [
+        "vector spaces",
+        "vector spaces"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_subspaces",
+      "canonicalName": "Subspaces",
+      "domain": "Linear Algebra",
+      "description": "Official examination concept: Subspaces",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "subspaces",
+        "subspace",
+        "linear subspace",
+        "closure under addition and scalar"
+      ],
+      "aliases": [
+        "subspaces",
+        "subspaces"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_linear_dependence_of_vectors",
+      "canonicalName": "Linear dependence of vectors",
+      "domain": "Linear Algebra",
+      "description": "Official examination concept: Linear dependence of vectors",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "linear dependence",
+        "linearly dependent vectors",
+        "linear dependence of vectors"
+      ],
+      "aliases": [
+        "linear dependence of vectors",
+        "linear dependence of vectors"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_linear_independence_of_vectors",
+      "canonicalName": "Linear independence of vectors",
+      "domain": "Linear Algebra",
+      "description": "Official examination concept: Linear independence of vectors",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "linear independence",
+        "linearly independent vectors",
+        "linear independence of vectors"
+      ],
+      "aliases": [
+        "linear independence of vectors",
+        "linear independence of vectors"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_matrices",
+      "canonicalName": "Matrices",
+      "domain": "Linear Algebra",
+      "description": "Official examination concept: Matrices",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "matrices",
+        "matrix",
+        "square matrix",
+        "transpose",
+        "symmetric matrix",
+        "skew-symmetric"
+      ],
+      "aliases": [
+        "matrices",
+        "matrices"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_projection_matrices",
+      "canonicalName": "Projection matrices",
+      "domain": "Linear Algebra",
+      "description": "Official examination concept: Projection matrices",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "projection matrix",
+        "projection matrices",
+        "p^2 = p",
+        "orthogonal projector"
+      ],
+      "aliases": [
+        "projection matrices",
+        "projection matrices"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_orthogonal_matrices",
+      "canonicalName": "Orthogonal matrices",
+      "domain": "Linear Algebra",
+      "description": "Official examination concept: Orthogonal matrices",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "orthogonal matrix",
+        "orthogonal matrices",
+        "q^t q = i",
+        "orthonormal columns"
+      ],
+      "aliases": [
+        "orthogonal matrices",
+        "orthogonal matrices"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_idempotent_matrices",
+      "canonicalName": "Idempotent matrices",
+      "domain": "Linear Algebra",
+      "description": "Official examination concept: Idempotent matrices",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "idempotent matrix",
+        "idempotent matrices",
+        "a^2 = a",
+        "idempotence"
+      ],
+      "aliases": [
+        "idempotent matrices",
+        "idempotent matrices"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_partition_matrices_and_their_properties",
+      "canonicalName": "Partition matrices and their properties",
+      "domain": "Linear Algebra",
+      "description": "Official examination concept: Partition matrices and their properties",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "partition matrices",
+        "block matrix",
+        "partitioned matrix",
+        "block diagonal matrix",
+        "partition matrices and their properties"
+      ],
+      "aliases": [
+        "partition matrices and their properties",
+        "partition matrices and their properties"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_quadratic_forms",
+      "canonicalName": "Quadratic forms",
+      "domain": "Linear Algebra",
+      "description": "Official examination concept: Quadratic forms",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "quadratic forms",
+        "quadratic form",
+        "x^t a x",
+        "positive definite",
+        "positive semi-definite"
+      ],
+      "aliases": [
+        "quadratic forms",
+        "quadratic forms"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_systems_of_linear_equations",
+      "canonicalName": "Systems of linear equations",
+      "domain": "Linear Algebra",
+      "description": "Official examination concept: Systems of linear equations",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "systems of linear equations",
+        "linear system",
+        "ax = b",
+        "homogeneous system"
+      ],
+      "aliases": [
+        "systems of linear equations",
+        "systems of linear equations"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_solutions_of_linear_equations",
+      "canonicalName": "Solutions of linear equations",
+      "domain": "Linear Algebra",
+      "description": "Official examination concept: Solutions of linear equations",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "solutions of linear equations",
+        "particular solution",
+        "null space solution",
+        "infinitely many solutions"
+      ],
+      "aliases": [
+        "solutions of linear equations",
+        "solutions of linear equations"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_gaussian_elimination",
+      "canonicalName": "Gaussian elimination",
+      "domain": "Linear Algebra",
+      "description": "Official examination concept: Gaussian elimination",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "gaussian elimination",
+        "row echelon form",
+        "reduced row echelon form",
+        "rref",
+        "pivoting"
+      ],
+      "aliases": [
+        "gaussian elimination",
+        "gaussian elimination"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_eigenvalues",
+      "canonicalName": "Eigenvalues",
+      "domain": "Linear Algebra",
+      "description": "Official examination concept: Eigenvalues",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "eigenvalues",
+        "eigenvalue",
+        "characteristic polynomial",
+        "det(a - lambda i) = 0"
+      ],
+      "aliases": [
+        "eigenvalues",
+        "eigenvalues"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_eigenvectors",
+      "canonicalName": "Eigenvectors",
+      "domain": "Linear Algebra",
+      "description": "Official examination concept: Eigenvectors",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "eigenvectors",
+        "eigenvector",
+        "eigenspace",
+        "av = lambda v"
+      ],
+      "aliases": [
+        "eigenvectors",
+        "eigenvectors"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_determinants",
+      "canonicalName": "Determinants",
+      "domain": "Linear Algebra",
+      "description": "Official examination concept: Determinants",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "determinants",
+        "determinant",
+        "det(a)",
+        "cofactor expansion",
+        "cramer's rule"
+      ],
+      "aliases": [
+        "determinants",
+        "determinants"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_rank_of_a_matrix",
+      "canonicalName": "Rank of a matrix",
+      "domain": "Linear Algebra",
+      "description": "Official examination concept: Rank of a matrix",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "rank of a matrix",
+        "matrix rank",
+        "row rank",
+        "column rank",
+        "full rank"
+      ],
+      "aliases": [
+        "rank of a matrix",
+        "rank of a matrix"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_nullity",
+      "canonicalName": "Nullity",
+      "domain": "Linear Algebra",
+      "description": "Official examination concept: Nullity",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "nullity",
+        "null space",
+        "dimension of null space",
+        "rank-nullity theorem"
+      ],
+      "aliases": [
+        "nullity",
+        "nullity"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_projections",
+      "canonicalName": "Projections",
+      "domain": "Linear Algebra",
+      "description": "Official examination concept: Projections",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "projections",
+        "orthogonal projection of a vector",
+        "projecting onto a subspace"
+      ],
+      "aliases": [
+        "projections",
+        "projections"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_lu_decomposition",
+      "canonicalName": "LU decomposition",
+      "domain": "Linear Algebra",
+      "description": "Official examination concept: LU decomposition",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "lu decomposition",
+        "lu factorization",
+        "lower triangular upper triangular",
+        "plu"
+      ],
+      "aliases": [
+        "lu decomposition",
+        "lu decomposition"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_singular_value_decomposition_svd",
+      "canonicalName": "Singular Value Decomposition (SVD)",
+      "domain": "Linear Algebra",
+      "description": "Official examination concept: Singular Value Decomposition (SVD)",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "singular value decomposition",
+        "svd",
+        "singular values",
+        "u sigma v^t",
+        "singular value decomposition (svd)"
+      ],
+      "aliases": [
+        "singular value decomposition (svd)",
+        "singular value decomposition svd"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_functions_of_a_single_variable",
+      "canonicalName": "Functions of a single variable",
+      "domain": "Calculus and Optimization",
+      "description": "Official examination concept: Functions of a single variable",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "functions of a single variable",
+        "single variable function",
+        "domain and range",
+        "f: r -> r"
+      ],
+      "aliases": [
+        "functions of a single variable",
+        "functions of a single variable"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_limits",
+      "canonicalName": "Limits",
+      "domain": "Calculus and Optimization",
+      "description": "Official examination concept: Limits",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "limits",
+        "limit",
+        "lim x->",
+        "l'hopital's rule",
+        "left hand limit",
+        "right hand limit"
+      ],
+      "aliases": [
+        "limits",
+        "limits"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_continuity",
+      "canonicalName": "Continuity",
+      "domain": "Calculus and Optimization",
+      "description": "Official examination concept: Continuity",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "continuity",
+        "continuous function",
+        "intermediate value theorem",
+        "discontinuity"
+      ],
+      "aliases": [
+        "continuity",
+        "continuity"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_differentiability",
+      "canonicalName": "Differentiability",
+      "domain": "Calculus and Optimization",
+      "description": "Official examination concept: Differentiability",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "differentiability",
+        "derivative",
+        "differentiable function",
+        "first derivative",
+        "f'(x)"
+      ],
+      "aliases": [
+        "differentiability",
+        "differentiability"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_taylor_series",
+      "canonicalName": "Taylor series",
+      "domain": "Calculus and Optimization",
+      "description": "Official examination concept: Taylor series",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "taylor series",
+        "maclaurin series",
+        "taylor expansion",
+        "taylor's theorem",
+        "power series"
+      ],
+      "aliases": [
+        "taylor series",
+        "taylor series"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_maxima",
+      "canonicalName": "Maxima",
+      "domain": "Calculus and Optimization",
+      "description": "Official examination concept: Maxima",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "maxima",
+        "local maximum",
+        "global maximum",
+        "first derivative test for maxima"
+      ],
+      "aliases": [
+        "maxima",
+        "maxima"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_minima",
+      "canonicalName": "Minima",
+      "domain": "Calculus and Optimization",
+      "description": "Official examination concept: Minima",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "minima",
+        "local minimum",
+        "global minimum",
+        "second derivative test for minima"
+      ],
+      "aliases": [
+        "minima",
+        "minima"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_optimization_involving_a_single_variable",
+      "canonicalName": "Optimization involving a single variable",
+      "domain": "Calculus and Optimization",
+      "description": "Official examination concept: Optimization involving a single variable",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "optimization involving a single variable",
+        "single variable optimization",
+        "critical points",
+        "stationary points"
+      ],
+      "aliases": [
+        "optimization involving a single variable",
+        "optimization involving a single variable"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_programming_in_python",
+      "canonicalName": "Programming in Python",
+      "domain": "Programming, Data Structures and Algorithms",
+      "description": "Official examination concept: Programming in Python",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "programming in python",
+        "python",
+        "python list",
+        "dict in python",
+        "python function",
+        "list comprehension"
+      ],
+      "aliases": [
+        "programming in python",
+        "programming in python"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_stacks",
+      "canonicalName": "Stacks",
+      "domain": "Programming, Data Structures and Algorithms",
+      "description": "Official examination concept: Stacks",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "stacks",
+        "stack",
+        "lifo",
+        "push and pop",
+        "stack overflow"
+      ],
+      "aliases": [
+        "stacks",
+        "stacks"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_queues",
+      "canonicalName": "Queues",
+      "domain": "Programming, Data Structures and Algorithms",
+      "description": "Official examination concept: Queues",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "queues",
+        "queue",
+        "fifo",
+        "enqueue dequeue",
+        "circular queue"
+      ],
+      "aliases": [
+        "queues",
+        "queues"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_linked_lists",
+      "canonicalName": "Linked lists",
+      "domain": "Programming, Data Structures and Algorithms",
+      "description": "Official examination concept: Linked lists",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "linked lists",
+        "linked list",
+        "singly linked list",
+        "doubly linked list",
+        "node pointer"
+      ],
+      "aliases": [
+        "linked lists",
+        "linked lists"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_trees",
+      "canonicalName": "Trees",
+      "domain": "Programming, Data Structures and Algorithms",
+      "description": "Official examination concept: Trees",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "trees",
+        "binary tree",
+        "binary search tree",
+        "bst",
+        "tree traversal",
+        "avl tree",
+        "heap"
+      ],
+      "aliases": [
+        "trees",
+        "trees"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_hash_tables",
+      "canonicalName": "Hash tables",
+      "domain": "Programming, Data Structures and Algorithms",
+      "description": "Official examination concept: Hash tables",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "hash tables",
+        "hash table",
+        "hash map",
+        "collision resolution",
+        "chaining",
+        "open addressing"
+      ],
+      "aliases": [
+        "hash tables",
+        "hash tables"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_linear_search",
+      "canonicalName": "Linear search",
+      "domain": "Programming, Data Structures and Algorithms",
+      "description": "Official examination concept: Linear search",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "linear search",
+        "sequential search",
+        "o(n) search"
+      ],
+      "aliases": [
+        "linear search",
+        "linear search"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_binary_search",
+      "canonicalName": "Binary search",
+      "domain": "Programming, Data Structures and Algorithms",
+      "description": "Official examination concept: Binary search",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "binary search",
+        "search in sorted array",
+        "o(log n) search"
+      ],
+      "aliases": [
+        "binary search",
+        "binary search"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_selection_sort",
+      "canonicalName": "Selection sort",
+      "domain": "Programming, Data Structures and Algorithms",
+      "description": "Official examination concept: Selection sort",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "selection sort",
+        "selection sort algorithm"
+      ],
+      "aliases": [
+        "selection sort",
+        "selection sort"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_bubble_sort",
+      "canonicalName": "Bubble sort",
+      "domain": "Programming, Data Structures and Algorithms",
+      "description": "Official examination concept: Bubble sort",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "bubble sort",
+        "bubble sort algorithm",
+        "adjacent swaps"
+      ],
+      "aliases": [
+        "bubble sort",
+        "bubble sort"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_insertion_sort",
+      "canonicalName": "Insertion sort",
+      "domain": "Programming, Data Structures and Algorithms",
+      "description": "Official examination concept: Insertion sort",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "insertion sort",
+        "insertion sort algorithm",
+        "insert into sorted part"
+      ],
+      "aliases": [
+        "insertion sort",
+        "insertion sort"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_divide_and_conquer",
+      "canonicalName": "Divide and conquer",
+      "domain": "Programming, Data Structures and Algorithms",
+      "description": "Official examination concept: Divide and conquer",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "divide and conquer",
+        "divide and conquer strategy",
+        "master theorem",
+        "recurrence relation"
+      ],
+      "aliases": [
+        "divide and conquer",
+        "divide and conquer"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_mergesort",
+      "canonicalName": "Mergesort",
+      "domain": "Programming, Data Structures and Algorithms",
+      "description": "Official examination concept: Mergesort",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "mergesort",
+        "merge sort",
+        "merge step",
+        "o(n log n) sorting"
+      ],
+      "aliases": [
+        "mergesort",
+        "mergesort"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_quicksort",
+      "canonicalName": "Quicksort",
+      "domain": "Programming, Data Structures and Algorithms",
+      "description": "Official examination concept: Quicksort",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "quicksort",
+        "quick sort",
+        "partition step",
+        "pivot element",
+        "lomuto partition"
+      ],
+      "aliases": [
+        "quicksort",
+        "quicksort"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_introduction_to_graph_theory",
+      "canonicalName": "Introduction to graph theory",
+      "domain": "Programming, Data Structures and Algorithms",
+      "description": "Official examination concept: Introduction to graph theory",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "introduction to graph theory",
+        "graph theory",
+        "directed graph",
+        "undirected graph",
+        "adjacency matrix"
+      ],
+      "aliases": [
+        "introduction to graph theory",
+        "introduction to graph theory"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_graph_traversals",
+      "canonicalName": "Graph traversals",
+      "domain": "Programming, Data Structures and Algorithms",
+      "description": "Official examination concept: Graph traversals",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "graph traversals",
+        "breadth first search",
+        "depth first search",
+        "bfs",
+        "dfs"
+      ],
+      "aliases": [
+        "graph traversals",
+        "graph traversals"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_shortest_path_algorithms",
+      "canonicalName": "Shortest path algorithms",
+      "domain": "Programming, Data Structures and Algorithms",
+      "description": "Official examination concept: Shortest path algorithms",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "shortest path algorithms",
+        "dijkstra's algorithm",
+        "bellman ford",
+        "single source shortest path"
+      ],
+      "aliases": [
+        "shortest path algorithms",
+        "shortest path algorithms"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_entity_relationship_er_model",
+      "canonicalName": "Entity-Relationship (ER) model",
+      "domain": "Database Management and Warehousing",
+      "description": "Official examination concept: Entity-Relationship (ER) model",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "entity-relationship",
+        "er model",
+        "er diagram",
+        "entity set",
+        "relationship set",
+        "entity-relationship (er) model"
+      ],
+      "aliases": [
+        "entity-relationship (er) model",
+        "entity relationship er model"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_relational_model",
+      "canonicalName": "Relational model",
+      "domain": "Database Management and Warehousing",
+      "description": "Official examination concept: Relational model",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "relational model",
+        "relational database",
+        "tuple",
+        "relation schema"
+      ],
+      "aliases": [
+        "relational model",
+        "relational model"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_relational_algebra",
+      "canonicalName": "Relational algebra",
+      "domain": "Database Management and Warehousing",
+      "description": "Official examination concept: Relational algebra",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "relational algebra",
+        "select project join",
+        "cartesian product",
+        "natural join",
+        "division operator"
+      ],
+      "aliases": [
+        "relational algebra",
+        "relational algebra"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_tuple_relational_calculus",
+      "canonicalName": "Tuple relational calculus",
+      "domain": "Database Management and Warehousing",
+      "description": "Official examination concept: Tuple relational calculus",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "tuple relational calculus",
+        "trc",
+        "domain relational calculus",
+        "drc"
+      ],
+      "aliases": [
+        "tuple relational calculus",
+        "tuple relational calculus"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_sql",
+      "canonicalName": "SQL",
+      "domain": "Database Management and Warehousing",
+      "description": "Official examination concept: SQL",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "sql",
+        "sql query",
+        "select from where",
+        "group by having",
+        "join in sql",
+        "nested subquery"
+      ],
+      "aliases": [
+        "sql",
+        "sql"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_integrity_constraints",
+      "canonicalName": "Integrity constraints",
+      "domain": "Database Management and Warehousing",
+      "description": "Official examination concept: Integrity constraints",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "integrity constraints",
+        "primary key",
+        "foreign key",
+        "referential integrity",
+        "check constraint"
+      ],
+      "aliases": [
+        "integrity constraints",
+        "integrity constraints"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_normal_forms",
+      "canonicalName": "Normal forms",
+      "domain": "Database Management and Warehousing",
+      "description": "Official examination concept: Normal forms",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "normal forms",
+        "bcnf",
+        "3nf",
+        "2nf",
+        "1nf",
+        "functional dependencies",
+        "lossless join"
+      ],
+      "aliases": [
+        "normal forms",
+        "normal forms"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_file_organization",
+      "canonicalName": "File organization",
+      "domain": "Database Management and Warehousing",
+      "description": "Official examination concept: File organization",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "file organization",
+        "heap file",
+        "sequential file",
+        "clustered file organization"
+      ],
+      "aliases": [
+        "file organization",
+        "file organization"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_indexing",
+      "canonicalName": "Indexing",
+      "domain": "Database Management and Warehousing",
+      "description": "Official examination concept: Indexing",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "indexing",
+        "b tree",
+        "b+ tree",
+        "dense index",
+        "sparse index",
+        "primary index"
+      ],
+      "aliases": [
+        "indexing",
+        "indexing"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_data_types",
+      "canonicalName": "Data types",
+      "domain": "Database Management and Warehousing",
+      "description": "Official examination concept: Data types",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "data types",
+        "sql data types",
+        "varchar",
+        "numeric data types",
+        "blob"
+      ],
+      "aliases": [
+        "data types",
+        "data types"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_data_normalization",
+      "canonicalName": "Data normalization",
+      "domain": "Database Management and Warehousing",
+      "description": "Official examination concept: Data normalization",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "data normalization",
+        "min-max normalization",
+        "z-score normalization",
+        "feature scaling"
+      ],
+      "aliases": [
+        "data normalization",
+        "data normalization"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_discretization",
+      "canonicalName": "Discretization",
+      "domain": "Database Management and Warehousing",
+      "description": "Official examination concept: Discretization",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "discretization",
+        "binning",
+        "equal width binning",
+        "equal frequency binning"
+      ],
+      "aliases": [
+        "discretization",
+        "discretization"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_sampling",
+      "canonicalName": "Sampling",
+      "domain": "Database Management and Warehousing",
+      "description": "Official examination concept: Sampling",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "sampling",
+        "stratified sampling",
+        "random sampling",
+        "sampling with replacement"
+      ],
+      "aliases": [
+        "sampling",
+        "sampling"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_compression",
+      "canonicalName": "Compression",
+      "domain": "Database Management and Warehousing",
+      "description": "Official examination concept: Compression",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "compression",
+        "data compression",
+        "run length encoding",
+        "huffman coding"
+      ],
+      "aliases": [
+        "compression",
+        "compression"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_data_warehouse_modelling",
+      "canonicalName": "Data warehouse modelling",
+      "domain": "Database Management and Warehousing",
+      "description": "Official examination concept: Data warehouse modelling",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "data warehouse modelling",
+        "data warehouse",
+        "olap",
+        "etl",
+        "star schema",
+        "fact constellation"
+      ],
+      "aliases": [
+        "data warehouse modelling",
+        "data warehouse modelling"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_schemas_for_multidimensional_data_models",
+      "canonicalName": "Schemas for multidimensional data models",
+      "domain": "Database Management and Warehousing",
+      "description": "Official examination concept: Schemas for multidimensional data models",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "schemas for multidimensional data models",
+        "snowflake schema",
+        "multidimensional schema",
+        "dimension table"
+      ],
+      "aliases": [
+        "schemas for multidimensional data models",
+        "schemas for multidimensional data models"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_concept_hierarchies",
+      "canonicalName": "Concept hierarchies",
+      "domain": "Database Management and Warehousing",
+      "description": "Official examination concept: Concept hierarchies",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "concept hierarchies",
+        "concept hierarchy",
+        "drill down",
+        "roll up",
+        "lattice of cuboids"
+      ],
+      "aliases": [
+        "concept hierarchies",
+        "concept hierarchies"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_measures_categorization_and_computations",
+      "canonicalName": "Measures \u2014 categorization and computations",
+      "domain": "Database Management and Warehousing",
+      "description": "Official examination concept: Measures \u2014 categorization and computations",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "measures \u2014 categorization and computations",
+        "additive measures",
+        "semi-additive measures",
+        "algebraic measures"
+      ],
+      "aliases": [
+        "measures \u2014 categorization and computations",
+        "measures categorization and computations"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_regression_problems",
+      "canonicalName": "Regression problems",
+      "domain": "Machine Learning",
+      "description": "Official examination concept: Regression problems",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "regression problems",
+        "regression task",
+        "continuous target prediction",
+        "mean squared error loss"
+      ],
+      "aliases": [
+        "regression problems",
+        "regression problems"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_classification_problems",
+      "canonicalName": "Classification problems",
+      "domain": "Machine Learning",
+      "description": "Official examination concept: Classification problems",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "classification problems",
+        "classification task",
+        "discrete class label",
+        "cross-entropy loss"
+      ],
+      "aliases": [
+        "classification problems",
+        "classification problems"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_simple_linear_regression",
+      "canonicalName": "Simple linear regression",
+      "domain": "Machine Learning",
+      "description": "Official examination concept: Simple linear regression",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "simple linear regression",
+        "univariate linear regression",
+        "y = beta_0 + beta_1 x",
+        "ordinary least squares"
+      ],
+      "aliases": [
+        "simple linear regression",
+        "simple linear regression"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_multiple_linear_regression",
+      "canonicalName": "Multiple linear regression",
+      "domain": "Machine Learning",
+      "description": "Official examination concept: Multiple linear regression",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "multiple linear regression",
+        "multivariate linear regression",
+        "y = x beta",
+        "multiple predictors"
+      ],
+      "aliases": [
+        "multiple linear regression",
+        "multiple linear regression"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_ridge_regression",
+      "canonicalName": "Ridge regression",
+      "domain": "Machine Learning",
+      "description": "Official examination concept: Ridge regression",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "ridge regression",
+        "l2 regularization",
+        "tikhonov regularization",
+        "shrinkage penalty"
+      ],
+      "aliases": [
+        "ridge regression",
+        "ridge regression"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_logistic_regression",
+      "canonicalName": "Logistic regression",
+      "domain": "Machine Learning",
+      "description": "Official examination concept: Logistic regression",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "logistic regression",
+        "sigmoid function",
+        "log-odds",
+        "logit",
+        "binary classification model"
+      ],
+      "aliases": [
+        "logistic regression",
+        "logistic regression"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_k_nearest_neighbour_k_nn",
+      "canonicalName": "k-Nearest Neighbour (k-NN)",
+      "domain": "Machine Learning",
+      "description": "Official examination concept: k-Nearest Neighbour (k-NN)",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "k-nearest neighbour",
+        "k-nn",
+        "knn classifier",
+        "euclidean distance neighbor",
+        "k-nearest neighbour (k-nn)"
+      ],
+      "aliases": [
+        "k-nearest neighbour (k-nn)",
+        "k nearest neighbour k nn"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_naive_bayes_classifier",
+      "canonicalName": "Naive Bayes classifier",
+      "domain": "Machine Learning",
+      "description": "Official examination concept: Naive Bayes classifier",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "naive bayes classifier",
+        "naive bayes",
+        "conditional independence assumption in classification"
+      ],
+      "aliases": [
+        "naive bayes classifier",
+        "naive bayes classifier"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_linear_discriminant_analysis_lda",
+      "canonicalName": "Linear Discriminant Analysis (LDA)",
+      "domain": "Machine Learning",
+      "description": "Official examination concept: Linear Discriminant Analysis (LDA)",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "linear discriminant analysis",
+        "lda",
+        "fisher linear discriminant",
+        "between-class scatter",
+        "linear discriminant analysis (lda)"
+      ],
+      "aliases": [
+        "linear discriminant analysis (lda)",
+        "linear discriminant analysis lda"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_support_vector_machine_svm",
+      "canonicalName": "Support Vector Machine (SVM)",
+      "domain": "Machine Learning",
+      "description": "Official examination concept: Support Vector Machine (SVM)",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "support vector machine",
+        "svm",
+        "hyperplane",
+        "margin maximization",
+        "support vectors",
+        "kernel trick",
+        "support vector machine (svm)"
+      ],
+      "aliases": [
+        "support vector machine (svm)",
+        "support vector machine svm"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_decision_trees",
+      "canonicalName": "Decision trees",
+      "domain": "Machine Learning",
+      "description": "Official examination concept: Decision trees",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "decision trees",
+        "decision tree",
+        "entropy",
+        "information gain",
+        "gini index",
+        "cart",
+        "id3"
+      ],
+      "aliases": [
+        "decision trees",
+        "decision trees"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_bias_variance_trade_off",
+      "canonicalName": "Bias-variance trade-off",
+      "domain": "Machine Learning",
+      "description": "Official examination concept: Bias-variance trade-off",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "bias-variance trade-off",
+        "bias variance tradeoff",
+        "underfitting and overfitting",
+        "model complexity"
+      ],
+      "aliases": [
+        "bias-variance trade-off",
+        "bias variance trade off"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_cross_validation",
+      "canonicalName": "Cross-validation",
+      "domain": "Machine Learning",
+      "description": "Official examination concept: Cross-validation",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "cross-validation",
+        "model validation",
+        "train test split",
+        "validation set"
+      ],
+      "aliases": [
+        "cross-validation",
+        "cross validation"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_leave_one_out_loo_cross_validation",
+      "canonicalName": "Leave-One-Out (LOO) cross-validation",
+      "domain": "Machine Learning",
+      "description": "Official examination concept: Leave-One-Out (LOO) cross-validation",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "leave-one-out cross-validation",
+        "loocv",
+        "leave-one-out",
+        "leave-one-out (loo) cross-validation"
+      ],
+      "aliases": [
+        "leave-one-out (loo) cross-validation",
+        "leave one out loo cross validation"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_k_fold_cross_validation",
+      "canonicalName": "k-fold cross-validation",
+      "domain": "Machine Learning",
+      "description": "Official examination concept: k-fold cross-validation",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "k-fold cross-validation",
+        "k-fold cv",
+        "stratified k-fold"
+      ],
+      "aliases": [
+        "k-fold cross-validation",
+        "k fold cross validation"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_multi_layer_perceptron_mlp",
+      "canonicalName": "Multi-layer perceptron (MLP)",
+      "domain": "Machine Learning",
+      "description": "Official examination concept: Multi-layer perceptron (MLP)",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "multi-layer perceptron",
+        "mlp",
+        "hidden layers",
+        "feedforward neural net architecture",
+        "multi-layer perceptron (mlp)"
+      ],
+      "aliases": [
+        "multi-layer perceptron (mlp)",
+        "multi layer perceptron mlp"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_feed_forward_neural_networks",
+      "canonicalName": "Feed-forward neural networks",
+      "domain": "Machine Learning",
+      "description": "Official examination concept: Feed-forward neural networks",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "feed-forward neural networks",
+        "feed-forward neural network",
+        "backpropagation",
+        "activation function",
+        "relu"
+      ],
+      "aliases": [
+        "feed-forward neural networks",
+        "feed forward neural networks"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_clustering_algorithms",
+      "canonicalName": "Clustering algorithms",
+      "domain": "Machine Learning",
+      "description": "Official examination concept: Clustering algorithms",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "clustering algorithms",
+        "unsupervised clustering",
+        "cluster analysis",
+        "partitioning methods"
+      ],
+      "aliases": [
+        "clustering algorithms",
+        "clustering algorithms"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_k_means_clustering",
+      "canonicalName": "k-means clustering",
+      "domain": "Machine Learning",
+      "description": "Official examination concept: k-means clustering",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "k-means clustering",
+        "k-means",
+        "lloyd's algorithm",
+        "cluster centroids"
+      ],
+      "aliases": [
+        "k-means clustering",
+        "k means clustering"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_k_medoid_clustering",
+      "canonicalName": "k-medoid clustering",
+      "domain": "Machine Learning",
+      "description": "Official examination concept: k-medoid clustering",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "k-medoid clustering",
+        "k-medoids",
+        "pam algorithm",
+        "medoid"
+      ],
+      "aliases": [
+        "k-medoid clustering",
+        "k medoid clustering"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_hierarchical_clustering",
+      "canonicalName": "Hierarchical clustering",
+      "domain": "Machine Learning",
+      "description": "Official examination concept: Hierarchical clustering",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "hierarchical clustering",
+        "dendrogram",
+        "agglomerative hierarchical",
+        "divisive hierarchical"
+      ],
+      "aliases": [
+        "hierarchical clustering",
+        "hierarchical clustering"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_top_down_hierarchical_clustering",
+      "canonicalName": "Top-down hierarchical clustering",
+      "domain": "Machine Learning",
+      "description": "Official examination concept: Top-down hierarchical clustering",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "top-down hierarchical clustering",
+        "divisive clustering"
+      ],
+      "aliases": [
+        "top-down hierarchical clustering",
+        "top down hierarchical clustering"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_bottom_up_hierarchical_clustering",
+      "canonicalName": "Bottom-up hierarchical clustering",
+      "domain": "Machine Learning",
+      "description": "Official examination concept: Bottom-up hierarchical clustering",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "bottom-up hierarchical clustering",
+        "agglomerative clustering"
+      ],
+      "aliases": [
+        "bottom-up hierarchical clustering",
+        "bottom up hierarchical clustering"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_single_linkage_clustering",
+      "canonicalName": "Single-linkage clustering",
+      "domain": "Machine Learning",
+      "description": "Official examination concept: Single-linkage clustering",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "single-linkage clustering",
+        "single linkage",
+        "minimum distance clustering"
+      ],
+      "aliases": [
+        "single-linkage clustering",
+        "single linkage clustering"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_multiple_linkage_clustering",
+      "canonicalName": "Multiple-linkage clustering",
+      "domain": "Machine Learning",
+      "description": "Official examination concept: Multiple-linkage clustering",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "multiple-linkage clustering",
+        "complete linkage",
+        "average linkage",
+        "ward's linkage"
+      ],
+      "aliases": [
+        "multiple-linkage clustering",
+        "multiple linkage clustering"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_dimensionality_reduction",
+      "canonicalName": "Dimensionality reduction",
+      "domain": "Machine Learning",
+      "description": "Official examination concept: Dimensionality reduction",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "dimensionality reduction",
+        "dimension reduction",
+        "curse of dimensionality",
+        "feature projection"
+      ],
+      "aliases": [
+        "dimensionality reduction",
+        "dimensionality reduction"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_principal_component_analysis_pca",
+      "canonicalName": "Principal Component Analysis (PCA)",
+      "domain": "Machine Learning",
+      "description": "Official examination concept: Principal Component Analysis (PCA)",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "principal component analysis",
+        "pca",
+        "eigenvectors of covariance matrix",
+        "variance explained",
+        "principal components",
+        "principal component analysis (pca)"
+      ],
+      "aliases": [
+        "principal component analysis (pca)",
+        "principal component analysis pca"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_search_in_ai",
+      "canonicalName": "Search in AI",
+      "domain": "Artificial Intelligence",
+      "description": "Official examination concept: Search in AI",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "search in ai",
+        "state space search",
+        "problem formulation in ai",
+        "search graph"
+      ],
+      "aliases": [
+        "search in ai",
+        "search in ai"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_uninformed_search",
+      "canonicalName": "Uninformed search",
+      "domain": "Artificial Intelligence",
+      "description": "Official examination concept: Uninformed search",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "uninformed search",
+        "blind search",
+        "breadth first search ai",
+        "depth first search ai",
+        "uniform cost search"
+      ],
+      "aliases": [
+        "uninformed search",
+        "uninformed search"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_informed_search",
+      "canonicalName": "Informed search",
+      "domain": "Artificial Intelligence",
+      "description": "Official examination concept: Informed search",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "informed search",
+        "heuristic search",
+        "a* search",
+        "greedy best first search",
+        "admissible heuristic"
+      ],
+      "aliases": [
+        "informed search",
+        "informed search"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_adversarial_search",
+      "canonicalName": "Adversarial search",
+      "domain": "Artificial Intelligence",
+      "description": "Official examination concept: Adversarial search",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "adversarial search",
+        "minimax algorithm",
+        "alpha-beta pruning",
+        "game playing ai"
+      ],
+      "aliases": [
+        "adversarial search",
+        "adversarial search"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_logic_in_ai",
+      "canonicalName": "Logic in AI",
+      "domain": "Artificial Intelligence",
+      "description": "Official examination concept: Logic in AI",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "logic in ai",
+        "knowledge representation logic",
+        "inference rules",
+        "soundness and completeness"
+      ],
+      "aliases": [
+        "logic in ai",
+        "logic in ai"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_propositional_logic",
+      "canonicalName": "Propositional logic",
+      "domain": "Artificial Intelligence",
+      "description": "Official examination concept: Propositional logic",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "propositional logic",
+        "propositional calculus",
+        "truth table",
+        "tautology",
+        "cnf",
+        "satisfiability"
+      ],
+      "aliases": [
+        "propositional logic",
+        "propositional logic"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_predicate_logic",
+      "canonicalName": "Predicate logic",
+      "domain": "Artificial Intelligence",
+      "description": "Official examination concept: Predicate logic",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "predicate logic",
+        "first order logic",
+        "quantifiers",
+        "unification",
+        "fol inference"
+      ],
+      "aliases": [
+        "predicate logic",
+        "predicate logic"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_reasoning_under_uncertainty",
+      "canonicalName": "Reasoning under uncertainty",
+      "domain": "Artificial Intelligence",
+      "description": "Official examination concept: Reasoning under uncertainty",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "reasoning under uncertainty",
+        "probabilistic reasoning ai",
+        "uncertain knowledge"
+      ],
+      "aliases": [
+        "reasoning under uncertainty",
+        "reasoning under uncertainty"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_conditional_independence_representation",
+      "canonicalName": "Conditional independence representation",
+      "domain": "Artificial Intelligence",
+      "description": "Official examination concept: Conditional independence representation",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "conditional independence representation",
+        "bayesian networks",
+        "d-separation",
+        "markov blanket"
+      ],
+      "aliases": [
+        "conditional independence representation",
+        "conditional independence representation"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_exact_inference",
+      "canonicalName": "Exact inference",
+      "domain": "Artificial Intelligence",
+      "description": "Official examination concept: Exact inference",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "exact inference",
+        "exact probabilistic inference",
+        "enumeration algorithm"
+      ],
+      "aliases": [
+        "exact inference",
+        "exact inference"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_variable_elimination",
+      "canonicalName": "Variable elimination",
+      "domain": "Artificial Intelligence",
+      "description": "Official examination concept: Variable elimination",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "variable elimination",
+        "variable elimination algorithm",
+        "factor operations"
+      ],
+      "aliases": [
+        "variable elimination",
+        "variable elimination"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_approximate_inference",
+      "canonicalName": "Approximate inference",
+      "domain": "Artificial Intelligence",
+      "description": "Official examination concept: Approximate inference",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "approximate inference",
+        "approximate inference in bayes nets",
+        "loopy belief propagation"
+      ],
+      "aliases": [
+        "approximate inference",
+        "approximate inference"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_inference_through_sampling",
+      "canonicalName": "Inference through sampling",
+      "domain": "Artificial Intelligence",
+      "description": "Official examination concept: Inference through sampling",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "inference through sampling",
+        "monte carlo sampling",
+        "gibbs sampling",
+        "rejection sampling",
+        "likelihood weighting"
+      ],
+      "aliases": [
+        "inference through sampling",
+        "inference through sampling"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_basic_english_grammar",
+      "canonicalName": "Basic English grammar",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: Basic English grammar",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "basic english grammar",
+        "grammatically correct",
+        "parts of speech",
+        "grammatical error"
+      ],
+      "aliases": [
+        "basic english grammar",
+        "basic english grammar"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_tenses",
+      "canonicalName": "Tenses",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: Tenses",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "tenses",
+        "past tense",
+        "present tense",
+        "future tense",
+        "perfect tense"
+      ],
+      "aliases": [
+        "tenses",
+        "tenses"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_articles",
+      "canonicalName": "Articles",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: Articles",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "articles",
+        "definite article",
+        "indefinite article",
+        "use of a an the"
+      ],
+      "aliases": [
+        "articles",
+        "articles"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_adjectives",
+      "canonicalName": "Adjectives",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: Adjectives",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "adjectives",
+        "comparative adjective",
+        "superlative adjective",
+        "degree of comparison"
+      ],
+      "aliases": [
+        "adjectives",
+        "adjectives"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_prepositions",
+      "canonicalName": "Prepositions",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: Prepositions",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "prepositions",
+        "preposition of time",
+        "preposition of place",
+        "correct preposition"
+      ],
+      "aliases": [
+        "prepositions",
+        "prepositions"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_conjunctions",
+      "canonicalName": "Conjunctions",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: Conjunctions",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "conjunctions",
+        "coordinating conjunction",
+        "subordinating conjunction",
+        "correlative conjunction"
+      ],
+      "aliases": [
+        "conjunctions",
+        "conjunctions"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_verb_noun_agreement",
+      "canonicalName": "Verb-noun agreement",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: Verb-noun agreement",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "verb-noun agreement",
+        "subject-verb agreement",
+        "singular subject singular verb"
+      ],
+      "aliases": [
+        "verb-noun agreement",
+        "verb noun agreement"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_other_parts_of_speech",
+      "canonicalName": "Other parts of speech",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: Other parts of speech",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "other parts of speech",
+        "adverb",
+        "pronoun",
+        "interjection"
+      ],
+      "aliases": [
+        "other parts of speech",
+        "other parts of speech"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_basic_vocabulary",
+      "canonicalName": "Basic vocabulary",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: Basic vocabulary",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "basic vocabulary",
+        "synonym",
+        "antonym",
+        "word meaning",
+        "vocabulary in context"
+      ],
+      "aliases": [
+        "basic vocabulary",
+        "basic vocabulary"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_words_idioms_and_phrases_in_context",
+      "canonicalName": "Words, idioms and phrases in context",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: Words, idioms and phrases in context",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "words, idioms and phrases in context",
+        "idiomatic expression",
+        "phrase in context",
+        "phrasal verb"
+      ],
+      "aliases": [
+        "words, idioms and phrases in context",
+        "words idioms and phrases in context"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_reading_and_comprehension",
+      "canonicalName": "Reading and comprehension",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: Reading and comprehension",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "reading and comprehension",
+        "reading comprehension passage",
+        "author's tone",
+        "inferred from passage"
+      ],
+      "aliases": [
+        "reading and comprehension",
+        "reading and comprehension"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_narrative_sequencing",
+      "canonicalName": "Narrative sequencing",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: Narrative sequencing",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "narrative sequencing",
+        "coherent narrative",
+        "sentence sequence",
+        "narrative order"
+      ],
+      "aliases": [
+        "narrative sequencing",
+        "narrative sequencing"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_data_interpretation",
+      "canonicalName": "Data interpretation",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: Data interpretation",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "data interpretation",
+        "interpreting data",
+        "chart analysis",
+        "data table interpretation"
+      ],
+      "aliases": [
+        "data interpretation",
+        "data interpretation"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_bar_graphs",
+      "canonicalName": "Bar graphs",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: Bar graphs",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "bar graphs",
+        "bar chart",
+        "horizontal bar",
+        "vertical bar chart"
+      ],
+      "aliases": [
+        "bar graphs",
+        "bar graphs"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_pie_charts",
+      "canonicalName": "Pie charts",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: Pie charts",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "pie charts",
+        "pie chart",
+        "sector angle in pie chart",
+        "percentage of pie"
+      ],
+      "aliases": [
+        "pie charts",
+        "pie charts"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_other_data_graphs",
+      "canonicalName": "Other data graphs",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: Other data graphs",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "other data graphs",
+        "line graph",
+        "scatter plot",
+        "radar chart"
+      ],
+      "aliases": [
+        "other data graphs",
+        "other data graphs"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_2_dimensional_plots",
+      "canonicalName": "2-dimensional plots",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: 2-dimensional plots",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "2-dimensional plots",
+        "2d plot",
+        "cartesian coordinate plot",
+        "xy plot"
+      ],
+      "aliases": [
+        "2-dimensional plots",
+        "2 dimensional plots"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_3_dimensional_plots",
+      "canonicalName": "3-dimensional plots",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: 3-dimensional plots",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "3-dimensional plots",
+        "3d plot",
+        "surface plot",
+        "3d coordinate space"
+      ],
+      "aliases": [
+        "3-dimensional plots",
+        "3 dimensional plots"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_maps",
+      "canonicalName": "Maps",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: Maps",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "maps",
+        "reading maps",
+        "scale on map",
+        "contour map"
+      ],
+      "aliases": [
+        "maps",
+        "maps"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_tables",
+      "canonicalName": "Tables",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: Tables",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "tables",
+        "tabulated data",
+        "data table columns and rows"
+      ],
+      "aliases": [
+        "tables",
+        "tables"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_numerical_computation",
+      "canonicalName": "Numerical computation",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: Numerical computation",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "numerical computation",
+        "arithmetic computation",
+        "simplification of numbers",
+        "bodmas"
+      ],
+      "aliases": [
+        "numerical computation",
+        "numerical computation"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_estimation",
+      "canonicalName": "Estimation",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: Estimation",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "estimation",
+        "approximate numerical calculation",
+        "order of magnitude estimation"
+      ],
+      "aliases": [
+        "estimation",
+        "estimation"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_ratios",
+      "canonicalName": "Ratios",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: Ratios",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "ratios",
+        "ratio and proportion",
+        "ratio of quantities",
+        "proportional parts"
+      ],
+      "aliases": [
+        "ratios",
+        "ratios"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_percentages",
+      "canonicalName": "Percentages",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: Percentages",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "percentages",
+        "percentage increase",
+        "percentage decrease",
+        "percent of a quantity"
+      ],
+      "aliases": [
+        "percentages",
+        "percentages"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_powers",
+      "canonicalName": "Powers",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: Powers",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "powers",
+        "power of a number",
+        "square and cube",
+        "base raised to power"
+      ],
+      "aliases": [
+        "powers",
+        "powers"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_exponents",
+      "canonicalName": "Exponents",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: Exponents",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "exponents",
+        "laws of exponents",
+        "exponential notation",
+        "negative exponents"
+      ],
+      "aliases": [
+        "exponents",
+        "exponents"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_logarithms",
+      "canonicalName": "Logarithms",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: Logarithms",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "logarithms",
+        "logarithm properties",
+        "log base 10",
+        "natural logarithm ln"
+      ],
+      "aliases": [
+        "logarithms",
+        "logarithms"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_permutations_and_combinations",
+      "canonicalName": "Permutations and combinations",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: Permutations and combinations",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "permutations and combinations",
+        "counting selections and arrangements",
+        "npr and ncr in ga"
+      ],
+      "aliases": [
+        "permutations and combinations",
+        "permutations and combinations"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_series",
+      "canonicalName": "Series",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: Series",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "series",
+        "number series",
+        "arithmetic progression ap",
+        "geometric progression gp"
+      ],
+      "aliases": [
+        "series",
+        "series"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_mensuration",
+      "canonicalName": "Mensuration",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: Mensuration",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "mensuration",
+        "area of plane figures",
+        "volume of solids",
+        "perimeter and surface area"
+      ],
+      "aliases": [
+        "mensuration",
+        "mensuration"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_geometry",
+      "canonicalName": "Geometry",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: Geometry",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "geometry",
+        "triangles and circles geometry",
+        "parallel lines angles",
+        "pythagoras theorem"
+      ],
+      "aliases": [
+        "geometry",
+        "geometry"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_elementary_statistics",
+      "canonicalName": "Elementary statistics",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: Elementary statistics",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "elementary statistics",
+        "mean median mode of dataset",
+        "range and standard deviation in ga"
+      ],
+      "aliases": [
+        "elementary statistics",
+        "elementary statistics"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_elementary_probability",
+      "canonicalName": "Elementary probability",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: Elementary probability",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "elementary probability",
+        "coin toss dice roll probability",
+        "favorable outcomes over total"
+      ],
+      "aliases": [
+        "elementary probability",
+        "elementary probability"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_logic",
+      "canonicalName": "Logic",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: Logic",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "logic",
+        "logical statements",
+        "premise and conclusion",
+        "logical consistency"
+      ],
+      "aliases": [
+        "logic",
+        "logic"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_deduction",
+      "canonicalName": "Deduction",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: Deduction",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "deduction",
+        "deductive reasoning",
+        "syllogistic deduction",
+        "logically follows"
+      ],
+      "aliases": [
+        "deduction",
+        "deduction"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_induction",
+      "canonicalName": "Induction",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: Induction",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "induction",
+        "inductive reasoning",
+        "generalizing from pattern",
+        "next in pattern"
+      ],
+      "aliases": [
+        "induction",
+        "induction"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_analogy",
+      "canonicalName": "Analogy",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: Analogy",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "analogy",
+        "verbal analogy",
+        "is to as",
+        "analogous relationship",
+        "pair analogy"
+      ],
+      "aliases": [
+        "analogy",
+        "analogy"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_numerical_relations",
+      "canonicalName": "Numerical relations",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: Numerical relations",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "numerical relations",
+        "relation between numbers",
+        "number pattern puzzle"
+      ],
+      "aliases": [
+        "numerical relations",
+        "numerical relations"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_numerical_reasoning",
+      "canonicalName": "Numerical reasoning",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: Numerical reasoning",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "numerical reasoning",
+        "mathematical reasoning",
+        "quantitative logic puzzle"
+      ],
+      "aliases": [
+        "numerical reasoning",
+        "numerical reasoning"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_transformation_of_shapes",
+      "canonicalName": "Transformation of shapes",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: Transformation of shapes",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "transformation of shapes",
+        "geometric transformation",
+        "shape transformation"
+      ],
+      "aliases": [
+        "transformation of shapes",
+        "transformation of shapes"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_translation",
+      "canonicalName": "Translation",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: Translation",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "translation",
+        "sliding a shape",
+        "horizontal and vertical translation"
+      ],
+      "aliases": [
+        "translation",
+        "translation"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_rotation",
+      "canonicalName": "Rotation",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: Rotation",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "rotation",
+        "clockwise rotation",
+        "counter-clockwise rotation",
+        "rotated by degrees"
+      ],
+      "aliases": [
+        "rotation",
+        "rotation"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_scaling",
+      "canonicalName": "Scaling",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: Scaling",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "scaling",
+        "dilation of shape",
+        "enlargement and reduction of figure"
+      ],
+      "aliases": [
+        "scaling",
+        "scaling"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_mirroring",
+      "canonicalName": "Mirroring",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: Mirroring",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "mirroring",
+        "mirror image",
+        "reflection across axis",
+        "lateral inversion"
+      ],
+      "aliases": [
+        "mirroring",
+        "mirroring"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_assembling_shapes",
+      "canonicalName": "Assembling shapes",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: Assembling shapes",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "assembling shapes",
+        "fitting pieces together",
+        "combining geometric fragments"
+      ],
+      "aliases": [
+        "assembling shapes",
+        "assembling shapes"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_grouping_shapes",
+      "canonicalName": "Grouping shapes",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: Grouping shapes",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "grouping shapes",
+        "classifying figures",
+        "odd figure out",
+        "grouping patterns"
+      ],
+      "aliases": [
+        "grouping shapes",
+        "grouping shapes"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_paper_folding",
+      "canonicalName": "Paper folding",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: Paper folding",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "paper folding",
+        "folded sheet of paper",
+        "crease lines in paper folding"
+      ],
+      "aliases": [
+        "paper folding",
+        "paper folding"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_paper_cutting",
+      "canonicalName": "Paper cutting",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: Paper cutting",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "paper cutting",
+        "punched hole in folded paper",
+        "unfolded cut paper pattern"
+      ],
+      "aliases": [
+        "paper cutting",
+        "paper cutting"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_patterns_in_2_dimensions",
+      "canonicalName": "Patterns in 2 dimensions",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: Patterns in 2 dimensions",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "patterns in 2 dimensions",
+        "2d pattern matrix",
+        "grid pattern completion"
+      ],
+      "aliases": [
+        "patterns in 2 dimensions",
+        "patterns in 2 dimensions"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_patterns_in_3_dimensions",
+      "canonicalName": "Patterns in 3 dimensions",
+      "domain": "General Aptitude",
+      "description": "Official examination concept: Patterns in 3 dimensions",
+      "mappedExams": [
+        "gate-da"
+      ],
+      "keywords": [
+        "patterns in 3 dimensions",
+        "3d pattern folding",
+        "cube net",
+        "spatial pattern of solid"
+      ],
+      "aliases": [
+        "patterns in 3 dimensions",
+        "patterns in 3 dimensions"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_error_detection",
+      "canonicalName": "Error Detection",
+      "domain": "English Language",
+      "description": "National competitive exam concept: Error Detection",
+      "mappedExams": [
+        "ssc-chsl",
+        "ssc-cgl"
+      ],
+      "keywords": [
+        "error detection",
+        "spot the error",
+        "grammatical mistake"
+      ],
+      "aliases": [
+        "error detection"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_sentence_improvement",
+      "canonicalName": "Sentence Improvement",
+      "domain": "English Language",
+      "description": "National competitive exam concept: Sentence Improvement",
+      "mappedExams": [
+        "ssc-chsl",
+        "ssc-cgl"
+      ],
+      "keywords": [
+        "sentence improvement",
+        "substitute the underlined",
+        "replace highlighted"
+      ],
+      "aliases": [
+        "sentence improvement"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_cloze_test",
+      "canonicalName": "Cloze Test",
+      "domain": "English Language",
+      "description": "National competitive exam concept: Cloze Test",
+      "mappedExams": [
+        "ssc-chsl",
+        "ssc-cgl"
+      ],
+      "keywords": [
+        "cloze test",
+        "numbered blank",
+        "cloze passage"
+      ],
+      "aliases": [
+        "cloze test"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_para_jumbles",
+      "canonicalName": "Para Jumbles",
+      "domain": "English Language",
+      "description": "National competitive exam concept: Para Jumbles",
+      "mappedExams": [
+        "ssc-chsl",
+        "ssc-cgl"
+      ],
+      "keywords": [
+        "para jumbles",
+        "sentence rearrangement",
+        "pqrs sequence"
+      ],
+      "aliases": [
+        "para jumbles"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_active_passive_voice",
+      "canonicalName": "Active and Passive Voice",
+      "domain": "English Language",
+      "description": "National competitive exam concept: Active and Passive Voice",
+      "mappedExams": [
+        "ssc-chsl",
+        "ssc-cgl"
+      ],
+      "keywords": [
+        "active voice",
+        "passive voice",
+        "voice conversion"
+      ],
+      "aliases": [
+        "active and passive voice"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_direct_indirect_speech",
+      "canonicalName": "Direct and Indirect Speech",
+      "domain": "English Language",
+      "description": "National competitive exam concept: Direct and Indirect Speech",
+      "mappedExams": [
+        "ssc-chsl",
+        "ssc-cgl"
+      ],
+      "keywords": [
+        "direct speech",
+        "indirect speech",
+        "narration"
+      ],
+      "aliases": [
+        "direct and indirect speech"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_coding_decoding",
+      "canonicalName": "Coding & Decoding",
+      "domain": "General Intelligence & Reasoning",
+      "description": "National competitive exam concept: Coding & Decoding",
+      "mappedExams": [
+        "ssc-chsl",
+        "ssc-cgl"
+      ],
+      "keywords": [
+        "coding decoding",
+        "code language",
+        "coded as"
+      ],
+      "aliases": [
+        "coding & decoding"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_blood_relations",
+      "canonicalName": "Blood Relations",
+      "domain": "General Intelligence & Reasoning",
+      "description": "National competitive exam concept: Blood Relations",
+      "mappedExams": [
+        "ssc-chsl",
+        "ssc-cgl"
+      ],
+      "keywords": [
+        "blood relation",
+        "maternal",
+        "paternal",
+        "son of"
+      ],
+      "aliases": [
+        "blood relations"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_direction_sense",
+      "canonicalName": "Direction Sense",
+      "domain": "General Intelligence & Reasoning",
+      "description": "National competitive exam concept: Direction Sense",
+      "mappedExams": [
+        "ssc-chsl",
+        "ssc-cgl"
+      ],
+      "keywords": [
+        "direction sense",
+        "north south east west",
+        "distance travelled"
+      ],
+      "aliases": [
+        "direction sense"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_syllogism",
+      "canonicalName": "Syllogism",
+      "domain": "General Intelligence & Reasoning",
+      "description": "National competitive exam concept: Syllogism",
+      "mappedExams": [
+        "ssc-chsl",
+        "ssc-cgl"
+      ],
+      "keywords": [
+        "syllogism",
+        "all statements",
+        "some conclusions",
+        "conclusion follows"
+      ],
+      "aliases": [
+        "syllogism"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_cube_and_dice",
+      "canonicalName": "Cube and Dice",
+      "domain": "General Intelligence & Reasoning",
+      "description": "National competitive exam concept: Cube and Dice",
+      "mappedExams": [
+        "ssc-chsl",
+        "ssc-cgl"
+      ],
+      "keywords": [
+        "cube and dice",
+        "opposite face",
+        "unfolded cube net"
+      ],
+      "aliases": [
+        "cube and dice"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_venn_diagram",
+      "canonicalName": "Venn Diagram",
+      "domain": "General Intelligence & Reasoning",
+      "description": "National competitive exam concept: Venn Diagram",
+      "mappedExams": [
+        "ssc-chsl",
+        "ssc-cgl"
+      ],
+      "keywords": [
+        "venn diagram",
+        "circle represents",
+        "euler diagram"
+      ],
+      "aliases": [
+        "venn diagram"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_profit_and_loss",
+      "canonicalName": "Profit & Loss",
+      "domain": "Quantitative Aptitude",
+      "description": "National competitive exam concept: Profit & Loss",
+      "mappedExams": [
+        "ssc-chsl",
+        "ssc-cgl"
+      ],
+      "keywords": [
+        "profit and loss",
+        "cost price",
+        "selling price",
+        "marked price",
+        "discount"
+      ],
+      "aliases": [
+        "profit & loss"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_simple_and_compound_interest",
+      "canonicalName": "Simple & Compound Interest",
+      "domain": "Quantitative Aptitude",
+      "description": "National competitive exam concept: Simple & Compound Interest",
+      "mappedExams": [
+        "ssc-chsl",
+        "ssc-cgl"
+      ],
+      "keywords": [
+        "simple interest",
+        "compound interest",
+        "compounded annually"
+      ],
+      "aliases": [
+        "simple & compound interest"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_time_and_work",
+      "canonicalName": "Time & Work",
+      "domain": "Quantitative Aptitude",
+      "description": "National competitive exam concept: Time & Work",
+      "mappedExams": [
+        "ssc-chsl",
+        "ssc-cgl"
+      ],
+      "keywords": [
+        "time and work",
+        "pipes and cisterns",
+        "work together"
+      ],
+      "aliases": [
+        "time & work"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_time_speed_distance",
+      "canonicalName": "Time, Speed & Distance",
+      "domain": "Quantitative Aptitude",
+      "description": "National competitive exam concept: Time, Speed & Distance",
+      "mappedExams": [
+        "ssc-chsl",
+        "ssc-cgl"
+      ],
+      "keywords": [
+        "time speed distance",
+        "train crossing",
+        "relative speed",
+        "boat stream"
+      ],
+      "aliases": [
+        "time, speed & distance"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_indian_history",
+      "canonicalName": "History of India",
+      "domain": "General Awareness",
+      "description": "National competitive exam concept: History of India",
+      "mappedExams": [
+        "ssc-chsl",
+        "ssc-cgl"
+      ],
+      "keywords": [
+        "indian history",
+        "ancient history",
+        "medieval dynasty",
+        "modern freedom struggle"
+      ],
+      "aliases": [
+        "history of india"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_geography_india_world",
+      "canonicalName": "Geography of India & World",
+      "domain": "General Awareness",
+      "description": "National competitive exam concept: Geography of India & World",
+      "mappedExams": [
+        "ssc-chsl",
+        "ssc-cgl"
+      ],
+      "keywords": [
+        "geography",
+        "river basin",
+        "mountain pass",
+        "climate zone"
+      ],
+      "aliases": [
+        "geography of india & world"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_indian_polity_constitution",
+      "canonicalName": "Polity & Constitution",
+      "domain": "General Awareness",
+      "description": "National competitive exam concept: Polity & Constitution",
+      "mappedExams": [
+        "ssc-chsl",
+        "ssc-cgl"
+      ],
+      "keywords": [
+        "indian polity",
+        "constitution of india",
+        "fundamental rights",
+        "parliament"
+      ],
+      "aliases": [
+        "polity & constitution"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_indian_economy",
+      "canonicalName": "Economics & Finance",
+      "domain": "General Awareness",
+      "description": "National competitive exam concept: Economics & Finance",
+      "mappedExams": [
+        "ssc-chsl",
+        "ssc-cgl"
+      ],
+      "keywords": [
+        "indian economy",
+        "gdp growth",
+        "fiscal deficit",
+        "monetary policy",
+        "rbi"
+      ],
+      "aliases": [
+        "economics & finance"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_general_science",
+      "canonicalName": "General Science (Physics, Chemistry, Biology)",
+      "domain": "General Awareness",
+      "description": "National competitive exam concept: General Science (Physics, Chemistry, Biology)",
+      "mappedExams": [
+        "ssc-chsl",
+        "ssc-cgl"
+      ],
+      "keywords": [
+        "physics laws",
+        "chemical compound",
+        "human anatomy cell biology"
+      ],
+      "aliases": [
+        "general science (physics, chemistry, biology)"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_current_affairs_static_gk",
+      "canonicalName": "Current Affairs & Static GK",
+      "domain": "General Awareness",
+      "description": "National competitive exam concept: Current Affairs & Static GK",
+      "mappedExams": [
+        "ssc-chsl",
+        "ssc-cgl"
+      ],
+      "keywords": [
+        "current affairs",
+        "static gk",
+        "awards honors",
+        "books authors",
+        "sports"
+      ],
+      "aliases": [
+        "current affairs & static gk"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_computer_fundamentals",
+      "canonicalName": "Computer Fundamentals & Networking",
+      "domain": "Computer Knowledge",
+      "description": "National competitive exam concept: Computer Fundamentals & Networking",
+      "mappedExams": [
+        "ssc-chsl",
+        "ssc-cgl"
+      ],
+      "keywords": [
+        "cpu architecture",
+        "ram rom",
+        "internet protocols",
+        "cyber security",
+        "ms office"
+      ],
+      "aliases": [
+        "computer fundamentals & networking"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_cpu_scheduling",
+      "canonicalName": "CPU Scheduling and Process Management",
+      "domain": "Operating Systems",
+      "description": "Process state models, context switching, CPU scheduling algorithms (FCFS, SJF, Round Robin, Priority), and multi-threading.",
+      "mappedExams": [
+        "gate-cs",
+        "gate"
+      ],
+      "keywords": [
+        "cpu scheduling",
+        "process management",
+        "round robin",
+        "context switch",
+        "turnaround time",
+        "waiting time",
+        "sjf",
+        "fcfs"
+      ],
+      "aliases": [
+        "processor scheduling",
+        "process scheduling"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_process_synchronization",
+      "canonicalName": "Process Synchronization and Concurrency",
+      "domain": "Operating Systems",
+      "description": "Inter-process communication, critical section problem, Peterson algorithm, semaphores, mutex, and monitors.",
+      "mappedExams": [
+        "gate-cs",
+        "gate"
+      ],
+      "keywords": [
+        "process synchronization",
+        "critical section",
+        "semaphore",
+        "mutex",
+        "concurrency",
+        "race condition",
+        "peterson algorithm"
+      ],
+      "aliases": [
+        "thread synchronization",
+        "ipc"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_deadlocks",
+      "canonicalName": "Deadlocks and Deadlock Handling",
+      "domain": "Operating Systems",
+      "description": "Coffman deadlock conditions, resource allocation graphs, deadlock prevention, deadlock avoidance (Banker algorithm), and detection.",
+      "mappedExams": [
+        "gate-cs",
+        "gate"
+      ],
+      "keywords": [
+        "deadlock",
+        "banker algorithm",
+        "resource allocation graph",
+        "deadlock prevention",
+        "deadlock avoidance",
+        "circular wait"
+      ],
+      "aliases": [
+        "system deadlock"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_virtual_memory",
+      "canonicalName": "Virtual Memory, Paging and Segmentation",
+      "domain": "Operating Systems",
+      "description": "Virtual address translation, page tables, multi-level paging, inverted page tables, TLB, page replacement (FIFO, LRU, Optimal), and thrashing.",
+      "mappedExams": [
+        "gate-cs",
+        "gate"
+      ],
+      "keywords": [
+        "virtual memory",
+        "paging",
+        "page table",
+        "tlb",
+        "page fault",
+        "page replacement",
+        "lru",
+        "fifo",
+        "thrashing"
+      ],
+      "aliases": [
+        "memory paging",
+        "demand paging"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_file_systems",
+      "canonicalName": "File Systems and Disk Scheduling",
+      "domain": "Operating Systems",
+      "description": "File organization, directory structures, disk scheduling algorithms (FCFS, SSTF, SCAN, C-SCAN, LOOK), and RAID levels.",
+      "mappedExams": [
+        "gate-cs",
+        "gate"
+      ],
+      "keywords": [
+        "file system",
+        "disk scheduling",
+        "sstf",
+        "scan",
+        "c-scan",
+        "look",
+        "inode",
+        "raid",
+        "seek time"
+      ],
+      "aliases": [
+        "disk management",
+        "secondary storage"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_osi_tcp_ip",
+      "canonicalName": "OSI and TCP/IP Protocol Architecture",
+      "domain": "Computer Networks",
+      "description": "Layered network models, encapsulation, physical and data link layers, framing, error detection (CRC, checksum), and MAC protocols (CSMA/CD).",
+      "mappedExams": [
+        "gate-cs",
+        "gate"
+      ],
+      "keywords": [
+        "osi model",
+        "tcp ip",
+        "data link layer",
+        "framing",
+        "crc",
+        "checksum",
+        "csma cd",
+        "ethernet",
+        "mac address"
+      ],
+      "aliases": [
+        "network layers",
+        "protocol stack"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_ip_addressing",
+      "canonicalName": "IP Addressing, Subnetting and Routing",
+      "domain": "Computer Networks",
+      "description": "IPv4 and IPv6 addressing, classful vs CIDR subnetting, NAT, routing algorithms (Distance Vector, Link State, Dijkstra), and routing protocols (OSPF, RIP, BGP).",
+      "mappedExams": [
+        "gate-cs",
+        "gate"
+      ],
+      "keywords": [
+        "ip addressing",
+        "subnetting",
+        "cidr",
+        "ipv4",
+        "ipv6",
+        "routing algorithm",
+        "distance vector",
+        "link state",
+        "ospf",
+        "bgp",
+        "nat"
+      ],
+      "aliases": [
+        "ip subnetting",
+        "packet routing"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_flow_congestion_control",
+      "canonicalName": "Flow and Congestion Control in Transport Layer",
+      "domain": "Computer Networks",
+      "description": "Sliding window protocols (Stop-and-Wait, Go-Back-N, Selective Repeat), TCP three-way handshake, TCP congestion control (Slow Start, AIMD).",
+      "mappedExams": [
+        "gate-cs",
+        "gate"
+      ],
+      "keywords": [
+        "flow control",
+        "congestion control",
+        "sliding window",
+        "go back n",
+        "selective repeat",
+        "tcp handshake",
+        "slow start",
+        "aimd"
+      ],
+      "aliases": [
+        "transport flow control",
+        "tcp congestion control"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_network_security",
+      "canonicalName": "Network Security and Cryptography",
+      "domain": "Computer Networks",
+      "description": "Symmetric and asymmetric encryption (AES, DES, RSA), digital signatures, certificates, firewalls, and secure protocols (IPSec, SSL/TLS).",
+      "mappedExams": [
+        "gate-cs",
+        "gate"
+      ],
+      "keywords": [
+        "cryptography",
+        "rsa",
+        "public key",
+        "symmetric key",
+        "digital signature",
+        "ssl tls",
+        "firewall",
+        "ipsec"
+      ],
+      "aliases": [
+        "cryptographic security",
+        "information security"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_regular_languages",
+      "canonicalName": "Regular Languages and Finite Automata",
+      "domain": "Theory of Computation",
+      "description": "Deterministic and non-deterministic finite automata (DFA, NFA), equivalence, regular expressions, minimization of DFA, and Pumping Lemma for regular languages.",
+      "mappedExams": [
+        "gate-cs",
+        "gate"
+      ],
+      "keywords": [
+        "regular language",
+        "dfa",
+        "nfa",
+        "regular expression",
+        "dfa minimization",
+        "pumping lemma",
+        "finite automata"
+      ],
+      "aliases": [
+        "finite state machines",
+        "regular grammars"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_context_free_languages",
+      "canonicalName": "Context-Free Languages and Pushdown Automata",
+      "domain": "Theory of Computation",
+      "description": "Context-free grammars (CFG), parse trees, ambiguity, Chomsky Normal Form (CNF), pushdown automata (PDA), and closure properties of CFLs.",
+      "mappedExams": [
+        "gate-cs",
+        "gate"
+      ],
+      "keywords": [
+        "context free grammar",
+        "cfg",
+        "pushdown automata",
+        "pda",
+        "chomsky normal form",
+        "ambiguous grammar",
+        "parse tree"
+      ],
+      "aliases": [
+        "cfg and pda",
+        "context free languages"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_turing_machines",
+      "canonicalName": "Turing Machines and Decidability",
+      "domain": "Theory of Computation",
+      "description": "Standard Turing machine models, recursively enumerable languages, Chomsky hierarchy, undecidability, Halting Problem, and Post Correspondence Problem (PCP).",
+      "mappedExams": [
+        "gate-cs",
+        "gate"
+      ],
+      "keywords": [
+        "turing machine",
+        "undecidable",
+        "halting problem",
+        "recursively enumerable",
+        "chomsky hierarchy",
+        "decidability",
+        "pcp"
+      ],
+      "aliases": [
+        "turing computability",
+        "undecidable problems"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_lexical_analysis",
+      "canonicalName": "Lexical Analysis and Lexer Generation",
+      "domain": "Compiler Design",
+      "description": "Tokens, lexemes, patterns, regular expressions to DFA translation, and lexer generators.",
+      "mappedExams": [
+        "gate-cs",
+        "gate"
+      ],
+      "keywords": [
+        "lexical analysis",
+        "lexer",
+        "tokens",
+        "lexemes",
+        "lexical error",
+        "symbol table"
+      ],
+      "aliases": [
+        "token scanning",
+        "lexing"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_parsing_techniques",
+      "canonicalName": "Syntax Analysis and Parsing",
+      "domain": "Compiler Design",
+      "description": "Top-down parsing (LL(1), recursive descent), bottom-up parsing (Shift-Reduce, Operator Precedence, LR(0), SLR(1), LALR(1), CLR(1)), and parser conflict resolution.",
+      "mappedExams": [
+        "gate-cs",
+        "gate"
+      ],
+      "keywords": [
+        "parser",
+        "ll 1",
+        "lr 0",
+        "slr 1",
+        "lalr 1",
+        "clr 1",
+        "shift reduce",
+        "syntax analysis",
+        "first and follow"
+      ],
+      "aliases": [
+        "syntax parsing",
+        "bottom up parsing",
+        "top down parsing"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_intermediate_code",
+      "canonicalName": "Syntax-Directed Translation and Intermediate Code Generation",
+      "domain": "Compiler Design",
+      "description": "Syntax-directed definitions (SDD), synthesized and inherited attributes, three-address code (TAC), quadruples, triples, and DAG representations.",
+      "mappedExams": [
+        "gate-cs",
+        "gate"
+      ],
+      "keywords": [
+        "syntax directed translation",
+        "sdd",
+        "three address code",
+        "tac",
+        "intermediate code",
+        "synthesized attribute",
+        "inherited attribute"
+      ],
+      "aliases": [
+        "intermediate representations",
+        "sdd and sdt"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_instruction_pipelining",
+      "canonicalName": "Instruction Pipelining and Hazard Handling",
+      "domain": "Computer Organization and Architecture",
+      "description": "Pipeline throughput, speedup, structural hazards, data hazards (RAW, WAR, WAW), forwarding, branch prediction, and control hazards.",
+      "mappedExams": [
+        "gate-cs",
+        "gate"
+      ],
+      "keywords": [
+        "instruction pipelining",
+        "pipeline hazards",
+        "data hazard",
+        "structural hazard",
+        "branch prediction",
+        "pipeline speedup",
+        "forwarding"
+      ],
+      "aliases": [
+        "cpu pipelining",
+        "pipeline architecture"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_cache_memory",
+      "canonicalName": "Cache Memory and Memory Hierarchy",
+      "domain": "Computer Organization and Architecture",
+      "description": "Direct mapped, associative, and set-associative cache, write-through vs write-back, cache hit/miss penalties, and cache coherence.",
+      "mappedExams": [
+        "gate-cs",
+        "gate"
+      ],
+      "keywords": [
+        "cache memory",
+        "set associative",
+        "direct mapped",
+        "cache hit",
+        "cache miss",
+        "memory hierarchy",
+        "cache coherence"
+      ],
+      "aliases": [
+        "cpu cache",
+        "memory caching"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_boolean_algebra",
+      "canonicalName": "Boolean Algebra and Logic Minimization",
+      "domain": "Digital Logic",
+      "description": "Boolean theorems, canonical SOP and POS forms, Karnaugh maps (up to 5 variables), Quine-McCluskey minimization, and logic gates.",
+      "mappedExams": [
+        "gate-cs",
+        "gate",
+        "gate-ec",
+        "gate-ee"
+      ],
+      "keywords": [
+        "boolean algebra",
+        "karnaugh map",
+        "k map",
+        "sop pos",
+        "logic minimization",
+        "quine mccluskey",
+        "logic gates"
+      ],
+      "aliases": [
+        "boolean minimization",
+        "logic simplification"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_combinational_circuits",
+      "canonicalName": "Combinational Logic Circuits",
+      "domain": "Digital Logic",
+      "description": "Adders, subtractors, multiplexers, demultiplexers, encoders, decoders, code converters, and arithmetic logic units (ALU).",
+      "mappedExams": [
+        "gate-cs",
+        "gate",
+        "gate-ec",
+        "gate-ee"
+      ],
+      "keywords": [
+        "combinational circuit",
+        "multiplexer",
+        "mux",
+        "demultiplexer",
+        "decoder",
+        "encoder",
+        "half adder",
+        "full adder"
+      ],
+      "aliases": [
+        "combinational logic"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_sequential_circuits",
+      "canonicalName": "Sequential Logic Circuits",
+      "domain": "Digital Logic",
+      "description": "Latches, flip-flops (SR, JK, D, T), characteristic equations, counters (synchronous, asynchronous), and shift registers.",
+      "mappedExams": [
+        "gate-cs",
+        "gate",
+        "gate-ec",
+        "gate-ee"
+      ],
+      "keywords": [
+        "sequential circuit",
+        "flip flop",
+        "jk flip flop",
+        "d flip flop",
+        "counter",
+        "shift register",
+        "clock pulse",
+        "state diagram"
+      ],
+      "aliases": [
+        "sequential logic",
+        "finite state circuits"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_fluid_mechanics_core",
+      "canonicalName": "Fluid Mechanics and Dynamics",
+      "domain": "Mechanical & Civil Engineering",
+      "description": "Fluid statics, manometry, continuity equation, Bernoulli equation, Navier-Stokes equations, boundary layer theory, and pipe flow friction.",
+      "mappedExams": [
+        "gate-me",
+        "gate-ce",
+        "gate-ch",
+        "gate-xe",
+        "gate"
+      ],
+      "keywords": [
+        "fluid mechanics",
+        "bernoulli equation",
+        "navier stokes",
+        "boundary layer",
+        "pipe flow",
+        "reynolds number",
+        "fluid statics"
+      ],
+      "aliases": [
+        "fluid dynamics",
+        "hydraulics"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_thermodynamics_core",
+      "canonicalName": "Thermodynamics and Power Cycles",
+      "domain": "Mechanical & Chemical Engineering",
+      "description": "First and Second Laws of Thermodynamics, entropy, exergy, Carnot cycle, Rankine cycle, Otto cycle, Diesel cycle, and refrigeration cycles.",
+      "mappedExams": [
+        "gate-me",
+        "gate-ch",
+        "gate-xe",
+        "gate"
+      ],
+      "keywords": [
+        "thermodynamics",
+        "entropy",
+        "first law of thermodynamics",
+        "second law of thermodynamics",
+        "rankine cycle",
+        "carnot cycle",
+        "refrigeration"
+      ],
+      "aliases": [
+        "thermal engineering",
+        "power cycles"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_strength_of_materials_core",
+      "canonicalName": "Strength of Materials and Mechanics of Solids",
+      "domain": "Mechanical & Civil Engineering",
+      "description": "Normal and shear stress, strain tensors, Mohr circle, bending moment and shear force diagrams, deflection of beams, and Euler buckling.",
+      "mappedExams": [
+        "gate-me",
+        "gate-ce",
+        "gate-xe",
+        "gate"
+      ],
+      "keywords": [
+        "strength of materials",
+        "mohr circle",
+        "bending moment",
+        "shear force",
+        "deflection of beams",
+        "euler buckling",
+        "stress strain"
+      ],
+      "aliases": [
+        "solid mechanics",
+        "mechanics of materials"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_electric_circuits_core",
+      "canonicalName": "Electric Circuits and Network Theorems",
+      "domain": "Electrical & Electronics Engineering",
+      "description": "Kirchhoff laws, node and mesh analysis, Thevenin and Norton theorems, superposition, transient analysis (RL, RC, RLC), and AC sinusoidal steady state.",
+      "mappedExams": [
+        "gate-ee",
+        "gate-ec",
+        "gate-in",
+        "gate"
+      ],
+      "keywords": [
+        "electric circuits",
+        "thevenin theorem",
+        "norton theorem",
+        "kirchhoff laws",
+        "transient response",
+        "mesh analysis",
+        "node analysis"
+      ],
+      "aliases": [
+        "circuit analysis",
+        "network analysis"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_signals_and_systems_core",
+      "canonicalName": "Signals, Linear Systems and Transforms",
+      "domain": "Electrical & Electronics Engineering",
+      "description": "Continuous and discrete time signals, LTI systems, convolution, Fourier series, Fourier transform, Laplace transform, and Z-transform.",
+      "mappedExams": [
+        "gate-ee",
+        "gate-ec",
+        "gate-in",
+        "gate"
+      ],
+      "keywords": [
+        "signals and systems",
+        "lti system",
+        "convolution",
+        "laplace transform",
+        "fourier transform",
+        "z transform",
+        "sampling theorem"
+      ],
+      "aliases": [
+        "signal processing",
+        "linear time invariant systems"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_indian_constitution_polity",
+      "canonicalName": "Indian Constitution and Democratic Governance",
+      "domain": "Civil Services & Polity",
+      "description": "Historical evolution of the Indian Constitution, Preamble, Fundamental Rights, Directive Principles, Parliamentary procedure, Federal structure, and Judicial review.",
+      "mappedExams": [
+        "upsc-cse",
+        "ssc-chsl",
+        "ssc-cgl"
+      ],
+      "keywords": [
+        "indian constitution",
+        "fundamental rights",
+        "directive principles",
+        "parliament of india",
+        "supreme court of india",
+        "judicial review",
+        "federalism"
+      ],
+      "aliases": [
+        "indian polity",
+        "constitutional governance"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_indian_national_movement_history",
+      "canonicalName": "Modern Indian History and National Movement",
+      "domain": "Civil Services & History",
+      "description": "British expansion in India, 1857 Revolt, socio-religious reform movements, Indian National Congress, Gandhian mass movements, and Independence.",
+      "mappedExams": [
+        "upsc-cse",
+        "ssc-chsl",
+        "ssc-cgl"
+      ],
+      "keywords": [
+        "indian national movement",
+        "1857 revolt",
+        "gandhi",
+        "non-cooperation movement",
+        "civil disobedience",
+        "quit india",
+        "freedom struggle"
+      ],
+      "aliases": [
+        "modern indian history",
+        "indian freedom struggle"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_physical_geography_climatology",
+      "canonicalName": "Physical Geography and Climatology",
+      "domain": "Civil Services & Geography",
+      "description": "Earth structure, plate tectonics, geomorphic processes, atmospheric circulation, planetary winds, monsoon dynamics, and ocean currents.",
+      "mappedExams": [
+        "upsc-cse",
+        "ssc-chsl",
+        "ssc-cgl"
+      ],
+      "keywords": [
+        "physical geography",
+        "plate tectonics",
+        "monsoon dynamics",
+        "atmospheric circulation",
+        "ocean currents",
+        "geomorphology",
+        "climatology"
+      ],
+      "aliases": [
+        "geography foundations",
+        "earth systems"
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "id": "concept_macroeconomics_policy",
+      "canonicalName": "Macroeconomics and Indian Public Finance",
+      "domain": "Civil Services & Economics",
+      "description": "National income accounting, inflation, monetary policy (RBI), fiscal policy, taxation, Union Budget, external sector, and balance of payments.",
+      "mappedExams": [
+        "upsc-cse",
+        "ssc-chsl",
+        "ssc-cgl",
+        "banking-po"
+      ],
+      "keywords": [
+        "macroeconomics",
+        "gdp calculation",
+        "monetary policy",
+        "fiscal policy",
+        "union budget",
+        "balance of payments",
+        "inflation target"
+      ],
+      "aliases": [
+        "indian macroeconomics",
+        "public finance"
+      ],
+      "status": "ACTIVE"
+    }
+  ]
+}

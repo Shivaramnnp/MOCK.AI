@@ -157,7 +157,7 @@ export class ExamSessionService {
       paperTitle: paper.title,
       editionYear: paper.editionYear,
       tier: paper.tier,
-      shift: paper.shift,
+      shift: paper.shift || (isUntimed ? 'Untimed Practice' : ''),
       examDate: paper.date,
       userId,
       startedAt: now,
@@ -204,8 +204,8 @@ export class ExamSessionService {
    * Prevents users from getting free time by leaving the page or closing browser.
    */
   static calculateRemainingSeconds(session: ExamTestSession): number {
-    if (session.status === 'SUBMITTED' || session.status === 'COMPLETED') {
-      return Number.isFinite(session.timeRemainingSeconds) ? Math.max(0, session.timeRemainingSeconds) : 0;
+    if (session.status === 'SUBMITTED' || session.status === 'COMPLETED' || session.status === 'PAUSED') {
+      return Number.isFinite(session.timeRemainingSeconds) ? Math.max(0, Math.floor(session.timeRemainingSeconds)) : 0;
     }
 
     const now = Date.now();
@@ -611,11 +611,14 @@ export class ExamSessionService {
       return expiredSession;
     }
 
+    const now = Date.now();
     const resumed: ExamTestSession = {
       ...session,
       status: 'IN_PROGRESS',
+      isUntimed: isUntimedSession,
       timeRemainingSeconds: remaining,
-      lastSavedAt: Date.now(),
+      expiresAt: isUntimedSession ? now + 7 * 24 * 60 * 60 * 1000 : now + remaining * 1000,
+      lastSavedAt: now,
       version: (session.version || 1) + 1,
     };
 

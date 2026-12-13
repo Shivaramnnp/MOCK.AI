@@ -18,7 +18,7 @@ describe('AiService', () => {
     });
   });
 
-  it('should correctly repair questions with missing options in fixQuestions fallback', async () => {
+  it('preserves incomplete/unkeyed questions as UNVERIFIED in fixQuestions offline fallback without fabricating Option A', async () => {
     // Mock fetch to simulate network error and trigger local fallback
     vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('Network offline simulation'));
 
@@ -26,15 +26,15 @@ describe('AiService', () => {
       {
         questionText: 'What is the speed of light in vacuum?',
         options: ['$3 \\times 10^8$ m/s', '$3 \\times 10^6$ m/s'], // only 2 options
-        correctAnswerIndex: -1, // invalid index
+        correctAnswerIndex: -1, // invalid / missing index
       },
     ];
 
     const fixed = await aiService.fixQuestions(imperfectQuestions as any);
     expect(fixed.length).toBe(1);
-    expect(fixed[0].options.length).toBe(4);
-    expect(fixed[0].correctAnswerIndex).toBeGreaterThanOrEqual(0);
-    expect(fixed[0].verificationStatus).toBe('VERIFIED');
+    expect(fixed[0].options).toEqual(['$3 \\times 10^8$ m/s', '$3 \\times 10^6$ m/s']);
+    expect(fixed[0].correctAnswerIndex).toBe(-1);
+    expect(fixed[0].verificationStatus).toBe('UNVERIFIED');
   });
 
   it('should parse Gemini JSON responses correctly when API succeeds', async () => {

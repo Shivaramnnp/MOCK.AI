@@ -23,6 +23,24 @@ const STORAGE_KEYS = {
   SETTINGS: 'mockai_settings',
 };
 
+function safeSetItem(key: string, value: string): void {
+  if (typeof localStorage === 'undefined') return;
+  try {
+    localStorage.setItem(key, value);
+  } catch (err) {
+    console.warn(`[StorageService] Failed to persist ${key}:`, err);
+  }
+}
+
+function getLocalDateKey(date = new Date()): string {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+export type ExamFocusGoal = 'all' | 'gate-da' | 'ssc-chsl' | 'gate';
+
 export interface AppSettings {
   theme: 'dark' | 'light';
   timerSeconds: number;
@@ -30,6 +48,7 @@ export interface AppSettings {
   questionsPerTest: number;
   geminiApiKey: string;
   groqApiKey: string;
+  examFocus?: ExamFocusGoal;
 }
 
 const DEFAULT_SETTINGS: AppSettings = {
@@ -41,6 +60,7 @@ const DEFAULT_SETTINGS: AppSettings = {
     (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_GEMINI_API_KEY) || '',
   groqApiKey:
     (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_GROQ_API_KEY) || '',
+  examFocus: 'all',
 };
 
 const SEED_TESTS: TestHistory[] = [
@@ -302,9 +322,64 @@ const SEED_MARKETPLACE: PublishedExam[] = [
 ];
 
 class StorageService {
+  private activeUserId: string | null = null;
+
+  setActiveUserId(userId?: string | null): void {
+    this.activeUserId = userId && userId !== 'guest' && userId !== 'user-default-1' ? userId : null;
+  }
+
+  private resolveActiveUid(): string | null {
+    if (this.activeUserId) return this.activeUserId;
+    if (typeof localStorage === 'undefined') return null;
+    try {
+      const rawSession = localStorage.getItem('mockai_auth_session');
+      if (rawSession) {
+        const parsed = JSON.parse(rawSession);
+        if (parsed?.uid && parsed.uid !== 'guest' && parsed.uid !== 'user-default-1') {
+          return String(parsed.uid);
+        }
+      }
+      const rawProfile = localStorage.getItem(STORAGE_KEYS.PROFILE);
+      if (rawProfile) {
+        const parsed = JSON.parse(rawProfile);
+        if (parsed?.uid && parsed.uid !== 'guest' && parsed.uid !== 'user-default-1') {
+          return String(parsed.uid);
+        }
+      }
+    } catch {
+      // ignore malformed storage
+    }
+    return null;
+  }
+
+  private scopedKey(baseKey: string): string {
+    if (baseKey === STORAGE_KEYS.PROFILE) return baseKey;
+    const uid = this.resolveActiveUid();
+    return uid ? `${baseKey}_${uid}` : baseKey;
+  }
+
   // --- Tests ---
+  getTestsForUser(userId?: string): TestHistory[] {
+    const currentUid = this.resolveActiveUid();
+    if (!userId || userId === 'guest' || userId === 'user-default-1' || userId === currentUid) {
+      return this.getTests();
+    }
+    try {
+      const scoped = localStorage.getItem(`${STORAGE_KEYS.TESTS}_${userId}`);
+      if (scoped) {
+        return JSON.parse(scoped) as TestHistory[];
+      }
+      if (!currentUid) {
+        return this.getTests();
+      }
+      return [];
+    } catch {
+      return [];
+    }
+  }
+
   getTests(): TestHistory[] {
-    const raw = localStorage.getItem(STORAGE_KEYS.TESTS);
+    const raw = localStorage.getItem(this.scopedKey(STORAGE_KEYS.TESTS));
     if (!raw) {
       const cloned: TestHistory[] = JSON.parse(JSON.stringify(SEED_TESTS));
       this.saveTests(cloned);
@@ -335,7 +410,7 @@ class StorageService {
   }
 
   saveTests(tests: TestHistory[]): void {
-    localStorage.setItem(STORAGE_KEYS.TESTS, JSON.stringify(tests));
+    safeSetItem(this.scopedKey(STORAGE_KEYS.TESTS), JSON.stringify(tests));
   }
 
   getTestById(id: string): TestHistory | undefined {
@@ -371,7 +446,7 @@ class StorageService {
     if (target) {
       target.lastTakenAt = Date.now();
       const percent = total > 0 ? Math.round((score * 100) / total) : 0;
-      if (target.bestScore === null || score > target.bestScore) {
+      if (target.bestScore === undefined || target.bestScore === null || score > target.bestScore) {
         target.bestScore = score;
         target.bestScorePercent = percent;
         target.bestTotal = total;
@@ -402,10 +477,12 @@ class StorageService {
   }
 
   saveProfile(profile: UserProfile): void {
-    localStorage.setItem(STORAGE_KEYS.PROFILE, JSON.stringify(profile));
+    this.setActiveUserId(profile?.uid);
+    safeSetItem(STORAGE_KEYS.PROFILE, JSON.stringify(profile));
   }
 
   clearProfile(): void {
+    this.activeUserId = null;
     localStorage.removeItem(STORAGE_KEYS.PROFILE);
   }
 
@@ -417,31 +494,35 @@ class StorageService {
 
   // --- Streak ---
   getStreak(): StudyStreak {
-    const raw = localStorage.getItem(STORAGE_KEYS.STREAK);
+    const key = this.scopedKey(STORAGE_KEYS.STREAK);
+    const raw = localStorage.getItem(key);
     if (!raw) {
       const initial: StudyStreak = {
-        currentStreak: 3,
-        bestStreak: 7,
-        lastStudyDate: new Date().toISOString().split('T')[0],
+        currentStreak: 0,
+        bestStreak: 0,
+        lastStudyDate: '',
       };
-      localStorage.setItem(STORAGE_KEYS.STREAK, JSON.stringify(initial));
+      safeSetItem(key, JSON.stringify(initial));
       return initial;
     }
     try {
       return JSON.parse(raw);
     } catch {
-      return { currentStreak: 1, bestStreak: 1, lastStudyDate: '' };
+      return { currentStreak: 0, bestStreak: 0, lastStudyDate: '' };
     }
   }
 
   recordStreakActivity(): StudyStreak {
+    const key = this.scopedKey(STORAGE_KEYS.STREAK);
     const streak = this.getStreak();
-    const today = new Date().toISOString().split('T')[0];
+    const today = getLocalDateKey();
     if (streak.lastStudyDate === today) {
       return streak; // already counted today
     }
 
-    const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0];
+    const yesterdayDate = new Date();
+    yesterdayDate.setDate(yesterdayDate.getDate() - 1);
+    const yesterday = getLocalDateKey(yesterdayDate);
     if (streak.lastStudyDate === yesterday) {
       streak.currentStreak += 1;
     } else {
@@ -451,16 +532,17 @@ class StorageService {
       streak.bestStreak = streak.currentStreak;
     }
     streak.lastStudyDate = today;
-    localStorage.setItem(STORAGE_KEYS.STREAK, JSON.stringify(streak));
+    safeSetItem(key, JSON.stringify(streak));
     return streak;
   }
 
   // --- Daily Tasks ---
   getDailyTasks(): DailyTask[] {
-    const raw = localStorage.getItem(STORAGE_KEYS.TASKS);
+    const key = this.scopedKey(STORAGE_KEYS.TASKS);
+    const raw = localStorage.getItem(key);
     if (!raw) {
       const cloned: DailyTask[] = JSON.parse(JSON.stringify(SEED_TASKS));
-      localStorage.setItem(STORAGE_KEYS.TASKS, JSON.stringify(cloned));
+      safeSetItem(key, JSON.stringify(cloned));
       return cloned;
     }
     try {
@@ -471,22 +553,24 @@ class StorageService {
   }
 
   toggleTask(id: string): DailyTask[] {
+    const key = this.scopedKey(STORAGE_KEYS.TASKS);
     const tasks = this.getDailyTasks();
     const task = tasks.find((t) => t.id === id);
     if (task) {
       task.isDone = !task.isDone;
-      if (task.isDone) task.completedCount = task.targetCount;
-      localStorage.setItem(STORAGE_KEYS.TASKS, JSON.stringify(tasks));
+      task.completedCount = task.isDone ? task.targetCount : 0;
+      safeSetItem(key, JSON.stringify(tasks));
     }
     return tasks;
   }
 
   // --- Daily Insight ---
   getDailyInsight(): DailyInsight {
-    const raw = localStorage.getItem(STORAGE_KEYS.INSIGHT);
+    const key = this.scopedKey(STORAGE_KEYS.INSIGHT);
+    const raw = localStorage.getItem(key);
     if (!raw) {
       const cloned: DailyInsight = JSON.parse(JSON.stringify(SEED_INSIGHT));
-      localStorage.setItem(STORAGE_KEYS.INSIGHT, JSON.stringify(cloned));
+      safeSetItem(key, JSON.stringify(cloned));
       return cloned;
     }
     try {
@@ -498,9 +582,10 @@ class StorageService {
 
   // --- Settings ---
   getSettings(): AppSettings {
-    const raw = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+    const key = this.scopedKey(STORAGE_KEYS.SETTINGS);
+    const raw = localStorage.getItem(key);
     if (!raw) {
-      localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(DEFAULT_SETTINGS));
+      safeSetItem(key, JSON.stringify(DEFAULT_SETTINGS));
       return DEFAULT_SETTINGS;
     }
     try {
@@ -511,17 +596,20 @@ class StorageService {
   }
 
   saveSettings(settings: AppSettings): void {
-    localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(settings));
-    if (settings.theme === 'dark') {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
+    safeSetItem(this.scopedKey(STORAGE_KEYS.SETTINGS), JSON.stringify(settings));
+    if (typeof document !== 'undefined') {
+      if (settings.theme === 'dark') {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
     }
   }
 
   // --- Classroom & Assignments ---
   getClasses(): ClassModel[] {
-    const raw = localStorage.getItem(STORAGE_KEYS.CLASSES);
+    const key = this.scopedKey(STORAGE_KEYS.CLASSES);
+    const raw = localStorage.getItem(key);
     if (!raw) return [];
     try {
       const parsed: ClassModel[] = JSON.parse(raw);
@@ -530,7 +618,7 @@ class StorageService {
         (c) => c.classId !== 'class-phy-101' && c.teacherId !== 'user-default-1'
       );
       if (filtered.length !== parsed.length) {
-        localStorage.setItem(STORAGE_KEYS.CLASSES, JSON.stringify(filtered));
+        safeSetItem(key, JSON.stringify(filtered));
       }
       return filtered;
     } catch {
@@ -540,7 +628,7 @@ class StorageService {
 
   saveClasses(classes: ClassModel[]): void {
     if (typeof localStorage === 'undefined') return;
-    localStorage.setItem(STORAGE_KEYS.CLASSES, JSON.stringify(classes));
+    safeSetItem(this.scopedKey(STORAGE_KEYS.CLASSES), JSON.stringify(classes));
   }
 
   createClass(name: string, teacherId: string, teacherName: string): ClassModel {
@@ -552,7 +640,7 @@ class StorageService {
     } while (classes.some((c) => c.joinCode === code));
 
     const newClass: ClassModel = {
-      classId: 'class-' + Date.now(),
+      classId: `class-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
       name: name.trim(),
       teacherId,
       teacherName: teacherName.trim(),
@@ -562,7 +650,7 @@ class StorageService {
       createdAt: Date.now(),
     };
     classes.unshift(newClass);
-    localStorage.setItem(STORAGE_KEYS.CLASSES, JSON.stringify(classes));
+    safeSetItem(this.scopedKey(STORAGE_KEYS.CLASSES), JSON.stringify(classes));
     return newClass;
   }
 
@@ -587,17 +675,17 @@ class StorageService {
     }
     target.studentIds.push(studentId);
     target.studentNames[studentId] = studentName;
-    localStorage.setItem(STORAGE_KEYS.CLASSES, JSON.stringify(classes));
+    safeSetItem(this.scopedKey(STORAGE_KEYS.CLASSES), JSON.stringify(classes));
     return { success: true, message: `Successfully enrolled in ${target.name}!` };
   }
 
   deleteClass(classId: string): void {
     const classes = this.getClasses().filter((c) => c.classId !== classId);
-    localStorage.setItem(STORAGE_KEYS.CLASSES, JSON.stringify(classes));
+    safeSetItem(this.scopedKey(STORAGE_KEYS.CLASSES), JSON.stringify(classes));
 
     // Cascade: remove assignments associated with deleted class
     const assignments = this.getAssignments().filter((a) => a.classId !== classId);
-    localStorage.setItem(STORAGE_KEYS.ASSIGNMENTS, JSON.stringify(assignments));
+    safeSetItem(this.scopedKey(STORAGE_KEYS.ASSIGNMENTS), JSON.stringify(assignments));
   }
 
   leaveClass(classId: string, studentId: string): { success: boolean; message: string } {
@@ -612,12 +700,13 @@ class StorageService {
     if (target.studentNames && target.studentNames[studentId]) {
       delete target.studentNames[studentId];
     }
-    localStorage.setItem(STORAGE_KEYS.CLASSES, JSON.stringify(classes));
+    safeSetItem(this.scopedKey(STORAGE_KEYS.CLASSES), JSON.stringify(classes));
     return { success: true, message: `Left ${target.name}.` };
   }
 
   getAssignments(): AssignmentModel[] {
-    const raw = localStorage.getItem(STORAGE_KEYS.ASSIGNMENTS);
+    const key = this.scopedKey(STORAGE_KEYS.ASSIGNMENTS);
+    const raw = localStorage.getItem(key);
     if (!raw) return [];
     try {
       const parsed: AssignmentModel[] = JSON.parse(raw);
@@ -629,7 +718,7 @@ class StorageService {
           a.assignedBy !== 'user-default-1'
       );
       if (filtered.length !== parsed.length) {
-        localStorage.setItem(STORAGE_KEYS.ASSIGNMENTS, JSON.stringify(filtered));
+        safeSetItem(key, JSON.stringify(filtered));
       }
       return filtered;
     } catch {
@@ -639,7 +728,7 @@ class StorageService {
 
   saveAssignments(assignments: AssignmentModel[]): void {
     if (typeof localStorage === 'undefined') return;
-    localStorage.setItem(STORAGE_KEYS.ASSIGNMENTS, JSON.stringify(assignments));
+    safeSetItem(this.scopedKey(STORAGE_KEYS.ASSIGNMENTS), JSON.stringify(assignments));
   }
 
   createAssignment(
@@ -654,7 +743,7 @@ class StorageService {
     const classes = this.getClasses();
     const targetClass = classes.find((c) => c.classId === classId);
     const newAsg: AssignmentModel = {
-      assignmentId: 'asg-' + Date.now(),
+      assignmentId: `asg-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
       classId,
       className: targetClass ? targetClass.name : 'General Class',
       testTitle,
@@ -666,13 +755,13 @@ class StorageService {
       studentSubmissions: {},
     };
     assignments.unshift(newAsg);
-    localStorage.setItem(STORAGE_KEYS.ASSIGNMENTS, JSON.stringify(assignments));
+    safeSetItem(this.scopedKey(STORAGE_KEYS.ASSIGNMENTS), JSON.stringify(assignments));
     return newAsg;
   }
 
   deleteAssignment(assignmentId: string): void {
     const assignments = this.getAssignments().filter((a) => a.assignmentId !== assignmentId);
-    localStorage.setItem(STORAGE_KEYS.ASSIGNMENTS, JSON.stringify(assignments));
+    safeSetItem(this.scopedKey(STORAGE_KEYS.ASSIGNMENTS), JSON.stringify(assignments));
   }
 
   submitAssignment(
@@ -696,15 +785,16 @@ class StorageService {
         submittedAt: Date.now(),
         studentName,
       };
-      localStorage.setItem(STORAGE_KEYS.ASSIGNMENTS, JSON.stringify(assignments));
+      safeSetItem(this.scopedKey(STORAGE_KEYS.ASSIGNMENTS), JSON.stringify(assignments));
     }
   }
 
   // --- Marketplace ---
   getMarketplaceExams(): PublishedExam[] {
-    const raw = localStorage.getItem(STORAGE_KEYS.MARKETPLACE);
+    const key = this.scopedKey(STORAGE_KEYS.MARKETPLACE);
+    const raw = localStorage.getItem(key);
     if (!raw) {
-      localStorage.setItem(STORAGE_KEYS.MARKETPLACE, JSON.stringify(SEED_MARKETPLACE));
+      safeSetItem(key, JSON.stringify(SEED_MARKETPLACE));
       return SEED_MARKETPLACE;
     }
     try {
@@ -717,14 +807,15 @@ class StorageService {
   publishExam(exam: PublishedExam): void {
     const exams = this.getMarketplaceExams();
     exams.unshift(exam);
-    localStorage.setItem(STORAGE_KEYS.MARKETPLACE, JSON.stringify(exams));
+    safeSetItem(this.scopedKey(STORAGE_KEYS.MARKETPLACE), JSON.stringify(exams));
   }
 
   resetAppData(): void {
     if (typeof localStorage === 'undefined') return;
-    // Clear only MockAI content data, preserving authentication session tokens
+    // Clear only content data for current user, strictly preserving PROFILE and auth session tokens
     Object.values(STORAGE_KEYS).forEach((key) => {
-      localStorage.removeItem(key);
+      if (key === STORAGE_KEYS.PROFILE) return;
+      localStorage.removeItem(this.scopedKey(key));
     });
   }
 }

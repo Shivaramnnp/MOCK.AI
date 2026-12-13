@@ -97,6 +97,17 @@ export const TopicReviewQueue: React.FC<TopicReviewQueueProps> = ({
     setRevision((r) => r + 1);
   }, [reviewerId, hasVerifiedStaffAuth]);
 
+  // Refresh queue counts immediately when classifications are updated from Paper Testing Centre
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const handleUpdated = () => {
+      TopicPracticeService.clearIndexCache();
+      setRevision((r) => r + 1);
+    };
+    window.addEventListener('mockai:classification-updated', handleUpdated);
+    return () => window.removeEventListener('mockai:classification-updated', handleUpdated);
+  }, []);
+
   // Hydrate authoritative classification overrides from Supabase on exam change
   useEffect(() => {
     let active = true;
@@ -205,11 +216,14 @@ export const TopicReviewQueue: React.FC<TopicReviewQueueProps> = ({
       const trust = getClassificationTrustLevel(item.metadata);
       if (isPendingStatus(st)) reviewRequired++;
       else if (isUnclassifiedStatus(st)) unclassified++;
+      else if (st === 'REJECTED') rejected++;
       else if (st === 'VERIFIED') {
         verified++;
         if (trust === 'STAFF_VERIFIED') staffVerified++;
         else provisionalRule++;
-      } else if (st === 'REJECTED') rejected++;
+      } else if (trust === 'RULE_BASED_PROVISIONAL') {
+        provisionalRule++;
+      }
     }
 
     return {
@@ -606,6 +620,8 @@ export const TopicReviewQueue: React.FC<TopicReviewQueueProps> = ({
                         className={`px-2 py-0.5 rounded-full font-bold text-[10px] ${
                           status === 'VERIFIED'
                             ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
+                            : status === 'STAFF_CLASSIFIED' || status === 'PROVISIONAL_RULE'
+                            ? 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400'
                             : status === 'REVIEW_REQUIRED'
                             ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400'
                             : 'bg-red-500/10 text-red-500'
@@ -647,6 +663,9 @@ export const TopicReviewQueue: React.FC<TopicReviewQueueProps> = ({
                   className={`text-xs font-bold px-2.5 py-1 rounded-full ${
                     selectedItem.metadata.classificationStatus === 'VERIFIED'
                       ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
+                      : selectedItem.metadata.classificationStatus === 'STAFF_CLASSIFIED' ||
+                        selectedItem.metadata.classificationStatus === 'PROVISIONAL_RULE'
+                      ? 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400'
                       : selectedItem.metadata.classificationStatus === 'REVIEW_REQUIRED'
                       ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400'
                       : 'bg-red-500/10 text-red-500'

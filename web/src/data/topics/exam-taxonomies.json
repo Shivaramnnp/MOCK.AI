@@ -1,0 +1,4368 @@
+{
+  "version": "1.0.0",
+  "taxonomies": {
+    "gate-da": {
+      "examId": "gate-da",
+      "examName": "GATE Data Science and Artificial Intelligence (DA)",
+      "syllabusAuthority": "GATE 2024-2026 Organizing Committee",
+      "totalTopics": 196,
+      "subjects": [
+        {
+          "id": "probability_and_statistics",
+          "name": "Probability and Statistics",
+          "sectionAliases": [
+            "probability and statistics",
+            "section 1 — probability and statistics",
+            "da",
+            "da_core",
+            "data science & artificial intelligence",
+            "section 2"
+          ],
+          "topics": [
+            {
+              "id": "gate_da_t001_counting",
+              "name": "Counting",
+              "sno": 1,
+              "canonicalConceptId": "concept_counting",
+              "subSection": "",
+              "description": "Official GATE DA Topic 1: Counting",
+              "keywords": [
+                "counting",
+                "count",
+                "number of ways",
+                "pigeonhole",
+                "how many ways"
+              ],
+              "aliases": [
+                "counting",
+                "counting"
+              ]
+            },
+            {
+              "id": "gate_da_t002_permutations",
+              "name": "Permutations",
+              "sno": 2,
+              "canonicalConceptId": "concept_permutations",
+              "subSection": "",
+              "description": "Official GATE DA Topic 2: Permutations",
+              "keywords": [
+                "permutation",
+                "arrangements",
+                "ordered selection",
+                "npr",
+                "arrange n items",
+                "permutations"
+              ],
+              "aliases": [
+                "permutations",
+                "permutations"
+              ]
+            },
+            {
+              "id": "gate_da_t003_combinations",
+              "name": "Combinations",
+              "sno": 3,
+              "canonicalConceptId": "concept_combinations",
+              "subSection": "",
+              "description": "Official GATE DA Topic 3: Combinations",
+              "keywords": [
+                "combination",
+                "selection",
+                "ncr",
+                "choose r",
+                "binomial coefficient",
+                "combinations"
+              ],
+              "aliases": [
+                "combinations",
+                "combinations"
+              ]
+            },
+            {
+              "id": "gate_da_t004_probability_axioms",
+              "name": "Probability axioms",
+              "sno": 4,
+              "canonicalConceptId": "concept_probability_axioms",
+              "subSection": "",
+              "description": "Official GATE DA Topic 4: Probability axioms",
+              "keywords": [
+                "probability axioms",
+                "kolmogorov axioms",
+                "non-negativity",
+                "additivity",
+                "axiom of probability"
+              ],
+              "aliases": [
+                "probability axioms",
+                "probability axioms"
+              ]
+            },
+            {
+              "id": "gate_da_t005_sample_space",
+              "name": "Sample space",
+              "sno": 5,
+              "canonicalConceptId": "concept_sample_space",
+              "subSection": "",
+              "description": "Official GATE DA Topic 5: Sample space",
+              "keywords": [
+                "sample space",
+                "outcomes",
+                "elementary events",
+                "omega"
+              ],
+              "aliases": [
+                "sample space",
+                "sample space"
+              ]
+            },
+            {
+              "id": "gate_da_t006_events",
+              "name": "Events",
+              "sno": 6,
+              "canonicalConceptId": "concept_events",
+              "subSection": "",
+              "description": "Official GATE DA Topic 6: Events",
+              "keywords": [
+                "events",
+                "union of events",
+                "intersection of events",
+                "complement event"
+              ],
+              "aliases": [
+                "events",
+                "events"
+              ]
+            },
+            {
+              "id": "gate_da_t007_independent_events",
+              "name": "Independent events",
+              "sno": 7,
+              "canonicalConceptId": "concept_independent_events",
+              "subSection": "",
+              "description": "Official GATE DA Topic 7: Independent events",
+              "keywords": [
+                "independent events",
+                "statistically independent",
+                "p(a and b) = p(a)p(b)",
+                "mutual independence"
+              ],
+              "aliases": [
+                "independent events",
+                "independent events"
+              ]
+            },
+            {
+              "id": "gate_da_t008_mutually_exclusive_events",
+              "name": "Mutually exclusive events",
+              "sno": 8,
+              "canonicalConceptId": "concept_mutually_exclusive_events",
+              "subSection": "",
+              "description": "Official GATE DA Topic 8: Mutually exclusive events",
+              "keywords": [
+                "mutually exclusive",
+                "disjoint events",
+                "p(a and b) = 0",
+                "cannot occur together",
+                "mutually exclusive events"
+              ],
+              "aliases": [
+                "mutually exclusive events",
+                "mutually exclusive events"
+              ]
+            },
+            {
+              "id": "gate_da_t009_marginal_probability",
+              "name": "Marginal probability",
+              "sno": 9,
+              "canonicalConceptId": "concept_marginal_probability",
+              "subSection": "",
+              "description": "Official GATE DA Topic 9: Marginal probability",
+              "keywords": [
+                "marginal probability",
+                "marginal distribution",
+                "sum rule of probability",
+                "marginal pmf",
+                "marginal pdf"
+              ],
+              "aliases": [
+                "marginal probability",
+                "marginal probability"
+              ]
+            },
+            {
+              "id": "gate_da_t010_conditional_probability",
+              "name": "Conditional probability",
+              "sno": 10,
+              "canonicalConceptId": "concept_conditional_probability",
+              "subSection": "",
+              "description": "Official GATE DA Topic 10: Conditional probability",
+              "keywords": [
+                "conditional probability",
+                "p(a|b)",
+                "given that",
+                "conditioned on",
+                "conditional distribution"
+              ],
+              "aliases": [
+                "conditional probability",
+                "conditional probability"
+              ]
+            },
+            {
+              "id": "gate_da_t011_joint_probability",
+              "name": "Joint probability",
+              "sno": 11,
+              "canonicalConceptId": "concept_joint_probability",
+              "subSection": "",
+              "description": "Official GATE DA Topic 11: Joint probability",
+              "keywords": [
+                "joint probability",
+                "joint distribution",
+                "p(x, y)",
+                "joint pmf",
+                "joint pdf"
+              ],
+              "aliases": [
+                "joint probability",
+                "joint probability"
+              ]
+            },
+            {
+              "id": "gate_da_t012_bayes_theorem",
+              "name": "Bayes' Theorem",
+              "sno": 12,
+              "canonicalConceptId": "concept_bayes_theorem",
+              "subSection": "",
+              "description": "Official GATE DA Topic 12: Bayes' Theorem",
+              "keywords": [
+                "bayes' theorem",
+                "bayes rule",
+                "posterior probability",
+                "prior probability",
+                "likelihood",
+                "bayes"
+              ],
+              "aliases": [
+                "bayes' theorem",
+                "bayes theorem"
+              ]
+            },
+            {
+              "id": "gate_da_t013_conditional_expectation",
+              "name": "Conditional expectation",
+              "sno": 13,
+              "canonicalConceptId": "concept_conditional_expectation",
+              "subSection": "",
+              "description": "Official GATE DA Topic 13: Conditional expectation",
+              "keywords": [
+                "conditional expectation",
+                "e[x|y]",
+                "law of total expectation",
+                "conditional mean"
+              ],
+              "aliases": [
+                "conditional expectation",
+                "conditional expectation"
+              ]
+            },
+            {
+              "id": "gate_da_t014_conditional_variance",
+              "name": "Conditional variance",
+              "sno": 14,
+              "canonicalConceptId": "concept_conditional_variance",
+              "subSection": "",
+              "description": "Official GATE DA Topic 14: Conditional variance",
+              "keywords": [
+                "conditional variance",
+                "var(x|y)",
+                "law of total variance",
+                "eve's law"
+              ],
+              "aliases": [
+                "conditional variance",
+                "conditional variance"
+              ]
+            },
+            {
+              "id": "gate_da_t015_mean",
+              "name": "Mean",
+              "sno": 15,
+              "canonicalConceptId": "concept_mean",
+              "subSection": "",
+              "description": "Official GATE DA Topic 15: Mean",
+              "keywords": [
+                "mean",
+                "expected value",
+                "expectation",
+                "first moment",
+                "arithmetic mean",
+                "e[x]"
+              ],
+              "aliases": [
+                "mean",
+                "mean"
+              ]
+            },
+            {
+              "id": "gate_da_t016_median",
+              "name": "Median",
+              "sno": 16,
+              "canonicalConceptId": "concept_median",
+              "subSection": "",
+              "description": "Official GATE DA Topic 16: Median",
+              "keywords": [
+                "median",
+                "50th percentile",
+                "middle value",
+                "median of distribution"
+              ],
+              "aliases": [
+                "median",
+                "median"
+              ]
+            },
+            {
+              "id": "gate_da_t017_mode",
+              "name": "Mode",
+              "sno": 17,
+              "canonicalConceptId": "concept_mode",
+              "subSection": "",
+              "description": "Official GATE DA Topic 17: Mode",
+              "keywords": [
+                "mode",
+                "modal value",
+                "unimodal",
+                "bimodal",
+                "highest density point"
+              ],
+              "aliases": [
+                "mode",
+                "mode"
+              ]
+            },
+            {
+              "id": "gate_da_t018_standard_deviation",
+              "name": "Standard deviation",
+              "sno": 18,
+              "canonicalConceptId": "concept_standard_deviation",
+              "subSection": "",
+              "description": "Official GATE DA Topic 18: Standard deviation",
+              "keywords": [
+                "standard deviation",
+                "variance",
+                "var(x)",
+                "sigma",
+                "second central moment",
+                "dispersion"
+              ],
+              "aliases": [
+                "standard deviation",
+                "standard deviation"
+              ]
+            },
+            {
+              "id": "gate_da_t019_correlation",
+              "name": "Correlation",
+              "sno": 19,
+              "canonicalConceptId": "concept_correlation",
+              "subSection": "",
+              "description": "Official GATE DA Topic 19: Correlation",
+              "keywords": [
+                "correlation",
+                "pearson correlation",
+                "correlation coefficient",
+                "rho",
+                "spearman correlation"
+              ],
+              "aliases": [
+                "correlation",
+                "correlation"
+              ]
+            },
+            {
+              "id": "gate_da_t020_covariance",
+              "name": "Covariance",
+              "sno": 20,
+              "canonicalConceptId": "concept_covariance",
+              "subSection": "",
+              "description": "Official GATE DA Topic 20: Covariance",
+              "keywords": [
+                "covariance",
+                "cov(x,y)",
+                "covariance matrix",
+                "uncorrelated"
+              ],
+              "aliases": [
+                "covariance",
+                "covariance"
+              ]
+            },
+            {
+              "id": "gate_da_t021_random_variables",
+              "name": "Random variables",
+              "sno": 21,
+              "canonicalConceptId": "concept_random_variables",
+              "subSection": "",
+              "description": "Official GATE DA Topic 21: Random variables",
+              "keywords": [
+                "random variables",
+                "random variable",
+                "mapping from sample space",
+                "stochastic variable"
+              ],
+              "aliases": [
+                "random variables",
+                "random variables"
+              ]
+            },
+            {
+              "id": "gate_da_t022_discrete_random_variables",
+              "name": "Discrete random variables",
+              "sno": 22,
+              "canonicalConceptId": "concept_discrete_random_variables",
+              "subSection": "",
+              "description": "Official GATE DA Topic 22: Discrete random variables",
+              "keywords": [
+                "discrete random variables",
+                "discrete random variable",
+                "countable support",
+                "integer-valued"
+              ],
+              "aliases": [
+                "discrete random variables",
+                "discrete random variables"
+              ]
+            },
+            {
+              "id": "gate_da_t023_probability_mass_functions_pmf",
+              "name": "Probability mass functions (PMF)",
+              "sno": 23,
+              "canonicalConceptId": "concept_probability_mass_functions_pmf",
+              "subSection": "",
+              "description": "Official GATE DA Topic 23: Probability mass functions (PMF)",
+              "keywords": [
+                "probability mass function",
+                "pmf",
+                "p(x = x)",
+                "probability mass",
+                "probability mass functions (pmf)"
+              ],
+              "aliases": [
+                "probability mass functions (pmf)",
+                "probability mass functions pmf"
+              ]
+            },
+            {
+              "id": "gate_da_t024_discrete_uniform_distribution",
+              "name": "Discrete uniform distribution",
+              "sno": 24,
+              "canonicalConceptId": "concept_discrete_uniform_distribution",
+              "subSection": "",
+              "description": "Official GATE DA Topic 24: Discrete uniform distribution",
+              "keywords": [
+                "discrete uniform distribution",
+                "discrete uniform",
+                "equally likely integers"
+              ],
+              "aliases": [
+                "discrete uniform distribution",
+                "discrete uniform distribution"
+              ]
+            },
+            {
+              "id": "gate_da_t025_bernoulli_distribution",
+              "name": "Bernoulli distribution",
+              "sno": 25,
+              "canonicalConceptId": "concept_bernoulli_distribution",
+              "subSection": "",
+              "description": "Official GATE DA Topic 25: Bernoulli distribution",
+              "keywords": [
+                "bernoulli distribution",
+                "bernoulli trial",
+                "bernoulli(p)",
+                "success failure indicator"
+              ],
+              "aliases": [
+                "bernoulli distribution",
+                "bernoulli distribution"
+              ]
+            },
+            {
+              "id": "gate_da_t026_binomial_distribution",
+              "name": "Binomial distribution",
+              "sno": 26,
+              "canonicalConceptId": "concept_binomial_distribution",
+              "subSection": "",
+              "description": "Official GATE DA Topic 26: Binomial distribution",
+              "keywords": [
+                "binomial distribution",
+                "binomial(n,p)",
+                "n independent trials",
+                "binomial coefficients"
+              ],
+              "aliases": [
+                "binomial distribution",
+                "binomial distribution"
+              ]
+            },
+            {
+              "id": "gate_da_t027_continuous_random_variables",
+              "name": "Continuous random variables",
+              "sno": 27,
+              "canonicalConceptId": "concept_continuous_random_variables",
+              "subSection": "",
+              "description": "Official GATE DA Topic 27: Continuous random variables",
+              "keywords": [
+                "continuous random variables",
+                "continuous random variable",
+                "uncountable support",
+                "interval support"
+              ],
+              "aliases": [
+                "continuous random variables",
+                "continuous random variables"
+              ]
+            },
+            {
+              "id": "gate_da_t028_probability_density_functions_pdf",
+              "name": "Probability density functions (PDF)",
+              "sno": 28,
+              "canonicalConceptId": "concept_probability_density_functions_pdf",
+              "subSection": "",
+              "description": "Official GATE DA Topic 28: Probability density functions (PDF)",
+              "keywords": [
+                "probability density function",
+                "pdf",
+                "f_x(x)",
+                "density function",
+                "probability density",
+                "probability density functions (pdf)"
+              ],
+              "aliases": [
+                "probability density functions (pdf)",
+                "probability density functions pdf"
+              ]
+            },
+            {
+              "id": "gate_da_t029_continuous_uniform_distribution",
+              "name": "Continuous uniform distribution",
+              "sno": 29,
+              "canonicalConceptId": "concept_continuous_uniform_distribution",
+              "subSection": "",
+              "description": "Official GATE DA Topic 29: Continuous uniform distribution",
+              "keywords": [
+                "continuous uniform distribution",
+                "uniform(a,b)",
+                "continuous uniform",
+                "rectangular distribution"
+              ],
+              "aliases": [
+                "continuous uniform distribution",
+                "continuous uniform distribution"
+              ]
+            },
+            {
+              "id": "gate_da_t030_exponential_distribution",
+              "name": "Exponential distribution",
+              "sno": 30,
+              "canonicalConceptId": "concept_exponential_distribution",
+              "subSection": "",
+              "description": "Official GATE DA Topic 30: Exponential distribution",
+              "keywords": [
+                "exponential distribution",
+                "exp(lambda)",
+                "memoryless property",
+                "hazard rate",
+                "arrival time"
+              ],
+              "aliases": [
+                "exponential distribution",
+                "exponential distribution"
+              ]
+            },
+            {
+              "id": "gate_da_t031_poisson_distribution",
+              "name": "Poisson distribution",
+              "sno": 31,
+              "canonicalConceptId": "concept_poisson_distribution",
+              "subSection": "",
+              "description": "Official GATE DA Topic 31: Poisson distribution",
+              "keywords": [
+                "poisson distribution",
+                "poisson(lambda)",
+                "poisson process",
+                "rare events distribution"
+              ],
+              "aliases": [
+                "poisson distribution",
+                "poisson distribution"
+              ]
+            },
+            {
+              "id": "gate_da_t032_normal_distribution",
+              "name": "Normal distribution",
+              "sno": 32,
+              "canonicalConceptId": "concept_normal_distribution",
+              "subSection": "",
+              "description": "Official GATE DA Topic 32: Normal distribution",
+              "keywords": [
+                "normal distribution",
+                "gaussian distribution",
+                "bell-shaped curve",
+                "n(mu, sigma^2)"
+              ],
+              "aliases": [
+                "normal distribution",
+                "normal distribution"
+              ]
+            },
+            {
+              "id": "gate_da_t033_standard_normal_distribution",
+              "name": "Standard normal distribution",
+              "sno": 33,
+              "canonicalConceptId": "concept_standard_normal_distribution",
+              "subSection": "",
+              "description": "Official GATE DA Topic 33: Standard normal distribution",
+              "keywords": [
+                "standard normal distribution",
+                "standard normal",
+                "n(0,1)",
+                "z-score",
+                "phi(z)"
+              ],
+              "aliases": [
+                "standard normal distribution",
+                "standard normal distribution"
+              ]
+            },
+            {
+              "id": "gate_da_t034_t_distribution",
+              "name": "t-distribution",
+              "sno": 34,
+              "canonicalConceptId": "concept_t_distribution",
+              "subSection": "",
+              "description": "Official GATE DA Topic 34: t-distribution",
+              "keywords": [
+                "t-distribution",
+                "student's t",
+                "degrees of freedom",
+                "heavy-tailed"
+              ],
+              "aliases": [
+                "t-distribution",
+                "t distribution"
+              ]
+            },
+            {
+              "id": "gate_da_t035_chi_squared_distribution",
+              "name": "Chi-squared distribution",
+              "sno": 35,
+              "canonicalConceptId": "concept_chi_squared_distribution",
+              "subSection": "",
+              "description": "Official GATE DA Topic 35: Chi-squared distribution",
+              "keywords": [
+                "chi-squared distribution",
+                "chi-square distribution",
+                "sum of squared standard normal",
+                "chi^2"
+              ],
+              "aliases": [
+                "chi-squared distribution",
+                "chi squared distribution"
+              ]
+            },
+            {
+              "id": "gate_da_t036_cumulative_distribution_function_cdf",
+              "name": "Cumulative distribution function (CDF)",
+              "sno": 36,
+              "canonicalConceptId": "concept_cumulative_distribution_function_cdf",
+              "subSection": "",
+              "description": "Official GATE DA Topic 36: Cumulative distribution function (CDF)",
+              "keywords": [
+                "cumulative distribution function",
+                "cdf",
+                "f(x) = p(x <= x)",
+                "cumulative probability",
+                "cumulative distribution function (cdf)"
+              ],
+              "aliases": [
+                "cumulative distribution function (cdf)",
+                "cumulative distribution function cdf"
+              ]
+            },
+            {
+              "id": "gate_da_t037_conditional_pdf",
+              "name": "Conditional PDF",
+              "sno": 37,
+              "canonicalConceptId": "concept_conditional_pdf",
+              "subSection": "",
+              "description": "Official GATE DA Topic 37: Conditional PDF",
+              "keywords": [
+                "conditional pdf",
+                "conditional probability density",
+                "f(x|y)",
+                "joint over marginal"
+              ],
+              "aliases": [
+                "conditional pdf",
+                "conditional pdf"
+              ]
+            },
+            {
+              "id": "gate_da_t038_central_limit_theorem_clt",
+              "name": "Central Limit Theorem (CLT)",
+              "sno": 38,
+              "canonicalConceptId": "concept_central_limit_theorem_clt",
+              "subSection": "",
+              "description": "Official GATE DA Topic 38: Central Limit Theorem (CLT)",
+              "keywords": [
+                "central limit theorem",
+                "clt",
+                "sum of iid random variables",
+                "asymptotic normality",
+                "central limit theorem (clt)"
+              ],
+              "aliases": [
+                "central limit theorem (clt)",
+                "central limit theorem clt"
+              ]
+            },
+            {
+              "id": "gate_da_t039_confidence_interval",
+              "name": "Confidence interval",
+              "sno": 39,
+              "canonicalConceptId": "concept_confidence_interval",
+              "subSection": "",
+              "description": "Official GATE DA Topic 39: Confidence interval",
+              "keywords": [
+                "confidence interval",
+                "margin of error",
+                "95% confidence",
+                "interval estimation"
+              ],
+              "aliases": [
+                "confidence interval",
+                "confidence interval"
+              ]
+            },
+            {
+              "id": "gate_da_t040_z_test",
+              "name": "z-test",
+              "sno": 40,
+              "canonicalConceptId": "concept_z_test",
+              "subSection": "",
+              "description": "Official GATE DA Topic 40: z-test",
+              "keywords": [
+                "z-test",
+                "z statistic",
+                "known population variance test",
+                "large sample test"
+              ],
+              "aliases": [
+                "z-test",
+                "z test"
+              ]
+            },
+            {
+              "id": "gate_da_t041_t_test",
+              "name": "t-test",
+              "sno": 41,
+              "canonicalConceptId": "concept_t_test",
+              "subSection": "",
+              "description": "Official GATE DA Topic 41: t-test",
+              "keywords": [
+                "t-test",
+                "student's t-test",
+                "one-sample t",
+                "two-sample t",
+                "paired t-test"
+              ],
+              "aliases": [
+                "t-test",
+                "t test"
+              ]
+            },
+            {
+              "id": "gate_da_t042_chi_squared_test",
+              "name": "Chi-squared test",
+              "sno": 42,
+              "canonicalConceptId": "concept_chi_squared_test",
+              "subSection": "",
+              "description": "Official GATE DA Topic 42: Chi-squared test",
+              "keywords": [
+                "chi-squared test",
+                "chi-square test",
+                "goodness of fit test",
+                "contingency table test"
+              ],
+              "aliases": [
+                "chi-squared test",
+                "chi squared test"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "linear_algebra",
+          "name": "Linear Algebra",
+          "sectionAliases": [
+            "linear algebra",
+            "section 2 — linear algebra",
+            "da",
+            "da_core",
+            "data science & artificial intelligence",
+            "section 2"
+          ],
+          "topics": [
+            {
+              "id": "gate_da_t043_vector_spaces",
+              "name": "Vector spaces",
+              "sno": 43,
+              "canonicalConceptId": "concept_vector_spaces",
+              "subSection": "",
+              "description": "Official GATE DA Topic 43: Vector spaces",
+              "keywords": [
+                "vector space",
+                "vector spaces",
+                "axioms of vector space",
+                "linear vector space"
+              ],
+              "aliases": [
+                "vector spaces",
+                "vector spaces"
+              ]
+            },
+            {
+              "id": "gate_da_t044_subspaces",
+              "name": "Subspaces",
+              "sno": 44,
+              "canonicalConceptId": "concept_subspaces",
+              "subSection": "",
+              "description": "Official GATE DA Topic 44: Subspaces",
+              "keywords": [
+                "subspaces",
+                "subspace",
+                "linear subspace",
+                "closure under addition and scalar"
+              ],
+              "aliases": [
+                "subspaces",
+                "subspaces"
+              ]
+            },
+            {
+              "id": "gate_da_t045_linear_dependence_of_vectors",
+              "name": "Linear dependence of vectors",
+              "sno": 45,
+              "canonicalConceptId": "concept_linear_dependence_of_vectors",
+              "subSection": "",
+              "description": "Official GATE DA Topic 45: Linear dependence of vectors",
+              "keywords": [
+                "linear dependence",
+                "linearly dependent vectors",
+                "linear dependence of vectors"
+              ],
+              "aliases": [
+                "linear dependence of vectors",
+                "linear dependence of vectors"
+              ]
+            },
+            {
+              "id": "gate_da_t046_linear_independence_of_vectors",
+              "name": "Linear independence of vectors",
+              "sno": 46,
+              "canonicalConceptId": "concept_linear_independence_of_vectors",
+              "subSection": "",
+              "description": "Official GATE DA Topic 46: Linear independence of vectors",
+              "keywords": [
+                "linear independence",
+                "linearly independent vectors",
+                "linear independence of vectors"
+              ],
+              "aliases": [
+                "linear independence of vectors",
+                "linear independence of vectors"
+              ]
+            },
+            {
+              "id": "gate_da_t047_matrices",
+              "name": "Matrices",
+              "sno": 47,
+              "canonicalConceptId": "concept_matrices",
+              "subSection": "",
+              "description": "Official GATE DA Topic 47: Matrices",
+              "keywords": [
+                "matrices",
+                "matrix",
+                "square matrix",
+                "transpose",
+                "symmetric matrix",
+                "skew-symmetric"
+              ],
+              "aliases": [
+                "matrices",
+                "matrices"
+              ]
+            },
+            {
+              "id": "gate_da_t048_projection_matrices",
+              "name": "Projection matrices",
+              "sno": 48,
+              "canonicalConceptId": "concept_projection_matrices",
+              "subSection": "",
+              "description": "Official GATE DA Topic 48: Projection matrices",
+              "keywords": [
+                "projection matrix",
+                "projection matrices",
+                "p^2 = p",
+                "orthogonal projector"
+              ],
+              "aliases": [
+                "projection matrices",
+                "projection matrices"
+              ]
+            },
+            {
+              "id": "gate_da_t049_orthogonal_matrices",
+              "name": "Orthogonal matrices",
+              "sno": 49,
+              "canonicalConceptId": "concept_orthogonal_matrices",
+              "subSection": "",
+              "description": "Official GATE DA Topic 49: Orthogonal matrices",
+              "keywords": [
+                "orthogonal matrix",
+                "orthogonal matrices",
+                "q^t q = i",
+                "orthonormal columns"
+              ],
+              "aliases": [
+                "orthogonal matrices",
+                "orthogonal matrices"
+              ]
+            },
+            {
+              "id": "gate_da_t050_idempotent_matrices",
+              "name": "Idempotent matrices",
+              "sno": 50,
+              "canonicalConceptId": "concept_idempotent_matrices",
+              "subSection": "",
+              "description": "Official GATE DA Topic 50: Idempotent matrices",
+              "keywords": [
+                "idempotent matrix",
+                "idempotent matrices",
+                "a^2 = a",
+                "idempotence"
+              ],
+              "aliases": [
+                "idempotent matrices",
+                "idempotent matrices"
+              ]
+            },
+            {
+              "id": "gate_da_t051_partition_matrices_and_their_properties",
+              "name": "Partition matrices and their properties",
+              "sno": 51,
+              "canonicalConceptId": "concept_partition_matrices_and_their_properties",
+              "subSection": "",
+              "description": "Official GATE DA Topic 51: Partition matrices and their properties",
+              "keywords": [
+                "partition matrices",
+                "block matrix",
+                "partitioned matrix",
+                "block diagonal matrix",
+                "partition matrices and their properties"
+              ],
+              "aliases": [
+                "partition matrices and their properties",
+                "partition matrices and their properties"
+              ]
+            },
+            {
+              "id": "gate_da_t052_quadratic_forms",
+              "name": "Quadratic forms",
+              "sno": 52,
+              "canonicalConceptId": "concept_quadratic_forms",
+              "subSection": "",
+              "description": "Official GATE DA Topic 52: Quadratic forms",
+              "keywords": [
+                "quadratic forms",
+                "quadratic form",
+                "x^t a x",
+                "positive definite",
+                "positive semi-definite"
+              ],
+              "aliases": [
+                "quadratic forms",
+                "quadratic forms"
+              ]
+            },
+            {
+              "id": "gate_da_t053_systems_of_linear_equations",
+              "name": "Systems of linear equations",
+              "sno": 53,
+              "canonicalConceptId": "concept_systems_of_linear_equations",
+              "subSection": "",
+              "description": "Official GATE DA Topic 53: Systems of linear equations",
+              "keywords": [
+                "systems of linear equations",
+                "linear system",
+                "ax = b",
+                "homogeneous system"
+              ],
+              "aliases": [
+                "systems of linear equations",
+                "systems of linear equations"
+              ]
+            },
+            {
+              "id": "gate_da_t054_solutions_of_linear_equations",
+              "name": "Solutions of linear equations",
+              "sno": 54,
+              "canonicalConceptId": "concept_solutions_of_linear_equations",
+              "subSection": "",
+              "description": "Official GATE DA Topic 54: Solutions of linear equations",
+              "keywords": [
+                "solutions of linear equations",
+                "particular solution",
+                "null space solution",
+                "infinitely many solutions"
+              ],
+              "aliases": [
+                "solutions of linear equations",
+                "solutions of linear equations"
+              ]
+            },
+            {
+              "id": "gate_da_t055_gaussian_elimination",
+              "name": "Gaussian elimination",
+              "sno": 55,
+              "canonicalConceptId": "concept_gaussian_elimination",
+              "subSection": "",
+              "description": "Official GATE DA Topic 55: Gaussian elimination",
+              "keywords": [
+                "gaussian elimination",
+                "row echelon form",
+                "reduced row echelon form",
+                "rref",
+                "pivoting"
+              ],
+              "aliases": [
+                "gaussian elimination",
+                "gaussian elimination"
+              ]
+            },
+            {
+              "id": "gate_da_t056_eigenvalues",
+              "name": "Eigenvalues",
+              "sno": 56,
+              "canonicalConceptId": "concept_eigenvalues",
+              "subSection": "",
+              "description": "Official GATE DA Topic 56: Eigenvalues",
+              "keywords": [
+                "eigenvalues",
+                "eigenvalue",
+                "characteristic polynomial",
+                "det(a - lambda i) = 0"
+              ],
+              "aliases": [
+                "eigenvalues",
+                "eigenvalues"
+              ]
+            },
+            {
+              "id": "gate_da_t057_eigenvectors",
+              "name": "Eigenvectors",
+              "sno": 57,
+              "canonicalConceptId": "concept_eigenvectors",
+              "subSection": "",
+              "description": "Official GATE DA Topic 57: Eigenvectors",
+              "keywords": [
+                "eigenvectors",
+                "eigenvector",
+                "eigenspace",
+                "av = lambda v"
+              ],
+              "aliases": [
+                "eigenvectors",
+                "eigenvectors"
+              ]
+            },
+            {
+              "id": "gate_da_t058_determinants",
+              "name": "Determinants",
+              "sno": 58,
+              "canonicalConceptId": "concept_determinants",
+              "subSection": "",
+              "description": "Official GATE DA Topic 58: Determinants",
+              "keywords": [
+                "determinants",
+                "determinant",
+                "det(a)",
+                "cofactor expansion",
+                "cramer's rule"
+              ],
+              "aliases": [
+                "determinants",
+                "determinants"
+              ]
+            },
+            {
+              "id": "gate_da_t059_rank_of_a_matrix",
+              "name": "Rank of a matrix",
+              "sno": 59,
+              "canonicalConceptId": "concept_rank_of_a_matrix",
+              "subSection": "",
+              "description": "Official GATE DA Topic 59: Rank of a matrix",
+              "keywords": [
+                "rank of a matrix",
+                "matrix rank",
+                "row rank",
+                "column rank",
+                "full rank"
+              ],
+              "aliases": [
+                "rank of a matrix",
+                "rank of a matrix"
+              ]
+            },
+            {
+              "id": "gate_da_t060_nullity",
+              "name": "Nullity",
+              "sno": 60,
+              "canonicalConceptId": "concept_nullity",
+              "subSection": "",
+              "description": "Official GATE DA Topic 60: Nullity",
+              "keywords": [
+                "nullity",
+                "null space",
+                "dimension of null space",
+                "rank-nullity theorem"
+              ],
+              "aliases": [
+                "nullity",
+                "nullity"
+              ]
+            },
+            {
+              "id": "gate_da_t061_projections",
+              "name": "Projections",
+              "sno": 61,
+              "canonicalConceptId": "concept_projections",
+              "subSection": "",
+              "description": "Official GATE DA Topic 61: Projections",
+              "keywords": [
+                "projections",
+                "orthogonal projection of a vector",
+                "projecting onto a subspace"
+              ],
+              "aliases": [
+                "projections",
+                "projections"
+              ]
+            },
+            {
+              "id": "gate_da_t062_lu_decomposition",
+              "name": "LU decomposition",
+              "sno": 62,
+              "canonicalConceptId": "concept_lu_decomposition",
+              "subSection": "",
+              "description": "Official GATE DA Topic 62: LU decomposition",
+              "keywords": [
+                "lu decomposition",
+                "lu factorization",
+                "lower triangular upper triangular",
+                "plu"
+              ],
+              "aliases": [
+                "lu decomposition",
+                "lu decomposition"
+              ]
+            },
+            {
+              "id": "gate_da_t063_singular_value_decomposition_svd",
+              "name": "Singular Value Decomposition (SVD)",
+              "sno": 63,
+              "canonicalConceptId": "concept_singular_value_decomposition_svd",
+              "subSection": "",
+              "description": "Official GATE DA Topic 63: Singular Value Decomposition (SVD)",
+              "keywords": [
+                "singular value decomposition",
+                "svd",
+                "singular values",
+                "u sigma v^t",
+                "singular value decomposition (svd)"
+              ],
+              "aliases": [
+                "singular value decomposition (svd)",
+                "singular value decomposition svd"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calculus_and_optimization",
+          "name": "Calculus and Optimization",
+          "sectionAliases": [
+            "calculus and optimization",
+            "section 3 — calculus and optimization",
+            "da",
+            "da_core",
+            "data science & artificial intelligence",
+            "section 2"
+          ],
+          "topics": [
+            {
+              "id": "gate_da_t064_functions_of_a_single_variable",
+              "name": "Functions of a single variable",
+              "sno": 64,
+              "canonicalConceptId": "concept_functions_of_a_single_variable",
+              "subSection": "",
+              "description": "Official GATE DA Topic 64: Functions of a single variable",
+              "keywords": [
+                "functions of a single variable",
+                "single variable function",
+                "domain and range",
+                "f: r -> r"
+              ],
+              "aliases": [
+                "functions of a single variable",
+                "functions of a single variable"
+              ]
+            },
+            {
+              "id": "gate_da_t065_limits",
+              "name": "Limits",
+              "sno": 65,
+              "canonicalConceptId": "concept_limits",
+              "subSection": "",
+              "description": "Official GATE DA Topic 65: Limits",
+              "keywords": [
+                "limits",
+                "limit",
+                "lim x->",
+                "l'hopital's rule",
+                "left hand limit",
+                "right hand limit"
+              ],
+              "aliases": [
+                "limits",
+                "limits"
+              ]
+            },
+            {
+              "id": "gate_da_t066_continuity",
+              "name": "Continuity",
+              "sno": 66,
+              "canonicalConceptId": "concept_continuity",
+              "subSection": "",
+              "description": "Official GATE DA Topic 66: Continuity",
+              "keywords": [
+                "continuity",
+                "continuous function",
+                "intermediate value theorem",
+                "discontinuity"
+              ],
+              "aliases": [
+                "continuity",
+                "continuity"
+              ]
+            },
+            {
+              "id": "gate_da_t067_differentiability",
+              "name": "Differentiability",
+              "sno": 67,
+              "canonicalConceptId": "concept_differentiability",
+              "subSection": "",
+              "description": "Official GATE DA Topic 67: Differentiability",
+              "keywords": [
+                "differentiability",
+                "derivative",
+                "differentiable function",
+                "first derivative",
+                "f'(x)"
+              ],
+              "aliases": [
+                "differentiability",
+                "differentiability"
+              ]
+            },
+            {
+              "id": "gate_da_t068_taylor_series",
+              "name": "Taylor series",
+              "sno": 68,
+              "canonicalConceptId": "concept_taylor_series",
+              "subSection": "",
+              "description": "Official GATE DA Topic 68: Taylor series",
+              "keywords": [
+                "taylor series",
+                "maclaurin series",
+                "taylor expansion",
+                "taylor's theorem",
+                "power series"
+              ],
+              "aliases": [
+                "taylor series",
+                "taylor series"
+              ]
+            },
+            {
+              "id": "gate_da_t069_maxima",
+              "name": "Maxima",
+              "sno": 69,
+              "canonicalConceptId": "concept_maxima",
+              "subSection": "",
+              "description": "Official GATE DA Topic 69: Maxima",
+              "keywords": [
+                "maxima",
+                "local maximum",
+                "global maximum",
+                "first derivative test for maxima"
+              ],
+              "aliases": [
+                "maxima",
+                "maxima"
+              ]
+            },
+            {
+              "id": "gate_da_t070_minima",
+              "name": "Minima",
+              "sno": 70,
+              "canonicalConceptId": "concept_minima",
+              "subSection": "",
+              "description": "Official GATE DA Topic 70: Minima",
+              "keywords": [
+                "minima",
+                "local minimum",
+                "global minimum",
+                "second derivative test for minima"
+              ],
+              "aliases": [
+                "minima",
+                "minima"
+              ]
+            },
+            {
+              "id": "gate_da_t071_optimization_involving_a_single_variable",
+              "name": "Optimization involving a single variable",
+              "sno": 71,
+              "canonicalConceptId": "concept_optimization_involving_a_single_variable",
+              "subSection": "",
+              "description": "Official GATE DA Topic 71: Optimization involving a single variable",
+              "keywords": [
+                "optimization involving a single variable",
+                "single variable optimization",
+                "critical points",
+                "stationary points"
+              ],
+              "aliases": [
+                "optimization involving a single variable",
+                "optimization involving a single variable"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "programming_data_structures_and_algorithms",
+          "name": "Programming, Data Structures and Algorithms",
+          "sectionAliases": [
+            "programming, data structures and algorithms",
+            "section 4 — programming, data structures and algorithms",
+            "da",
+            "da_core",
+            "data science & artificial intelligence",
+            "section 2"
+          ],
+          "topics": [
+            {
+              "id": "gate_da_t072_programming_in_python",
+              "name": "Programming in Python",
+              "sno": 72,
+              "canonicalConceptId": "concept_programming_in_python",
+              "subSection": "",
+              "description": "Official GATE DA Topic 72: Programming in Python",
+              "keywords": [
+                "programming in python",
+                "python",
+                "python list",
+                "dict in python",
+                "python function",
+                "list comprehension"
+              ],
+              "aliases": [
+                "programming in python",
+                "programming in python"
+              ]
+            },
+            {
+              "id": "gate_da_t073_stacks",
+              "name": "Stacks",
+              "sno": 73,
+              "canonicalConceptId": "concept_stacks",
+              "subSection": "",
+              "description": "Official GATE DA Topic 73: Stacks",
+              "keywords": [
+                "stacks",
+                "stack",
+                "lifo",
+                "push and pop",
+                "stack overflow"
+              ],
+              "aliases": [
+                "stacks",
+                "stacks"
+              ]
+            },
+            {
+              "id": "gate_da_t074_queues",
+              "name": "Queues",
+              "sno": 74,
+              "canonicalConceptId": "concept_queues",
+              "subSection": "",
+              "description": "Official GATE DA Topic 74: Queues",
+              "keywords": [
+                "queues",
+                "queue",
+                "fifo",
+                "enqueue dequeue",
+                "circular queue"
+              ],
+              "aliases": [
+                "queues",
+                "queues"
+              ]
+            },
+            {
+              "id": "gate_da_t075_linked_lists",
+              "name": "Linked lists",
+              "sno": 75,
+              "canonicalConceptId": "concept_linked_lists",
+              "subSection": "",
+              "description": "Official GATE DA Topic 75: Linked lists",
+              "keywords": [
+                "linked lists",
+                "linked list",
+                "singly linked list",
+                "doubly linked list",
+                "node pointer"
+              ],
+              "aliases": [
+                "linked lists",
+                "linked lists"
+              ]
+            },
+            {
+              "id": "gate_da_t076_trees",
+              "name": "Trees",
+              "sno": 76,
+              "canonicalConceptId": "concept_trees",
+              "subSection": "",
+              "description": "Official GATE DA Topic 76: Trees",
+              "keywords": [
+                "trees",
+                "binary tree",
+                "binary search tree",
+                "bst",
+                "tree traversal",
+                "avl tree",
+                "heap"
+              ],
+              "aliases": [
+                "trees",
+                "trees"
+              ]
+            },
+            {
+              "id": "gate_da_t077_hash_tables",
+              "name": "Hash tables",
+              "sno": 77,
+              "canonicalConceptId": "concept_hash_tables",
+              "subSection": "",
+              "description": "Official GATE DA Topic 77: Hash tables",
+              "keywords": [
+                "hash tables",
+                "hash table",
+                "hash map",
+                "collision resolution",
+                "chaining",
+                "open addressing"
+              ],
+              "aliases": [
+                "hash tables",
+                "hash tables"
+              ]
+            },
+            {
+              "id": "gate_da_t078_linear_search",
+              "name": "Linear search",
+              "sno": 78,
+              "canonicalConceptId": "concept_linear_search",
+              "subSection": "",
+              "description": "Official GATE DA Topic 78: Linear search",
+              "keywords": [
+                "linear search",
+                "sequential search",
+                "o(n) search"
+              ],
+              "aliases": [
+                "linear search",
+                "linear search"
+              ]
+            },
+            {
+              "id": "gate_da_t079_binary_search",
+              "name": "Binary search",
+              "sno": 79,
+              "canonicalConceptId": "concept_binary_search",
+              "subSection": "",
+              "description": "Official GATE DA Topic 79: Binary search",
+              "keywords": [
+                "binary search",
+                "search in sorted array",
+                "o(log n) search"
+              ],
+              "aliases": [
+                "binary search",
+                "binary search"
+              ]
+            },
+            {
+              "id": "gate_da_t080_selection_sort",
+              "name": "Selection sort",
+              "sno": 80,
+              "canonicalConceptId": "concept_selection_sort",
+              "subSection": "",
+              "description": "Official GATE DA Topic 80: Selection sort",
+              "keywords": [
+                "selection sort",
+                "selection sort algorithm"
+              ],
+              "aliases": [
+                "selection sort",
+                "selection sort"
+              ]
+            },
+            {
+              "id": "gate_da_t081_bubble_sort",
+              "name": "Bubble sort",
+              "sno": 81,
+              "canonicalConceptId": "concept_bubble_sort",
+              "subSection": "",
+              "description": "Official GATE DA Topic 81: Bubble sort",
+              "keywords": [
+                "bubble sort",
+                "bubble sort algorithm",
+                "adjacent swaps"
+              ],
+              "aliases": [
+                "bubble sort",
+                "bubble sort"
+              ]
+            },
+            {
+              "id": "gate_da_t082_insertion_sort",
+              "name": "Insertion sort",
+              "sno": 82,
+              "canonicalConceptId": "concept_insertion_sort",
+              "subSection": "",
+              "description": "Official GATE DA Topic 82: Insertion sort",
+              "keywords": [
+                "insertion sort",
+                "insertion sort algorithm",
+                "insert into sorted part"
+              ],
+              "aliases": [
+                "insertion sort",
+                "insertion sort"
+              ]
+            },
+            {
+              "id": "gate_da_t083_divide_and_conquer",
+              "name": "Divide and conquer",
+              "sno": 83,
+              "canonicalConceptId": "concept_divide_and_conquer",
+              "subSection": "",
+              "description": "Official GATE DA Topic 83: Divide and conquer",
+              "keywords": [
+                "divide and conquer",
+                "divide and conquer strategy",
+                "master theorem",
+                "recurrence relation"
+              ],
+              "aliases": [
+                "divide and conquer",
+                "divide and conquer"
+              ]
+            },
+            {
+              "id": "gate_da_t084_mergesort",
+              "name": "Mergesort",
+              "sno": 84,
+              "canonicalConceptId": "concept_mergesort",
+              "subSection": "",
+              "description": "Official GATE DA Topic 84: Mergesort",
+              "keywords": [
+                "mergesort",
+                "merge sort",
+                "merge step",
+                "o(n log n) sorting"
+              ],
+              "aliases": [
+                "mergesort",
+                "mergesort"
+              ]
+            },
+            {
+              "id": "gate_da_t085_quicksort",
+              "name": "Quicksort",
+              "sno": 85,
+              "canonicalConceptId": "concept_quicksort",
+              "subSection": "",
+              "description": "Official GATE DA Topic 85: Quicksort",
+              "keywords": [
+                "quicksort",
+                "quick sort",
+                "partition step",
+                "pivot element",
+                "lomuto partition"
+              ],
+              "aliases": [
+                "quicksort",
+                "quicksort"
+              ]
+            },
+            {
+              "id": "gate_da_t086_introduction_to_graph_theory",
+              "name": "Introduction to graph theory",
+              "sno": 86,
+              "canonicalConceptId": "concept_introduction_to_graph_theory",
+              "subSection": "",
+              "description": "Official GATE DA Topic 86: Introduction to graph theory",
+              "keywords": [
+                "introduction to graph theory",
+                "graph theory",
+                "directed graph",
+                "undirected graph",
+                "adjacency matrix"
+              ],
+              "aliases": [
+                "introduction to graph theory",
+                "introduction to graph theory"
+              ]
+            },
+            {
+              "id": "gate_da_t087_graph_traversals",
+              "name": "Graph traversals",
+              "sno": 87,
+              "canonicalConceptId": "concept_graph_traversals",
+              "subSection": "",
+              "description": "Official GATE DA Topic 87: Graph traversals",
+              "keywords": [
+                "graph traversals",
+                "breadth first search",
+                "depth first search",
+                "bfs",
+                "dfs"
+              ],
+              "aliases": [
+                "graph traversals",
+                "graph traversals"
+              ]
+            },
+            {
+              "id": "gate_da_t088_shortest_path_algorithms",
+              "name": "Shortest path algorithms",
+              "sno": 88,
+              "canonicalConceptId": "concept_shortest_path_algorithms",
+              "subSection": "",
+              "description": "Official GATE DA Topic 88: Shortest path algorithms",
+              "keywords": [
+                "shortest path algorithms",
+                "dijkstra's algorithm",
+                "bellman ford",
+                "single source shortest path"
+              ],
+              "aliases": [
+                "shortest path algorithms",
+                "shortest path algorithms"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "database_management_and_warehousing",
+          "name": "Database Management and Warehousing",
+          "sectionAliases": [
+            "database management and warehousing",
+            "section 5 — database management and warehousing",
+            "da",
+            "da_core",
+            "data science & artificial intelligence",
+            "section 2"
+          ],
+          "topics": [
+            {
+              "id": "gate_da_t089_entity_relationship_er_model",
+              "name": "Entity-Relationship (ER) model",
+              "sno": 89,
+              "canonicalConceptId": "concept_entity_relationship_er_model",
+              "subSection": "",
+              "description": "Official GATE DA Topic 89: Entity-Relationship (ER) model",
+              "keywords": [
+                "entity-relationship",
+                "er model",
+                "er diagram",
+                "entity set",
+                "relationship set",
+                "entity-relationship (er) model"
+              ],
+              "aliases": [
+                "entity-relationship (er) model",
+                "entity relationship er model"
+              ]
+            },
+            {
+              "id": "gate_da_t090_relational_model",
+              "name": "Relational model",
+              "sno": 90,
+              "canonicalConceptId": "concept_relational_model",
+              "subSection": "",
+              "description": "Official GATE DA Topic 90: Relational model",
+              "keywords": [
+                "relational model",
+                "relational database",
+                "tuple",
+                "relation schema"
+              ],
+              "aliases": [
+                "relational model",
+                "relational model"
+              ]
+            },
+            {
+              "id": "gate_da_t091_relational_algebra",
+              "name": "Relational algebra",
+              "sno": 91,
+              "canonicalConceptId": "concept_relational_algebra",
+              "subSection": "",
+              "description": "Official GATE DA Topic 91: Relational algebra",
+              "keywords": [
+                "relational algebra",
+                "select project join",
+                "cartesian product",
+                "natural join",
+                "division operator"
+              ],
+              "aliases": [
+                "relational algebra",
+                "relational algebra"
+              ]
+            },
+            {
+              "id": "gate_da_t092_tuple_relational_calculus",
+              "name": "Tuple relational calculus",
+              "sno": 92,
+              "canonicalConceptId": "concept_tuple_relational_calculus",
+              "subSection": "",
+              "description": "Official GATE DA Topic 92: Tuple relational calculus",
+              "keywords": [
+                "tuple relational calculus",
+                "trc",
+                "domain relational calculus",
+                "drc"
+              ],
+              "aliases": [
+                "tuple relational calculus",
+                "tuple relational calculus"
+              ]
+            },
+            {
+              "id": "gate_da_t093_sql",
+              "name": "SQL",
+              "sno": 93,
+              "canonicalConceptId": "concept_sql",
+              "subSection": "",
+              "description": "Official GATE DA Topic 93: SQL",
+              "keywords": [
+                "sql",
+                "sql query",
+                "select from where",
+                "group by having",
+                "join in sql",
+                "nested subquery"
+              ],
+              "aliases": [
+                "sql",
+                "sql"
+              ]
+            },
+            {
+              "id": "gate_da_t094_integrity_constraints",
+              "name": "Integrity constraints",
+              "sno": 94,
+              "canonicalConceptId": "concept_integrity_constraints",
+              "subSection": "",
+              "description": "Official GATE DA Topic 94: Integrity constraints",
+              "keywords": [
+                "integrity constraints",
+                "primary key",
+                "foreign key",
+                "referential integrity",
+                "check constraint"
+              ],
+              "aliases": [
+                "integrity constraints",
+                "integrity constraints"
+              ]
+            },
+            {
+              "id": "gate_da_t095_normal_forms",
+              "name": "Normal forms",
+              "sno": 95,
+              "canonicalConceptId": "concept_normal_forms",
+              "subSection": "",
+              "description": "Official GATE DA Topic 95: Normal forms",
+              "keywords": [
+                "normal forms",
+                "bcnf",
+                "3nf",
+                "2nf",
+                "1nf",
+                "functional dependencies",
+                "lossless join"
+              ],
+              "aliases": [
+                "normal forms",
+                "normal forms"
+              ]
+            },
+            {
+              "id": "gate_da_t096_file_organization",
+              "name": "File organization",
+              "sno": 96,
+              "canonicalConceptId": "concept_file_organization",
+              "subSection": "",
+              "description": "Official GATE DA Topic 96: File organization",
+              "keywords": [
+                "file organization",
+                "heap file",
+                "sequential file",
+                "clustered file organization"
+              ],
+              "aliases": [
+                "file organization",
+                "file organization"
+              ]
+            },
+            {
+              "id": "gate_da_t097_indexing",
+              "name": "Indexing",
+              "sno": 97,
+              "canonicalConceptId": "concept_indexing",
+              "subSection": "",
+              "description": "Official GATE DA Topic 97: Indexing",
+              "keywords": [
+                "indexing",
+                "b tree",
+                "b+ tree",
+                "dense index",
+                "sparse index",
+                "primary index"
+              ],
+              "aliases": [
+                "indexing",
+                "indexing"
+              ]
+            },
+            {
+              "id": "gate_da_t098_data_types",
+              "name": "Data types",
+              "sno": 98,
+              "canonicalConceptId": "concept_data_types",
+              "subSection": "",
+              "description": "Official GATE DA Topic 98: Data types",
+              "keywords": [
+                "data types",
+                "sql data types",
+                "varchar",
+                "numeric data types",
+                "blob"
+              ],
+              "aliases": [
+                "data types",
+                "data types"
+              ]
+            },
+            {
+              "id": "gate_da_t099_data_normalization",
+              "name": "Data normalization",
+              "sno": 99,
+              "canonicalConceptId": "concept_data_normalization",
+              "subSection": "",
+              "description": "Official GATE DA Topic 99: Data normalization",
+              "keywords": [
+                "data normalization",
+                "min-max normalization",
+                "z-score normalization",
+                "feature scaling"
+              ],
+              "aliases": [
+                "data normalization",
+                "data normalization"
+              ]
+            },
+            {
+              "id": "gate_da_t100_discretization",
+              "name": "Discretization",
+              "sno": 100,
+              "canonicalConceptId": "concept_discretization",
+              "subSection": "",
+              "description": "Official GATE DA Topic 100: Discretization",
+              "keywords": [
+                "discretization",
+                "binning",
+                "equal width binning",
+                "equal frequency binning"
+              ],
+              "aliases": [
+                "discretization",
+                "discretization"
+              ]
+            },
+            {
+              "id": "gate_da_t101_sampling",
+              "name": "Sampling",
+              "sno": 101,
+              "canonicalConceptId": "concept_sampling",
+              "subSection": "",
+              "description": "Official GATE DA Topic 101: Sampling",
+              "keywords": [
+                "sampling",
+                "stratified sampling",
+                "random sampling",
+                "sampling with replacement"
+              ],
+              "aliases": [
+                "sampling",
+                "sampling"
+              ]
+            },
+            {
+              "id": "gate_da_t102_compression",
+              "name": "Compression",
+              "sno": 102,
+              "canonicalConceptId": "concept_compression",
+              "subSection": "",
+              "description": "Official GATE DA Topic 102: Compression",
+              "keywords": [
+                "compression",
+                "data compression",
+                "run length encoding",
+                "huffman coding"
+              ],
+              "aliases": [
+                "compression",
+                "compression"
+              ]
+            },
+            {
+              "id": "gate_da_t103_data_warehouse_modelling",
+              "name": "Data warehouse modelling",
+              "sno": 103,
+              "canonicalConceptId": "concept_data_warehouse_modelling",
+              "subSection": "",
+              "description": "Official GATE DA Topic 103: Data warehouse modelling",
+              "keywords": [
+                "data warehouse modelling",
+                "data warehouse",
+                "olap",
+                "etl",
+                "star schema",
+                "fact constellation"
+              ],
+              "aliases": [
+                "data warehouse modelling",
+                "data warehouse modelling"
+              ]
+            },
+            {
+              "id": "gate_da_t104_schemas_for_multidimensional_data_models",
+              "name": "Schemas for multidimensional data models",
+              "sno": 104,
+              "canonicalConceptId": "concept_schemas_for_multidimensional_data_models",
+              "subSection": "",
+              "description": "Official GATE DA Topic 104: Schemas for multidimensional data models",
+              "keywords": [
+                "schemas for multidimensional data models",
+                "snowflake schema",
+                "multidimensional schema",
+                "dimension table"
+              ],
+              "aliases": [
+                "schemas for multidimensional data models",
+                "schemas for multidimensional data models"
+              ]
+            },
+            {
+              "id": "gate_da_t105_concept_hierarchies",
+              "name": "Concept hierarchies",
+              "sno": 105,
+              "canonicalConceptId": "concept_concept_hierarchies",
+              "subSection": "",
+              "description": "Official GATE DA Topic 105: Concept hierarchies",
+              "keywords": [
+                "concept hierarchies",
+                "concept hierarchy",
+                "drill down",
+                "roll up",
+                "lattice of cuboids"
+              ],
+              "aliases": [
+                "concept hierarchies",
+                "concept hierarchies"
+              ]
+            },
+            {
+              "id": "gate_da_t106_measures_categorization_and_computations",
+              "name": "Measures — categorization and computations",
+              "sno": 106,
+              "canonicalConceptId": "concept_measures_categorization_and_computations",
+              "subSection": "",
+              "description": "Official GATE DA Topic 106: Measures — categorization and computations",
+              "keywords": [
+                "measures — categorization and computations",
+                "additive measures",
+                "semi-additive measures",
+                "algebraic measures"
+              ],
+              "aliases": [
+                "measures — categorization and computations",
+                "measures categorization and computations"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "machine_learning",
+          "name": "Machine Learning",
+          "sectionAliases": [
+            "machine learning",
+            "section 6 — machine learning",
+            "da",
+            "da_core",
+            "data science & artificial intelligence",
+            "section 2"
+          ],
+          "topics": [
+            {
+              "id": "gate_da_t107_regression_problems",
+              "name": "Regression problems",
+              "sno": 107,
+              "canonicalConceptId": "concept_regression_problems",
+              "subSection": "A. Supervised Learning",
+              "description": "Official GATE DA Topic 107: Regression problems",
+              "keywords": [
+                "regression problems",
+                "regression task",
+                "continuous target prediction",
+                "mean squared error loss"
+              ],
+              "aliases": [
+                "regression problems",
+                "regression problems"
+              ]
+            },
+            {
+              "id": "gate_da_t108_classification_problems",
+              "name": "Classification problems",
+              "sno": 108,
+              "canonicalConceptId": "concept_classification_problems",
+              "subSection": "A. Supervised Learning",
+              "description": "Official GATE DA Topic 108: Classification problems",
+              "keywords": [
+                "classification problems",
+                "classification task",
+                "discrete class label",
+                "cross-entropy loss"
+              ],
+              "aliases": [
+                "classification problems",
+                "classification problems"
+              ]
+            },
+            {
+              "id": "gate_da_t109_simple_linear_regression",
+              "name": "Simple linear regression",
+              "sno": 109,
+              "canonicalConceptId": "concept_simple_linear_regression",
+              "subSection": "A. Supervised Learning",
+              "description": "Official GATE DA Topic 109: Simple linear regression",
+              "keywords": [
+                "simple linear regression",
+                "univariate linear regression",
+                "y = beta_0 + beta_1 x",
+                "ordinary least squares"
+              ],
+              "aliases": [
+                "simple linear regression",
+                "simple linear regression"
+              ]
+            },
+            {
+              "id": "gate_da_t110_multiple_linear_regression",
+              "name": "Multiple linear regression",
+              "sno": 110,
+              "canonicalConceptId": "concept_multiple_linear_regression",
+              "subSection": "A. Supervised Learning",
+              "description": "Official GATE DA Topic 110: Multiple linear regression",
+              "keywords": [
+                "multiple linear regression",
+                "multivariate linear regression",
+                "y = x beta",
+                "multiple predictors"
+              ],
+              "aliases": [
+                "multiple linear regression",
+                "multiple linear regression"
+              ]
+            },
+            {
+              "id": "gate_da_t111_ridge_regression",
+              "name": "Ridge regression",
+              "sno": 111,
+              "canonicalConceptId": "concept_ridge_regression",
+              "subSection": "A. Supervised Learning",
+              "description": "Official GATE DA Topic 111: Ridge regression",
+              "keywords": [
+                "ridge regression",
+                "l2 regularization",
+                "tikhonov regularization",
+                "shrinkage penalty"
+              ],
+              "aliases": [
+                "ridge regression",
+                "ridge regression"
+              ]
+            },
+            {
+              "id": "gate_da_t112_logistic_regression",
+              "name": "Logistic regression",
+              "sno": 112,
+              "canonicalConceptId": "concept_logistic_regression",
+              "subSection": "A. Supervised Learning",
+              "description": "Official GATE DA Topic 112: Logistic regression",
+              "keywords": [
+                "logistic regression",
+                "sigmoid function",
+                "log-odds",
+                "logit",
+                "binary classification model"
+              ],
+              "aliases": [
+                "logistic regression",
+                "logistic regression"
+              ]
+            },
+            {
+              "id": "gate_da_t113_k_nearest_neighbour_k_nn",
+              "name": "k-Nearest Neighbour (k-NN)",
+              "sno": 113,
+              "canonicalConceptId": "concept_k_nearest_neighbour_k_nn",
+              "subSection": "A. Supervised Learning",
+              "description": "Official GATE DA Topic 113: k-Nearest Neighbour (k-NN)",
+              "keywords": [
+                "k-nearest neighbour",
+                "k-nn",
+                "knn classifier",
+                "euclidean distance neighbor",
+                "k-nearest neighbour (k-nn)"
+              ],
+              "aliases": [
+                "k-nearest neighbour (k-nn)",
+                "k nearest neighbour k nn"
+              ]
+            },
+            {
+              "id": "gate_da_t114_naive_bayes_classifier",
+              "name": "Naive Bayes classifier",
+              "sno": 114,
+              "canonicalConceptId": "concept_naive_bayes_classifier",
+              "subSection": "A. Supervised Learning",
+              "description": "Official GATE DA Topic 114: Naive Bayes classifier",
+              "keywords": [
+                "naive bayes classifier",
+                "naive bayes",
+                "conditional independence assumption in classification"
+              ],
+              "aliases": [
+                "naive bayes classifier",
+                "naive bayes classifier"
+              ]
+            },
+            {
+              "id": "gate_da_t115_linear_discriminant_analysis_lda",
+              "name": "Linear Discriminant Analysis (LDA)",
+              "sno": 115,
+              "canonicalConceptId": "concept_linear_discriminant_analysis_lda",
+              "subSection": "A. Supervised Learning",
+              "description": "Official GATE DA Topic 115: Linear Discriminant Analysis (LDA)",
+              "keywords": [
+                "linear discriminant analysis",
+                "lda",
+                "fisher linear discriminant",
+                "between-class scatter",
+                "linear discriminant analysis (lda)"
+              ],
+              "aliases": [
+                "linear discriminant analysis (lda)",
+                "linear discriminant analysis lda"
+              ]
+            },
+            {
+              "id": "gate_da_t116_support_vector_machine_svm",
+              "name": "Support Vector Machine (SVM)",
+              "sno": 116,
+              "canonicalConceptId": "concept_support_vector_machine_svm",
+              "subSection": "A. Supervised Learning",
+              "description": "Official GATE DA Topic 116: Support Vector Machine (SVM)",
+              "keywords": [
+                "support vector machine",
+                "svm",
+                "hyperplane",
+                "margin maximization",
+                "support vectors",
+                "kernel trick",
+                "support vector machine (svm)"
+              ],
+              "aliases": [
+                "support vector machine (svm)",
+                "support vector machine svm"
+              ]
+            },
+            {
+              "id": "gate_da_t117_decision_trees",
+              "name": "Decision trees",
+              "sno": 117,
+              "canonicalConceptId": "concept_decision_trees",
+              "subSection": "A. Supervised Learning",
+              "description": "Official GATE DA Topic 117: Decision trees",
+              "keywords": [
+                "decision trees",
+                "decision tree",
+                "entropy",
+                "information gain",
+                "gini index",
+                "cart",
+                "id3"
+              ],
+              "aliases": [
+                "decision trees",
+                "decision trees"
+              ]
+            },
+            {
+              "id": "gate_da_t118_bias_variance_trade_off",
+              "name": "Bias-variance trade-off",
+              "sno": 118,
+              "canonicalConceptId": "concept_bias_variance_trade_off",
+              "subSection": "A. Supervised Learning",
+              "description": "Official GATE DA Topic 118: Bias-variance trade-off",
+              "keywords": [
+                "bias-variance trade-off",
+                "bias variance tradeoff",
+                "underfitting and overfitting",
+                "model complexity"
+              ],
+              "aliases": [
+                "bias-variance trade-off",
+                "bias variance trade off"
+              ]
+            },
+            {
+              "id": "gate_da_t119_cross_validation",
+              "name": "Cross-validation",
+              "sno": 119,
+              "canonicalConceptId": "concept_cross_validation",
+              "subSection": "A. Supervised Learning",
+              "description": "Official GATE DA Topic 119: Cross-validation",
+              "keywords": [
+                "cross-validation",
+                "model validation",
+                "train test split",
+                "validation set"
+              ],
+              "aliases": [
+                "cross-validation",
+                "cross validation"
+              ]
+            },
+            {
+              "id": "gate_da_t120_leave_one_out_loo_cross_validation",
+              "name": "Leave-One-Out (LOO) cross-validation",
+              "sno": 120,
+              "canonicalConceptId": "concept_leave_one_out_loo_cross_validation",
+              "subSection": "A. Supervised Learning",
+              "description": "Official GATE DA Topic 120: Leave-One-Out (LOO) cross-validation",
+              "keywords": [
+                "leave-one-out cross-validation",
+                "loocv",
+                "leave-one-out",
+                "leave-one-out (loo) cross-validation"
+              ],
+              "aliases": [
+                "leave-one-out (loo) cross-validation",
+                "leave one out loo cross validation"
+              ]
+            },
+            {
+              "id": "gate_da_t121_k_fold_cross_validation",
+              "name": "k-fold cross-validation",
+              "sno": 121,
+              "canonicalConceptId": "concept_k_fold_cross_validation",
+              "subSection": "A. Supervised Learning",
+              "description": "Official GATE DA Topic 121: k-fold cross-validation",
+              "keywords": [
+                "k-fold cross-validation",
+                "k-fold cv",
+                "stratified k-fold"
+              ],
+              "aliases": [
+                "k-fold cross-validation",
+                "k fold cross validation"
+              ]
+            },
+            {
+              "id": "gate_da_t122_multi_layer_perceptron_mlp",
+              "name": "Multi-layer perceptron (MLP)",
+              "sno": 122,
+              "canonicalConceptId": "concept_multi_layer_perceptron_mlp",
+              "subSection": "A. Supervised Learning",
+              "description": "Official GATE DA Topic 122: Multi-layer perceptron (MLP)",
+              "keywords": [
+                "multi-layer perceptron",
+                "mlp",
+                "hidden layers",
+                "feedforward neural net architecture",
+                "multi-layer perceptron (mlp)"
+              ],
+              "aliases": [
+                "multi-layer perceptron (mlp)",
+                "multi layer perceptron mlp"
+              ]
+            },
+            {
+              "id": "gate_da_t123_feed_forward_neural_networks",
+              "name": "Feed-forward neural networks",
+              "sno": 123,
+              "canonicalConceptId": "concept_feed_forward_neural_networks",
+              "subSection": "A. Supervised Learning",
+              "description": "Official GATE DA Topic 123: Feed-forward neural networks",
+              "keywords": [
+                "feed-forward neural networks",
+                "feed-forward neural network",
+                "backpropagation",
+                "activation function",
+                "relu"
+              ],
+              "aliases": [
+                "feed-forward neural networks",
+                "feed forward neural networks"
+              ]
+            },
+            {
+              "id": "gate_da_t124_clustering_algorithms",
+              "name": "Clustering algorithms",
+              "sno": 124,
+              "canonicalConceptId": "concept_clustering_algorithms",
+              "subSection": "B. Unsupervised Learning",
+              "description": "Official GATE DA Topic 124: Clustering algorithms",
+              "keywords": [
+                "clustering algorithms",
+                "unsupervised clustering",
+                "cluster analysis",
+                "partitioning methods"
+              ],
+              "aliases": [
+                "clustering algorithms",
+                "clustering algorithms"
+              ]
+            },
+            {
+              "id": "gate_da_t125_k_means_clustering",
+              "name": "k-means clustering",
+              "sno": 125,
+              "canonicalConceptId": "concept_k_means_clustering",
+              "subSection": "B. Unsupervised Learning",
+              "description": "Official GATE DA Topic 125: k-means clustering",
+              "keywords": [
+                "k-means clustering",
+                "k-means",
+                "lloyd's algorithm",
+                "cluster centroids"
+              ],
+              "aliases": [
+                "k-means clustering",
+                "k means clustering"
+              ]
+            },
+            {
+              "id": "gate_da_t126_k_medoid_clustering",
+              "name": "k-medoid clustering",
+              "sno": 126,
+              "canonicalConceptId": "concept_k_medoid_clustering",
+              "subSection": "B. Unsupervised Learning",
+              "description": "Official GATE DA Topic 126: k-medoid clustering",
+              "keywords": [
+                "k-medoid clustering",
+                "k-medoids",
+                "pam algorithm",
+                "medoid"
+              ],
+              "aliases": [
+                "k-medoid clustering",
+                "k medoid clustering"
+              ]
+            },
+            {
+              "id": "gate_da_t127_hierarchical_clustering",
+              "name": "Hierarchical clustering",
+              "sno": 127,
+              "canonicalConceptId": "concept_hierarchical_clustering",
+              "subSection": "B. Unsupervised Learning",
+              "description": "Official GATE DA Topic 127: Hierarchical clustering",
+              "keywords": [
+                "hierarchical clustering",
+                "dendrogram",
+                "agglomerative hierarchical",
+                "divisive hierarchical"
+              ],
+              "aliases": [
+                "hierarchical clustering",
+                "hierarchical clustering"
+              ]
+            },
+            {
+              "id": "gate_da_t128_top_down_hierarchical_clustering",
+              "name": "Top-down hierarchical clustering",
+              "sno": 128,
+              "canonicalConceptId": "concept_top_down_hierarchical_clustering",
+              "subSection": "B. Unsupervised Learning",
+              "description": "Official GATE DA Topic 128: Top-down hierarchical clustering",
+              "keywords": [
+                "top-down hierarchical clustering",
+                "divisive clustering"
+              ],
+              "aliases": [
+                "top-down hierarchical clustering",
+                "top down hierarchical clustering"
+              ]
+            },
+            {
+              "id": "gate_da_t129_bottom_up_hierarchical_clustering",
+              "name": "Bottom-up hierarchical clustering",
+              "sno": 129,
+              "canonicalConceptId": "concept_bottom_up_hierarchical_clustering",
+              "subSection": "B. Unsupervised Learning",
+              "description": "Official GATE DA Topic 129: Bottom-up hierarchical clustering",
+              "keywords": [
+                "bottom-up hierarchical clustering",
+                "agglomerative clustering"
+              ],
+              "aliases": [
+                "bottom-up hierarchical clustering",
+                "bottom up hierarchical clustering"
+              ]
+            },
+            {
+              "id": "gate_da_t130_single_linkage_clustering",
+              "name": "Single-linkage clustering",
+              "sno": 130,
+              "canonicalConceptId": "concept_single_linkage_clustering",
+              "subSection": "B. Unsupervised Learning",
+              "description": "Official GATE DA Topic 130: Single-linkage clustering",
+              "keywords": [
+                "single-linkage clustering",
+                "single linkage",
+                "minimum distance clustering"
+              ],
+              "aliases": [
+                "single-linkage clustering",
+                "single linkage clustering"
+              ]
+            },
+            {
+              "id": "gate_da_t131_multiple_linkage_clustering",
+              "name": "Multiple-linkage clustering",
+              "sno": 131,
+              "canonicalConceptId": "concept_multiple_linkage_clustering",
+              "subSection": "B. Unsupervised Learning",
+              "description": "Official GATE DA Topic 131: Multiple-linkage clustering",
+              "keywords": [
+                "multiple-linkage clustering",
+                "complete linkage",
+                "average linkage",
+                "ward's linkage"
+              ],
+              "aliases": [
+                "multiple-linkage clustering",
+                "multiple linkage clustering"
+              ]
+            },
+            {
+              "id": "gate_da_t132_dimensionality_reduction",
+              "name": "Dimensionality reduction",
+              "sno": 132,
+              "canonicalConceptId": "concept_dimensionality_reduction",
+              "subSection": "B. Unsupervised Learning",
+              "description": "Official GATE DA Topic 132: Dimensionality reduction",
+              "keywords": [
+                "dimensionality reduction",
+                "dimension reduction",
+                "curse of dimensionality",
+                "feature projection"
+              ],
+              "aliases": [
+                "dimensionality reduction",
+                "dimensionality reduction"
+              ]
+            },
+            {
+              "id": "gate_da_t133_principal_component_analysis_pca",
+              "name": "Principal Component Analysis (PCA)",
+              "sno": 133,
+              "canonicalConceptId": "concept_principal_component_analysis_pca",
+              "subSection": "B. Unsupervised Learning",
+              "description": "Official GATE DA Topic 133: Principal Component Analysis (PCA)",
+              "keywords": [
+                "principal component analysis",
+                "pca",
+                "eigenvectors of covariance matrix",
+                "variance explained",
+                "principal components",
+                "principal component analysis (pca)"
+              ],
+              "aliases": [
+                "principal component analysis (pca)",
+                "principal component analysis pca"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "artificial_intelligence",
+          "name": "Artificial Intelligence",
+          "sectionAliases": [
+            "artificial intelligence",
+            "section 7 — artificial intelligence",
+            "da",
+            "da_core",
+            "data science & artificial intelligence",
+            "section 2"
+          ],
+          "topics": [
+            {
+              "id": "gate_da_t134_search_in_ai",
+              "name": "Search in AI",
+              "sno": 134,
+              "canonicalConceptId": "concept_search_in_ai",
+              "subSection": "",
+              "description": "Official GATE DA Topic 134: Search in AI",
+              "keywords": [
+                "search in ai",
+                "state space search",
+                "problem formulation in ai",
+                "search graph"
+              ],
+              "aliases": [
+                "search in ai",
+                "search in ai"
+              ]
+            },
+            {
+              "id": "gate_da_t135_uninformed_search",
+              "name": "Uninformed search",
+              "sno": 135,
+              "canonicalConceptId": "concept_uninformed_search",
+              "subSection": "",
+              "description": "Official GATE DA Topic 135: Uninformed search",
+              "keywords": [
+                "uninformed search",
+                "blind search",
+                "breadth first search ai",
+                "depth first search ai",
+                "uniform cost search"
+              ],
+              "aliases": [
+                "uninformed search",
+                "uninformed search"
+              ]
+            },
+            {
+              "id": "gate_da_t136_informed_search",
+              "name": "Informed search",
+              "sno": 136,
+              "canonicalConceptId": "concept_informed_search",
+              "subSection": "",
+              "description": "Official GATE DA Topic 136: Informed search",
+              "keywords": [
+                "informed search",
+                "heuristic search",
+                "a* search",
+                "greedy best first search",
+                "admissible heuristic"
+              ],
+              "aliases": [
+                "informed search",
+                "informed search"
+              ]
+            },
+            {
+              "id": "gate_da_t137_adversarial_search",
+              "name": "Adversarial search",
+              "sno": 137,
+              "canonicalConceptId": "concept_adversarial_search",
+              "subSection": "",
+              "description": "Official GATE DA Topic 137: Adversarial search",
+              "keywords": [
+                "adversarial search",
+                "minimax algorithm",
+                "alpha-beta pruning",
+                "game playing ai"
+              ],
+              "aliases": [
+                "adversarial search",
+                "adversarial search"
+              ]
+            },
+            {
+              "id": "gate_da_t138_logic_in_ai",
+              "name": "Logic in AI",
+              "sno": 138,
+              "canonicalConceptId": "concept_logic_in_ai",
+              "subSection": "",
+              "description": "Official GATE DA Topic 138: Logic in AI",
+              "keywords": [
+                "logic in ai",
+                "knowledge representation logic",
+                "inference rules",
+                "soundness and completeness"
+              ],
+              "aliases": [
+                "logic in ai",
+                "logic in ai"
+              ]
+            },
+            {
+              "id": "gate_da_t139_propositional_logic",
+              "name": "Propositional logic",
+              "sno": 139,
+              "canonicalConceptId": "concept_propositional_logic",
+              "subSection": "",
+              "description": "Official GATE DA Topic 139: Propositional logic",
+              "keywords": [
+                "propositional logic",
+                "propositional calculus",
+                "truth table",
+                "tautology",
+                "cnf",
+                "satisfiability"
+              ],
+              "aliases": [
+                "propositional logic",
+                "propositional logic"
+              ]
+            },
+            {
+              "id": "gate_da_t140_predicate_logic",
+              "name": "Predicate logic",
+              "sno": 140,
+              "canonicalConceptId": "concept_predicate_logic",
+              "subSection": "",
+              "description": "Official GATE DA Topic 140: Predicate logic",
+              "keywords": [
+                "predicate logic",
+                "first order logic",
+                "quantifiers",
+                "unification",
+                "fol inference"
+              ],
+              "aliases": [
+                "predicate logic",
+                "predicate logic"
+              ]
+            },
+            {
+              "id": "gate_da_t141_reasoning_under_uncertainty",
+              "name": "Reasoning under uncertainty",
+              "sno": 141,
+              "canonicalConceptId": "concept_reasoning_under_uncertainty",
+              "subSection": "",
+              "description": "Official GATE DA Topic 141: Reasoning under uncertainty",
+              "keywords": [
+                "reasoning under uncertainty",
+                "probabilistic reasoning ai",
+                "uncertain knowledge"
+              ],
+              "aliases": [
+                "reasoning under uncertainty",
+                "reasoning under uncertainty"
+              ]
+            },
+            {
+              "id": "gate_da_t142_conditional_independence_representation",
+              "name": "Conditional independence representation",
+              "sno": 142,
+              "canonicalConceptId": "concept_conditional_independence_representation",
+              "subSection": "",
+              "description": "Official GATE DA Topic 142: Conditional independence representation",
+              "keywords": [
+                "conditional independence representation",
+                "bayesian networks",
+                "d-separation",
+                "markov blanket"
+              ],
+              "aliases": [
+                "conditional independence representation",
+                "conditional independence representation"
+              ]
+            },
+            {
+              "id": "gate_da_t143_exact_inference",
+              "name": "Exact inference",
+              "sno": 143,
+              "canonicalConceptId": "concept_exact_inference",
+              "subSection": "",
+              "description": "Official GATE DA Topic 143: Exact inference",
+              "keywords": [
+                "exact inference",
+                "exact probabilistic inference",
+                "enumeration algorithm"
+              ],
+              "aliases": [
+                "exact inference",
+                "exact inference"
+              ]
+            },
+            {
+              "id": "gate_da_t144_variable_elimination",
+              "name": "Variable elimination",
+              "sno": 144,
+              "canonicalConceptId": "concept_variable_elimination",
+              "subSection": "",
+              "description": "Official GATE DA Topic 144: Variable elimination",
+              "keywords": [
+                "variable elimination",
+                "variable elimination algorithm",
+                "factor operations"
+              ],
+              "aliases": [
+                "variable elimination",
+                "variable elimination"
+              ]
+            },
+            {
+              "id": "gate_da_t145_approximate_inference",
+              "name": "Approximate inference",
+              "sno": 145,
+              "canonicalConceptId": "concept_approximate_inference",
+              "subSection": "",
+              "description": "Official GATE DA Topic 145: Approximate inference",
+              "keywords": [
+                "approximate inference",
+                "approximate inference in bayes nets",
+                "loopy belief propagation"
+              ],
+              "aliases": [
+                "approximate inference",
+                "approximate inference"
+              ]
+            },
+            {
+              "id": "gate_da_t146_inference_through_sampling",
+              "name": "Inference through sampling",
+              "sno": 146,
+              "canonicalConceptId": "concept_inference_through_sampling",
+              "subSection": "",
+              "description": "Official GATE DA Topic 146: Inference through sampling",
+              "keywords": [
+                "inference through sampling",
+                "monte carlo sampling",
+                "gibbs sampling",
+                "rejection sampling",
+                "likelihood weighting"
+              ],
+              "aliases": [
+                "inference through sampling",
+                "inference through sampling"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "general_aptitude",
+          "name": "General Aptitude",
+          "sectionAliases": [
+            "general aptitude",
+            "section 8 — general aptitude",
+            "ga",
+            "general aptitude",
+            "part a",
+            "common"
+          ],
+          "topics": [
+            {
+              "id": "gate_da_t147_basic_english_grammar",
+              "name": "Basic English grammar",
+              "sno": 147,
+              "canonicalConceptId": "concept_basic_english_grammar",
+              "subSection": "A. Verbal Aptitude",
+              "description": "Official GATE DA Topic 147: Basic English grammar",
+              "keywords": [
+                "basic english grammar",
+                "grammatically correct",
+                "parts of speech",
+                "grammatical error"
+              ],
+              "aliases": [
+                "basic english grammar",
+                "basic english grammar"
+              ]
+            },
+            {
+              "id": "gate_da_t148_tenses",
+              "name": "Tenses",
+              "sno": 148,
+              "canonicalConceptId": "concept_tenses",
+              "subSection": "A. Verbal Aptitude",
+              "description": "Official GATE DA Topic 148: Tenses",
+              "keywords": [
+                "tenses",
+                "past tense",
+                "present tense",
+                "future tense",
+                "perfect tense"
+              ],
+              "aliases": [
+                "tenses",
+                "tenses"
+              ]
+            },
+            {
+              "id": "gate_da_t149_articles",
+              "name": "Articles",
+              "sno": 149,
+              "canonicalConceptId": "concept_articles",
+              "subSection": "A. Verbal Aptitude",
+              "description": "Official GATE DA Topic 149: Articles",
+              "keywords": [
+                "articles",
+                "definite article",
+                "indefinite article",
+                "use of a an the"
+              ],
+              "aliases": [
+                "articles",
+                "articles"
+              ]
+            },
+            {
+              "id": "gate_da_t150_adjectives",
+              "name": "Adjectives",
+              "sno": 150,
+              "canonicalConceptId": "concept_adjectives",
+              "subSection": "A. Verbal Aptitude",
+              "description": "Official GATE DA Topic 150: Adjectives",
+              "keywords": [
+                "adjectives",
+                "comparative adjective",
+                "superlative adjective",
+                "degree of comparison"
+              ],
+              "aliases": [
+                "adjectives",
+                "adjectives"
+              ]
+            },
+            {
+              "id": "gate_da_t151_prepositions",
+              "name": "Prepositions",
+              "sno": 151,
+              "canonicalConceptId": "concept_prepositions",
+              "subSection": "A. Verbal Aptitude",
+              "description": "Official GATE DA Topic 151: Prepositions",
+              "keywords": [
+                "prepositions",
+                "preposition of time",
+                "preposition of place",
+                "correct preposition"
+              ],
+              "aliases": [
+                "prepositions",
+                "prepositions"
+              ]
+            },
+            {
+              "id": "gate_da_t152_conjunctions",
+              "name": "Conjunctions",
+              "sno": 152,
+              "canonicalConceptId": "concept_conjunctions",
+              "subSection": "A. Verbal Aptitude",
+              "description": "Official GATE DA Topic 152: Conjunctions",
+              "keywords": [
+                "conjunctions",
+                "coordinating conjunction",
+                "subordinating conjunction",
+                "correlative conjunction"
+              ],
+              "aliases": [
+                "conjunctions",
+                "conjunctions"
+              ]
+            },
+            {
+              "id": "gate_da_t153_verb_noun_agreement",
+              "name": "Verb-noun agreement",
+              "sno": 153,
+              "canonicalConceptId": "concept_verb_noun_agreement",
+              "subSection": "A. Verbal Aptitude",
+              "description": "Official GATE DA Topic 153: Verb-noun agreement",
+              "keywords": [
+                "verb-noun agreement",
+                "subject-verb agreement",
+                "singular subject singular verb"
+              ],
+              "aliases": [
+                "verb-noun agreement",
+                "verb noun agreement"
+              ]
+            },
+            {
+              "id": "gate_da_t154_other_parts_of_speech",
+              "name": "Other parts of speech",
+              "sno": 154,
+              "canonicalConceptId": "concept_other_parts_of_speech",
+              "subSection": "A. Verbal Aptitude",
+              "description": "Official GATE DA Topic 154: Other parts of speech",
+              "keywords": [
+                "other parts of speech",
+                "adverb",
+                "pronoun",
+                "interjection"
+              ],
+              "aliases": [
+                "other parts of speech",
+                "other parts of speech"
+              ]
+            },
+            {
+              "id": "gate_da_t155_basic_vocabulary",
+              "name": "Basic vocabulary",
+              "sno": 155,
+              "canonicalConceptId": "concept_basic_vocabulary",
+              "subSection": "A. Verbal Aptitude",
+              "description": "Official GATE DA Topic 155: Basic vocabulary",
+              "keywords": [
+                "basic vocabulary",
+                "synonym",
+                "antonym",
+                "word meaning",
+                "vocabulary in context"
+              ],
+              "aliases": [
+                "basic vocabulary",
+                "basic vocabulary"
+              ]
+            },
+            {
+              "id": "gate_da_t156_words_idioms_and_phrases_in_context",
+              "name": "Words, idioms and phrases in context",
+              "sno": 156,
+              "canonicalConceptId": "concept_words_idioms_and_phrases_in_context",
+              "subSection": "A. Verbal Aptitude",
+              "description": "Official GATE DA Topic 156: Words, idioms and phrases in context",
+              "keywords": [
+                "words, idioms and phrases in context",
+                "idiomatic expression",
+                "phrase in context",
+                "phrasal verb"
+              ],
+              "aliases": [
+                "words, idioms and phrases in context",
+                "words idioms and phrases in context"
+              ]
+            },
+            {
+              "id": "gate_da_t157_reading_and_comprehension",
+              "name": "Reading and comprehension",
+              "sno": 157,
+              "canonicalConceptId": "concept_reading_and_comprehension",
+              "subSection": "A. Verbal Aptitude",
+              "description": "Official GATE DA Topic 157: Reading and comprehension",
+              "keywords": [
+                "reading and comprehension",
+                "reading comprehension passage",
+                "author's tone",
+                "inferred from passage"
+              ],
+              "aliases": [
+                "reading and comprehension",
+                "reading and comprehension"
+              ]
+            },
+            {
+              "id": "gate_da_t158_narrative_sequencing",
+              "name": "Narrative sequencing",
+              "sno": 158,
+              "canonicalConceptId": "concept_narrative_sequencing",
+              "subSection": "A. Verbal Aptitude",
+              "description": "Official GATE DA Topic 158: Narrative sequencing",
+              "keywords": [
+                "narrative sequencing",
+                "coherent narrative",
+                "sentence sequence",
+                "narrative order"
+              ],
+              "aliases": [
+                "narrative sequencing",
+                "narrative sequencing"
+              ]
+            },
+            {
+              "id": "gate_da_t159_data_interpretation",
+              "name": "Data interpretation",
+              "sno": 159,
+              "canonicalConceptId": "concept_data_interpretation",
+              "subSection": "B. Quantitative Aptitude",
+              "description": "Official GATE DA Topic 159: Data interpretation",
+              "keywords": [
+                "data interpretation",
+                "interpreting data",
+                "chart analysis",
+                "data table interpretation"
+              ],
+              "aliases": [
+                "data interpretation",
+                "data interpretation"
+              ]
+            },
+            {
+              "id": "gate_da_t160_bar_graphs",
+              "name": "Bar graphs",
+              "sno": 160,
+              "canonicalConceptId": "concept_bar_graphs",
+              "subSection": "B. Quantitative Aptitude",
+              "description": "Official GATE DA Topic 160: Bar graphs",
+              "keywords": [
+                "bar graphs",
+                "bar chart",
+                "horizontal bar",
+                "vertical bar chart"
+              ],
+              "aliases": [
+                "bar graphs",
+                "bar graphs"
+              ]
+            },
+            {
+              "id": "gate_da_t161_pie_charts",
+              "name": "Pie charts",
+              "sno": 161,
+              "canonicalConceptId": "concept_pie_charts",
+              "subSection": "B. Quantitative Aptitude",
+              "description": "Official GATE DA Topic 161: Pie charts",
+              "keywords": [
+                "pie charts",
+                "pie chart",
+                "sector angle in pie chart",
+                "percentage of pie"
+              ],
+              "aliases": [
+                "pie charts",
+                "pie charts"
+              ]
+            },
+            {
+              "id": "gate_da_t162_other_data_graphs",
+              "name": "Other data graphs",
+              "sno": 162,
+              "canonicalConceptId": "concept_other_data_graphs",
+              "subSection": "B. Quantitative Aptitude",
+              "description": "Official GATE DA Topic 162: Other data graphs",
+              "keywords": [
+                "other data graphs",
+                "line graph",
+                "scatter plot",
+                "radar chart"
+              ],
+              "aliases": [
+                "other data graphs",
+                "other data graphs"
+              ]
+            },
+            {
+              "id": "gate_da_t163_2_dimensional_plots",
+              "name": "2-dimensional plots",
+              "sno": 163,
+              "canonicalConceptId": "concept_2_dimensional_plots",
+              "subSection": "B. Quantitative Aptitude",
+              "description": "Official GATE DA Topic 163: 2-dimensional plots",
+              "keywords": [
+                "2-dimensional plots",
+                "2d plot",
+                "cartesian coordinate plot",
+                "xy plot"
+              ],
+              "aliases": [
+                "2-dimensional plots",
+                "2 dimensional plots"
+              ]
+            },
+            {
+              "id": "gate_da_t164_3_dimensional_plots",
+              "name": "3-dimensional plots",
+              "sno": 164,
+              "canonicalConceptId": "concept_3_dimensional_plots",
+              "subSection": "B. Quantitative Aptitude",
+              "description": "Official GATE DA Topic 164: 3-dimensional plots",
+              "keywords": [
+                "3-dimensional plots",
+                "3d plot",
+                "surface plot",
+                "3d coordinate space"
+              ],
+              "aliases": [
+                "3-dimensional plots",
+                "3 dimensional plots"
+              ]
+            },
+            {
+              "id": "gate_da_t165_maps",
+              "name": "Maps",
+              "sno": 165,
+              "canonicalConceptId": "concept_maps",
+              "subSection": "B. Quantitative Aptitude",
+              "description": "Official GATE DA Topic 165: Maps",
+              "keywords": [
+                "maps",
+                "reading maps",
+                "scale on map",
+                "contour map"
+              ],
+              "aliases": [
+                "maps",
+                "maps"
+              ]
+            },
+            {
+              "id": "gate_da_t166_tables",
+              "name": "Tables",
+              "sno": 166,
+              "canonicalConceptId": "concept_tables",
+              "subSection": "B. Quantitative Aptitude",
+              "description": "Official GATE DA Topic 166: Tables",
+              "keywords": [
+                "tables",
+                "tabulated data",
+                "data table columns and rows"
+              ],
+              "aliases": [
+                "tables",
+                "tables"
+              ]
+            },
+            {
+              "id": "gate_da_t167_numerical_computation",
+              "name": "Numerical computation",
+              "sno": 167,
+              "canonicalConceptId": "concept_numerical_computation",
+              "subSection": "B. Quantitative Aptitude",
+              "description": "Official GATE DA Topic 167: Numerical computation",
+              "keywords": [
+                "numerical computation",
+                "arithmetic computation",
+                "simplification of numbers",
+                "bodmas"
+              ],
+              "aliases": [
+                "numerical computation",
+                "numerical computation"
+              ]
+            },
+            {
+              "id": "gate_da_t168_estimation",
+              "name": "Estimation",
+              "sno": 168,
+              "canonicalConceptId": "concept_estimation",
+              "subSection": "B. Quantitative Aptitude",
+              "description": "Official GATE DA Topic 168: Estimation",
+              "keywords": [
+                "estimation",
+                "approximate numerical calculation",
+                "order of magnitude estimation"
+              ],
+              "aliases": [
+                "estimation",
+                "estimation"
+              ]
+            },
+            {
+              "id": "gate_da_t169_ratios",
+              "name": "Ratios",
+              "sno": 169,
+              "canonicalConceptId": "concept_ratios",
+              "subSection": "B. Quantitative Aptitude",
+              "description": "Official GATE DA Topic 169: Ratios",
+              "keywords": [
+                "ratios",
+                "ratio and proportion",
+                "ratio of quantities",
+                "proportional parts"
+              ],
+              "aliases": [
+                "ratios",
+                "ratios"
+              ]
+            },
+            {
+              "id": "gate_da_t170_percentages",
+              "name": "Percentages",
+              "sno": 170,
+              "canonicalConceptId": "concept_percentages",
+              "subSection": "B. Quantitative Aptitude",
+              "description": "Official GATE DA Topic 170: Percentages",
+              "keywords": [
+                "percentages",
+                "percentage increase",
+                "percentage decrease",
+                "percent of a quantity"
+              ],
+              "aliases": [
+                "percentages",
+                "percentages"
+              ]
+            },
+            {
+              "id": "gate_da_t171_powers",
+              "name": "Powers",
+              "sno": 171,
+              "canonicalConceptId": "concept_powers",
+              "subSection": "B. Quantitative Aptitude",
+              "description": "Official GATE DA Topic 171: Powers",
+              "keywords": [
+                "powers",
+                "power of a number",
+                "square and cube",
+                "base raised to power"
+              ],
+              "aliases": [
+                "powers",
+                "powers"
+              ]
+            },
+            {
+              "id": "gate_da_t172_exponents",
+              "name": "Exponents",
+              "sno": 172,
+              "canonicalConceptId": "concept_exponents",
+              "subSection": "B. Quantitative Aptitude",
+              "description": "Official GATE DA Topic 172: Exponents",
+              "keywords": [
+                "exponents",
+                "laws of exponents",
+                "exponential notation",
+                "negative exponents"
+              ],
+              "aliases": [
+                "exponents",
+                "exponents"
+              ]
+            },
+            {
+              "id": "gate_da_t173_logarithms",
+              "name": "Logarithms",
+              "sno": 173,
+              "canonicalConceptId": "concept_logarithms",
+              "subSection": "B. Quantitative Aptitude",
+              "description": "Official GATE DA Topic 173: Logarithms",
+              "keywords": [
+                "logarithms",
+                "logarithm properties",
+                "log base 10",
+                "natural logarithm ln"
+              ],
+              "aliases": [
+                "logarithms",
+                "logarithms"
+              ]
+            },
+            {
+              "id": "gate_da_t174_permutations_and_combinations",
+              "name": "Permutations and combinations",
+              "sno": 174,
+              "canonicalConceptId": "concept_permutations_and_combinations",
+              "subSection": "B. Quantitative Aptitude",
+              "description": "Official GATE DA Topic 174: Permutations and combinations",
+              "keywords": [
+                "permutations and combinations",
+                "counting selections and arrangements",
+                "npr and ncr in ga"
+              ],
+              "aliases": [
+                "permutations and combinations",
+                "permutations and combinations"
+              ]
+            },
+            {
+              "id": "gate_da_t175_series",
+              "name": "Series",
+              "sno": 175,
+              "canonicalConceptId": "concept_series",
+              "subSection": "B. Quantitative Aptitude",
+              "description": "Official GATE DA Topic 175: Series",
+              "keywords": [
+                "series",
+                "number series",
+                "arithmetic progression ap",
+                "geometric progression gp"
+              ],
+              "aliases": [
+                "series",
+                "series"
+              ]
+            },
+            {
+              "id": "gate_da_t176_mensuration",
+              "name": "Mensuration",
+              "sno": 176,
+              "canonicalConceptId": "concept_mensuration",
+              "subSection": "B. Quantitative Aptitude",
+              "description": "Official GATE DA Topic 176: Mensuration",
+              "keywords": [
+                "mensuration",
+                "area of plane figures",
+                "volume of solids",
+                "perimeter and surface area"
+              ],
+              "aliases": [
+                "mensuration",
+                "mensuration"
+              ]
+            },
+            {
+              "id": "gate_da_t177_geometry",
+              "name": "Geometry",
+              "sno": 177,
+              "canonicalConceptId": "concept_geometry",
+              "subSection": "B. Quantitative Aptitude",
+              "description": "Official GATE DA Topic 177: Geometry",
+              "keywords": [
+                "geometry",
+                "triangles and circles geometry",
+                "parallel lines angles",
+                "pythagoras theorem"
+              ],
+              "aliases": [
+                "geometry",
+                "geometry"
+              ]
+            },
+            {
+              "id": "gate_da_t178_elementary_statistics",
+              "name": "Elementary statistics",
+              "sno": 178,
+              "canonicalConceptId": "concept_elementary_statistics",
+              "subSection": "B. Quantitative Aptitude",
+              "description": "Official GATE DA Topic 178: Elementary statistics",
+              "keywords": [
+                "elementary statistics",
+                "mean median mode of dataset",
+                "range and standard deviation in ga"
+              ],
+              "aliases": [
+                "elementary statistics",
+                "elementary statistics"
+              ]
+            },
+            {
+              "id": "gate_da_t179_elementary_probability",
+              "name": "Elementary probability",
+              "sno": 179,
+              "canonicalConceptId": "concept_elementary_probability",
+              "subSection": "B. Quantitative Aptitude",
+              "description": "Official GATE DA Topic 179: Elementary probability",
+              "keywords": [
+                "elementary probability",
+                "coin toss dice roll probability",
+                "favorable outcomes over total"
+              ],
+              "aliases": [
+                "elementary probability",
+                "elementary probability"
+              ]
+            },
+            {
+              "id": "gate_da_t180_logic",
+              "name": "Logic",
+              "sno": 180,
+              "canonicalConceptId": "concept_logic",
+              "subSection": "C. Analytical Aptitude",
+              "description": "Official GATE DA Topic 180: Logic",
+              "keywords": [
+                "logic",
+                "logical statements",
+                "premise and conclusion",
+                "logical consistency"
+              ],
+              "aliases": [
+                "logic",
+                "logic"
+              ]
+            },
+            {
+              "id": "gate_da_t181_deduction",
+              "name": "Deduction",
+              "sno": 181,
+              "canonicalConceptId": "concept_deduction",
+              "subSection": "C. Analytical Aptitude",
+              "description": "Official GATE DA Topic 181: Deduction",
+              "keywords": [
+                "deduction",
+                "deductive reasoning",
+                "syllogistic deduction",
+                "logically follows"
+              ],
+              "aliases": [
+                "deduction",
+                "deduction"
+              ]
+            },
+            {
+              "id": "gate_da_t182_induction",
+              "name": "Induction",
+              "sno": 182,
+              "canonicalConceptId": "concept_induction",
+              "subSection": "C. Analytical Aptitude",
+              "description": "Official GATE DA Topic 182: Induction",
+              "keywords": [
+                "induction",
+                "inductive reasoning",
+                "generalizing from pattern",
+                "next in pattern"
+              ],
+              "aliases": [
+                "induction",
+                "induction"
+              ]
+            },
+            {
+              "id": "gate_da_t183_analogy",
+              "name": "Analogy",
+              "sno": 183,
+              "canonicalConceptId": "concept_analogy",
+              "subSection": "C. Analytical Aptitude",
+              "description": "Official GATE DA Topic 183: Analogy",
+              "keywords": [
+                "analogy",
+                "verbal analogy",
+                "is to as",
+                "analogous relationship",
+                "pair analogy"
+              ],
+              "aliases": [
+                "analogy",
+                "analogy"
+              ]
+            },
+            {
+              "id": "gate_da_t184_numerical_relations",
+              "name": "Numerical relations",
+              "sno": 184,
+              "canonicalConceptId": "concept_numerical_relations",
+              "subSection": "C. Analytical Aptitude",
+              "description": "Official GATE DA Topic 184: Numerical relations",
+              "keywords": [
+                "numerical relations",
+                "relation between numbers",
+                "number pattern puzzle"
+              ],
+              "aliases": [
+                "numerical relations",
+                "numerical relations"
+              ]
+            },
+            {
+              "id": "gate_da_t185_numerical_reasoning",
+              "name": "Numerical reasoning",
+              "sno": 185,
+              "canonicalConceptId": "concept_numerical_reasoning",
+              "subSection": "C. Analytical Aptitude",
+              "description": "Official GATE DA Topic 185: Numerical reasoning",
+              "keywords": [
+                "numerical reasoning",
+                "mathematical reasoning",
+                "quantitative logic puzzle"
+              ],
+              "aliases": [
+                "numerical reasoning",
+                "numerical reasoning"
+              ]
+            },
+            {
+              "id": "gate_da_t186_transformation_of_shapes",
+              "name": "Transformation of shapes",
+              "sno": 186,
+              "canonicalConceptId": "concept_transformation_of_shapes",
+              "subSection": "D. Spatial Aptitude",
+              "description": "Official GATE DA Topic 186: Transformation of shapes",
+              "keywords": [
+                "transformation of shapes",
+                "geometric transformation",
+                "shape transformation"
+              ],
+              "aliases": [
+                "transformation of shapes",
+                "transformation of shapes"
+              ]
+            },
+            {
+              "id": "gate_da_t187_translation",
+              "name": "Translation",
+              "sno": 187,
+              "canonicalConceptId": "concept_translation",
+              "subSection": "D. Spatial Aptitude",
+              "description": "Official GATE DA Topic 187: Translation",
+              "keywords": [
+                "translation",
+                "sliding a shape",
+                "horizontal and vertical translation"
+              ],
+              "aliases": [
+                "translation",
+                "translation"
+              ]
+            },
+            {
+              "id": "gate_da_t188_rotation",
+              "name": "Rotation",
+              "sno": 188,
+              "canonicalConceptId": "concept_rotation",
+              "subSection": "D. Spatial Aptitude",
+              "description": "Official GATE DA Topic 188: Rotation",
+              "keywords": [
+                "rotation",
+                "clockwise rotation",
+                "counter-clockwise rotation",
+                "rotated by degrees"
+              ],
+              "aliases": [
+                "rotation",
+                "rotation"
+              ]
+            },
+            {
+              "id": "gate_da_t189_scaling",
+              "name": "Scaling",
+              "sno": 189,
+              "canonicalConceptId": "concept_scaling",
+              "subSection": "D. Spatial Aptitude",
+              "description": "Official GATE DA Topic 189: Scaling",
+              "keywords": [
+                "scaling",
+                "dilation of shape",
+                "enlargement and reduction of figure"
+              ],
+              "aliases": [
+                "scaling",
+                "scaling"
+              ]
+            },
+            {
+              "id": "gate_da_t190_mirroring",
+              "name": "Mirroring",
+              "sno": 190,
+              "canonicalConceptId": "concept_mirroring",
+              "subSection": "D. Spatial Aptitude",
+              "description": "Official GATE DA Topic 190: Mirroring",
+              "keywords": [
+                "mirroring",
+                "mirror image",
+                "reflection across axis",
+                "lateral inversion"
+              ],
+              "aliases": [
+                "mirroring",
+                "mirroring"
+              ]
+            },
+            {
+              "id": "gate_da_t191_assembling_shapes",
+              "name": "Assembling shapes",
+              "sno": 191,
+              "canonicalConceptId": "concept_assembling_shapes",
+              "subSection": "D. Spatial Aptitude",
+              "description": "Official GATE DA Topic 191: Assembling shapes",
+              "keywords": [
+                "assembling shapes",
+                "fitting pieces together",
+                "combining geometric fragments"
+              ],
+              "aliases": [
+                "assembling shapes",
+                "assembling shapes"
+              ]
+            },
+            {
+              "id": "gate_da_t192_grouping_shapes",
+              "name": "Grouping shapes",
+              "sno": 192,
+              "canonicalConceptId": "concept_grouping_shapes",
+              "subSection": "D. Spatial Aptitude",
+              "description": "Official GATE DA Topic 192: Grouping shapes",
+              "keywords": [
+                "grouping shapes",
+                "classifying figures",
+                "odd figure out",
+                "grouping patterns"
+              ],
+              "aliases": [
+                "grouping shapes",
+                "grouping shapes"
+              ]
+            },
+            {
+              "id": "gate_da_t193_paper_folding",
+              "name": "Paper folding",
+              "sno": 193,
+              "canonicalConceptId": "concept_paper_folding",
+              "subSection": "D. Spatial Aptitude",
+              "description": "Official GATE DA Topic 193: Paper folding",
+              "keywords": [
+                "paper folding",
+                "folded sheet of paper",
+                "crease lines in paper folding"
+              ],
+              "aliases": [
+                "paper folding",
+                "paper folding"
+              ]
+            },
+            {
+              "id": "gate_da_t194_paper_cutting",
+              "name": "Paper cutting",
+              "sno": 194,
+              "canonicalConceptId": "concept_paper_cutting",
+              "subSection": "D. Spatial Aptitude",
+              "description": "Official GATE DA Topic 194: Paper cutting",
+              "keywords": [
+                "paper cutting",
+                "punched hole in folded paper",
+                "unfolded cut paper pattern"
+              ],
+              "aliases": [
+                "paper cutting",
+                "paper cutting"
+              ]
+            },
+            {
+              "id": "gate_da_t195_patterns_in_2_dimensions",
+              "name": "Patterns in 2 dimensions",
+              "sno": 195,
+              "canonicalConceptId": "concept_patterns_in_2_dimensions",
+              "subSection": "D. Spatial Aptitude",
+              "description": "Official GATE DA Topic 195: Patterns in 2 dimensions",
+              "keywords": [
+                "patterns in 2 dimensions",
+                "2d pattern matrix",
+                "grid pattern completion"
+              ],
+              "aliases": [
+                "patterns in 2 dimensions",
+                "patterns in 2 dimensions"
+              ]
+            },
+            {
+              "id": "gate_da_t196_patterns_in_3_dimensions",
+              "name": "Patterns in 3 dimensions",
+              "sno": 196,
+              "canonicalConceptId": "concept_patterns_in_3_dimensions",
+              "subSection": "D. Spatial Aptitude",
+              "description": "Official GATE DA Topic 196: Patterns in 3 dimensions",
+              "keywords": [
+                "patterns in 3 dimensions",
+                "3d pattern folding",
+                "cube net",
+                "spatial pattern of solid"
+              ],
+              "aliases": [
+                "patterns in 3 dimensions",
+                "patterns in 3 dimensions"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "ssc-chsl": {
+      "examId": "ssc-chsl",
+      "examName": "SSC Combined Higher Secondary Level (CHSL)",
+      "syllabusAuthority": "Staff Selection Commission (SSC)",
+      "tierStructure": {
+        "tier1": [
+          "English Language",
+          "General Intelligence & Reasoning",
+          "Quantitative Aptitude",
+          "General Awareness"
+        ],
+        "tier2": [
+          "Mathematical Abilities",
+          "Reasoning and General Intelligence",
+          "English Language and Comprehension",
+          "General Awareness",
+          "Computer Knowledge Module"
+        ]
+      },
+      "subjects": [
+        {
+          "id": "english_language",
+          "name": "English Language & Comprehension",
+          "sectionAliases": [
+            "english",
+            "english language",
+            "english language and comprehension",
+            "part-a",
+            "section 1"
+          ],
+          "topics": [
+            {
+              "id": "chsl_eng_vocabulary",
+              "name": "Vocabulary",
+              "description": "Synonyms, antonyms, spelling, idioms, one-word substitution",
+              "keywords": [
+                "synonym",
+                "antonym",
+                "idiom",
+                "phrase",
+                "one-word",
+                "spelling",
+                "misspelt",
+                "homonym"
+              ],
+              "subtopics": [
+                {
+                  "id": "synonyms",
+                  "name": "Synonyms",
+                  "keywords": [
+                    "synonym",
+                    "similar in meaning"
+                  ]
+                },
+                {
+                  "id": "antonyms",
+                  "name": "Antonyms",
+                  "keywords": [
+                    "antonym",
+                    "opposite in meaning"
+                  ]
+                },
+                {
+                  "id": "idioms_phrases",
+                  "name": "Idioms & Phrases",
+                  "keywords": [
+                    "idiom",
+                    "phrase"
+                  ]
+                },
+                {
+                  "id": "one_word_substitution",
+                  "name": "One Word Substitution",
+                  "keywords": [
+                    "one word",
+                    "one-word substitute"
+                  ]
+                },
+                {
+                  "id": "spellings",
+                  "name": "Spellings",
+                  "keywords": [
+                    "spelt",
+                    "spelling",
+                    "misspelt"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "chsl_eng_grammar",
+              "name": "Grammar",
+              "description": "Spot the error, sentence improvement, active/passive voice, direct/indirect speech",
+              "keywords": [
+                "error",
+                "grammatical error",
+                "sentence improvement",
+                "voice",
+                "speech",
+                "narration"
+              ],
+              "subtopics": [
+                {
+                  "id": "error_detection",
+                  "name": "Error Detection",
+                  "keywords": [
+                    "grammatical error",
+                    "spot the error"
+                  ]
+                },
+                {
+                  "id": "sentence_improvement",
+                  "name": "Sentence Improvement",
+                  "keywords": [
+                    "substitute underlined",
+                    "sentence improvement"
+                  ]
+                },
+                {
+                  "id": "voice_narration",
+                  "name": "Active/Passive Voice & Narration",
+                  "keywords": [
+                    "active voice",
+                    "passive voice",
+                    "indirect speech"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "chsl_eng_comprehension",
+              "name": "Comprehension & Cloze Test",
+              "description": "Reading comprehension, cloze test, and para jumbles",
+              "keywords": [
+                "passage",
+                "cloze",
+                "comprehension",
+                "rearrange",
+                "para jumble"
+              ],
+              "subtopics": [
+                {
+                  "id": "reading_comprehension",
+                  "name": "Reading Comprehension",
+                  "keywords": [
+                    "passage",
+                    "comprehension"
+                  ]
+                },
+                {
+                  "id": "cloze_test",
+                  "name": "Cloze Test",
+                  "keywords": [
+                    "cloze",
+                    "numbered blank"
+                  ]
+                },
+                {
+                  "id": "para_jumbles",
+                  "name": "Para Jumbles",
+                  "keywords": [
+                    "rearrange",
+                    "jumbled",
+                    "pqrs"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "general_intelligence_reasoning",
+          "name": "General Intelligence & Reasoning",
+          "sectionAliases": [
+            "general intelligence",
+            "reasoning",
+            "general intelligence & reasoning",
+            "part-b",
+            "reasoning and general intelligence"
+          ],
+          "topics": [
+            {
+              "id": "chsl_reasoning_analogy",
+              "name": "Analogy",
+              "description": "Semantic, symbolic, and figural analogy",
+              "keywords": [
+                "analogy",
+                "related to",
+                "is to as",
+                "::"
+              ]
+            },
+            {
+              "id": "chsl_reasoning_classification",
+              "name": "Classification",
+              "description": "Odd one out, semantic and symbolic classification",
+              "keywords": [
+                "odd one out",
+                "does not belong",
+                "different from others"
+              ]
+            },
+            {
+              "id": "chsl_reasoning_series",
+              "name": "Series",
+              "description": "Number, letter, and figural series",
+              "keywords": [
+                "series",
+                "missing number",
+                "next term in series"
+              ]
+            },
+            {
+              "id": "chsl_reasoning_coding_decoding",
+              "name": "Coding & Decoding",
+              "description": "Letter and number coding, cipher operations",
+              "keywords": [
+                "coded as",
+                "code language",
+                "cipher"
+              ]
+            },
+            {
+              "id": "chsl_reasoning_spatial_visual",
+              "name": "Spatial & Visual Reasoning",
+              "description": "Mirror/water image, paper folding, embedded figures, cube & dice",
+              "keywords": [
+                "mirror image",
+                "paper folding",
+                "embedded figure",
+                "cube and dice",
+                "pattern"
+              ]
+            },
+            {
+              "id": "chsl_reasoning_logical",
+              "name": "Logical Reasoning & Syllogism",
+              "description": "Syllogisms, blood relations, direction sense, statement & conclusions",
+              "keywords": [
+                "syllogism",
+                "all statements",
+                "blood relation",
+                "direction sense",
+                "conclusion follows"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quantitative_aptitude",
+          "name": "Quantitative Aptitude / Mathematical Abilities",
+          "sectionAliases": [
+            "quantitative aptitude",
+            "mathematical abilities",
+            "maths",
+            "quantitative",
+            "part-c"
+          ],
+          "topics": [
+            {
+              "id": "chsl_quant_arithmetic",
+              "name": "Arithmetic",
+              "description": "Percentages, profit & loss, ratio & proportion, average, time & work, time & distance",
+              "keywords": [
+                "percentage",
+                "profit",
+                "loss",
+                "ratio",
+                "proportion",
+                "average",
+                "time and work",
+                "speed distance"
+              ]
+            },
+            {
+              "id": "chsl_quant_number_system",
+              "name": "Number System",
+              "description": "Divisibility, LCM, HCF, fractions, decimals",
+              "keywords": [
+                "lcm",
+                "hcf",
+                "divisible by",
+                "prime",
+                "remainder"
+              ]
+            },
+            {
+              "id": "chsl_quant_algebra",
+              "name": "Algebra",
+              "description": "Basic algebraic identities, linear & quadratic equations",
+              "keywords": [
+                "algebraic",
+                "polynomial",
+                "quadratic equation",
+                "x + 1/x"
+              ]
+            },
+            {
+              "id": "chsl_quant_geometry",
+              "name": "Geometry",
+              "description": "Triangles, circles, tangents, similarity, congruence",
+              "keywords": [
+                "triangle",
+                "circle",
+                "tangent",
+                "chord",
+                "similar triangles"
+              ]
+            },
+            {
+              "id": "chsl_quant_mensuration",
+              "name": "Mensuration",
+              "description": "Area, perimeter, volume, surface area of 2D/3D shapes",
+              "keywords": [
+                "area",
+                "perimeter",
+                "volume",
+                "surface area",
+                "cylinder",
+                "cone",
+                "sphere"
+              ]
+            },
+            {
+              "id": "chsl_quant_trigonometry",
+              "name": "Trigonometry",
+              "description": "Trigonometric ratios, identities, heights and distances",
+              "keywords": [
+                "sin",
+                "cos",
+                "tan",
+                "theta",
+                "height and distance"
+              ]
+            },
+            {
+              "id": "chsl_quant_data_interpretation",
+              "name": "Data Interpretation",
+              "description": "Bar charts, pie charts, tables, line graphs",
+              "keywords": [
+                "bar graph",
+                "pie chart",
+                "histogram",
+                "table data"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "general_awareness",
+          "name": "General Awareness",
+          "sectionAliases": [
+            "general awareness",
+            "gk",
+            "general studies",
+            "part-d"
+          ],
+          "topics": [
+            {
+              "id": "chsl_ga_history",
+              "name": "History & Culture",
+              "description": "Ancient, medieval, modern Indian history, freedom movement, art & culture",
+              "keywords": [
+                "history",
+                "dynasty",
+                "battle of",
+                "mughal",
+                "british",
+                "revolt",
+                "art and culture"
+              ]
+            },
+            {
+              "id": "chsl_ga_geography",
+              "name": "Geography",
+              "description": "Physical, political, and economic geography of India and world",
+              "keywords": [
+                "river",
+                "mountain",
+                "soil",
+                "climate",
+                "latitude",
+                "ocean",
+                "national park"
+              ]
+            },
+            {
+              "id": "chsl_ga_polity",
+              "name": "Polity & Constitution",
+              "description": "Indian Constitution, fundamental rights, parliament, judiciary",
+              "keywords": [
+                "constitution",
+                "article",
+                "amendment",
+                "president",
+                "parliament",
+                "supreme court"
+              ]
+            },
+            {
+              "id": "chsl_ga_economics",
+              "name": "Economics",
+              "description": "Indian economy, budget, inflation, banking, international trade",
+              "keywords": [
+                "gdp",
+                "inflation",
+                "rbi",
+                "budget",
+                "fiscal deficit",
+                "monetary policy"
+              ]
+            },
+            {
+              "id": "chsl_ga_science",
+              "name": "General Science",
+              "description": "Physics, chemistry, biology fundamentals",
+              "keywords": [
+                "physics",
+                "chemistry",
+                "biology",
+                "photosynthesis",
+                "cell",
+                "acid base"
+              ]
+            },
+            {
+              "id": "chsl_ga_static_gk",
+              "name": "Static GK & Current Affairs",
+              "description": "National/international affairs, awards, books, sports, schemes",
+              "keywords": [
+                "current affairs",
+                "award",
+                "prize",
+                "headquarters",
+                "scheme",
+                "sports tournament"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "computer_knowledge",
+          "name": "Computer Knowledge Module (Tier 2)",
+          "sectionAliases": [
+            "computer knowledge",
+            "computer knowledge module",
+            "computer test",
+            "computer"
+          ],
+          "topics": [
+            {
+              "id": "chsl_comp_basics",
+              "name": "Computer Basics & Hardware",
+              "description": "CPU, memory, input/output devices, operating systems",
+              "keywords": [
+                "hardware",
+                "cpu",
+                "ram",
+                "rom",
+                "operating system",
+                "windows",
+                "linux"
+              ]
+            },
+            {
+              "id": "chsl_comp_software",
+              "name": "Software & MS Office",
+              "description": "MS Word, MS Excel, PowerPoint, shortcuts",
+              "keywords": [
+                "ms word",
+                "ms excel",
+                "powerpoint",
+                "shortcut key",
+                "spreadsheet"
+              ]
+            },
+            {
+              "id": "chsl_comp_networking",
+              "name": "Internet & Networking",
+              "description": "TCP/IP, web browsers, search engines, emails, LAN/WAN",
+              "keywords": [
+                "internet",
+                "network",
+                "tcp ip",
+                "router",
+                "http",
+                "browser",
+                "email"
+              ]
+            },
+            {
+              "id": "chsl_comp_cybersecurity",
+              "name": "Cyber Security",
+              "description": "Viruses, malware, phishing, firewall, encryption",
+              "keywords": [
+                "malware",
+                "virus",
+                "phishing",
+                "firewall",
+                "cyber security",
+                "encryption"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "ssc-cgl": {
+      "examId": "ssc-cgl",
+      "examName": "SSC Combined Graduate Level (CGL)",
+      "syllabusAuthority": "Staff Selection Commission (SSC)",
+      "inheritsFrom": "ssc-chsl",
+      "subjects": []
+    },
+    "ssc-mts": {
+      "examId": "ssc-mts",
+      "examName": "SSC Multi-Tasking Staff (MTS)",
+      "syllabusAuthority": "Staff Selection Commission (SSC)",
+      "inheritsFrom": "ssc-chsl",
+      "subjects": []
+    },
+    "rrb-ntpc": {
+      "examId": "rrb-ntpc",
+      "examName": "Railway Recruitment Board (RRB) NTPC",
+      "syllabusAuthority": "Ministry of Railways",
+      "subjects": [
+        {
+          "id": "general_awareness",
+          "name": "General Awareness",
+          "sectionAliases": [
+            "general awareness",
+            "ga",
+            "gk"
+          ],
+          "topics": []
+        },
+        {
+          "id": "mathematics",
+          "name": "Mathematics",
+          "sectionAliases": [
+            "mathematics",
+            "maths",
+            "arithmetic"
+          ],
+          "topics": []
+        },
+        {
+          "id": "general_intelligence_reasoning",
+          "name": "General Intelligence and Reasoning",
+          "sectionAliases": [
+            "reasoning",
+            "general intelligence"
+          ],
+          "topics": []
+        }
+      ]
+    },
+    "upsc-cse": {
+      "examId": "upsc-cse",
+      "examName": "UPSC Civil Services Examination (CSE)",
+      "syllabusAuthority": "Union Public Service Commission (UPSC)",
+      "subjects": [
+        {
+          "id": "prelims_gs1",
+          "name": "General Studies Paper I",
+          "sectionAliases": [
+            "gs1",
+            "general studies paper 1",
+            "paper 1"
+          ],
+          "topics": []
+        },
+        {
+          "id": "prelims_csat",
+          "name": "General Studies Paper II (CSAT)",
+          "sectionAliases": [
+            "csat",
+            "paper 2",
+            "general studies paper 2"
+          ],
+          "topics": []
+        }
+      ]
+    },
+    "banking-po": {
+      "examId": "banking-po",
+      "examName": "Banking Probationary Officer (IBPS / SBI PO)",
+      "syllabusAuthority": "IBPS / State Bank of India",
+      "subjects": [
+        {
+          "id": "reasoning_ability",
+          "name": "Reasoning Ability",
+          "sectionAliases": [
+            "reasoning",
+            "reasoning ability"
+          ],
+          "topics": []
+        },
+        {
+          "id": "quantitative_aptitude",
+          "name": "Quantitative Aptitude",
+          "sectionAliases": [
+            "quantitative aptitude",
+            "quant",
+            "data interpretation"
+          ],
+          "topics": []
+        },
+        {
+          "id": "english_language",
+          "name": "English Language",
+          "sectionAliases": [
+            "english",
+            "english language"
+          ],
+          "topics": []
+        },
+        {
+          "id": "general_financial_awareness",
+          "name": "General / Banking Awareness",
+          "sectionAliases": [
+            "banking awareness",
+            "general awareness",
+            "financial awareness"
+          ],
+          "topics": []
+        },
+        {
+          "id": "computer_aptitude",
+          "name": "Computer Aptitude",
+          "sectionAliases": [
+            "computer aptitude",
+            "computer"
+          ],
+          "topics": []
+        }
+      ]
+    },
+    "cgpdtm": {
+      "examId": "cgpdtm",
+      "examName": "CGPDTM Examiner of Patents and Designs (CGEPT)",
+      "syllabusAuthority": "Controller General of Patents, Designs and Trade Marks",
+      "subjects": [
+        {
+          "id": "prelims_general",
+          "name": "Preliminary Examination (General Studies, Reasoning, English, IPR)",
+          "sectionAliases": [
+            "prelims",
+            "paper 1"
+          ],
+          "topics": []
+        },
+        {
+          "id": "mains_technical",
+          "name": "Mains Examination (Technical Discipline & IPR Law)",
+          "sectionAliases": [
+            "mains",
+            "paper 2"
+          ],
+          "topics": []
+        }
+      ]
+    }
+  }
+}

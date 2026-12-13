@@ -129,7 +129,7 @@ export function evaluateUserAttempt(
     candidate,
     policyVersion,
     questionTraits,
-    evaluatedAt = Date.now(),
+    evaluatedAt = 0,
   } = input;
 
   const evaluationLog: string[] = [];
@@ -208,18 +208,24 @@ export function evaluateUserAttempt(
 
       if (payload.type === 'SINGLE_CHOICE_MCQ') {
         const selected = attempt.userSelectedOptionIds?.[0];
-        const targetLabel = payload.correctOptionLabel;
-        const targetId = payload.correctOptionId;
-
-        const matches = selected === targetLabel || (targetId && selected === targetId);
-        if (matches) {
-          isCorrect = true;
-          awardedMarks = rule.positiveMarks;
-          evaluationLog.push(`MCQ exact match; awarded positive marks +${awardedMarks}`);
+        if (!selected) {
+          isSkipped = true;
+          awardedMarks = rule.unansweredMarks;
+          evaluationLog.push(`MCQ unanswered (no option selected); awarded unanswered marks ${awardedMarks}`);
         } else {
-          isWrong = true;
-          awardedMarks = -rule.negativeMarks;
-          evaluationLog.push(`MCQ wrong selection '${selected}'; deducted negative marks -${rule.negativeMarks}`);
+          const targetLabel = payload.correctOptionLabel;
+          const targetId = payload.correctOptionId;
+
+          const matches = selected === targetLabel || (targetId && selected === targetId);
+          if (matches) {
+            isCorrect = true;
+            awardedMarks = rule.positiveMarks;
+            evaluationLog.push(`MCQ exact match; awarded positive marks +${awardedMarks}`);
+          } else {
+            isWrong = true;
+            awardedMarks = -rule.negativeMarks;
+            evaluationLog.push(`MCQ wrong selection '${selected}'; deducted negative marks -${rule.negativeMarks}`);
+          }
         }
       } else if (payload.type === 'MULTIPLE_CHOICE_MSQ') {
         const targetLabels = new Set(payload.correctOptionLabels);
@@ -309,8 +315,12 @@ export function evaluateUserAttempt(
             };
           }
 
-          const low = parseExactNumericInput(payload.rangeLow).parsedRepresentation;
-          const high = parseExactNumericInput(payload.rangeHigh).parsedRepresentation;
+          const low = parseExactNumericInput(payload.rangeLow, {
+            allowFractions: true,
+          }).parsedRepresentation;
+          const high = parseExactNumericInput(payload.rangeHigh, {
+            allowFractions: true,
+          }).parsedRepresentation;
           if (low && high) {
             targetRep = {
               format: 'NUMERIC_INTERVAL',
@@ -357,42 +367,89 @@ export function evaluateUserAttempt(
           evaluationLog.push(`NAT match failed: ${matchResult.details}; deducted -${rule.negativeMarks}`);
         }
       } else if (payload.type === 'MATRIX_MATCH') {
-        // Evaluate matrix match
         const targetPairs = payload.pairs;
         const userPairs = attempt.userMatrixPairs || [];
 
-        // Check if all user pairs match target pairs
-        let matchedCount = 0;
-        for (const uPair of userPairs) {
-          const found = targetPairs.some(
-            (tp) => tp.sourceLabel === uPair.source && tp.targetLabels.includes(uPair.target)
-          );
-          if (found) matchedCount++;
-        }
-
-        const isExact = matchedCount === targetPairs.length && userPairs.length === targetPairs.length;
-        if (isExact) {
-          isCorrect = true;
-          awardedMarks = rule.positiveMarks;
-          evaluationLog.push(`Matrix match 100% exact; awarded +${awardedMarks}`);
-        } else if (rule.policyType === 'MATRIX_PARTIAL_CREDIT' && matchedCount > 0) {
-          if (
-            rule.matrixMatchConfig === undefined ||
-            rule.matrixMatchConfig.marksPerRow === undefined
-          ) {
-            return {
-              isEvaluated: false,
-              failureReason: `Scoring rule '${rule.ruleId}' requires matrixMatchConfig.marksPerRow for MATRIX_PARTIAL_CREDIT; fails closed under no-hidden-defaults contract`,
-            };
-          }
-          isPartial = true;
-          const marksPerRow = rule.matrixMatchConfig.marksPerRow;
-          awardedMarks = matchedCount * marksPerRow;
-          evaluationLog.push(`Matrix match partial credit: ${matchedCount} rows matched; awarded +${awardedMarks}`);
+        if (userPairs.length === 0) {
+          isSkipped = true;
+          awardedMarks = rule.unansweredMarks;
+          evaluationLog.push(`Matrix match unanswered; awarded unanswered marks ${awardedMarks}`);
         } else {
-          isWrong = true;
-          awardedMarks = -rule.negativeMarks;
-          evaluationLog.push(`Matrix match failed; deducted -${rule.negativeMarks}`);
+          // Deduplicate submitted pairs per source row so duplicate submissions cannot inflate matches
+          const expectedBySource = new Map<string, Set<string>>();
+          for (const tp of targetPairs) {
+            expectedBySource.set(tp.sourceLabel, new Set(tp.targetLabels));
+          }
+
+          const uniqueSubmittedKeys = new Set<string>();
+          const submittedBySource = new Map<string, Set<string>>();
+          let hasWrongPair = false;
+
+          for (const uPair of userPairs) {
+            const pairKey = `${uPair.source}\0${uPair.target}`;
+            if (uniqueSubmittedKeys.has(pairKey)) {
+              continue;
+            }
+            uniqueSubmittedKeys.add(pairKey);
+
+            const expectedTargets = expectedBySource.get(uPair.source);
+            if (!expectedTargets || !expectedTargets.has(uPair.target)) {
+              hasWrongPair = true;
+            }
+            if (!submittedBySource.has(uPair.source)) {
+              submittedBySource.set(uPair.source, new Set());
+            }
+            submittedBySource.get(uPair.source)!.add(uPair.target);
+          }
+
+          let matchedRowCount = 0;
+          for (const tp of targetPairs) {
+            const subTargets = submittedBySource.get(tp.sourceLabel);
+            const expTargets = expectedBySource.get(tp.sourceLabel)!;
+            if (
+              subTargets &&
+              subTargets.size === expTargets.size &&
+              [...expTargets].every((t) => subTargets.has(t))
+            ) {
+              matchedRowCount++;
+            }
+          }
+
+          const isExact =
+            !hasWrongPair &&
+            targetPairs.length > 0 &&
+            matchedRowCount === targetPairs.length &&
+            submittedBySource.size === expectedBySource.size;
+
+          if (isExact) {
+            isCorrect = true;
+            awardedMarks = rule.positiveMarks;
+            evaluationLog.push(`Matrix match 100% exact; awarded +${awardedMarks}`);
+          } else if (
+            rule.policyType === 'MATRIX_PARTIAL_CREDIT' &&
+            matchedRowCount > 0 &&
+            !hasWrongPair
+          ) {
+            if (
+              rule.matrixMatchConfig === undefined ||
+              rule.matrixMatchConfig.marksPerRow === undefined
+            ) {
+              return {
+                isEvaluated: false,
+                failureReason: `Scoring rule '${rule.ruleId}' requires matrixMatchConfig.marksPerRow for MATRIX_PARTIAL_CREDIT; fails closed under no-hidden-defaults contract`,
+              };
+            }
+            isPartial = true;
+            const marksPerRow = rule.matrixMatchConfig.marksPerRow;
+            awardedMarks = matchedRowCount * marksPerRow;
+            evaluationLog.push(
+              `Matrix match partial credit: ${matchedRowCount} rows matched; awarded +${awardedMarks}`
+            );
+          } else {
+            isWrong = true;
+            awardedMarks = -rule.negativeMarks;
+            evaluationLog.push(`Matrix match failed; deducted -${rule.negativeMarks}`);
+          }
         }
       } else {
         return {

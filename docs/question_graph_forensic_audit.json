@@ -2,7 +2,7 @@
   "auditMetadata": {
     "engine": "UADUE Universal Assessment Document Understanding Engine",
     "phase": "Phase 2C Final Forensic Certification & Adversarial Validation",
-    "timestamp": "2026-10-18T15:18:48.896Z",
+    "timestamp": "2026-12-13T10:08:34.980Z",
     "totalCorpusDocuments": 4,
     "totalCorpusPages": 147,
     "totalAuditedPages": 24,
@@ -20,7 +20,7 @@
       "totalOptionsAudited": 234,
       "totalDiagramsAudited": 1,
       "totalMathBlocksAudited": 155,
-      "totalAmbiguitiesRecorded": 50
+      "totalAmbiguitiesRecorded": 2
     }
   },
   "documents": [
@@ -33,7 +33,7 @@
       "totalPagesInSource": 48,
       "auditedPagesCount": 6,
       "auditedPageCoverage": "12.50%",
-      "sealedHash": "88b0245853472732b9fec0d0ee0e92bcd32f74bc8fea8d976f70ee60739fd20a",
+      "sealedHash": "aa18fbddd7abe8accc4e2dfb2462e43aa5ffc63d7f0111d5ad8df060ddda946a",
       "validationResult": {
         "isValid": true,
         "errorsCount": 0
@@ -44,9 +44,9 @@
         "stimuli": 0,
         "tables": 0,
         "diagrams": 0,
-        "mathBlocks": 62,
-        "hypotheses": 3,
-        "ambiguities": 50
+        "mathBlocks": 60,
+        "hypotheses": 2,
+        "ambiguities": 2
       },
       "forensicTraces": [
         {
@@ -81,7 +81,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "Pi\"'1iBf&d",
-              "totalIncludedPhysicalNodes": 103
+              "totalIncludedPhysicalNodes": 102
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -104,32 +104,20 @@
             },
             "step4_segmentationHypothesis": {
               "activeHypothesisId": "hyp_doc_14281f205282431f_H1_STANDARD",
-              "hypothesisCount": 3
+              "hypothesisCount": 2
             },
             "step5_semanticComponents": {
-              "optionsCount": 3,
+              "optionsCount": 2,
               "optionLabels": [
                 "(c)",
-                "(d)",
-                "(c)"
+                "(d)"
               ],
               "diagramCount": 0,
               "tableCount": 0,
               "mathBlockCount": 6,
               "stimulusReferences": []
             },
-            "step6_unresolvedAmbiguities": [
-              "ambig_opt_owner_opt_p2_node_p2_text_79_c",
-              "ambig_opt_owner_opt_p2_node_p2_text_83_d",
-              "ambig_opt_owner_opt_p2_node_p2_text_348_c",
-              "ambig_opt_owner_opt_p2_node_p2_text_382_a",
-              "ambig_opt_owner_opt_p2_node_p2_text_388_b",
-              "ambig_opt_owner_opt_p2_node_p2_text_398_d",
-              "ambig_opt_owner_opt_p2_node_p2_text_446_a",
-              "ambig_opt_owner_opt_p2_node_p2_text_189_c",
-              "ambig_opt_owner_opt_p2_node_p2_text_450_b",
-              "ambig_opt_owner_opt_p2_node_p2_text_454_c"
-            ]
+            "step6_unresolvedAmbiguities": []
           }
         },
         {
@@ -164,7 +152,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "Pi\"'1~f&d",
-              "totalIncludedPhysicalNodes": 119
+              "totalIncludedPhysicalNodes": 115
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -187,17 +175,11 @@
             },
             "step4_segmentationHypothesis": {
               "activeHypothesisId": "hyp_doc_14281f205282431f_H1_STANDARD",
-              "hypothesisCount": 3
+              "hypothesisCount": 2
             },
             "step5_semanticComponents": {
-              "optionsCount": 7,
+              "optionsCount": 1,
               "optionLabels": [
-                "(a)",
-                "(b)",
-                "(d)",
-                "(a)",
-                "(c)",
-                "(b)",
                 "(c)"
               ],
               "diagramCount": 0,
@@ -205,18 +187,7 @@
               "mathBlockCount": 4,
               "stimulusReferences": []
             },
-            "step6_unresolvedAmbiguities": [
-              "ambig_opt_owner_opt_p2_node_p2_text_79_c",
-              "ambig_opt_owner_opt_p2_node_p2_text_83_d",
-              "ambig_opt_owner_opt_p2_node_p2_text_348_c",
-              "ambig_opt_owner_opt_p2_node_p2_text_382_a",
-              "ambig_opt_owner_opt_p2_node_p2_text_388_b",
-              "ambig_opt_owner_opt_p2_node_p2_text_398_d",
-              "ambig_opt_owner_opt_p2_node_p2_text_446_a",
-              "ambig_opt_owner_opt_p2_node_p2_text_189_c",
-              "ambig_opt_owner_opt_p2_node_p2_text_450_b",
-              "ambig_opt_owner_opt_p2_node_p2_text_454_c"
-            ]
+            "step6_unresolvedAmbiguities": []
           }
         },
         {
@@ -251,7 +222,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "Pl\"'1~f&d",
-              "totalIncludedPhysicalNodes": 64
+              "totalIncludedPhysicalNodes": 65
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -267,21 +238,24 @@
                 },
                 {
                   "evidenceType": "SPATIAL_GAP",
-                  "decisionBasis": "Vertical physical gap of 29.6 pt between nodes",
+                  "decisionBasis": "Vertical physical gap of 32.0 pt between nodes",
                   "confidence": 0.85
                 }
               ]
             },
             "step4_segmentationHypothesis": {
               "activeHypothesisId": "hyp_doc_14281f205282431f_H1_STANDARD",
-              "hypothesisCount": 3
+              "hypothesisCount": 2
             },
             "step5_semanticComponents": {
-              "optionsCount": 0,
-              "optionLabels": [],
+              "optionsCount": 2,
+              "optionLabels": [
+                "(c)",
+                "(d)"
+              ],
               "diagramCount": 0,
               "tableCount": 0,
-              "mathBlockCount": 3,
+              "mathBlockCount": 0,
               "stimulusReferences": []
             },
             "step6_unresolvedAmbiguities": []
@@ -319,7 +293,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "Pl\"'1iBf&d",
-              "totalIncludedPhysicalNodes": 114
+              "totalIncludedPhysicalNodes": 116
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -342,19 +316,19 @@
             },
             "step4_segmentationHypothesis": {
               "activeHypothesisId": "hyp_doc_14281f205282431f_H1_STANDARD",
-              "hypothesisCount": 3
+              "hypothesisCount": 2
             },
             "step5_semanticComponents": {
-              "optionsCount": 0,
-              "optionLabels": [],
+              "optionsCount": 1,
+              "optionLabels": [
+                "(c)"
+              ],
               "diagramCount": 0,
               "tableCount": 0,
               "mathBlockCount": 6,
               "stimulusReferences": []
             },
-            "step6_unresolvedAmbiguities": [
-              "ambig_opt_owner_opt_p2_node_p2_text_348_c"
-            ]
+            "step6_unresolvedAmbiguities": []
           }
         },
         {
@@ -389,7 +363,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "Pi\"'1fBf&d",
-              "totalIncludedPhysicalNodes": 48
+              "totalIncludedPhysicalNodes": 50
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -412,19 +386,21 @@
             },
             "step4_segmentationHypothesis": {
               "activeHypothesisId": "hyp_doc_14281f205282431f_H1_STANDARD",
-              "hypothesisCount": 3
+              "hypothesisCount": 2
             },
             "step5_semanticComponents": {
-              "optionsCount": 0,
-              "optionLabels": [],
+              "optionsCount": 3,
+              "optionLabels": [
+                "(a)",
+                "(b)",
+                "(d)"
+              ],
               "diagramCount": 0,
               "tableCount": 0,
               "mathBlockCount": 0,
               "stimulusReferences": []
             },
-            "step6_unresolvedAmbiguities": [
-              "ambig_opt_owner_opt_p2_node_p2_text_398_d"
-            ]
+            "step6_unresolvedAmbiguities": []
           }
         },
         {
@@ -459,7 +435,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "\\l'l«f",
-              "totalIncludedPhysicalNodes": 64
+              "totalIncludedPhysicalNodes": 67
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -474,6 +450,11 @@
                   "confidence": 0.92
                 },
                 {
+                  "evidenceType": "SPATIAL_GAP",
+                  "decisionBasis": "Vertical physical gap of 27.9 pt between nodes",
+                  "confidence": 0.85
+                },
+                {
                   "evidenceType": "BOUNDARY_AFTER",
                   "decisionBasis": "Terminated prior question boundary by arrival of Q.7",
                   "confidence": 0.95
@@ -482,11 +463,14 @@
             },
             "step4_segmentationHypothesis": {
               "activeHypothesisId": "hyp_doc_14281f205282431f_H1_STANDARD",
-              "hypothesisCount": 3
+              "hypothesisCount": 2
             },
             "step5_semanticComponents": {
-              "optionsCount": 1,
+              "optionsCount": 4,
               "optionLabels": [
+                "(a)",
+                "(b)",
+                "(c)",
                 "(d)"
               ],
               "diagramCount": 0,
@@ -494,18 +478,7 @@
               "mathBlockCount": 2,
               "stimulusReferences": []
             },
-            "step6_unresolvedAmbiguities": [
-              "ambig_opt_owner_opt_p2_node_p2_text_79_c",
-              "ambig_opt_owner_opt_p2_node_p2_text_83_d",
-              "ambig_opt_owner_opt_p2_node_p2_text_348_c",
-              "ambig_opt_owner_opt_p2_node_p2_text_382_a",
-              "ambig_opt_owner_opt_p2_node_p2_text_388_b",
-              "ambig_opt_owner_opt_p2_node_p2_text_398_d",
-              "ambig_opt_owner_opt_p2_node_p2_text_446_a",
-              "ambig_opt_owner_opt_p2_node_p2_text_189_c",
-              "ambig_opt_owner_opt_p2_node_p2_text_450_b",
-              "ambig_opt_owner_opt_p2_node_p2_text_454_c"
-            ]
+            "step6_unresolvedAmbiguities": []
           }
         },
         {
@@ -563,15 +536,13 @@
             },
             "step4_segmentationHypothesis": {
               "activeHypothesisId": "hyp_doc_14281f205282431f_H1_STANDARD",
-              "hypothesisCount": 3
+              "hypothesisCount": 2
             },
             "step5_semanticComponents": {
-              "optionsCount": 5,
+              "optionsCount": 3,
               "optionLabels": [
                 "(b)",
                 "(c)",
-                "(c)",
-                "(d)",
                 "(d)"
               ],
               "diagramCount": 0,
@@ -579,18 +550,7 @@
               "mathBlockCount": 1,
               "stimulusReferences": []
             },
-            "step6_unresolvedAmbiguities": [
-              "ambig_opt_owner_opt_p2_node_p2_text_79_c",
-              "ambig_opt_owner_opt_p2_node_p2_text_83_d",
-              "ambig_opt_owner_opt_p2_node_p2_text_348_c",
-              "ambig_opt_owner_opt_p2_node_p2_text_382_a",
-              "ambig_opt_owner_opt_p2_node_p2_text_388_b",
-              "ambig_opt_owner_opt_p2_node_p2_text_398_d",
-              "ambig_opt_owner_opt_p2_node_p2_text_446_a",
-              "ambig_opt_owner_opt_p2_node_p2_text_189_c",
-              "ambig_opt_owner_opt_p2_node_p2_text_450_b",
-              "ambig_opt_owner_opt_p2_node_p2_text_454_c"
-            ]
+            "step6_unresolvedAmbiguities": []
           }
         },
         {
@@ -625,7 +585,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "Consider",
-              "totalIncludedPhysicalNodes": 108
+              "totalIncludedPhysicalNodes": 107
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -636,7 +596,7 @@
                 },
                 {
                   "evidenceType": "NUMBERING_PATTERN",
-                  "decisionBasis": "Follows Q.7",
+                  "decisionBasis": "First question on page",
                   "confidence": 0.92
                 },
                 {
@@ -648,36 +608,22 @@
             },
             "step4_segmentationHypothesis": {
               "activeHypothesisId": "hyp_doc_14281f205282431f_H1_STANDARD",
-              "hypothesisCount": 3
+              "hypothesisCount": 2
             },
             "step5_semanticComponents": {
-              "optionsCount": 7,
+              "optionsCount": 4,
               "optionLabels": [
                 "(a)",
                 "(b)",
-                "(a)",
                 "(c)",
-                "(b)",
-                "(d)",
-                "(c)"
+                "(d)"
               ],
               "diagramCount": 0,
               "tableCount": 0,
               "mathBlockCount": 1,
               "stimulusReferences": []
             },
-            "step6_unresolvedAmbiguities": [
-              "ambig_opt_owner_opt_p3_node_p3_text_73_a",
-              "ambig_opt_owner_opt_p3_node_p3_text_79_b",
-              "ambig_opt_owner_opt_p3_node_p3_text_404_a",
-              "ambig_opt_owner_opt_p3_node_p3_text_85_c",
-              "ambig_opt_owner_opt_p3_node_p3_text_410_b",
-              "ambig_opt_owner_opt_p3_node_p3_text_91_d",
-              "ambig_opt_owner_opt_p3_node_p3_text_416_c",
-              "ambig_opt_owner_opt_p3_node_p3_text_422_d",
-              "ambig_opt_owner_opt_p3_node_p3_text_466_a",
-              "ambig_opt_owner_opt_p3_node_p3_text_472_b"
-            ]
+            "step6_unresolvedAmbiguities": []
           }
         },
         {
@@ -712,7 +658,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "Consider",
-              "totalIncludedPhysicalNodes": 75
+              "totalIncludedPhysicalNodes": 73
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -735,32 +681,17 @@
             },
             "step4_segmentationHypothesis": {
               "activeHypothesisId": "hyp_doc_14281f205282431f_H1_STANDARD",
-              "hypothesisCount": 3
+              "hypothesisCount": 2
             },
             "step5_semanticComponents": {
-              "optionsCount": 3,
-              "optionLabels": [
-                "(d)",
-                "(a)",
-                "(b)"
-              ],
+              "optionsCount": 0,
+              "optionLabels": [],
               "diagramCount": 0,
               "tableCount": 0,
               "mathBlockCount": 1,
               "stimulusReferences": []
             },
-            "step6_unresolvedAmbiguities": [
-              "ambig_opt_owner_opt_p3_node_p3_text_73_a",
-              "ambig_opt_owner_opt_p3_node_p3_text_79_b",
-              "ambig_opt_owner_opt_p3_node_p3_text_404_a",
-              "ambig_opt_owner_opt_p3_node_p3_text_85_c",
-              "ambig_opt_owner_opt_p3_node_p3_text_410_b",
-              "ambig_opt_owner_opt_p3_node_p3_text_91_d",
-              "ambig_opt_owner_opt_p3_node_p3_text_416_c",
-              "ambig_opt_owner_opt_p3_node_p3_text_422_d",
-              "ambig_opt_owner_opt_p3_node_p3_text_466_a",
-              "ambig_opt_owner_opt_p3_node_p3_text_472_b"
-            ]
+            "step6_unresolvedAmbiguities": []
           }
         },
         {
@@ -795,7 +726,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "Visakhapatnam",
-              "totalIncludedPhysicalNodes": 146
+              "totalIncludedPhysicalNodes": 163
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -811,21 +742,30 @@
                 },
                 {
                   "evidenceType": "SPATIAL_GAP",
-                  "decisionBasis": "Vertical physical gap of 32.0 pt between nodes",
+                  "decisionBasis": "Vertical physical gap of 35.0 pt between nodes",
                   "confidence": 0.85
                 }
               ]
             },
             "step4_segmentationHypothesis": {
               "activeHypothesisId": "hyp_doc_14281f205282431f_H1_STANDARD",
-              "hypothesisCount": 3
+              "hypothesisCount": 2
             },
             "step5_semanticComponents": {
-              "optionsCount": 0,
-              "optionLabels": [],
+              "optionsCount": 8,
+              "optionLabels": [
+                "(a)",
+                "(b)",
+                "(c)",
+                "(d)",
+                "(a)",
+                "(b)",
+                "(c)",
+                "(d)"
+              ],
               "diagramCount": 0,
               "tableCount": 0,
-              "mathBlockCount": 1,
+              "mathBlockCount": 0,
               "stimulusReferences": []
             },
             "step6_unresolvedAmbiguities": []
@@ -863,7 +803,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "Consider",
-              "totalIncludedPhysicalNodes": 120
+              "totalIncludedPhysicalNodes": 154
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -886,22 +826,22 @@
             },
             "step4_segmentationHypothesis": {
               "activeHypothesisId": "hyp_doc_14281f205282431f_H1_STANDARD",
-              "hypothesisCount": 3
+              "hypothesisCount": 2
             },
             "step5_semanticComponents": {
-              "optionsCount": 0,
-              "optionLabels": [],
+              "optionsCount": 4,
+              "optionLabels": [
+                "(a)",
+                "(b)",
+                "(c)",
+                "(d)"
+              ],
               "diagramCount": 0,
               "tableCount": 0,
-              "mathBlockCount": 1,
+              "mathBlockCount": 2,
               "stimulusReferences": []
             },
-            "step6_unresolvedAmbiguities": [
-              "ambig_opt_owner_opt_p3_node_p3_text_73_a",
-              "ambig_opt_owner_opt_p3_node_p3_text_79_b",
-              "ambig_opt_owner_opt_p3_node_p3_text_85_c",
-              "ambig_opt_owner_opt_p3_node_p3_text_91_d"
-            ]
+            "step6_unresolvedAmbiguities": []
           }
         },
         {
@@ -959,11 +899,13 @@
             },
             "step4_segmentationHypothesis": {
               "activeHypothesisId": "hyp_doc_14281f205282431f_H1_STANDARD",
-              "hypothesisCount": 3
+              "hypothesisCount": 2
             },
             "step5_semanticComponents": {
-              "optionsCount": 2,
+              "optionsCount": 4,
               "optionLabels": [
+                "(a)",
+                "(b)",
                 "(c)",
                 "(d)"
               ],
@@ -972,18 +914,7 @@
               "mathBlockCount": 1,
               "stimulusReferences": []
             },
-            "step6_unresolvedAmbiguities": [
-              "ambig_opt_owner_opt_p3_node_p3_text_73_a",
-              "ambig_opt_owner_opt_p3_node_p3_text_79_b",
-              "ambig_opt_owner_opt_p3_node_p3_text_404_a",
-              "ambig_opt_owner_opt_p3_node_p3_text_85_c",
-              "ambig_opt_owner_opt_p3_node_p3_text_410_b",
-              "ambig_opt_owner_opt_p3_node_p3_text_91_d",
-              "ambig_opt_owner_opt_p3_node_p3_text_416_c",
-              "ambig_opt_owner_opt_p3_node_p3_text_422_d",
-              "ambig_opt_owner_opt_p3_node_p3_text_466_a",
-              "ambig_opt_owner_opt_p3_node_p3_text_472_b"
-            ]
+            "step6_unresolvedAmbiguities": []
           }
         },
         {
@@ -1018,7 +949,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "Ilmenite",
-              "totalIncludedPhysicalNodes": 59
+              "totalIncludedPhysicalNodes": 57
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -1041,16 +972,12 @@
             },
             "step4_segmentationHypothesis": {
               "activeHypothesisId": "hyp_doc_14281f205282431f_H1_STANDARD",
-              "hypothesisCount": 3
+              "hypothesisCount": 2
             },
             "step5_semanticComponents": {
-              "optionsCount": 8,
+              "optionsCount": 4,
               "optionLabels": [
                 "(a)",
-                "(b)",
-                "(a)",
-                "(c)",
-                "(d)",
                 "(b)",
                 "(c)",
                 "(d)"
@@ -1060,18 +987,7 @@
               "mathBlockCount": 0,
               "stimulusReferences": []
             },
-            "step6_unresolvedAmbiguities": [
-              "ambig_opt_owner_opt_p3_node_p3_text_73_a",
-              "ambig_opt_owner_opt_p3_node_p3_text_79_b",
-              "ambig_opt_owner_opt_p3_node_p3_text_404_a",
-              "ambig_opt_owner_opt_p3_node_p3_text_85_c",
-              "ambig_opt_owner_opt_p3_node_p3_text_410_b",
-              "ambig_opt_owner_opt_p3_node_p3_text_91_d",
-              "ambig_opt_owner_opt_p3_node_p3_text_416_c",
-              "ambig_opt_owner_opt_p3_node_p3_text_422_d",
-              "ambig_opt_owner_opt_p3_node_p3_text_466_a",
-              "ambig_opt_owner_opt_p3_node_p3_text_472_b"
-            ]
+            "step6_unresolvedAmbiguities": []
           }
         },
         {
@@ -1106,7 +1022,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "About",
-              "totalIncludedPhysicalNodes": 82
+              "totalIncludedPhysicalNodes": 84
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -1124,23 +1040,24 @@
                   "evidenceType": "SPATIAL_GAP",
                   "decisionBasis": "Vertical physical gap of 32.6 pt between nodes",
                   "confidence": 0.85
+                },
+                {
+                  "evidenceType": "SPATIAL_GAP",
+                  "decisionBasis": "Vertical physical gap of 78.4 pt between nodes",
+                  "confidence": 0.85
                 }
               ]
             },
             "step4_segmentationHypothesis": {
               "activeHypothesisId": "hyp_doc_14281f205282431f_H1_STANDARD",
-              "hypothesisCount": 3
+              "hypothesisCount": 2
             },
             "step5_semanticComponents": {
-              "optionsCount": 8,
+              "optionsCount": 4,
               "optionLabels": [
                 "(a)",
-                "(a)",
-                "(b)",
                 "(b)",
                 "(c)",
-                "(c)",
-                "(d)",
                 "(d)"
               ],
               "diagramCount": 0,
@@ -1148,18 +1065,7 @@
               "mathBlockCount": 1,
               "stimulusReferences": []
             },
-            "step6_unresolvedAmbiguities": [
-              "ambig_opt_owner_opt_p3_node_p3_text_73_a",
-              "ambig_opt_owner_opt_p3_node_p3_text_79_b",
-              "ambig_opt_owner_opt_p3_node_p3_text_404_a",
-              "ambig_opt_owner_opt_p3_node_p3_text_85_c",
-              "ambig_opt_owner_opt_p3_node_p3_text_410_b",
-              "ambig_opt_owner_opt_p3_node_p3_text_91_d",
-              "ambig_opt_owner_opt_p3_node_p3_text_416_c",
-              "ambig_opt_owner_opt_p3_node_p3_text_422_d",
-              "ambig_opt_owner_opt_p3_node_p3_text_466_a",
-              "ambig_opt_owner_opt_p3_node_p3_text_472_b"
-            ]
+            "step6_unresolvedAmbiguities": []
           }
         },
         {
@@ -1194,7 +1100,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "~\"'1~R9tt",
-              "totalIncludedPhysicalNodes": 74
+              "totalIncludedPhysicalNodes": 75
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -1217,7 +1123,7 @@
             },
             "step4_segmentationHypothesis": {
               "activeHypothesisId": "hyp_doc_14281f205282431f_H1_STANDARD",
-              "hypothesisCount": 3
+              "hypothesisCount": 2
             },
             "step5_semanticComponents": {
               "optionsCount": 3,
@@ -1231,15 +1137,7 @@
               "mathBlockCount": 8,
               "stimulusReferences": []
             },
-            "step6_unresolvedAmbiguities": [
-              "ambig_opt_owner_opt_p4_node_p4_text_22_a",
-              "ambig_opt_owner_opt_p4_node_p4_text_28_b",
-              "ambig_opt_owner_opt_p4_node_p4_text_36_c",
-              "ambig_opt_owner_opt_p4_node_p4_text_361_a",
-              "ambig_opt_owner_opt_p4_node_p4_text_404_c",
-              "ambig_opt_owner_opt_p4_node_p4_text_127_c",
-              "ambig_opt_owner_opt_p4_node_p4_text_133_d"
-            ]
+            "step6_unresolvedAmbiguities": []
           }
         },
         {
@@ -1297,13 +1195,11 @@
             },
             "step4_segmentationHypothesis": {
               "activeHypothesisId": "hyp_doc_14281f205282431f_H1_STANDARD",
-              "hypothesisCount": 3
+              "hypothesisCount": 2
             },
             "step5_semanticComponents": {
-              "optionsCount": 4,
+              "optionsCount": 2,
               "optionLabels": [
-                "(a)",
-                "(c)",
                 "(c)",
                 "(d)"
               ],
@@ -1312,15 +1208,7 @@
               "mathBlockCount": 9,
               "stimulusReferences": []
             },
-            "step6_unresolvedAmbiguities": [
-              "ambig_opt_owner_opt_p4_node_p4_text_22_a",
-              "ambig_opt_owner_opt_p4_node_p4_text_28_b",
-              "ambig_opt_owner_opt_p4_node_p4_text_36_c",
-              "ambig_opt_owner_opt_p4_node_p4_text_361_a",
-              "ambig_opt_owner_opt_p4_node_p4_text_404_c",
-              "ambig_opt_owner_opt_p4_node_p4_text_127_c",
-              "ambig_opt_owner_opt_p4_node_p4_text_133_d"
-            ]
+            "step6_unresolvedAmbiguities": []
           }
         },
         {
@@ -1355,7 +1243,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "\\lffif",
-              "totalIncludedPhysicalNodes": 168
+              "totalIncludedPhysicalNodes": 171
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -1378,11 +1266,15 @@
             },
             "step4_segmentationHypothesis": {
               "activeHypothesisId": "hyp_doc_14281f205282431f_H1_STANDARD",
-              "hypothesisCount": 3
+              "hypothesisCount": 2
             },
             "step5_semanticComponents": {
-              "optionsCount": 0,
-              "optionLabels": [],
+              "optionsCount": 3,
+              "optionLabels": [
+                "(a)",
+                "(c)",
+                "(d)"
+              ],
               "diagramCount": 0,
               "tableCount": 0,
               "mathBlockCount": 4,
@@ -1409,7 +1301,7 @@
               "numberNode": null,
               "stemNodeCount": 1,
               "stemPreview": "~-I:",
-              "totalIncludedPhysicalNodes": 205
+              "totalIncludedPhysicalNodes": 207
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -1427,22 +1319,20 @@
             },
             "step4_segmentationHypothesis": {
               "activeHypothesisId": "hyp_doc_14281f205282431f_H1_STANDARD",
-              "hypothesisCount": 3
+              "hypothesisCount": 2
             },
             "step5_semanticComponents": {
-              "optionsCount": 0,
-              "optionLabels": [],
+              "optionsCount": 2,
+              "optionLabels": [
+                "(a)",
+                "(c)"
+              ],
               "diagramCount": 0,
               "tableCount": 0,
               "mathBlockCount": 11,
               "stimulusReferences": []
             },
-            "step6_unresolvedAmbiguities": [
-              "ambig_opt_owner_opt_p4_node_p4_text_28_b",
-              "ambig_opt_owner_opt_p4_node_p4_text_36_c",
-              "ambig_opt_owner_opt_p4_node_p4_text_127_c",
-              "ambig_opt_owner_opt_p4_node_p4_text_133_d"
-            ]
+            "step6_unresolvedAmbiguities": []
           }
         },
         {
@@ -1477,7 +1367,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "f-i\"'1~R9tt",
-              "totalIncludedPhysicalNodes": 196
+              "totalIncludedPhysicalNodes": 195
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -1500,30 +1390,19 @@
             },
             "step4_segmentationHypothesis": {
               "activeHypothesisId": "hyp_doc_14281f205282431f_H1_STANDARD",
-              "hypothesisCount": 3
+              "hypothesisCount": 2
             },
             "step5_semanticComponents": {
-              "optionsCount": 4,
+              "optionsCount": 1,
               "optionLabels": [
-                "(a)",
-                "(b)",
-                "(c)",
-                "(d)"
+                "(b)"
               ],
               "diagramCount": 0,
               "tableCount": 0,
               "mathBlockCount": 6,
               "stimulusReferences": []
             },
-            "step6_unresolvedAmbiguities": [
-              "ambig_opt_owner_opt_p4_node_p4_text_22_a",
-              "ambig_opt_owner_opt_p4_node_p4_text_28_b",
-              "ambig_opt_owner_opt_p4_node_p4_text_36_c",
-              "ambig_opt_owner_opt_p4_node_p4_text_361_a",
-              "ambig_opt_owner_opt_p4_node_p4_text_404_c",
-              "ambig_opt_owner_opt_p4_node_p4_text_127_c",
-              "ambig_opt_owner_opt_p4_node_p4_text_133_d"
-            ]
+            "step6_unresolvedAmbiguities": []
           }
         },
         {
@@ -1569,7 +1448,7 @@
                 },
                 {
                   "evidenceType": "NUMBERING_PATTERN",
-                  "decisionBasis": "Sequential successor to Q.12",
+                  "decisionBasis": "Sequential successor to Q.7",
                   "confidence": 0.92
                 },
                 {
@@ -1581,7 +1460,7 @@
             },
             "step4_segmentationHypothesis": {
               "activeHypothesisId": "hyp_doc_14281f205282431f_H1_STANDARD",
-              "hypothesisCount": 3
+              "hypothesisCount": 2
             },
             "step5_semanticComponents": {
               "optionsCount": 4,
@@ -1596,20 +1475,7 @@
               "mathBlockCount": 0,
               "stimulusReferences": []
             },
-            "step6_unresolvedAmbiguities": [
-              "ambig_opt_owner_opt_p5_node_p5_text_25_a",
-              "ambig_opt_owner_opt_p5_node_p5_text_29_b",
-              "ambig_opt_owner_opt_p5_node_p5_text_33_c",
-              "ambig_opt_owner_opt_p5_node_p5_text_39_d",
-              "ambig_opt_owner_opt_p5_node_p5_text_384_a",
-              "ambig_opt_owner_opt_p5_node_p5_text_412_b",
-              "ambig_opt_owner_opt_p5_node_p5_text_443_c",
-              "ambig_opt_owner_opt_p5_node_p5_text_124_a",
-              "ambig_opt_owner_opt_p5_node_p5_text_130_b",
-              "ambig_opt_owner_opt_p5_node_p5_text_458_d",
-              "ambig_opt_owner_opt_p5_node_p5_text_136_c",
-              "ambig_opt_owner_opt_p5_node_p5_text_142_d"
-            ]
+            "step6_unresolvedAmbiguities": []
           }
         },
         {
@@ -1644,7 +1510,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "Consider",
-              "totalIncludedPhysicalNodes": 120
+              "totalIncludedPhysicalNodes": 119
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -1667,17 +1533,13 @@
             },
             "step4_segmentationHypothesis": {
               "activeHypothesisId": "hyp_doc_14281f205282431f_H1_STANDARD",
-              "hypothesisCount": 3
+              "hypothesisCount": 2
             },
             "step5_semanticComponents": {
-              "optionsCount": 8,
+              "optionsCount": 4,
               "optionLabels": [
                 "(a)",
                 "(b)",
-                "(c)",
-                "(a)",
-                "(b)",
-                "(d)",
                 "(c)",
                 "(d)"
               ],
@@ -1686,20 +1548,7 @@
               "mathBlockCount": 0,
               "stimulusReferences": []
             },
-            "step6_unresolvedAmbiguities": [
-              "ambig_opt_owner_opt_p5_node_p5_text_25_a",
-              "ambig_opt_owner_opt_p5_node_p5_text_29_b",
-              "ambig_opt_owner_opt_p5_node_p5_text_33_c",
-              "ambig_opt_owner_opt_p5_node_p5_text_39_d",
-              "ambig_opt_owner_opt_p5_node_p5_text_384_a",
-              "ambig_opt_owner_opt_p5_node_p5_text_412_b",
-              "ambig_opt_owner_opt_p5_node_p5_text_443_c",
-              "ambig_opt_owner_opt_p5_node_p5_text_124_a",
-              "ambig_opt_owner_opt_p5_node_p5_text_130_b",
-              "ambig_opt_owner_opt_p5_node_p5_text_458_d",
-              "ambig_opt_owner_opt_p5_node_p5_text_136_c",
-              "ambig_opt_owner_opt_p5_node_p5_text_142_d"
-            ]
+            "step6_unresolvedAmbiguities": []
           }
         },
         {
@@ -1734,7 +1583,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "With",
-              "totalIncludedPhysicalNodes": 141
+              "totalIncludedPhysicalNodes": 152
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -1757,11 +1606,15 @@
             },
             "step4_segmentationHypothesis": {
               "activeHypothesisId": "hyp_doc_14281f205282431f_H1_STANDARD",
-              "hypothesisCount": 3
+              "hypothesisCount": 2
             },
             "step5_semanticComponents": {
-              "optionsCount": 0,
-              "optionLabels": [],
+              "optionsCount": 3,
+              "optionLabels": [
+                "(a)",
+                "(b)",
+                "(c)"
+              ],
               "diagramCount": 0,
               "tableCount": 0,
               "mathBlockCount": 0,
@@ -1802,7 +1655,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "Consider",
-              "totalIncludedPhysicalNodes": 183
+              "totalIncludedPhysicalNodes": 186
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -1825,25 +1678,22 @@
             },
             "step4_segmentationHypothesis": {
               "activeHypothesisId": "hyp_doc_14281f205282431f_H1_STANDARD",
-              "hypothesisCount": 3
+              "hypothesisCount": 2
             },
             "step5_semanticComponents": {
-              "optionsCount": 0,
-              "optionLabels": [],
+              "optionsCount": 4,
+              "optionLabels": [
+                "(a)",
+                "(b)",
+                "(c)",
+                "(d)"
+              ],
               "diagramCount": 0,
               "tableCount": 0,
               "mathBlockCount": 0,
               "stimulusReferences": []
             },
-            "step6_unresolvedAmbiguities": [
-              "ambig_opt_owner_opt_p5_node_p5_text_25_a",
-              "ambig_opt_owner_opt_p5_node_p5_text_29_b",
-              "ambig_opt_owner_opt_p5_node_p5_text_33_c",
-              "ambig_opt_owner_opt_p5_node_p5_text_39_d",
-              "ambig_opt_owner_opt_p5_node_p5_text_124_a",
-              "ambig_opt_owner_opt_p5_node_p5_text_130_b",
-              "ambig_opt_owner_opt_p5_node_p5_text_458_d"
-            ]
+            "step6_unresolvedAmbiguities": []
           }
         },
         {
@@ -1894,22 +1744,19 @@
                 },
                 {
                   "evidenceType": "SPATIAL_GAP",
-                  "decisionBasis": "Vertical physical gap of 31.4 pt between nodes",
+                  "decisionBasis": "Vertical physical gap of 32.5 pt between nodes",
                   "confidence": 0.85
                 }
               ]
             },
             "step4_segmentationHypothesis": {
               "activeHypothesisId": "hyp_doc_14281f205282431f_H1_STANDARD",
-              "hypothesisCount": 3
+              "hypothesisCount": 2
             },
             "step5_semanticComponents": {
-              "optionsCount": 7,
+              "optionsCount": 4,
               "optionLabels": [
                 "(a)",
-                "(b)",
-                "(a)",
-                "(c)",
                 "(b)",
                 "(c)",
                 "(d)"
@@ -1920,18 +1767,8 @@
               "stimulusReferences": []
             },
             "step6_unresolvedAmbiguities": [
-              "ambig_opt_owner_opt_p5_node_p5_text_25_a",
-              "ambig_opt_owner_opt_p5_node_p5_text_29_b",
-              "ambig_opt_owner_opt_p5_node_p5_text_33_c",
-              "ambig_opt_owner_opt_p5_node_p5_text_39_d",
-              "ambig_opt_owner_opt_p5_node_p5_text_384_a",
-              "ambig_opt_owner_opt_p5_node_p5_text_412_b",
-              "ambig_opt_owner_opt_p5_node_p5_text_443_c",
-              "ambig_opt_owner_opt_p5_node_p5_text_124_a",
-              "ambig_opt_owner_opt_p5_node_p5_text_130_b",
-              "ambig_opt_owner_opt_p5_node_p5_text_458_d",
-              "ambig_opt_owner_opt_p5_node_p5_text_136_c",
-              "ambig_opt_owner_opt_p5_node_p5_text_142_d"
+              "ambig_cross_page_cont_p5_node_p5_text_631__p6_node_p6_text_264",
+              "ambig_cross_page_cont_p5_node_p5_text_631__p6_node_p6_text_265"
             ]
           }
         },
@@ -1995,14 +1832,13 @@
             },
             "step4_segmentationHypothesis": {
               "activeHypothesisId": "hyp_doc_14281f205282431f_H1_STANDARD",
-              "hypothesisCount": 3
+              "hypothesisCount": 2
             },
             "step5_semanticComponents": {
-              "optionsCount": 4,
+              "optionsCount": 3,
               "optionLabels": [
                 "(a)",
                 "(c)",
-                "(a)",
                 "(d)"
               ],
               "diagramCount": 0,
@@ -2011,15 +1847,6 @@
               "stimulusReferences": []
             },
             "step6_unresolvedAmbiguities": [
-              "ambig_opt_owner_opt_p6_node_p6_text_42_a",
-              "ambig_opt_owner_opt_p6_node_p6_text_64_c",
-              "ambig_opt_owner_opt_p6_node_p6_text_333_a",
-              "ambig_opt_owner_opt_p6_node_p6_text_100_d",
-              "ambig_opt_owner_opt_p6_node_p6_text_341_c",
-              "ambig_opt_owner_opt_p6_node_p6_text_345_d",
-              "ambig_opt_owner_opt_p6_node_p6_text_158_a",
-              "ambig_opt_owner_opt_p6_node_p6_text_166_c",
-              "ambig_opt_owner_opt_p6_node_p6_text_172_d",
               "ambig_cross_page_cont_p5_node_p5_text_631__p6_node_p6_text_264"
             ]
           }
@@ -2056,7 +1883,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "f.t\"\"tfftf€id",
-              "totalIncludedPhysicalNodes": 90
+              "totalIncludedPhysicalNodes": 89
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -2084,13 +1911,11 @@
             },
             "step4_segmentationHypothesis": {
               "activeHypothesisId": "hyp_doc_14281f205282431f_H1_STANDARD",
-              "hypothesisCount": 3
+              "hypothesisCount": 2
             },
             "step5_semanticComponents": {
-              "optionsCount": 5,
+              "optionsCount": 3,
               "optionLabels": [
-                "(c)",
-                "(d)",
                 "(a)",
                 "(c)",
                 "(d)"
@@ -2100,17 +1925,7 @@
               "mathBlockCount": 9,
               "stimulusReferences": []
             },
-            "step6_unresolvedAmbiguities": [
-              "ambig_opt_owner_opt_p6_node_p6_text_42_a",
-              "ambig_opt_owner_opt_p6_node_p6_text_64_c",
-              "ambig_opt_owner_opt_p6_node_p6_text_333_a",
-              "ambig_opt_owner_opt_p6_node_p6_text_100_d",
-              "ambig_opt_owner_opt_p6_node_p6_text_341_c",
-              "ambig_opt_owner_opt_p6_node_p6_text_345_d",
-              "ambig_opt_owner_opt_p6_node_p6_text_158_a",
-              "ambig_opt_owner_opt_p6_node_p6_text_166_c",
-              "ambig_opt_owner_opt_p6_node_p6_text_172_d"
-            ]
+            "step6_unresolvedAmbiguities": []
           }
         },
         {
@@ -2145,7 +1960,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "f.tAQ:tffsJd",
-              "totalIncludedPhysicalNodes": 66
+              "totalIncludedPhysicalNodes": 67
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -2161,23 +1976,23 @@
                 },
                 {
                   "evidenceType": "SPATIAL_GAP",
-                  "decisionBasis": "Vertical physical gap of 30.9 pt between nodes",
+                  "decisionBasis": "Vertical physical gap of 32.0 pt between nodes",
                   "confidence": 0.85
-                },
-                {
-                  "evidenceType": "BOUNDARY_AFTER",
-                  "decisionBasis": "Terminated prior question boundary by arrival of Q.16",
-                  "confidence": 0.95
                 }
               ]
             },
             "step4_segmentationHypothesis": {
               "activeHypothesisId": "hyp_doc_14281f205282431f_H1_STANDARD",
-              "hypothesisCount": 3
+              "hypothesisCount": 2
             },
             "step5_semanticComponents": {
-              "optionsCount": 0,
-              "optionLabels": [],
+              "optionsCount": 4,
+              "optionLabels": [
+                "(a)",
+                "(b)",
+                "(c)",
+                "(d)"
+              ],
               "diagramCount": 0,
               "tableCount": 0,
               "mathBlockCount": 3,
@@ -2218,7 +2033,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "f.t\"\"tfftffsld",
-              "totalIncludedPhysicalNodes": 157
+              "totalIncludedPhysicalNodes": 159
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -2251,21 +2066,21 @@
             },
             "step4_segmentationHypothesis": {
               "activeHypothesisId": "hyp_doc_14281f205282431f_H1_STANDARD",
-              "hypothesisCount": 3
+              "hypothesisCount": 2
             },
             "step5_semanticComponents": {
-              "optionsCount": 0,
-              "optionLabels": [],
+              "optionsCount": 3,
+              "optionLabels": [
+                "(a)",
+                "(c)",
+                "(d)"
+              ],
               "diagramCount": 0,
               "tableCount": 0,
               "mathBlockCount": 10,
               "stimulusReferences": []
             },
             "step6_unresolvedAmbiguities": [
-              "ambig_opt_owner_opt_p6_node_p6_text_42_a",
-              "ambig_opt_owner_opt_p6_node_p6_text_64_c",
-              "ambig_opt_owner_opt_p6_node_p6_text_341_c",
-              "ambig_opt_owner_opt_p6_node_p6_text_345_d",
               "ambig_cross_page_cont_p5_node_p5_text_631__p6_node_p6_text_264",
               "ambig_cross_page_cont_p5_node_p5_text_631__p6_node_p6_text_265"
             ]
@@ -2303,7 +2118,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "~",
-              "totalIncludedPhysicalNodes": 150
+              "totalIncludedPhysicalNodes": 149
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -2321,23 +2136,24 @@
                   "evidenceType": "SPATIAL_GAP",
                   "decisionBasis": "Vertical physical gap of 57.4 pt between nodes",
                   "confidence": 0.85
+                },
+                {
+                  "evidenceType": "SPATIAL_GAP",
+                  "decisionBasis": "Vertical physical gap of 31.8 pt between nodes",
+                  "confidence": 0.85
                 }
               ]
             },
             "step4_segmentationHypothesis": {
               "activeHypothesisId": "hyp_doc_14281f205282431f_H1_STANDARD",
-              "hypothesisCount": 3
+              "hypothesisCount": 2
             },
             "step5_semanticComponents": {
-              "optionsCount": 8,
+              "optionsCount": 4,
               "optionLabels": [
                 "(a)",
-                "(a)",
-                "(b)",
                 "(b)",
                 "(c)",
-                "(c)",
-                "(d)",
                 "(d)"
               ],
               "diagramCount": 0,
@@ -2345,17 +2161,7 @@
               "mathBlockCount": 10,
               "stimulusReferences": []
             },
-            "step6_unresolvedAmbiguities": [
-              "ambig_opt_owner_opt_p6_node_p6_text_42_a",
-              "ambig_opt_owner_opt_p6_node_p6_text_64_c",
-              "ambig_opt_owner_opt_p6_node_p6_text_333_a",
-              "ambig_opt_owner_opt_p6_node_p6_text_100_d",
-              "ambig_opt_owner_opt_p6_node_p6_text_341_c",
-              "ambig_opt_owner_opt_p6_node_p6_text_345_d",
-              "ambig_opt_owner_opt_p6_node_p6_text_158_a",
-              "ambig_opt_owner_opt_p6_node_p6_text_166_c",
-              "ambig_opt_owner_opt_p6_node_p6_text_172_d"
-            ]
+            "step6_unresolvedAmbiguities": []
           }
         }
       ]
@@ -2369,7 +2175,7 @@
       "totalPagesInSource": 33,
       "auditedPagesCount": 6,
       "auditedPageCoverage": "18.18%",
-      "sealedHash": "a2cebc88516da5e5f4ab6a3773dea618cdaf9accd50f3f480c2585627d3063b2",
+      "sealedHash": "6375b9ed5334808694f0789a75a6dd13f98ff94552d570d34d4fbcd240c53982",
       "validationResult": {
         "isValid": true,
         "errorsCount": 0
@@ -2380,7 +2186,7 @@
         "stimuli": 0,
         "tables": 0,
         "diagrams": 0,
-        "mathBlocks": 41,
+        "mathBlocks": 38,
         "hypotheses": 1,
         "ambiguities": 0
       },
@@ -2417,7 +2223,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "Select the correctly spelt word.",
-              "totalIncludedPhysicalNodes": 37
+              "totalIncludedPhysicalNodes": 79
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -2452,7 +2258,7 @@
               ],
               "diagramCount": 0,
               "tableCount": 0,
-              "mathBlockCount": 1,
+              "mathBlockCount": 5,
               "stimulusReferences": []
             },
             "step6_unresolvedAmbiguities": []
@@ -2490,7 +2296,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "Select the most appropriate synonym of the word ‘Keen’ from the given sentence.",
-              "totalIncludedPhysicalNodes": 37
+              "totalIncludedPhysicalNodes": 63
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -2525,7 +2331,7 @@
               ],
               "diagramCount": 0,
               "tableCount": 0,
-              "mathBlockCount": 2,
+              "mathBlockCount": 4,
               "stimulusReferences": []
             },
             "step6_unresolvedAmbiguities": []
@@ -2563,7 +2369,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "Select the most appropriate ANTONYM for ‘scarcity’ in the given sentence.",
-              "totalIncludedPhysicalNodes": 39
+              "totalIncludedPhysicalNodes": 49
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -2631,7 +2437,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "Select the option that expresses the given sentence in passive voice.",
-              "totalIncludedPhysicalNodes": 97
+              "totalIncludedPhysicalNodes": 96
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -2704,7 +2510,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "Select the most appropriate option that can substitute the underlined segment in the",
-              "totalIncludedPhysicalNodes": 41
+              "totalIncludedPhysicalNodes": 84
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -2739,7 +2545,7 @@
               ],
               "diagramCount": 0,
               "tableCount": 0,
-              "mathBlockCount": 2,
+              "mathBlockCount": 6,
               "stimulusReferences": []
             },
             "step6_unresolvedAmbiguities": []
@@ -2777,7 +2583,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "Select the option with the correct spellings to replace the underlined words in the",
-              "totalIncludedPhysicalNodes": 42
+              "totalIncludedPhysicalNodes": 73
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -2812,7 +2618,7 @@
               ],
               "diagramCount": 0,
               "tableCount": 0,
-              "mathBlockCount": 2,
+              "mathBlockCount": 4,
               "stimulusReferences": []
             },
             "step6_unresolvedAmbiguities": []
@@ -2850,7 +2656,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "Select the option that expresses the given sentence in active voice.",
-              "totalIncludedPhysicalNodes": 43
+              "totalIncludedPhysicalNodes": 54
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -2863,6 +2669,11 @@
                   "evidenceType": "NUMBERING_PATTERN",
                   "decisionBasis": "Perfect sequential successor to Q.6",
                   "confidence": 0.99
+                },
+                {
+                  "evidenceType": "SPATIAL_GAP",
+                  "decisionBasis": "Vertical physical gap of 158.4 pt between nodes",
+                  "confidence": 0.85
                 }
               ]
             },
@@ -2880,7 +2691,7 @@
               ],
               "diagramCount": 0,
               "tableCount": 0,
-              "mathBlockCount": 2,
+              "mathBlockCount": 0,
               "stimulusReferences": []
             },
             "step6_unresolvedAmbiguities": []
@@ -2918,7 +2729,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "Parts of a sentence are given below in jumbled order. Arrange the parts in the correct",
-              "totalIncludedPhysicalNodes": 54
+              "totalIncludedPhysicalNodes": 99
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -2953,7 +2764,7 @@
               ],
               "diagramCount": 0,
               "tableCount": 0,
-              "mathBlockCount": 2,
+              "mathBlockCount": 8,
               "stimulusReferences": []
             },
             "step6_unresolvedAmbiguities": []
@@ -2991,7 +2802,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "Select the most appropriate homophones to fill in the blanks.",
-              "totalIncludedPhysicalNodes": 40
+              "totalIncludedPhysicalNodes": 82
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -3026,7 +2837,7 @@
               ],
               "diagramCount": 0,
               "tableCount": 0,
-              "mathBlockCount": 2,
+              "mathBlockCount": 6,
               "stimulusReferences": []
             },
             "step6_unresolvedAmbiguities": []
@@ -3064,7 +2875,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "Q.10 Parts of a sentence are given below in jumbled order. Select the option that arranges",
-              "totalIncludedPhysicalNodes": 45
+              "totalIncludedPhysicalNodes": 67
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -3099,7 +2910,7 @@
               ],
               "diagramCount": 0,
               "tableCount": 0,
-              "mathBlockCount": 2,
+              "mathBlockCount": 4,
               "stimulusReferences": []
             },
             "step6_unresolvedAmbiguities": []
@@ -3137,7 +2948,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "Q.11 Select the most appropriate ANTONYM of the word in brackets to fill in the blank.",
-              "totalIncludedPhysicalNodes": 34
+              "totalIncludedPhysicalNodes": 51
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -3205,7 +3016,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "Q.12 Select the most appropriate synonym for the underlined word in the given sentence.",
-              "totalIncludedPhysicalNodes": 92
+              "totalIncludedPhysicalNodes": 90
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -3278,7 +3089,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "Q.13 Select the option that can be used as a one-word substitute for the given group of",
-              "totalIncludedPhysicalNodes": 39
+              "totalIncludedPhysicalNodes": 78
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -3313,7 +3124,7 @@
               ],
               "diagramCount": 0,
               "tableCount": 0,
-              "mathBlockCount": 2,
+              "mathBlockCount": 6,
               "stimulusReferences": []
             },
             "step6_unresolvedAmbiguities": []
@@ -3351,7 +3162,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "Q.14 Select the most appropriate option that can substitute the underlined words in the",
-              "totalIncludedPhysicalNodes": 39
+              "totalIncludedPhysicalNodes": 64
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -3386,7 +3197,7 @@
               ],
               "diagramCount": 0,
               "tableCount": 0,
-              "mathBlockCount": 2,
+              "mathBlockCount": 4,
               "stimulusReferences": []
             },
             "step6_unresolvedAmbiguities": []
@@ -3424,7 +3235,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "Q.15 Select the most appropriate ANTONYM of the given word.",
-              "totalIncludedPhysicalNodes": 39
+              "totalIncludedPhysicalNodes": 50
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -3437,6 +3248,11 @@
                   "evidenceType": "NUMBERING_PATTERN",
                   "decisionBasis": "Perfect sequential successor to Q.14",
                   "confidence": 0.99
+                },
+                {
+                  "evidenceType": "SPATIAL_GAP",
+                  "decisionBasis": "Vertical physical gap of 335.2 pt between nodes",
+                  "confidence": 0.85
                 }
               ]
             },
@@ -3454,7 +3270,7 @@
               ],
               "diagramCount": 0,
               "tableCount": 0,
-              "mathBlockCount": 2,
+              "mathBlockCount": 0,
               "stimulusReferences": []
             },
             "step6_unresolvedAmbiguities": []
@@ -3492,7 +3308,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "Q.16 Select the most appropriate meaning of the underlined idiom.",
-              "totalIncludedPhysicalNodes": 91
+              "totalIncludedPhysicalNodes": 92
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -3565,7 +3381,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "Q.17 Select the most appropriate option that can substitute the underlined segment in the",
-              "totalIncludedPhysicalNodes": 39
+              "totalIncludedPhysicalNodes": 78
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -3600,7 +3416,7 @@
               ],
               "diagramCount": 0,
               "tableCount": 0,
-              "mathBlockCount": 2,
+              "mathBlockCount": 6,
               "stimulusReferences": []
             },
             "step6_unresolvedAmbiguities": []
@@ -3638,7 +3454,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "Q.18 Select the most appropriate idiom for the following statement.",
-              "totalIncludedPhysicalNodes": 38
+              "totalIncludedPhysicalNodes": 64
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -3673,7 +3489,7 @@
               ],
               "diagramCount": 0,
               "tableCount": 0,
-              "mathBlockCount": 2,
+              "mathBlockCount": 4,
               "stimulusReferences": []
             },
             "step6_unresolvedAmbiguities": []
@@ -3711,7 +3527,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "Q.19 Select the option that expresses the following sentence in superlative degree of",
-              "totalIncludedPhysicalNodes": 39
+              "totalIncludedPhysicalNodes": 50
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -3724,6 +3540,11 @@
                   "evidenceType": "NUMBERING_PATTERN",
                   "decisionBasis": "Perfect sequential successor to Q.18",
                   "confidence": 0.99
+                },
+                {
+                  "evidenceType": "SPATIAL_GAP",
+                  "decisionBasis": "Vertical physical gap of 158.3 pt between nodes",
+                  "confidence": 0.85
                 }
               ]
             },
@@ -3741,7 +3562,7 @@
               ],
               "diagramCount": 0,
               "tableCount": 0,
-              "mathBlockCount": 2,
+              "mathBlockCount": 0,
               "stimulusReferences": []
             },
             "step6_unresolvedAmbiguities": []
@@ -3758,7 +3579,7 @@
       "totalPagesInSource": 36,
       "auditedPagesCount": 6,
       "auditedPageCoverage": "16.67%",
-      "sealedHash": "d9e8c13bb8533fb9757183588394b94361602bc606033a40d7f0fea0bfed9d89",
+      "sealedHash": "36f7a7b7d0298bb77b513ddd749e75d5406685f118c8f8ad4b07c757186875b8",
       "validationResult": {
         "isValid": true,
         "errorsCount": 0
@@ -3806,7 +3627,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "If ‘→’ denotes increasing order of intensity, then the meaning of the words",
-              "totalIncludedPhysicalNodes": 55
+              "totalIncludedPhysicalNodes": 88
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -3819,11 +3640,6 @@
                   "evidenceType": "NUMBERING_PATTERN",
                   "decisionBasis": "Explicit question prefix",
                   "confidence": 0.98
-                },
-                {
-                  "evidenceType": "SPATIAL_GAP",
-                  "decisionBasis": "Vertical physical gap of 37.2 pt between nodes",
-                  "confidence": 0.85
                 },
                 {
                   "evidenceType": "BOUNDARY_AFTER",
@@ -3884,7 +3700,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "2",
-              "totalIncludedPhysicalNodes": 95
+              "totalIncludedPhysicalNodes": 169
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -3897,31 +3713,6 @@
                   "evidenceType": "NUMBERING_PATTERN",
                   "decisionBasis": "Sequential successor to Q.1",
                   "confidence": 0.98
-                },
-                {
-                  "evidenceType": "SPATIAL_GAP",
-                  "decisionBasis": "Vertical physical gap of 37.3 pt between nodes",
-                  "confidence": 0.85
-                },
-                {
-                  "evidenceType": "SPATIAL_GAP",
-                  "decisionBasis": "Vertical physical gap of 25.9 pt between nodes",
-                  "confidence": 0.85
-                },
-                {
-                  "evidenceType": "SPATIAL_GAP",
-                  "decisionBasis": "Vertical physical gap of 25.8 pt between nodes",
-                  "confidence": 0.85
-                },
-                {
-                  "evidenceType": "SPATIAL_GAP",
-                  "decisionBasis": "Vertical physical gap of 25.8 pt between nodes",
-                  "confidence": 0.85
-                },
-                {
-                  "evidenceType": "SPATIAL_GAP",
-                  "decisionBasis": "Vertical physical gap of 101.6 pt between nodes",
-                  "confidence": 0.85
                 }
               ]
             },
@@ -3977,7 +3768,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "3",
-              "totalIncludedPhysicalNodes": 65
+              "totalIncludedPhysicalNodes": 90
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -3990,16 +3781,6 @@
                   "evidenceType": "NUMBERING_PATTERN",
                   "decisionBasis": "Sequential successor to Q.2",
                   "confidence": 0.98
-                },
-                {
-                  "evidenceType": "SPATIAL_GAP",
-                  "decisionBasis": "Vertical physical gap of 63.6 pt between nodes",
-                  "confidence": 0.85
-                },
-                {
-                  "evidenceType": "SPATIAL_GAP",
-                  "decisionBasis": "Vertical physical gap of 21.7 pt between nodes",
-                  "confidence": 0.85
                 },
                 {
                   "evidenceType": "BOUNDARY_AFTER",
@@ -4060,7 +3841,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "4",
-              "totalIncludedPhysicalNodes": 53
+              "totalIncludedPhysicalNodes": 101
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -4076,22 +3857,7 @@
                 },
                 {
                   "evidenceType": "SPATIAL_GAP",
-                  "decisionBasis": "Vertical physical gap of 25.8 pt between nodes",
-                  "confidence": 0.85
-                },
-                {
-                  "evidenceType": "SPATIAL_GAP",
-                  "decisionBasis": "Vertical physical gap of 23.2 pt between nodes",
-                  "confidence": 0.85
-                },
-                {
-                  "evidenceType": "SPATIAL_GAP",
-                  "decisionBasis": "Vertical physical gap of 25.8 pt between nodes",
-                  "confidence": 0.85
-                },
-                {
-                  "evidenceType": "SPATIAL_GAP",
-                  "decisionBasis": "Vertical physical gap of 158.5 pt between nodes",
+                  "decisionBasis": "Vertical physical gap of 28.7 pt between nodes",
                   "confidence": 0.85
                 }
               ]
@@ -4148,7 +3914,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "5",
-              "totalIncludedPhysicalNodes": 159
+              "totalIncludedPhysicalNodes": 192
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -4164,17 +3930,7 @@
                 },
                 {
                   "evidenceType": "SPATIAL_GAP",
-                  "decisionBasis": "Vertical physical gap of 63.1 pt between nodes",
-                  "confidence": 0.85
-                },
-                {
-                  "evidenceType": "SPATIAL_GAP",
-                  "decisionBasis": "Vertical physical gap of 25.8 pt between nodes",
-                  "confidence": 0.85
-                },
-                {
-                  "evidenceType": "SPATIAL_GAP",
-                  "decisionBasis": "Vertical physical gap of 169.2 pt between nodes",
+                  "decisionBasis": "Vertical physical gap of 169.5 pt between nodes",
                   "confidence": 0.85
                 }
               ]
@@ -4231,7 +3987,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "6",
-              "totalIncludedPhysicalNodes": 186
+              "totalIncludedPhysicalNodes": 319
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -4247,12 +4003,17 @@
                 },
                 {
                   "evidenceType": "SPATIAL_GAP",
-                  "decisionBasis": "Vertical physical gap of 30.8 pt between nodes",
+                  "decisionBasis": "Vertical physical gap of 20.3 pt between nodes",
                   "confidence": 0.85
                 },
                 {
                   "evidenceType": "SPATIAL_GAP",
-                  "decisionBasis": "Vertical physical gap of 169.2 pt between nodes",
+                  "decisionBasis": "Vertical physical gap of 20.1 pt between nodes",
+                  "confidence": 0.85
+                },
+                {
+                  "evidenceType": "SPATIAL_GAP",
+                  "decisionBasis": "Vertical physical gap of 38.8 pt between nodes",
                   "confidence": 0.85
                 }
               ]
@@ -4309,7 +4070,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "7",
-              "totalIncludedPhysicalNodes": 98
+              "totalIncludedPhysicalNodes": 129
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -4325,22 +4086,12 @@
                 },
                 {
                   "evidenceType": "SPATIAL_GAP",
-                  "decisionBasis": "Vertical physical gap of 83.4 pt between nodes",
+                  "decisionBasis": "Vertical physical gap of 40.4 pt between nodes",
                   "confidence": 0.85
                 },
                 {
                   "evidenceType": "SPATIAL_GAP",
-                  "decisionBasis": "Vertical physical gap of 25.8 pt between nodes",
-                  "confidence": 0.85
-                },
-                {
-                  "evidenceType": "SPATIAL_GAP",
-                  "decisionBasis": "Vertical physical gap of 34.5 pt between nodes",
-                  "confidence": 0.85
-                },
-                {
-                  "evidenceType": "SPATIAL_GAP",
-                  "decisionBasis": "Vertical physical gap of 169.2 pt between nodes",
+                  "decisionBasis": "Vertical physical gap of 169.5 pt between nodes",
                   "confidence": 0.85
                 }
               ]
@@ -4397,7 +4148,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "8",
-              "totalIncludedPhysicalNodes": 152
+              "totalIncludedPhysicalNodes": 281
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -4413,22 +4164,12 @@
                 },
                 {
                   "evidenceType": "SPATIAL_GAP",
-                  "decisionBasis": "Vertical physical gap of 21.3 pt between nodes",
+                  "decisionBasis": "Vertical physical gap of 21.6 pt between nodes",
                   "confidence": 0.85
                 },
                 {
                   "evidenceType": "SPATIAL_GAP",
-                  "decisionBasis": "Vertical physical gap of 25.8 pt between nodes",
-                  "confidence": 0.85
-                },
-                {
-                  "evidenceType": "SPATIAL_GAP",
-                  "decisionBasis": "Vertical physical gap of 25.8 pt between nodes",
-                  "confidence": 0.85
-                },
-                {
-                  "evidenceType": "SPATIAL_GAP",
-                  "decisionBasis": "Vertical physical gap of 64.4 pt between nodes",
+                  "decisionBasis": "Vertical physical gap of 52.4 pt between nodes",
                   "confidence": 0.85
                 }
               ]
@@ -4464,7 +4205,7 @@
       "totalPagesInSource": 30,
       "auditedPagesCount": 6,
       "auditedPageCoverage": "20.00%",
-      "sealedHash": "35c63690aad493643bec8079bbb0a6f227f4774d5e1171844b546470bd971943",
+      "sealedHash": "0903879c3c6bec83cca701715519202c7769bc6d236bae26fe47a9c7488223e3",
       "validationResult": {
         "isValid": true,
         "errorsCount": 0
@@ -4475,7 +4216,7 @@
         "stimuli": 0,
         "tables": 0,
         "diagrams": 0,
-        "mathBlocks": 44,
+        "mathBlocks": 49,
         "hypotheses": 1,
         "ambiguities": 0
       },
@@ -4512,7 +4253,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "S",
-              "totalIncludedPhysicalNodes": 65
+              "totalIncludedPhysicalNodes": 70
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -4528,7 +4269,7 @@
                 },
                 {
                   "evidenceType": "SPATIAL_GAP",
-                  "decisionBasis": "Vertical physical gap of 199.0 pt between nodes",
+                  "decisionBasis": "Vertical physical gap of 198.5 pt between nodes",
                   "confidence": 0.85
                 }
               ]
@@ -4585,7 +4326,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "x",
-              "totalIncludedPhysicalNodes": 185
+              "totalIncludedPhysicalNodes": 193
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -4598,11 +4339,6 @@
                   "evidenceType": "NUMBERING_PATTERN",
                   "decisionBasis": "Perfect sequential successor to Q.1",
                   "confidence": 0.99
-                },
-                {
-                  "evidenceType": "SPATIAL_GAP",
-                  "decisionBasis": "Vertical physical gap of 37.7 pt between nodes",
-                  "confidence": 0.85
                 },
                 {
                   "evidenceType": "BOUNDARY_AFTER",
@@ -4663,7 +4399,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "x",
-              "totalIncludedPhysicalNodes": 284
+              "totalIncludedPhysicalNodes": 312
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -4679,7 +4415,27 @@
                 },
                 {
                   "evidenceType": "SPATIAL_GAP",
-                  "decisionBasis": "Vertical physical gap of 218.2 pt between nodes",
+                  "decisionBasis": "Vertical physical gap of 189.5 pt between nodes",
+                  "confidence": 0.85
+                },
+                {
+                  "evidenceType": "SPATIAL_GAP",
+                  "decisionBasis": "Vertical physical gap of 84.8 pt between nodes",
+                  "confidence": 0.85
+                },
+                {
+                  "evidenceType": "SPATIAL_GAP",
+                  "decisionBasis": "Vertical physical gap of 48.8 pt between nodes",
+                  "confidence": 0.85
+                },
+                {
+                  "evidenceType": "SPATIAL_GAP",
+                  "decisionBasis": "Vertical physical gap of 48.8 pt between nodes",
+                  "confidence": 0.85
+                },
+                {
+                  "evidenceType": "SPATIAL_GAP",
+                  "decisionBasis": "Vertical physical gap of 48.8 pt between nodes",
                   "confidence": 0.85
                 }
               ]
@@ -4698,7 +4454,7 @@
               ],
               "diagramCount": 0,
               "tableCount": 0,
-              "mathBlockCount": 3,
+              "mathBlockCount": 2,
               "stimulusReferences": []
             },
             "step6_unresolvedAmbiguities": []
@@ -4736,7 +4492,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "",
-              "totalIncludedPhysicalNodes": 131
+              "totalIncludedPhysicalNodes": 150
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -4749,6 +4505,11 @@
                   "evidenceType": "NUMBERING_PATTERN",
                   "decisionBasis": "Perfect sequential successor to Q.3",
                   "confidence": 0.99
+                },
+                {
+                  "evidenceType": "SPATIAL_GAP",
+                  "decisionBasis": "Vertical physical gap of 34.6 pt between nodes",
+                  "confidence": 0.85
                 },
                 {
                   "evidenceType": "BOUNDARY_AFTER",
@@ -4771,7 +4532,7 @@
               ],
               "diagramCount": 0,
               "tableCount": 0,
-              "mathBlockCount": 1,
+              "mathBlockCount": 3,
               "stimulusReferences": []
             },
             "step6_unresolvedAmbiguities": []
@@ -4808,8 +4569,8 @@
                 }
               },
               "stemNodeCount": 1,
-              "stemPreview": "Let",
-              "totalIncludedPhysicalNodes": 178
+              "stemPreview": "Q",
+              "totalIncludedPhysicalNodes": 190
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -4882,7 +4643,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "",
-              "totalIncludedPhysicalNodes": 102
+              "totalIncludedPhysicalNodes": 127
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -4898,7 +4659,27 @@
                 },
                 {
                   "evidenceType": "SPATIAL_GAP",
-                  "decisionBasis": "Vertical physical gap of 54.9 pt between nodes",
+                  "decisionBasis": "Vertical physical gap of 54.4 pt between nodes",
+                  "confidence": 0.85
+                },
+                {
+                  "evidenceType": "SPATIAL_GAP",
+                  "decisionBasis": "Vertical physical gap of 33.7 pt between nodes",
+                  "confidence": 0.85
+                },
+                {
+                  "evidenceType": "SPATIAL_GAP",
+                  "decisionBasis": "Vertical physical gap of 248.9 pt between nodes",
+                  "confidence": 0.85
+                },
+                {
+                  "evidenceType": "SPATIAL_GAP",
+                  "decisionBasis": "Vertical physical gap of 81.5 pt between nodes",
+                  "confidence": 0.85
+                },
+                {
+                  "evidenceType": "SPATIAL_GAP",
+                  "decisionBasis": "Vertical physical gap of 64.3 pt between nodes",
                   "confidence": 0.85
                 }
               ]
@@ -4955,7 +4736,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "P",
-              "totalIncludedPhysicalNodes": 81
+              "totalIncludedPhysicalNodes": 83
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -4976,7 +4757,7 @@
                 },
                 {
                   "evidenceType": "SPATIAL_GAP",
-                  "decisionBasis": "Vertical physical gap of 584.6 pt between nodes",
+                  "decisionBasis": "Vertical physical gap of 584.1 pt between nodes",
                   "confidence": 0.85
                 }
               ]
@@ -5033,7 +4814,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "",
-              "totalIncludedPhysicalNodes": 142
+              "totalIncludedPhysicalNodes": 157
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -5068,7 +4849,7 @@
               "optionLabels": [],
               "diagramCount": 0,
               "tableCount": 0,
-              "mathBlockCount": 2,
+              "mathBlockCount": 5,
               "stimulusReferences": []
             },
             "step6_unresolvedAmbiguities": []
@@ -5106,7 +4887,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "Let",
-              "totalIncludedPhysicalNodes": 191
+              "totalIncludedPhysicalNodes": 202
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -5119,11 +4900,6 @@
                   "evidenceType": "NUMBERING_PATTERN",
                   "decisionBasis": "Perfect sequential successor to Q.8",
                   "confidence": 0.99
-                },
-                {
-                  "evidenceType": "SPATIAL_GAP",
-                  "decisionBasis": "Vertical physical gap of 46.5 pt between nodes",
-                  "confidence": 0.85
                 },
                 {
                   "evidenceType": "BOUNDARY_AFTER",
@@ -5141,7 +4917,7 @@
               "optionLabels": [],
               "diagramCount": 0,
               "tableCount": 0,
-              "mathBlockCount": 2,
+              "mathBlockCount": 4,
               "stimulusReferences": []
             },
             "step6_unresolvedAmbiguities": []
@@ -5179,7 +4955,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "",
-              "totalIncludedPhysicalNodes": 92
+              "totalIncludedPhysicalNodes": 110
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -5192,6 +4968,41 @@
                   "evidenceType": "NUMBERING_PATTERN",
                   "decisionBasis": "Perfect sequential successor to Q.9",
                   "confidence": 0.99
+                },
+                {
+                  "evidenceType": "SPATIAL_GAP",
+                  "decisionBasis": "Vertical physical gap of 67.8 pt between nodes",
+                  "confidence": 0.85
+                },
+                {
+                  "evidenceType": "SPATIAL_GAP",
+                  "decisionBasis": "Vertical physical gap of 32.1 pt between nodes",
+                  "confidence": 0.85
+                },
+                {
+                  "evidenceType": "SPATIAL_GAP",
+                  "decisionBasis": "Vertical physical gap of 101.5 pt between nodes",
+                  "confidence": 0.85
+                },
+                {
+                  "evidenceType": "SPATIAL_GAP",
+                  "decisionBasis": "Vertical physical gap of 30.4 pt between nodes",
+                  "confidence": 0.85
+                },
+                {
+                  "evidenceType": "SPATIAL_GAP",
+                  "decisionBasis": "Vertical physical gap of 30.4 pt between nodes",
+                  "confidence": 0.85
+                },
+                {
+                  "evidenceType": "SPATIAL_GAP",
+                  "decisionBasis": "Vertical physical gap of 30.4 pt between nodes",
+                  "confidence": 0.85
+                },
+                {
+                  "evidenceType": "SPATIAL_GAP",
+                  "decisionBasis": "Vertical physical gap of 177.7 pt between nodes",
+                  "confidence": 0.85
                 }
               ]
             },
@@ -5242,7 +5053,7 @@
               },
               "stemNodeCount": 1,
               "stemPreview": "",
-              "totalIncludedPhysicalNodes": 57
+              "totalIncludedPhysicalNodes": 59
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -5272,7 +5083,7 @@
               "optionLabels": [],
               "diagramCount": 0,
               "tableCount": 0,
-              "mathBlockCount": 0,
+              "mathBlockCount": 1,
               "stimulusReferences": []
             },
             "step6_unresolvedAmbiguities": []
@@ -5309,8 +5120,8 @@
                 }
               },
               "stemNodeCount": 1,
-              "stemPreview": "Let",
-              "totalIncludedPhysicalNodes": 184
+              "stemPreview": "P",
+              "totalIncludedPhysicalNodes": 224
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -5340,7 +5151,7 @@
               "optionLabels": [],
               "diagramCount": 0,
               "tableCount": 0,
-              "mathBlockCount": 3,
+              "mathBlockCount": 7,
               "stimulusReferences": []
             },
             "step6_unresolvedAmbiguities": []
@@ -5377,8 +5188,8 @@
                 }
               },
               "stemNodeCount": 1,
-              "stemPreview": "Let",
-              "totalIncludedPhysicalNodes": 74
+              "stemPreview": "a",
+              "totalIncludedPhysicalNodes": 84
             },
             "step3_candidateBoundary": {
               "boundaryEvidence": [
@@ -5394,7 +5205,22 @@
                 },
                 {
                   "evidenceType": "SPATIAL_GAP",
-                  "decisionBasis": "Vertical physical gap of 424.1 pt between nodes",
+                  "decisionBasis": "Vertical physical gap of 423.6 pt between nodes",
+                  "confidence": 0.85
+                },
+                {
+                  "evidenceType": "SPATIAL_GAP",
+                  "decisionBasis": "Vertical physical gap of 92.7 pt between nodes",
+                  "confidence": 0.85
+                },
+                {
+                  "evidenceType": "SPATIAL_GAP",
+                  "decisionBasis": "Vertical physical gap of 46.6 pt between nodes",
+                  "confidence": 0.85
+                },
+                {
+                  "evidenceType": "SPATIAL_GAP",
+                  "decisionBasis": "Vertical physical gap of 80.8 pt between nodes",
                   "confidence": 0.85
                 }
               ]
@@ -5408,7 +5234,7 @@
               "optionLabels": [],
               "diagramCount": 0,
               "tableCount": 0,
-              "mathBlockCount": 3,
+              "mathBlockCount": 2,
               "stimulusReferences": []
             },
             "step6_unresolvedAmbiguities": []

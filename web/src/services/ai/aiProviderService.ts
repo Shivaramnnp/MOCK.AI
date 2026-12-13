@@ -258,14 +258,17 @@ export class AIProviderService {
 
   private syncLegacySettings(connections: AIProviderConnection[]): void {
     try {
-      const geminiConn = connections.find((c) => c.providerId === 'google-gemini');
-      const groqConn = connections.find((c) => c.providerId === 'groq');
+      const pickKey = (providerId: 'google-gemini' | 'groq') => {
+        const enabled = connections.filter((c) => c.providerId === providerId && c.isEnabled);
+        const preferred = enabled.find((c) => c.isDefault) || enabled[0];
+        return preferred?.apiKey || '';
+      };
       const current = storage.getSettings();
 
       storage.saveSettings({
         ...current,
-        geminiApiKey: geminiConn?.apiKey || '',
-        groqApiKey: groqConn?.apiKey || '',
+        geminiApiKey: pickKey('google-gemini'),
+        groqApiKey: pickKey('groq'),
       });
     } catch {
       // Ignore

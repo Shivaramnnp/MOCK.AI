@@ -1,3 +1,4 @@
+// @vitest-environment node
 /**
  * UADUE Phase 2D-7 — Roundtrip, Lifecycle FSM & Projection Gate Verification Suite
  * Document Version: 7.3.1-CONSISTENCY-ALIGNED

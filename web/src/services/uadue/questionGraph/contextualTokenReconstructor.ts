@@ -56,9 +56,18 @@ export class ContextualTokenReconstructor {
     }
 
     for (const [pageNum, pageNodes] of nodesByPage) {
-      // 1. Detect dominant character script for the page
+      // 1. Detect dominant character script for the page (including legacy ASCII-encoded Devanagari fonts)
       let devanagariCount = 0;
       let latinCount = 0;
+      let tokenCount = 0;
+      let englishStopwordCount = 0;
+      let legacyGlyphTokenCount = 0;
+      const ENGLISH_STOPWORDS = new Set([
+        'the', 'of', 'and', 'in', 'is', 'to', 'for', 'with', 'which', 'following',
+        'consider', 'statements', 'correct', 'answer', 'select', 'given', 'below',
+        'are', 'from', 'that', 'this', 'one', 'two', 'not', 'only',
+      ]);
+
       for (const node of pageNodes) {
         const t = node.textContent || '';
         for (let c = 0; c < t.length; c++) {
@@ -66,10 +75,32 @@ export class ContextualTokenReconstructor {
           if (code >= 0x0900 && code <= 0x097f) devanagariCount++;
           else if ((code >= 0x41 && code <= 0x5a) || (code >= 0x61 && code <= 0x7a)) latinCount++;
         }
+        const parts = t.trim().split(/\s+/);
+        for (const p of parts) {
+          if (!p) continue;
+          tokenCount++;
+          const lower = p.toLowerCase().replace(/[^a-z]/g, '');
+          if (ENGLISH_STOPWORDS.has(lower)) {
+            englishStopwordCount++;
+          }
+          // Legacy font encodings (KrutiDev, Chanakya, DevLys) interleave ASCII letters with
+          // mid-word digits, quotes, tildes, ampersands, semicolons, or brackets without spaces.
+          if (
+            /[A-Za-z]["'~&;\[\]\\][A-Za-z]|[A-Za-z]\d+[A-Za-z]/.test(p) ||
+            /^[~;\\&][A-Za-z0-9]/.test(p)
+          ) {
+            legacyGlyphTokenCount++;
+          }
+        }
       }
 
+      const isLegacyDevanagariPage =
+        tokenCount >= 10 &&
+        englishStopwordCount / tokenCount < 0.02 &&
+        (legacyGlyphTokenCount / tokenCount >= 0.08 || devanagariCount > 0);
+
       const script: 'LATIN' | 'DEVANAGARI' | 'OTHER' =
-        devanagariCount > 25 && devanagariCount > latinCount
+        (devanagariCount > 25 && devanagariCount > latinCount) || isLegacyDevanagariPage
           ? 'DEVANAGARI'
           : latinCount > 25
           ? 'LATIN'

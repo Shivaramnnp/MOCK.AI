@@ -98,24 +98,16 @@ class NotificationService {
             createdAt: d.created_at,
           }));
 
-          // Synchronize local cache with latest authoritative remote data
-          const currentLocals = this.getLocalNotifications(userId);
-          const remoteIds = new Set(remoteNotifs.map((n) => n.id));
-          const merged = [...remoteNotifs];
-          for (const ln of currentLocals) {
-            if (!remoteIds.has(ln.id)) {
-              if (
-                filter === 'all' ||
-                (filter === 'unread' && !ln.isRead) ||
-                (filter === 'community' && ln.entityType === 'community_post') ||
-                (filter === 'system' && ln.type === 'SYSTEM_ANNOUNCEMENT')
-              ) {
-                merged.push(ln);
-              }
-            }
+          // Only replace full local cache on unfiltered fetch; avoid corrupting 'all' cache with filtered views
+          if (filter === 'all') {
+            this.saveLocalNotifications(userId, remoteNotifs);
+            return remoteNotifs.sort(
+              (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+            );
           }
-          this.saveLocalNotifications(userId, merged);
-          return merged.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+          return remoteNotifs.sort(
+            (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+          );
         }
       } catch (err) {
         console.warn('[NotificationService] Supabase getNotifications error, using cache:', err);
@@ -171,12 +163,17 @@ class NotificationService {
     const client = supabaseService.getClient();
     if (client) {
       try {
-        await client
+        const { error } = await client
           .from('community_notifications')
           .update({ is_read: true, read_at: new Date().toISOString() })
           .eq('id', notificationId);
+        if (error) {
+          console.warn('[NotificationService] markAsRead remote error:', error.message);
+          return false;
+        }
       } catch (err) {
         console.warn('[NotificationService] markAsRead remote error:', err);
+        return false;
       }
     }
 
@@ -205,13 +202,18 @@ class NotificationService {
     const client = supabaseService.getClient();
     if (client) {
       try {
-        await client
+        const { error } = await client
           .from('community_notifications')
           .update({ is_read: true, read_at: new Date().toISOString() })
           .or(`recipient_user_id.eq.${userId},user_id.eq.${userId}`)
           .eq('is_read', false);
+        if (error) {
+          console.warn('[NotificationService] markAllAsRead remote error:', error.message);
+          return false;
+        }
       } catch (err) {
         console.warn('[NotificationService] markAllAsRead remote error:', err);
+        return false;
       }
     }
 
@@ -268,7 +270,7 @@ class NotificationService {
           .on(
             'postgres_changes',
             {
-              event: 'INSERT',
+              event: '*',
               schema: 'public',
               table: 'community_notifications',
               filter: `recipient_user_id=eq.${userId}`,

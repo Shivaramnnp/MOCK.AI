@@ -29,6 +29,8 @@ const QUESTION_PATTERNS = [
 
 const OPTION_PATTERN = /^\(([A-Fa-f0-9])\)|\b([A-Fa-f0-9])\.\s+/;
 
+const ANS_LINE_REGEX = /^(?:Ans(?:wer)?|Correct\s*Answer|Key)\s*[:.\-]\s*\(?([A-Fa-f])\)?\.?\s*$/i;
+
 const MARKS_REGEX = /\[\s*(\d+(?:\.\d+)?)\s*(?:Marks?|marks?|M)\s*\]/i;
 
 interface AccumulatingQuestion {
@@ -41,6 +43,7 @@ interface AccumulatingQuestion {
   marks: number;
   negativeMarks: number;
   sectionName?: string;
+  detectedAnswerId?: string;
 }
 
 /**
@@ -137,6 +140,15 @@ export function segmentDocumentQuestions(
 
       // If we are accumulating an active question
       if (currentQuestion) {
+        // 0. Check for explicit Answer line (e.g. "Ans: (B)" or "Answer: B")
+        if (block.text && (block.type === 'paragraph' || block.type === 'list_item')) {
+          const ansMatch = block.text.trim().match(ANS_LINE_REGEX);
+          if (ansMatch) {
+            currentQuestion.detectedAnswerId = ansMatch[1].toUpperCase();
+            continue;
+          }
+        }
+
         // 1. Check for Option Label: (A), (B), (C), (D) or A., B., C., D.
         if (block.text && (block.type === 'paragraph' || block.type === 'list_item')) {
           const optMatch = block.text.match(OPTION_PATTERN);
@@ -314,6 +326,11 @@ export function segmentDocumentQuestions(
       }
     }
 
+    const detectedIdx = acc.detectedAnswerId
+      ? options.findIndex((o) => o.id.toUpperCase() === acc.detectedAnswerId)
+      : -1;
+    const hasExtractedAnswer = detectedIdx >= 0;
+
     const canonicalQuestion: CanonicalQuestion = {
       questionId: qId,
       sourceId: docIR.metadata.sha256,
@@ -326,7 +343,8 @@ export function segmentDocumentQuestions(
       options,
       answer: {
         questionType,
-        correctOptionId: options.length > 0 ? options[0].id : undefined,
+        correctOptionId: hasExtractedAnswer ? options[detectedIdx].id : undefined,
+        correctOptionIndex: hasExtractedAnswer ? detectedIdx : undefined,
       },
       scoring: {
         marks: acc.marks,
@@ -343,12 +361,14 @@ export function segmentDocumentQuestions(
       assets: questionAssets,
       explanation: '',
       difficulty: 'MEDIUM',
-      verificationStatus: 'VERIFIED',
-      verificationReasons: ['Extracted with complete OpenXML structure fidelity.'],
+      verificationStatus: 'UNVERIFIED',
+      verificationReasons: hasExtractedAnswer
+        ? ['Extracted with OpenXML structure and explicit answer key.']
+        : ['Extracted with OpenXML structure; answer key requires review.'],
       confidence: {
         extraction: 1.0,
         structure: 1.0,
-        answer: 0.8,
+        answer: hasExtractedAnswer ? 0.9 : 0.2,
         asset: questionAssets.length > 0 ? 1.0 : 0.9,
       },
       createdAt: Date.now(),

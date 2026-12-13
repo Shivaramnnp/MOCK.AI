@@ -16,6 +16,7 @@
 import { PoolClient } from 'pg';
 import { createHash } from 'crypto';
 import { DeliveryPostgresAdapter } from './deliveryPostgresAdapter';
+import { rfc8785Canonicalize } from '../canonical/canonicalHashing';
 import {
   CandidateQuestionStateRecord,
   CandidateSubmissionEventRecord,
@@ -39,6 +40,10 @@ export interface QuestionStateReductionOutput {
 export class QuestionStateMachine {
   constructor(private readonly adapter: DeliveryPostgresAdapter) {}
 
+  private computePayloadFingerprint(payload: Record<string, unknown>): string {
+    return createHash('sha256').update(rfc8785Canonicalize(payload)).digest('hex');
+  }
+
   /**
    * Pure deterministic reduction of an event into a question state output
    */
@@ -50,12 +55,10 @@ export class QuestionStateMachine {
     switch (eventType) {
       case 'SINGLE_CHOICE_SELECT': {
         const optionId = (payload.selectedOptionId as string) || null;
-        const canonicalStr = JSON.stringify(payload, Object.keys(payload).sort());
-        const fingerprint = createHash('sha256').update(canonicalStr).digest('hex');
         return {
           selectedOptionId: optionId,
           responsePayload: payload,
-          payloadFingerprint: fingerprint,
+          payloadFingerprint: this.computePayloadFingerprint(payload),
           isAnswered: Boolean(optionId),
         };
       }
@@ -63,12 +66,10 @@ export class QuestionStateMachine {
       case 'MULTIPLE_CHOICE_SELECT': {
         const optionIds = (payload.selectedOptionIds as string[]) || [];
         const isAnswered = optionIds.length > 0;
-        const canonicalStr = JSON.stringify(payload, Object.keys(payload).sort());
-        const fingerprint = createHash('sha256').update(canonicalStr).digest('hex');
         return {
           selectedOptionId: optionIds.length === 1 ? optionIds[0] : null,
           responsePayload: payload,
-          payloadFingerprint: fingerprint,
+          payloadFingerprint: this.computePayloadFingerprint(payload),
           isAnswered,
         };
       }
@@ -76,12 +77,10 @@ export class QuestionStateMachine {
       case 'NUMERICAL_VALUE_ENTRY': {
         const value = payload.enteredValue;
         const isAnswered = value !== null && value !== undefined && String(value).trim() !== '';
-        const canonicalStr = JSON.stringify(payload, Object.keys(payload).sort());
-        const fingerprint = createHash('sha256').update(canonicalStr).digest('hex');
         return {
           selectedOptionId: null,
           responsePayload: payload,
-          payloadFingerprint: fingerprint,
+          payloadFingerprint: this.computePayloadFingerprint(payload),
           isAnswered,
         };
       }
@@ -89,12 +88,10 @@ export class QuestionStateMachine {
       case 'SUBJECTIVE_TEXT_ENTRY': {
         const text = payload.text;
         const isAnswered = text !== null && text !== undefined && String(text).trim() !== '';
-        const canonicalStr = JSON.stringify(payload, Object.keys(payload).sort());
-        const fingerprint = createHash('sha256').update(canonicalStr).digest('hex');
         return {
           selectedOptionId: null,
           responsePayload: payload,
-          payloadFingerprint: fingerprint,
+          payloadFingerprint: this.computePayloadFingerprint(payload),
           isAnswered,
         };
       }
@@ -109,14 +106,19 @@ export class QuestionStateMachine {
       }
 
       case 'QUESTION_RESPONSE_RECORDED': {
+        const inheritedReviewFlag =
+          currentState?.responsePayload?.isMarkedForReview !== undefined &&
+          payload.isMarkedForReview === undefined
+            ? { isMarkedForReview: currentState.responsePayload.isMarkedForReview }
+            : {};
+        const mergedPayload = { ...inheritedReviewFlag, ...payload };
         const hasSelectedOptionId = payload.selectedOptionId !== undefined && payload.selectedOptionId !== null;
         const hasSelectedOptionIds = Array.isArray(payload.selectedOptionIds);
         const hasEnteredValue = payload.enteredValue !== undefined && payload.enteredValue !== null;
 
         if (hasSelectedOptionIds) {
           const optionIds = payload.selectedOptionIds as string[];
-          const isAnswered = optionIds.length > 0;
-          if (!isAnswered) {
+          if (optionIds.length === 0) {
             return {
               selectedOptionId: null,
               responsePayload: null,
@@ -124,20 +126,17 @@ export class QuestionStateMachine {
               isAnswered: false,
             };
           }
-          const canonicalStr = JSON.stringify(payload, Object.keys(payload).sort());
-          const fingerprint = createHash('sha256').update(canonicalStr).digest('hex');
           return {
             selectedOptionId: optionIds.length === 1 ? optionIds[0] : null,
-            responsePayload: payload,
-            payloadFingerprint: fingerprint,
+            responsePayload: mergedPayload,
+            payloadFingerprint: this.computePayloadFingerprint(mergedPayload),
             isAnswered: true,
           };
         }
 
         if (hasEnteredValue) {
           const val = String(payload.enteredValue).trim();
-          const isAnswered = val.length > 0;
-          if (!isAnswered) {
+          if (val.length === 0) {
             return {
               selectedOptionId: null,
               responsePayload: null,
@@ -145,20 +144,17 @@ export class QuestionStateMachine {
               isAnswered: false,
             };
           }
-          const canonicalStr = JSON.stringify(payload, Object.keys(payload).sort());
-          const fingerprint = createHash('sha256').update(canonicalStr).digest('hex');
           return {
             selectedOptionId: null,
-            responsePayload: payload,
-            payloadFingerprint: fingerprint,
+            responsePayload: mergedPayload,
+            payloadFingerprint: this.computePayloadFingerprint(mergedPayload),
             isAnswered: true,
           };
         }
 
         if (hasSelectedOptionId) {
           const optionId = String(payload.selectedOptionId);
-          const isAnswered = optionId.length > 0;
-          if (!isAnswered) {
+          if (optionId.length === 0) {
             return {
               selectedOptionId: null,
               responsePayload: null,
@@ -166,17 +162,14 @@ export class QuestionStateMachine {
               isAnswered: false,
             };
           }
-          const canonicalStr = JSON.stringify(payload, Object.keys(payload).sort());
-          const fingerprint = createHash('sha256').update(canonicalStr).digest('hex');
           return {
             selectedOptionId: optionId,
-            responsePayload: payload,
-            payloadFingerprint: fingerprint,
+            responsePayload: mergedPayload,
+            payloadFingerprint: this.computePayloadFingerprint(mergedPayload),
             isAnswered: true,
           };
         }
 
-        // Empty payload or clearing payload
         const hasData = Object.keys(payload).length > 0;
         if (!hasData) {
           return {
@@ -187,12 +180,10 @@ export class QuestionStateMachine {
           };
         }
 
-        const canonicalStr = JSON.stringify(payload, Object.keys(payload).sort());
-        const fingerprint = createHash('sha256').update(canonicalStr).digest('hex');
         return {
           selectedOptionId: null,
-          responsePayload: payload,
-          payloadFingerprint: fingerprint,
+          responsePayload: mergedPayload,
+          payloadFingerprint: this.computePayloadFingerprint(mergedPayload),
           isAnswered: true,
         };
       }
@@ -200,12 +191,10 @@ export class QuestionStateMachine {
       case 'MARK_FOR_REVIEW': {
         const existingPayload = currentState?.responsePayload || {};
         const updatedPayload = { ...existingPayload, isMarkedForReview: true };
-        const canonicalStr = JSON.stringify(updatedPayload, Object.keys(updatedPayload).sort());
-        const fingerprint = createHash('sha256').update(canonicalStr).digest('hex');
         return {
           selectedOptionId: currentState?.selectedOptionId ?? null,
           responsePayload: updatedPayload,
-          payloadFingerprint: fingerprint,
+          payloadFingerprint: this.computePayloadFingerprint(updatedPayload),
           isAnswered: currentState?.isAnswered ?? false,
         };
       }
@@ -213,27 +202,20 @@ export class QuestionStateMachine {
       case 'UNMARK_FOR_REVIEW': {
         const existingPayload = currentState?.responsePayload || {};
         const updatedPayload = { ...existingPayload, isMarkedForReview: false };
-        const canonicalStr = JSON.stringify(updatedPayload, Object.keys(updatedPayload).sort());
-        const fingerprint = createHash('sha256').update(canonicalStr).digest('hex');
         return {
           selectedOptionId: currentState?.selectedOptionId ?? null,
           responsePayload: updatedPayload,
-          payloadFingerprint: fingerprint,
+          payloadFingerprint: this.computePayloadFingerprint(updatedPayload),
           isAnswered: currentState?.isAnswered ?? false,
         };
       }
 
       default: {
-        // Unknown or custom interaction event: treat as answer payload if present
         const hasData = Object.keys(payload).length > 0;
-        const canonicalStr = JSON.stringify(payload, Object.keys(payload).sort());
-        const fingerprint = hasData
-          ? createHash('sha256').update(canonicalStr).digest('hex')
-          : null;
         return {
           selectedOptionId: (payload.selectedOptionId as string) || null,
           responsePayload: hasData ? payload : null,
-          payloadFingerprint: fingerprint,
+          payloadFingerprint: hasData ? this.computePayloadFingerprint(payload) : null,
           isAnswered: hasData,
         };
       }

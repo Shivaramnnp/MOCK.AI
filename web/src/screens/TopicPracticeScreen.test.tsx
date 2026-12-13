@@ -56,7 +56,9 @@ describe('TopicPracticeScreen — Complete Student Journey UI Test', () => {
     expect(screen.getByText('Provisional')).toBeInTheDocument();
     expect(screen.getByText('Pending Review')).toBeInTheDocument();
     expect(screen.getByText('Unclassified')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Verified Only' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: /Verified \+ Provisional/i })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: 'Verified Only' })).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByRole('button', { name: 'Provisional Only' })).toHaveAttribute('aria-pressed', 'false');
     expect(screen.getByText(/Verified Marking Scheme/i)).toBeInTheDocument();
   });
 
@@ -160,7 +162,7 @@ describe('TopicPracticeScreen — Complete Student Journey UI Test', () => {
     expect(startBtn).toBeDisabled();
   });
 
-  it('generates a strictly verified practice test by default and provisional practice only when opted in', () => {
+  it('generates a practice test with default Verified + Provisional and switches mode correctly', () => {
     render(
       <TopicPracticeScreen
         initialExamId="gate"
@@ -171,13 +173,17 @@ describe('TopicPracticeScreen — Complete Student Journey UI Test', () => {
       />
     );
 
-    // By default (Verified Only), machine_learning has 0 staff-verified questions -> Start MUST be disabled
+    // By default (Verified + Provisional), machine_learning has provisional questions eligible immediately
     const startBtn = screen.getByRole('button', { name: /Start Practice Test/i });
+    expect(startBtn).not.toBeDisabled();
+
+    // Switching to Verified Only mode: machine_learning has 0 staff-verified questions -> Start becomes disabled
+    fireEvent.click(screen.getByRole('button', { name: 'Verified Only' }));
     expect(startBtn).toBeDisabled();
     expect(screen.getByText(/0 verified questions eligible/i)).toBeInTheDocument();
 
-    // Explicit opt-in to Provisional Practice unlocks provisional pool with clear labeling
-    fireEvent.click(screen.getByRole('button', { name: 'Include Provisional' }));
+    // Explicit opt-in to Provisional Practice unlocks provisional pool
+    fireEvent.click(screen.getByRole('button', { name: /Verified \+ Provisional/i }));
     expect(startBtn).not.toBeDisabled();
 
     fireEvent.click(startBtn);
@@ -218,7 +224,7 @@ describe('TopicPracticeScreen — Complete Student Journey UI Test', () => {
       />
     );
 
-    fireEvent.click(screen.getByRole('button', { name: 'Include Provisional' }));
+    fireEvent.click(screen.getByRole('button', { name: /Verified \+ Provisional/i }));
     fireEvent.click(screen.getByText('Select All'));
     const eligibleNum = Number(screen.getByTestId('summary-eligible-count').textContent);
     expect(eligibleNum).toBeGreaterThan(0);
@@ -249,7 +255,7 @@ describe('TopicPracticeScreen — Complete Student Journey UI Test', () => {
       );
 
       // Explicitly opt into Provisional Practice to test large (> 30) uncapped pool
-      fireEvent.click(screen.getByRole('button', { name: 'Include Provisional' }));
+      fireEvent.click(screen.getByRole('button', { name: /Verified \+ Provisional/i }));
       fireEvent.click(screen.getByText('Select All'));
 
       // Eligible counter must NOT be capped at 10 and is truthfully labeled provisional
@@ -284,7 +290,7 @@ describe('TopicPracticeScreen — Complete Student Journey UI Test', () => {
         />
       );
 
-      fireEvent.click(screen.getByRole('button', { name: 'Include Provisional' }));
+      fireEvent.click(screen.getByRole('button', { name: /Verified \+ Provisional/i }));
       fireEvent.click(screen.getByText('Select All'));
 
       const eligibleBadge = screen.getByText(/eligible \(provisional\) questions eligible/i);
@@ -331,7 +337,7 @@ describe('TopicPracticeScreen — Complete Student Journey UI Test', () => {
         />
       );
 
-      fireEvent.click(screen.getByRole('button', { name: 'Include Provisional' }));
+      fireEvent.click(screen.getByRole('button', { name: /Verified \+ Provisional/i }));
       fireEvent.click(screen.getByText('Select All'));
       const customInput = screen.getByLabelText('Custom question count');
       const startBtn = screen.getByRole('button', { name: /Start Practice Test/i });
@@ -377,7 +383,7 @@ describe('TopicPracticeScreen — Complete Student Journey UI Test', () => {
         />
       );
 
-      fireEvent.click(screen.getByRole('button', { name: 'Include Provisional' }));
+      fireEvent.click(screen.getByRole('button', { name: /Verified \+ Provisional/i }));
       fireEvent.click(screen.getByText('Select All'));
       const eligibleAll = Number(
         screen.getByText(/eligible \(provisional\) questions eligible/i).textContent?.match(/(\d+)\s+eligible/)?.[1] || 0
@@ -428,6 +434,41 @@ describe('TopicPracticeScreen — Complete Student Journey UI Test', () => {
       // Clicking Clear Selection must stay cleared (not snap back to initialTopicId!)
       fireEvent.click(screen.getByRole('button', { name: /Clear Selection/i }));
       expect(screen.getByText('0 Selected')).toBeInTheDocument();
+    });
+
+    it('filters topics by search keyword and toggles Available Only without hiding empty topics by default', () => {
+      render(
+        <TopicPracticeScreen
+          initialExamId="gate"
+          initialSubjectId="data_science_ai"
+          onBack={mockOnBack}
+          onStartTest={mockOnStartTest}
+        />
+      );
+
+      // Search input finds specific topic cleanly
+      const searchInput = screen.getByLabelText('Search topics in selected subject');
+      fireEvent.change(searchInput, { target: { value: 'Machine Learning' } });
+      expect(screen.getAllByText('Machine Learning').length).toBeGreaterThan(0);
+
+      // Available Only toggle switches state cleanly
+      const availableBtn = screen.getByRole('button', { name: /Available Only|Showing Available/i });
+      fireEvent.click(availableBtn);
+      expect(availableBtn).toHaveAttribute('aria-pressed', 'true');
+    });
+
+    it('keeps 30-discipline search collapsed until Browse all 30 is clicked', () => {
+      render(
+        <TopicPracticeScreen
+          initialExamId="gate"
+          onBack={mockOnBack}
+          onStartTest={mockOnStartTest}
+        />
+      );
+
+      expect(screen.queryByPlaceholderText(/Filter 30 disciplines/i)).not.toBeInTheDocument();
+      fireEvent.click(screen.getByRole('button', { name: /Browse all 30/i }));
+      expect(screen.getByPlaceholderText(/Filter 30 disciplines/i)).toBeInTheDocument();
     });
   });
 });

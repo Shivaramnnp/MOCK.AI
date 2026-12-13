@@ -48,15 +48,18 @@ export type DisplayMode =
 
 export type TopicClassificationStatus =
   | 'VERIFIED'
+  | 'STAFF_CLASSIFIED'
   | 'PENDING_REVIEW'
   | 'REVIEW_REQUIRED'
   | 'UNCLASSIFIED'
   | 'UNCATEGORIZED'
-  | 'REJECTED';
+  | 'REJECTED'
+  | 'PROVISIONAL_RULE';
 
 export type TopicClassificationSource =
   | 'OFFICIAL'
   | 'STAFF'
+  | 'MANUAL_STAFF'
   | 'RULE_BASED'
   | 'AI_ASSISTED'
   | 'MANUAL';
@@ -68,6 +71,9 @@ export interface QuestionTopicMetadata {
   secondaryTopicNames: string[];
   subtopicId?: string | null;
   subtopicName?: string | null;
+  canonicalConceptId?: string | null;
+  disciplineId?: string | null;
+  taxonomyId?: string | null;
   classificationStatus: TopicClassificationStatus;
   classificationSource: TopicClassificationSource;
   confidence: number | null;

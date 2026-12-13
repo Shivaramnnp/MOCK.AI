@@ -19,6 +19,8 @@ import { SourceEvidence, BoundingBox2D } from '../contracts/evidence';
 import {
   CanonicalQuestionIR,
   CanonicalOptionIR,
+  CanonicalAnswerIR,
+  CanonicalScoringIR,
 } from '../contracts/canonicalQuestionIR';
 import {
   AssessmentDocumentGraph,
@@ -45,6 +47,11 @@ export interface QuestionSegmentationResult {
 
 const STIMULUS_START_PATTERN = /^(?:Directions?\s*(?:\(Q(?:s)?\.?\s*\d+\s*(?:-|to)\s*\d+\)|\bfor\s+Questions?\s*\d+)|Common\s+Data\s+for\s+Questions?|Read\s+the\s+following\s+(?:passage|table|data|case))/i;
 
+export interface QuestionSegmentationOptions {
+  answerKeys?: Record<number, Partial<CanonicalAnswerIR>>;
+  scoringConfig?: CanonicalScoringIR;
+}
+
 export class UniversalQuestionSegmenter {
   /**
    * Segments DocumentIR and DocumentGraphs into CanonicalQuestionIR, AssetGraph, and AssessmentDocumentGraph.
@@ -53,7 +60,8 @@ export class UniversalQuestionSegmenter {
   segmentDocument(
     documentIR: DocumentIR,
     pageGraphs: Map<number, DocumentGraph>,
-    profile: AssessmentProfile = UNIVERSAL_DEFAULT_PROFILE
+    profile: AssessmentProfile = UNIVERSAL_DEFAULT_PROFILE,
+    options?: QuestionSegmentationOptions
   ): QuestionSegmentationResult {
     // 1. Initialize AssetGraph and populate media assets
     const assetGraph = createEmptyAssetGraph(documentIR.documentId);
@@ -263,6 +271,34 @@ export class UniversalQuestionSegmenter {
         assetHashes: [],
       });
 
+      const suppliedAnswer = options?.answerKeys?.[qNum];
+      const resolvedAnswer: CanonicalAnswerIR = suppliedAnswer
+        ? {
+            type: suppliedAnswer.type ?? qType,
+            correctKeys: suppliedAnswer.correctKeys,
+            correctIndices: suppliedAnswer.correctIndices,
+            numericValue: suppliedAnswer.numericValue,
+            numericRange: suppliedAnswer.numericRange,
+            numericRanges: suppliedAnswer.numericRanges,
+            mapping: suppliedAnswer.mapping,
+            isMta: suppliedAnswer.isMta,
+            explanation: suppliedAnswer.explanation,
+            provenance: suppliedAnswer.provenance || 'SOURCE_OFFICIAL_KEY',
+          }
+        : {
+            // Never fabricate Option-A or 0.0 NAT answers when source key is unavailable
+            type: qType,
+            provenance: 'UNRESOLVED',
+          };
+
+      const resolvedScoring: CanonicalScoringIR = options?.scoringConfig
+        ? { ...options.scoringConfig }
+        : {
+            marks: 2.0,
+            negativeMarks: qType === 'NAT' ? 0.0 : 0.5,
+            isConfigured: Boolean(suppliedAnswer),
+          };
+
       // Build initial CanonicalQuestionIR
       const canonicalQ: CanonicalQuestionIR = {
         id: qId,
@@ -277,18 +313,8 @@ export class UniversalQuestionSegmenter {
           contentBlocks: [{ type: 'text', content: stemText }],
         },
         options: canonicalOptions,
-        answer: {
-          type: qType,
-          correctKeys: canonicalOptions.length > 0 ? [canonicalOptions[0].key] : undefined,
-          numericValue: qType === 'NAT' ? 0.0 : undefined,
-          numericRange: qType === 'NAT' ? { min: 0.0, max: 100.0 } : undefined,
-          provenance: 'SOURCE_OFFICIAL_KEY',
-        },
-        scoring: {
-          marks: 2.0,
-          negativeMarks: qType === 'NAT' ? 0.0 : 0.5,
-          isConfigured: true,
-        },
+        answer: resolvedAnswer,
+        scoring: resolvedScoring,
         evidenceChain: [fullEvidence],
         verification: {
           status: 'UNVERIFIED',
@@ -309,7 +335,7 @@ export class UniversalQuestionSegmenter {
       canonicalQ.verification.invariantsFailed = verdict.invariantsFlagged.map((r) => r.invariantName);
 
       if (verdict.status === 'CERTIFIED') {
-        canonicalQ.verification.certifiedAt = Date.now();
+        canonicalQ.verification.certifiedAt = documentIR.createdAt || 0;
         canonicalQ.verification.certifiedBy = 'UADUE_INVARIANT_ENGINE';
       } else {
         // Enqueue to 1% review queue
@@ -320,6 +346,8 @@ export class UniversalQuestionSegmenter {
             ? 'OPTION_STRUCTURE'
             : verdict.invariantsFlagged.some((r) => r.category === 'MATH')
             ? 'MATH_SYNTAX'
+            : verdict.invariantsFlagged.some((r) => r.category === 'ANSWER_KEY')
+            ? 'ANSWER_KEY'
             : 'OTHER',
           severity: verdict.status === 'FAILED' ? 'FATAL' : 'REVIEW_REQUIRED',
           details: {
@@ -413,15 +441,15 @@ export class UniversalQuestionSegmenter {
   private mergeBoundingBoxes(elements: DocumentIRElement[], sourceId: string): SourceEvidence {
     if (elements.length === 0) {
       return {
-        evidenceId: `ev_${Date.now()}_empty`,
+        evidenceId: `ev_${sourceId}_empty`,
         sourceId,
         pageNumber: 1,
         bbox: { x0: 0, y0: 0, x1: 0, y1: 0, width: 0, height: 0, unit: 'pt' },
-        contentHash: 'empty_hash',
+        contentHash: '',
         rawTextStream: '',
         extractionMethod: 'NATIVE_VECTOR_STREAM',
         detectorConfidence: 1.0,
-        timestamp: Date.now(),
+        timestamp: 0,
       };
     }
 
@@ -460,7 +488,7 @@ export class UniversalQuestionSegmenter {
       rawTextStream: rawText.trim(),
       extractionMethod: 'NATIVE_VECTOR_STREAM',
       detectorConfidence: 1.0,
-      timestamp: Date.now(),
+      timestamp: 0,
     };
   }
 }

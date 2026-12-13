@@ -195,7 +195,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ onAuthSuccess }) => {
       setErrorMessage('Password must be at least 6 characters long.');
       return;
     }
-    if (confirmPassword && password !== confirmPassword) {
+    if (password !== confirmPassword) {
       setErrorMessage('Passwords do not match. Please verify your password.');
       return;
     }

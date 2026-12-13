@@ -51,10 +51,19 @@ class SupabaseService {
       if (raw) {
         try {
           const parsed = JSON.parse(raw);
-          // Only use localStorage if it has valid values and is not a deprecated project
-          if (parsed && parsed.url && parsed.anonKey && !parsed.url.includes('uvguvbrlcbdmghmwcbuq')) {
+          const cleaned = parsed?.url ? sanitizeSupabaseUrl(String(parsed.url)) : '';
+          const isAllowedUrl =
+            cleaned.startsWith('https://') ||
+            cleaned.startsWith('http://localhost') ||
+            cleaned.startsWith('http://127.0.0.1');
+          if (
+            parsed &&
+            isAllowedUrl &&
+            parsed.anonKey &&
+            !cleaned.includes('uvguvbrlcbdmghmwcbuq')
+          ) {
             return {
-              url: sanitizeSupabaseUrl(parsed.url),
+              url: cleaned,
               anonKey: parsed.anonKey,
             };
           }
@@ -159,7 +168,7 @@ class SupabaseService {
       }
     }
 
-    // 2. Check local persisted session
+    // 2. Check local persisted session (strictly explicit local/demo fallback, never bypasses stale cloud sessions)
     const localSession = this.getLocalSession();
     if (localSession) {
       // Auto-purge any stale fake OAuth dummy sessions created by previous bug
@@ -175,7 +184,20 @@ class SupabaseService {
         }
         return { user: null, isAuthenticated: false };
       }
-      return { user: localSession, isAuthenticated: true };
+
+      const isExplicitLocalSession =
+        !this.client ||
+        localSession.uid?.startsWith('demo-') ||
+        localSession.uid?.startsWith('usr-');
+      if (isExplicitLocalSession) {
+        storage.setActiveUserId(localSession.uid);
+        return { user: localSession, isAuthenticated: true };
+      }
+
+      // Stale remote session without active Supabase token — fail closed
+      this.clearLocalSession();
+      storage.clearProfile();
+      return { user: null, isAuthenticated: false };
     }
 
     return { user: null, isAuthenticated: false };
@@ -312,20 +334,28 @@ class SupabaseService {
    */
   async checkPhoneExists(phone: string): Promise<{ exists: boolean }> {
     if (!this.client || !phone.trim()) return { exists: false };
-    // Normalize: strip non-digits for comparison
+    // Normalize: strip non-digits and PostgREST filter delimiters safely
     const normalized = phone.replace(/\D/g, '');
     if (normalized.length < 7) return { exists: false };
 
     try {
+      const { data: rpcExists, error: rpcError } = await this.client.rpc('check_phone_exists', {
+        p_phone: phone.trim(),
+      });
+      if (!rpcError && typeof rpcExists === 'boolean') {
+        return { exists: rpcExists };
+      }
+
+      const safeFormatted = phone.replace(/[^+\d\s-]/g, '').trim();
       const { data, error } = await this.client
         .from('profiles')
         .select('id')
-        .or(`phone_number.eq.${normalized},phone_number.eq.${phone.trim()}`)
+        .or(`phone_number.eq."${normalized}",phone_number.eq."${safeFormatted}"`)
         .limit(1);
 
       if (error) {
         console.warn('Phone uniqueness check failed:', error.message);
-        return { exists: false }; // non-fatal; let signup proceed
+        return { exists: false };
       }
       return { exists: !!(data && data.length > 0) };
     } catch {
@@ -381,19 +411,16 @@ class SupabaseService {
         error.message.toLowerCase().includes('email rate limit') ||
         error.message.toLowerCase().includes('rate limit exceeded')
       ) {
-        // Account was created successfully but confirmation email failed.
-        // Treat as confirmationRequired so user can try resend or sign in directly.
-        const fallbackProfile: UserProfile = {
-          uid: `user-${Date.now()}`,
+        // Confirmation email failed — do NOT mark user locally authenticated before verification
+        const pendingProfile: UserProfile = {
+          uid: `pending-${Date.now()}`,
           fullName: userData.fullName,
           email,
           phoneNumber: userData.phone || '',
           role: userData.role,
           createdAt: Date.now(),
         };
-        storage.saveProfile(fallbackProfile);
-        this.saveLocalSession(fallbackProfile);
-        return { user: fallbackProfile, confirmationRequired: true };
+        return { user: pendingProfile, confirmationRequired: true };
       }
       // User already exists
       if (
@@ -416,8 +443,11 @@ class SupabaseService {
       createdAt: Date.now(),
     };
 
-    storage.saveProfile(profile);
-    this.saveLocalSession(profile);
+    // Only establish authenticated local session when Supabase returned a live session
+    if (data.session) {
+      storage.saveProfile(profile);
+      this.saveLocalSession(profile);
+    }
 
     // Sync profile to Supabase public.profiles if session exists
     if (this.client && data.session && user?.id) {
@@ -687,14 +717,15 @@ class SupabaseService {
   // --- Local Fallback Helpers ---
 
   signInLocal(email: string, fullName?: string, role: UserRole = 'LEARNER'): { user: UserProfile } {
-    const profile = storage.getProfile();
-    profile.email = email;
-    if (fullName) {
-      profile.fullName = fullName;
-    } else if (!profile.fullName) {
-      profile.fullName = email.split('@')[0];
-    }
-    profile.role = role;
+    const cleanEmail = email.trim().toLowerCase();
+    const stableSlug = cleanEmail.replace(/[^a-z0-9]/g, '_').slice(0, 24) || String(Date.now());
+    const profile: UserProfile = {
+      uid: `usr-${stableSlug}`,
+      fullName: fullName?.trim() || email.split('@')[0] || 'Scholar',
+      email,
+      role,
+      createdAt: Date.now(),
+    };
     storage.saveProfile(profile);
     this.saveLocalSession(profile);
     return { user: profile };

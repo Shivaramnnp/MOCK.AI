@@ -25,12 +25,14 @@ export function checkMathInvariants(text: string): InvariantValidationReport[] {
   const reports: InvariantValidationReport[] = [];
   if (!text) return reports;
 
-  // 1. Single dollar count check (unescaped)
+  // 1a. Single dollar count check (unescaped) and display math ($$) parity
   let singleDollarCount = 0;
+  let doubleDollarCount = 0;
   for (let i = 0; i < text.length; i++) {
     if (text[i] === '$' && (i === 0 || text[i - 1] !== '\\')) {
       if (text[i + 1] === '$') {
-        i++; // skip double dollar
+        doubleDollarCount++;
+        i++; // skip second dollar
       } else {
         singleDollarCount++;
       }
@@ -50,6 +52,40 @@ export function checkMathInvariants(text: string): InvariantValidationReport[] {
       invariantName: 'UNCLOSED_INLINE_MATH',
       category: 'MATH',
       passed: true,
+      severity: 'REVIEW_REQUIRED',
+    });
+  }
+
+  if (doubleDollarCount % 2 !== 0) {
+    reports.push({
+      invariantName: 'UNCLOSED_DISPLAY_MATH',
+      category: 'MATH',
+      passed: false,
+      message: 'Found odd number of unescaped "$$" delimiters (unclosed display LaTeX math).',
+      severity: 'REVIEW_REQUIRED',
+    });
+  }
+
+  // 1b. Balanced LaTeX curly braces {} (ignoring escaped \{ and \})
+  let braceDepth = 0;
+  let braceUnbalanced = false;
+  for (let i = 0; i < text.length; i++) {
+    if (text[i] === '\\' && (text[i + 1] === '{' || text[i + 1] === '}')) {
+      i++;
+      continue;
+    }
+    if (text[i] === '{') braceDepth++;
+    else if (text[i] === '}') {
+      braceDepth--;
+      if (braceDepth < 0) braceUnbalanced = true;
+    }
+  }
+  if (braceUnbalanced || braceDepth !== 0) {
+    reports.push({
+      invariantName: 'UNBALANCED_LATEX_BRACES',
+      category: 'MATH',
+      passed: false,
+      message: 'Found unbalanced curly braces "{}" in mathematical expression.',
       severity: 'REVIEW_REQUIRED',
     });
   }
@@ -93,8 +129,10 @@ export function checkMathInvariants(text: string): InvariantValidationReport[] {
   return reports;
 }
 
-const MOJIBAKE_REGEX = /[ȵÏȷȺƺȹƽÔÖÕÛÜÝþÊæɇàͧͬçéèêíìîóòôúùûāēīōūšžćč]/;
-const OCR_MATH_CORRUPTION_REGEX = /(?:coté|\bCS\s+s\b|@\s*\)|sin\s*@|cos\s*@|tan\s*@)/i;
+// Match corrupted legacy CMap / C1 / IPA mojibake without flagging legitimate accented Latin letters
+const MOJIBAKE_REGEX = /[ȵÏȷȺƺȹƽɇþæÔÖÕÛÜÝÊàͧͬ]/;
+// Flag corrupted trig/@ math symbols while excluding symbol-tuple list entries such as "(23, V, @)"
+const OCR_MATH_CORRUPTION_REGEX = /(?:coté|\bCS\s+s\b|(?:^|\(|[a-z0-9+\-=/])\s*@\s*\)|sin\s*@|cos\s*@|tan\s*@)/i;
 
 /**
  * Checks for corrupted legacy font encoding (mojibake) and OCR math corruption artifacts.
@@ -186,7 +224,8 @@ export function checkStemCompletenessInvariants(q: CanonicalQuestionIR): Invaria
  */
 export function checkStemLeakageInvariants(q: CanonicalQuestionIR): InvariantValidationReport[] {
   const reports: InvariantValidationReport[] = [];
-  const NEXT_QUESTION_PATTERN = /(?:Q(?:uestion)?\.?\s*\d+[:.)\s]|\b\d{1,3}\.\s+[A-Z]|\bQuestion\s+ID\s*:\s*\d+)/i;
+  // Case-sensitive for bare "1. A..." so ordinary decimal sentences like "1. some value" don't false-trigger
+  const NEXT_QUESTION_PATTERN = /(?:[Qq](?:uestion)?\.?\s*\d+[:.)\s]|\b\d{1,3}\.\s+[A-Z]|\bQuestion\s+ID\s*:\s*\d+)/;
 
   for (const opt of q.options) {
     const text = opt.text || '';
@@ -398,6 +437,45 @@ export function checkAnswerInvariants(q: CanonicalQuestionIR): InvariantValidati
         severity: 'REVIEW_REQUIRED',
       });
     }
+  } else if (q.questionType === 'MSQ') {
+    const validKeys = (q.answer.correctKeys || []).filter((k) =>
+      q.options.some((o) => o.key.toUpperCase() === k.toUpperCase())
+    );
+    const hasValidMsq = Boolean(q.answer.correctKeys && q.answer.correctKeys.length >= 1 && validKeys.length === q.answer.correctKeys.length);
+    if (!hasValidMsq) {
+      reports.push({
+        invariantName: 'VALID_MSQ_ANSWER_TARGETS',
+        category: 'ANSWER_KEY',
+        passed: false,
+        message: `MSQ answer keys "${q.answer.correctKeys?.join(',') || ''}" do not match valid options.`,
+        severity: 'REVIEW_REQUIRED',
+      });
+    } else {
+      reports.push({
+        invariantName: 'VALID_MSQ_ANSWER_TARGETS',
+        category: 'ANSWER_KEY',
+        passed: true,
+        severity: 'REVIEW_REQUIRED',
+      });
+    }
+  } else if (q.questionType === 'MATCHING') {
+    const hasMapping = Boolean(q.answer.mapping && Object.keys(q.answer.mapping).length > 0);
+    if (!hasMapping) {
+      reports.push({
+        invariantName: 'VALID_MATCHING_KEY',
+        category: 'ANSWER_KEY',
+        passed: false,
+        message: 'Matching question lacks answer key mapping pairs.',
+        severity: 'REVIEW_REQUIRED',
+      });
+    } else {
+      reports.push({
+        invariantName: 'VALID_MATCHING_KEY',
+        category: 'ANSWER_KEY',
+        passed: true,
+        severity: 'REVIEW_REQUIRED',
+      });
+    }
   }
 
   return reports;
@@ -481,8 +559,39 @@ export function evaluateUadueInvariants(q: CanonicalQuestionIR): CertificationVe
     confVector.textConfidence = 0.5;
   }
 
+  // 6. Table confidence from table content blocks
+  const tableBlocks = [
+    ...(q.prompt.contentBlocks || []),
+    ...(q.stimulus?.contentBlocks || []),
+  ].filter((b) => (b as any).type === 'table');
+  if (tableBlocks.length > 0) {
+    const hasBrokenTable = tableBlocks.some((t: any) => {
+      const rows = Array.isArray(t.rows) ? t.rows : [];
+      const headers = Array.isArray(t.headers) ? t.headers : [];
+      return rows.length === 0 && headers.length === 0;
+    });
+    confVector.tableConfidence = hasBrokenTable ? 0.3 : 1.0;
+  }
+
+  // 7. Visual / diagram confidence from diagram blocks and image assets
+  const visualBlocks = [
+    ...(q.prompt.contentBlocks || []),
+    ...(q.stimulus?.contentBlocks || []),
+    ...q.options.flatMap((o) => o.contentBlocks || []),
+  ].filter((b) => (b as any).type === 'diagram' || (b as any).type === 'image');
+  if (visualBlocks.length > 0) {
+    const hasMissingAsset = visualBlocks.some((vb: any) => !vb.assetUrl && !vb.imageUrl && !vb.url && !vb.assetId);
+    confVector.visualConfidence = hasMissingAsset ? 0.4 : 1.0;
+  }
+
   // UI score
-  confVector.uiFidelityScore = (confVector.mathConfidence + confVector.ownershipConfidence + confVector.answerConfidence) / 3;
+  confVector.uiFidelityScore =
+    (confVector.mathConfidence +
+      confVector.ownershipConfidence +
+      confVector.answerConfidence +
+      confVector.tableConfidence +
+      confVector.visualConfidence) /
+    5;
 
   let status: 'CERTIFIED' | 'REVIEW_REQUIRED' | 'FAILED' = 'CERTIFIED';
   let confidence = 1.0;

@@ -224,8 +224,8 @@ export function parseExactNumericInput(
     };
   }
 
-  // 4. Check for standard decimal or scientific notation: e.g. "12.34", "-0.05", "1.5e-3", "42"
-  const decimalMatch = trimmed.match(/^([+-])?(\d+)(?:\.(\d+))?(?:[eE]([+-]?\d+))?$/);
+  // 4. Check for standard decimal or scientific notation: e.g. "12.34", ".5", "-0.05", "1.5e-3", "42"
+  const decimalMatch = trimmed.match(/^([+-])?(?:(\d+)(?:\.(\d+))?|\.(\d+))(?:[eE]([+-]?\d+))?$/);
   if (!decimalMatch) {
     return {
       isSuccess: false,
@@ -236,15 +236,30 @@ export function parseExactNumericInput(
   }
 
   const sign = decimalMatch[1] === '-' ? '-' : '+';
-  const integerPart = decimalMatch[2];
-  const fractionalPart = decimalMatch[3] || '';
-  const exponentStr = decimalMatch[4] || '0';
+  const integerPart = decimalMatch[2] || '';
+  const fractionalPart = decimalMatch[3] || decimalMatch[4] || '';
+  const exponentStr = decimalMatch[5] || '0';
 
   if (integerPart.length + fractionalPart.length > MAX_NUMERIC_DIGITS) {
     return {
       isSuccess: false,
       errorCode: 'EXCEEDS_MAX_NUMERIC_MAGNITUDE',
       errorMessage: `Decimal digit count exceeds maximum limit (${MAX_NUMERIC_DIGITS})`,
+      rawInput,
+    };
+  }
+
+  const combinedDigits = (integerPart + fractionalPart).replace(/^0+/, '') || '0';
+  if (combinedDigits === '0') {
+    return {
+      isSuccess: true,
+      parsedRepresentation: {
+        format: 'EXACT_DECIMAL',
+        sign: '+',
+        coefficientDigits: '0',
+        exponent: '0',
+        rawSourceString: trimmed,
+      },
       rawInput,
     };
   }
@@ -260,10 +275,6 @@ export function parseExactNumericInput(
     };
   }
 
-  // Compute exact coefficient and exponent
-  // e.g. "12.34" => integerPart="12", fractionalPart="34", combined="1234", exponent = -2
-  // Strip leading zeros on combined digits, but keep at least '0'
-  const combinedDigits = (integerPart + fractionalPart).replace(/^0+/, '') || '0';
   const decimalPlaces = fractionalPart.length;
   const baseExponent = BigInt(exponentStr) - BigInt(decimalPlaces);
 
@@ -329,12 +340,7 @@ export function evaluateExactNumericMatch(
     const absDiffNum = diffNum < 0n ? -diffNum : diffNum;
     const commonDen = userRat.den * targetRat.den;
 
-    // Exact match
-    if (absDiffNum === 0n) {
-      return { isMatch: true, details: `Exact numeric equality between ${userRep.rawSourceString} and ${targetRep.rawSourceString}` };
-    }
-
-    // Tolerance check if configured
+    // Validate tolerance configuration upfront (never let malformed config pass silently)
     if (toleranceConfig?.absoluteTolerance || toleranceConfig?.relativeTolerancePercent) {
       if (!toleranceConfig.boundsInclusivity) {
         return {
@@ -342,42 +348,73 @@ export function evaluateExactNumericMatch(
           details: 'Missing mandatory boundsInclusivity in tolerance configuration; fails closed',
         };
       }
+      if (toleranceConfig.absoluteTolerance) {
+        const absTolCheck = parseExactNumericInput(toleranceConfig.absoluteTolerance);
+        if (!absTolCheck.isSuccess || !absTolCheck.parsedRepresentation) {
+          return {
+            isMatch: false,
+            details: `Invalid absoluteTolerance configuration '${toleranceConfig.absoluteTolerance}'; fails closed`,
+          };
+        }
+      }
+      if (toleranceConfig.relativeTolerancePercent) {
+        const relTolCheck = parseExactNumericInput(toleranceConfig.relativeTolerancePercent);
+        if (!relTolCheck.isSuccess || !relTolCheck.parsedRepresentation) {
+          return {
+            isMatch: false,
+            details: `Invalid relativeTolerancePercent configuration '${toleranceConfig.relativeTolerancePercent}'; fails closed`,
+          };
+        }
+      }
+    }
+
+    // Exact match
+    if (absDiffNum === 0n) {
+      return { isMatch: true, details: `Exact numeric equality between ${userRep.rawSourceString} and ${targetRep.rawSourceString}` };
     }
 
     if (toleranceConfig?.absoluteTolerance) {
       const absTolParsed = parseExactNumericInput(toleranceConfig.absoluteTolerance);
-      if (absTolParsed.isSuccess && absTolParsed.parsedRepresentation) {
-        const tolRat = toBigIntRational(absTolParsed.parsedRepresentation);
-        // |diff| <= tol <=> absDiffNum * tol.den <= tol.num * commonDen
-        const isWithinAbsTol =
-          toleranceConfig.boundsInclusivity === 'INCLUSIVE'
-            ? absDiffNum * tolRat.den <= tolRat.num * commonDen
-            : absDiffNum * tolRat.den < tolRat.num * commonDen;
-        if (isWithinAbsTol) {
-          return { isMatch: true, details: `Value within absolute tolerance ${toleranceConfig.absoluteTolerance}` };
-        }
+      if (!absTolParsed.isSuccess || !absTolParsed.parsedRepresentation) {
+        return {
+          isMatch: false,
+          details: `Invalid absoluteTolerance configuration '${toleranceConfig.absoluteTolerance}'; fails closed`,
+        };
+      }
+      const tolRat = toBigIntRational(absTolParsed.parsedRepresentation);
+      // |diff| <= tol <=> absDiffNum * tol.den <= tol.num * commonDen
+      const isWithinAbsTol =
+        toleranceConfig.boundsInclusivity === 'INCLUSIVE'
+          ? absDiffNum * tolRat.den <= tolRat.num * commonDen
+          : absDiffNum * tolRat.den < tolRat.num * commonDen;
+      if (isWithinAbsTol) {
+        return { isMatch: true, details: `Value within absolute tolerance ${toleranceConfig.absoluteTolerance}` };
       }
     }
 
     if (toleranceConfig?.relativeTolerancePercent) {
       const relTolParsed = parseExactNumericInput(toleranceConfig.relativeTolerancePercent);
-      if (relTolParsed.isSuccess && relTolParsed.parsedRepresentation) {
-        // relative tol percent: |diff| / |target| <= percent / 100
-        const relRat = toBigIntRational(relTolParsed.parsedRepresentation);
-        const absTargetNum = targetRat.num < 0n ? -targetRat.num : targetRat.num;
-        if (absTargetNum > 0n) {
-          // absDiffNum / (user.den * target.den) <= (rel.num / (rel.den * 100)) * (target.num / target.den)
-          // absDiffNum * rel.den * 100 * target.den <= rel.num * absTargetNum * user.den * target.den
-          // Cancelling target.den: absDiffNum * rel.den * 100 <= rel.num * absTargetNum * user.den
-          const leftSide = absDiffNum * relRat.den * 100n;
-          const rightSide = relRat.num * absTargetNum * userRat.den;
-          const isWithinRelTol =
-            toleranceConfig.boundsInclusivity === 'INCLUSIVE'
-              ? leftSide <= rightSide
-              : leftSide < rightSide;
-          if (isWithinRelTol) {
-            return { isMatch: true, details: `Value within relative tolerance ${toleranceConfig.relativeTolerancePercent}%` };
-          }
+      if (!relTolParsed.isSuccess || !relTolParsed.parsedRepresentation) {
+        return {
+          isMatch: false,
+          details: `Invalid relativeTolerancePercent configuration '${toleranceConfig.relativeTolerancePercent}'; fails closed`,
+        };
+      }
+      // relative tol percent: |diff| / |target| <= percent / 100
+      const relRat = toBigIntRational(relTolParsed.parsedRepresentation);
+      const absTargetNum = targetRat.num < 0n ? -targetRat.num : targetRat.num;
+      if (absTargetNum > 0n) {
+        // absDiffNum / (user.den * target.den) <= (rel.num / (rel.den * 100)) * (target.num / target.den)
+        // absDiffNum * rel.den * 100 * target.den <= rel.num * absTargetNum * user.den * target.den
+        // Cancelling target.den: absDiffNum * rel.den * 100 <= rel.num * absTargetNum * user.den
+        const leftSide = absDiffNum * relRat.den * 100n;
+        const rightSide = relRat.num * absTargetNum * userRat.den;
+        const isWithinRelTol =
+          toleranceConfig.boundsInclusivity === 'INCLUSIVE'
+            ? leftSide <= rightSide
+            : leftSide < rightSide;
+        if (isWithinRelTol) {
+          return { isMatch: true, details: `Value within relative tolerance ${toleranceConfig.relativeTolerancePercent}%` };
         }
       }
     }

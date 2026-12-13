@@ -31,7 +31,43 @@ export const LatexRenderer: React.FC<LatexRendererProps> = ({ content, className
       return `___KATEX_TOKEN_${idx}___`;
     };
 
-    let processed = content.normalize('NFKD');
+    const supCharMap: Record<string, string> = {
+      '⁰': '0',
+      '¹': '1',
+      '²': '2',
+      '³': '3',
+      '⁴': '4',
+      '⁵': '5',
+      '⁶': '6',
+      '⁷': '7',
+      '⁸': '8',
+      '⁹': '9',
+      '⁺': '+',
+      '⁻': '-',
+      'ⁿ': 'n',
+      'ⁱ': 'i',
+    };
+    const decodeSupChars = (sups: string) =>
+      sups
+        .split('')
+        .map((c: string) => supCharMap[c] || c)
+        .join('');
+
+    // Preserve Unicode superscripts (nth roots, exponents, negative/variable powers) & vulgar fractions before NFKD compatibility decomposition
+    let processed = content
+      .replace(
+        /([⁰¹²³⁴⁵⁶⁷⁸⁹]+)√([0-9A-Za-z]+)/g,
+        (_, sups, rad) => `\\sqrt[${decodeSupChars(sups)}]{${rad}}`
+      )
+      .replace(
+        /([A-Za-z0-9\)\]\u0370-\u03FF\u{1D400}-\u{1D7FF}])([⁺⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿⁱ]+)/gu,
+        (_, base, sups) => `${base}^{${decodeSupChars(sups)}}`
+      )
+      .replace(/(^|\s)⁰([CFK]\b)/g, '$1°$2')
+      .replace(/½/g, '1/2')
+      .replace(/¼/g, '1/4')
+      .replace(/¾/g, '3/4')
+      .normalize('NFKD');
 
     // Pre-normalize Symbol font glyphs, private use area math characters, and MathType brackets
     processed = processed
@@ -110,13 +146,13 @@ export const LatexRenderer: React.FC<LatexRendererProps> = ({ content, className
 
     // Pre-normalize unicode symbols into standard LaTeX before delimiter tokenization
     processed = processed
-      .replace(/µ|μ(?=[_^])/g, '\\mu')
+      .replace(/(?:µ|μ)(?=[_^])/g, '\\mu')
       .replace(/µ|μ/g, '\\mu ')
       .replace(/π(?=[_^])/g, '\\pi')
       .replace(/π/g, '\\pi ')
       .replace(/θ(?=[_^])/g, '\\theta')
       .replace(/θ/g, '\\theta ')
-      .replace(/φ|ϕ(?=[_^])/g, '\\phi')
+      .replace(/(?:φ|ϕ)(?=[_^])/g, '\\phi')
       .replace(/φ|ϕ/g, '\\phi ')
       .replace(/α(?=[_^])/g, '\\alpha')
       .replace(/α/g, '\\alpha ')
@@ -312,7 +348,7 @@ export const LatexRenderer: React.FC<LatexRendererProps> = ({ content, className
 
     // 7. Compound math constructs (limits, integrals, sums, fractions, roots, blackboard bold, operators)
     const compoundRegex =
-      /(\\(?:lim|sum|int|iint|iiint|prod|frac|dfrac|tfrac|sqrt|cbrt|mathbb|mathbf|mathit|mathrm|mathcal|vec|hat|bar|tilde|dot|ddot|operatorname|binom)(?:_\{[^\}]+\}|\^\{[^\}]+\}|_[a-zA-Z0-9]+|\^[a-zA-Z0-9]+|\{(?:[^{}]|\{[^{}]*\})*\})+(?:\([^\)]+\))?)/g;
+      /(\\(?:lim|sum|int|iint|iiint|prod|frac|dfrac|tfrac|sqrt|cbrt|mathbb|mathbf|mathit|mathrm|mathcal|vec|hat|bar|tilde|dot|ddot|operatorname|binom)(?:\[[^\]\n]+\])?(?:_\{[^\}]+\}|\^\{[^\}]+\}|_[a-zA-Z0-9]+|\^[a-zA-Z0-9]+|\{(?:[^{}]|\{[^{}]*\})*\})+(?:\([^\)]+\))?)/g;
     processed = processed.replace(compoundRegex, (match) => {
       if (match.includes('KATEX_TOKEN')) return match;
       try {
@@ -356,13 +392,74 @@ export const LatexRenderer: React.FC<LatexRendererProps> = ({ content, className
       }
     });
 
-    // 9. Isolated sub/superscript variables (e.g. x^T, x_n, w_{new}, b_{old}, A^{3}, A^{2}, C_{1}y)
-    const varIndexRegex =
-      /(?<![\\_a-zA-Z0-9])([a-zA-Z](?:_\{[^\}]+\}|\^[a-zA-Z0-9]+|\^\{[^\}]+\}|_[a-zA-Z0-9]+)+)(?=(?<=\})|(?![a-zA-Z0-9_]))/g;
-    processed = processed.replace(varIndexRegex, (match) => {
-      if (match.includes('KATEX_TOKEN')) return match;
+    // 9. Isolated sub/superscript variables, multi-letter units, chemical formulas, numbers, and parenthesized bases
+    // Handles single-letter variables (x^T, x_n, 2x^2), multi-letter units (cm^{2}, cm^{3}, mol^{-1}), formulas (CO_{2}), ordinals (4^{th}), powers (10^{-3}), and groups ((x-1)^{3})
+    const bracedExpr = /\{(?:[^{}<>$]|\{[^{}<>$]*\})+\}/.source;
+    const subOrSup = `(?:_${bracedExpr}|\\^(?:${bracedExpr}|-[0-9]+|(?:st|nd|rd|th)(?![A-Za-z0-9_])|[0-9]+|[A-Za-z](?![A-Za-z0-9_])))`;
+    const singleVarSubOrSup = `(?:_(?:${bracedExpr}|[A-Za-z0-9]+)|\\^(?:${bracedExpr}|-[0-9]+|(?:st|nd|rd|th)(?![A-Za-z0-9_])|[0-9]+|[A-Za-z](?![A-Za-z0-9_])))`;
+    const tailBoundary = /(?=(?<=\})|(?![A-Za-z0-9_]))/.source;
+
+    // Preserve allowlisted inline HTML tags/attributes unchanged while rendering bare sub/superscripts in text content
+    const tagRanges: Array<[number, number]> = [];
+    const allowTagRegex =
+      /<\/?(?:u|b|strong|em|i|code|mark|span)(?:\s+(?:class|data-[a-z0-9_-]+)=(?:"[^"<>]*"|'[^'<>]*'))*\s*\/?>/gi;
+    let tagMatch: RegExpExecArray | null;
+    while ((tagMatch = allowTagRegex.exec(processed)) !== null) {
+      tagRanges.push([tagMatch.index, tagMatch.index + tagMatch[0].length]);
+    }
+    const isInsideHtmlTag = (offset: number) =>
+      tagRanges.some(([start, end]) => offset >= start && offset < end);
+
+    const formatBareSubSupLatex = (base: string, suffix: string): string => {
+      let normalizedSuffix = suffix
+        .replace(/([\^_])-([0-9]+)/g, '$1{-$2}')
+        .replace(/_\{([a-z]{2,})\}/g, '_{\\text{$1}}')
+        .replace(/\^\{(st|nd|rd|th)\}/g, '^{\\text{$1}}');
+
+      if (/^[0-9]+(?:\.[0-9]+)?$/.test(base)) {
+        normalizedSuffix = normalizedSuffix.replace(
+          /\^(st|nd|rd|th)(?![A-Za-z0-9_])/g,
+          '^{\\text{$1}}'
+        );
+        return `${base}${normalizedSuffix}`;
+      }
+
+      if (/^[A-Za-z]{2,}$/.test(base)) {
+        return `\\text{${base}}${normalizedSuffix}`;
+      }
+
+      return `${base}${normalizedSuffix}`;
+    };
+
+    const bareSubSupRegex = new RegExp(
+      [
+        `((?:(?![^()]*KATEX_TOKEN)\\([^()\\s<>$]{1,30}\\)|(?![^()]*KATEX_TOKEN)\\([^()<>$\\n]{1,30}[+\\-*/=<>!][^()<>$\\n]{0,30}\\)|(?![^\\[\\]]*KATEX_TOKEN)\\[[^\\[\\]\\s<>$]{1,30}\\]|\\)|\\]))(${subOrSup}+)${tailBoundary}`,
+        `(?<![\\\\_A-Za-z])([A-Za-z]{2,})(${subOrSup}+)${tailBoundary}`,
+        `(?<![\\\\_A-Za-z0-9.])([0-9]+(?:\\.[0-9]+)?)(${subOrSup}+)${tailBoundary}`,
+        `(?<![\\\\_A-Za-z])([a-zA-Z])(${subOrSup}+)${tailBoundary}`,
+        `(?<![\\\\_A-Za-z0-9])([a-zA-Z])(${singleVarSubOrSup}+)${tailBoundary}`,
+      ].join('|'),
+      'g'
+    );
+
+    processed = processed.replace(bareSubSupRegex, (match, ...args) => {
+      const offset = args[args.length - 2] as number;
+      if (match.includes('KATEX_TOKEN') || isInsideHtmlTag(offset)) return match;
+
+      let base = '';
+      let suffix = '';
+      for (let i = 0; i < args.length - 2; i += 2) {
+        if (args[i] !== undefined) {
+          base = args[i] as string;
+          suffix = args[i + 1] as string;
+          break;
+        }
+      }
+      if (!base || !suffix) return match;
+
       try {
-        const html = katex.renderToString(match.trim(), {
+        const latex = formatBareSubSupLatex(base, suffix);
+        const html = katex.renderToString(latex.trim(), {
           displayMode: false,
           throwOnError: false,
           output: 'html',
@@ -400,7 +497,11 @@ export const LatexRenderer: React.FC<LatexRendererProps> = ({ content, className
         const cleanAttrs = attrs
           ? attrs.replace(/&quot;/g, '"').replace(/&#039;/g, "'")
           : '';
-        return `<${tag}${cleanAttrs}${slash ? ' /' : ''}>`;
+        // HTML5 does not support self-closing non-void container tags like <span />
+        if (slash && !tag.startsWith('/')) {
+          return `<${tag}${cleanAttrs}></${tag}>`;
+        }
+        return `<${tag}${cleanAttrs}>`;
       }
     );
 

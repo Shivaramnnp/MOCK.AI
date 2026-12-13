@@ -19,7 +19,6 @@
  *    - Strictly enforces raw-score-only projection (totalRawScore = sum(awardedMarks), totalNormalizedScore = null)
  */
 
-import { createHash } from 'crypto';
 import {
   StudentLivePackageProjection,
   StudentLiveQuestionProjection,
@@ -90,7 +89,10 @@ export class CanonicalPlayerAdapter {
     const negativeMarks = metadata?.markingScheme?.negativeMarks ?? 0.33;
 
     const questions: ExamPresentationQuestion[] = projection.questions.map((qProj, idx) => {
-      return this.adaptQuestionProjection(qProj, idx, examId);
+      return this.adaptQuestionProjection(qProj, idx, examId, {
+        marksPerCorrect,
+        negativeMarks,
+      });
     });
 
     const sections: ExamSection[] = [
@@ -138,7 +140,8 @@ export class CanonicalPlayerAdapter {
   public static adaptQuestionProjection(
     qProj: StudentLiveQuestionProjection,
     displayIndex: number,
-    examId: string = 'competitive_exam'
+    examId: string = 'competitive_exam',
+    markingScheme?: { marksPerCorrect: number; negativeMarks: number }
   ): ExamPresentationQuestion {
     if (!qProj.canonicalQuestionId) {
       throw new CanonicalPlayerAdapterError(
@@ -185,8 +188,8 @@ export class CanonicalPlayerAdapter {
       questionType,
       options,
       richOptions,
-      marks: 1,
-      negativeMarks: questionType === 'NAT' ? 0 : 0.33,
+      marks: markingScheme?.marksPerCorrect ?? 1,
+      negativeMarks: questionType === 'NAT' ? 0 : (markingScheme?.negativeMarks ?? 0.33),
       examId,
       year: new Date().getFullYear(),
       date: new Date().toISOString(),
@@ -271,23 +274,47 @@ export class CanonicalPlayerAdapter {
     }
 
     const sectionResults: Record<string, SectionResultSummary> = {};
+    const usePerQuestionSlice =
+      paper.sections.length > 1 && Array.isArray(itemScores) && itemScores.length > 0;
     for (const sec of paper.sections) {
-      sectionResults[sec.id] = {
-        sectionId: sec.id,
-        sectionName: sec.name,
-        totalQuestions: sec.questionCount,
-        maxMarks: sec.maxMarks,
-        attempted: evalRun.questionsAttempted,
-        correct: evalRun.questionsCorrect,
-        wrong: evalRun.questionsIncorrect,
-        skipped: evalRun.questionsUnanswered,
-        score: evalRun.totalRawScore,
-        accuracy:
-          evalRun.questionsAttempted > 0
-            ? Math.round((evalRun.questionsCorrect / evalRun.questionsAttempted) * 100)
-            : 0,
-        timeSpentSeconds: 0,
-      };
+      if (usePerQuestionSlice) {
+        const slice = itemScores.slice(sec.startIndex, sec.endIndex + 1);
+        const attempted = slice.filter((i) => i.candidateResponseRaw !== null && i.candidateResponseRaw !== undefined && String(i.disposition) !== 'SKIPPED').length;
+        const correct = slice.filter((i) => i.isCorrect).length;
+        const wrong = slice.filter((i) => !i.isCorrect && !i.isPartiallyCorrect && Number(i.penaltyDeducted) > 0).length;
+        const skipped = Math.max(0, sec.questionCount - attempted);
+        const score = slice.reduce((acc, i) => acc + (Number(i.netScore) || 0), 0);
+        sectionResults[sec.id] = {
+          sectionId: sec.id,
+          sectionName: sec.name,
+          totalQuestions: sec.questionCount,
+          maxMarks: sec.maxMarks,
+          attempted,
+          correct,
+          wrong,
+          skipped,
+          score,
+          accuracy: attempted > 0 ? Math.round((correct / attempted) * 100) : 0,
+          timeSpentSeconds: 0,
+        };
+      } else {
+        sectionResults[sec.id] = {
+          sectionId: sec.id,
+          sectionName: sec.name,
+          totalQuestions: sec.questionCount,
+          maxMarks: sec.maxMarks,
+          attempted: evalRun.questionsAttempted,
+          correct: evalRun.questionsCorrect,
+          wrong: evalRun.questionsIncorrect,
+          skipped: evalRun.questionsUnanswered,
+          score: evalRun.totalRawScore,
+          accuracy:
+            evalRun.questionsAttempted > 0
+              ? Math.round((evalRun.questionsCorrect / evalRun.questionsAttempted) * 100)
+              : 0,
+          timeSpentSeconds: 0,
+        };
+      }
     }
 
     const itemScoresMap: Record<
@@ -372,7 +399,13 @@ export class CanonicalPlayerAdapter {
           textParts.push(node);
           contentBlocks.push({ type: 'text', content: node });
         } else if (node && typeof node === 'object') {
-          const t = (node as any).text || (node as any).content || (node as any).textContent || '';
+          const t =
+            (node as any).normalizedContent ||
+            (node as any).rawContent ||
+            (node as any).text ||
+            (node as any).content ||
+            (node as any).textContent ||
+            '';
           if (t) {
             textParts.push(t);
             contentBlocks.push({ type: 'text', content: t });
@@ -463,7 +496,13 @@ export class CanonicalPlayerAdapter {
             parts.push(item);
             optionBlocks.push({ type: 'text', content: item });
           } else if (item && typeof item === 'object') {
-            const itemText = (item as any).text || (item as any).content || '';
+            const itemText =
+              (item as any).normalizedContent ||
+              (item as any).rawContent ||
+              (item as any).text ||
+              (item as any).content ||
+              (item as any).textContent ||
+              '';
             if (itemText) {
               parts.push(itemText);
               optionBlocks.push({ type: 'text', content: itemText });

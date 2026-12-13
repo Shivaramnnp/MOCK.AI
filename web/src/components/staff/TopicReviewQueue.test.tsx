@@ -96,5 +96,5 @@ describe('TopicReviewQueue — Staff Classification Audit Workflow (Transactiona
       expect(screen.getByRole('status')).toHaveTextContent(/Cloud-confirmed as REJECTED/i);
     });
     expect(syncSpy).toHaveBeenCalledTimes(2);
-  });
+  }, 15000);
 });

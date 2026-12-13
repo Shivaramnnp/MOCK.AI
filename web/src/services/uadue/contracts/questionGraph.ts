@@ -171,6 +171,10 @@ export interface StimulusCandidate {
   stimulusType: 'PASSAGE' | 'SHARED_DIAGRAM' | 'SHARED_TABLE' | 'CASELET' | 'CODE_BLOCK';
   physicalNodeIds: string[];
   supportedQuestionCandidateIds: string[]; // References to questions; physical content NOT cloned!
+  targetQuestionRange?: {
+    startQ?: number;
+    endQ?: number;
+  };
   observationState: EvidenceObservationState;
   verificationStatus: QuestionVerificationStatus;
   confidenceScore: number;

@@ -43,7 +43,7 @@ Time Limit (for context): {template['time_limits']}
   {{
     "question": "Question text following the {request.exam} wording pattern",
     "options": ["A", "B", "C", "D"],
-    "answer": "Correct option text",
+    "correct_answer": "Correct option text",
     "explanation": "Detailed explanation incorporating the {request.exam} context"
   }}
 ]

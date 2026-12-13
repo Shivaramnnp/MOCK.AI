@@ -173,9 +173,85 @@ export class ReadingOrderEngine {
       }
     }
 
-    const rootIds = columnSequences.length > 0 && columnSequences[0].nodeIds.length > 0 ? [columnSequences[0].nodeIds[0]] : [];
-    const terminalIds =
+    // Include any un-columnized headers before column bodies and un-columnized footers after column bodies
+    const inColumnSet = new Set<string>(columnSequences.flatMap((c) => c.nodeIds));
+    const headerRegionIds = (layout?.spatialRegions || [])
+      .filter((r) => r.regionType === 'HEADER_ZONE')
+      .flatMap((r) => r.containedNodeIds)
+      .filter((id) => !inColumnSet.has(id));
+    const rawHeaderIds: string[] = ((layout as any)?.headerNodeIds || headerRegionIds).filter(
+      (id: string) => !inColumnSet.has(id)
+    );
+    const headerNodes = rawHeaderIds
+      .map((id: string) => nodes.find((n) => n.nodeId === id))
+      .filter((n): n is DocumentGraphNode => Boolean(n))
+      .sort((a: DocumentGraphNode, b: DocumentGraphNode) => a.bbox.y0 - b.bbox.y0 || a.bbox.x0 - b.bbox.x0);
+    for (let i = 0; i < headerNodes.length - 1; i++) {
+      edges.push({
+        fromNodeId: headerNodes[i].nodeId,
+        toNodeId: headerNodes[i + 1].nodeId,
+        orderType: 'SEQUENTIAL',
+        confidence: 0.95,
+        isAmbiguous: false,
+      });
+    }
+
+    const firstColHead = columnSequences.length > 0 ? columnSequences[0].nodeIds[0] : undefined;
+    if (headerNodes.length > 0 && firstColHead && headerNodes[headerNodes.length - 1].nodeId !== firstColHead) {
+      edges.push({
+        fromNodeId: headerNodes[headerNodes.length - 1].nodeId,
+        toNodeId: firstColHead,
+        orderType: 'SEQUENTIAL',
+        confidence: 0.90,
+        isAmbiguous: false,
+      });
+    }
+
+    const footerRegionIds = (layout?.spatialRegions || [])
+      .filter((r) => r.regionType === 'FOOTER_ZONE')
+      .flatMap((r) => r.containedNodeIds)
+      .filter((id) => !inColumnSet.has(id));
+    const rawFooterIds: string[] = ((layout as any)?.footerNodeIds || footerRegionIds).filter(
+      (id: string) => !inColumnSet.has(id)
+    );
+    const footerNodes = rawFooterIds
+      .map((id: string) => nodes.find((n) => n.nodeId === id))
+      .filter((n): n is DocumentGraphNode => Boolean(n))
+      .sort((a: DocumentGraphNode, b: DocumentGraphNode) => a.bbox.y0 - b.bbox.y0 || a.bbox.x0 - b.bbox.x0);
+    for (let i = 0; i < footerNodes.length - 1; i++) {
+      edges.push({
+        fromNodeId: footerNodes[i].nodeId,
+        toNodeId: footerNodes[i + 1].nodeId,
+        orderType: 'SEQUENTIAL',
+        confidence: 0.95,
+        isAmbiguous: false,
+      });
+    }
+
+    const lastColTail =
       columnSequences.length > 0 && columnSequences.slice(-1)[0].nodeIds.length > 0
+        ? columnSequences.slice(-1)[0].nodeIds.slice(-1)[0]
+        : undefined;
+    if (footerNodes.length > 0 && lastColTail && lastColTail !== footerNodes[0].nodeId) {
+      edges.push({
+        fromNodeId: lastColTail,
+        toNodeId: footerNodes[0].nodeId,
+        orderType: 'SEQUENTIAL',
+        confidence: 0.90,
+        isAmbiguous: false,
+      });
+    }
+
+    const rootIds =
+      headerNodes.length > 0
+        ? [headerNodes[0].nodeId]
+        : columnSequences.length > 0 && columnSequences[0].nodeIds.length > 0
+        ? [columnSequences[0].nodeIds[0]]
+        : [];
+    const terminalIds =
+      footerNodes.length > 0
+        ? [footerNodes[footerNodes.length - 1].nodeId]
+        : columnSequences.length > 0 && columnSequences.slice(-1)[0].nodeIds.length > 0
         ? [columnSequences.slice(-1)[0].nodeIds.slice(-1)[0]]
         : [];
 
@@ -340,25 +416,65 @@ export class ReadingOrderEngine {
       return a.nodeId.localeCompare(b.nodeId);
     };
 
-    const queue: string[] = [];
+    // Binary min-heap priority queue ordered deterministically by (page, y, x, id) — O(V log V)
+    const heap: string[] = [];
+    const heapPush = (id: string) => {
+      heap.push(id);
+      let idx = heap.length - 1;
+      while (idx > 0) {
+        const parent = (idx - 1) >> 1;
+        if (comparator(heap[idx], heap[parent]) < 0) {
+          const tmp = heap[idx];
+          heap[idx] = heap[parent];
+          heap[parent] = tmp;
+          idx = parent;
+        } else {
+          break;
+        }
+      }
+    };
+    const heapPop = (): string | undefined => {
+      if (heap.length === 0) return undefined;
+      const top = heap[0];
+      const last = heap.pop()!;
+      if (heap.length > 0) {
+        heap[0] = last;
+        let idx = 0;
+        const len = heap.length;
+        while (true) {
+          let smallest = idx;
+          const left = (idx << 1) + 1;
+          const right = left + 1;
+          if (left < len && comparator(heap[left], heap[smallest]) < 0) smallest = left;
+          if (right < len && comparator(heap[right], heap[smallest]) < 0) smallest = right;
+          if (smallest === idx) break;
+          const tmp = heap[idx];
+          heap[idx] = heap[smallest];
+          heap[smallest] = tmp;
+          idx = smallest;
+        }
+      }
+      return top;
+    };
+
     for (const [id, deg] of inDegree) {
-      if (deg === 0) queue.push(id);
+      if (deg === 0) heapPush(id);
     }
-    queue.sort(comparator);
 
     const result: string[] = [];
+    const visited = new Set<string>();
 
-    while (queue.length > 0) {
-      const u = queue.shift()!;
+    while (heap.length > 0) {
+      const u = heapPop()!;
       result.push(u);
+      visited.add(u);
 
       const neighbors = adj.get(u) || [];
       for (const v of neighbors) {
         const newDeg = inDegree.get(v)! - 1;
         inDegree.set(v, newDeg);
         if (newDeg === 0) {
-          queue.push(v);
-          queue.sort(comparator);
+          heapPush(v);
         }
       }
     }
@@ -367,7 +483,7 @@ export class ReadingOrderEngine {
     if (result.length < nodes.size) {
       const remaining: string[] = [];
       for (const [id] of nodes) {
-        if (!result.includes(id)) remaining.push(id);
+        if (!visited.has(id)) remaining.push(id);
       }
       remaining.sort(comparator);
       result.push(...remaining);

@@ -42,6 +42,10 @@ def validate_and_parse_response(response_text: str) -> list:
     for idx, q in enumerate(questions):
         if not isinstance(q, dict):
             raise ValueError(f"Question at index {idx} is not an object")
+
+        # Normalize legacy 'answer' key into canonical 'correct_answer' if needed
+        if "correct_answer" not in q and isinstance(q.get("answer"), str) and q["answer"].strip():
+            q = {**q, "correct_answer": q["answer"]}
             
         # Check missing fields
         missing_fields = REQUIRED_FIELDS - set(q.keys())

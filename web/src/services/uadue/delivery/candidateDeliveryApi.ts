@@ -66,6 +66,7 @@ export interface AuthenticatedPrincipal {
   tenantId: string;
   sessionToken?: string;
   authHeader?: string;
+  trustedGatewayPrincipal?: boolean;
 }
 
 export interface InitializeSessionRequest {
@@ -145,6 +146,8 @@ export interface ICandidateDeliveryBackend {
   submissionStore?: ISubmissionStore;
   saveEvaluationRun?(run: CandidateEvaluationRunRecord): Promise<void>;
   getEvaluationRun?(sessionId: string, tenantId: string): Promise<CandidateEvaluationRunRecord | null>;
+  getEvaluationRunsForSession?(sessionId: string, tenantId: string): Promise<CandidateEvaluationRunRecord[]>;
+  getQuestionScores?(evaluationRunId: string, tenantId: string): Promise<CandidateQuestionScoreRecord[]>;
   buildEvaluationInput?(session: ExamSessionRecord): Promise<CoreEvaluationInput | null>;
 }
 
@@ -219,21 +222,87 @@ export interface ICandidateDeliveryGateway {
 
 export class CandidateDeliveryApi implements ICandidateDeliveryGateway {
   private readonly signingSecret: string;
+  private readonly requireSignedToken: boolean;
   private readonly evaluationRuns = new Map<string, CandidateEvaluationRunRecord>();
+  private readonly evaluationItemScores = new Map<string, CandidateQuestionScoreRecord[]>();
+  private readonly sessionServerSequences = new Map<string, number>();
   private readonly submissionStore: ISubmissionStore;
 
   constructor(
     private readonly backend: ICandidateDeliveryBackend,
-    options: { signingSecret?: string; submissionStore?: ISubmissionStore } = {}
+    options: { signingSecret?: string; submissionStore?: ISubmissionStore; requireSignedToken?: boolean } = {}
   ) {
+    if (
+      typeof process !== 'undefined' &&
+      process.env?.NODE_ENV === 'production' &&
+      !options.signingSecret &&
+      !process.env?.UADUE_API_SIGNING_SECRET
+    ) {
+      throw new CandidateAuthenticationError(
+        'MISSING_API_SIGNING_SECRET',
+        'UADUE_API_SIGNING_SECRET must be explicitly configured in production.'
+      );
+    }
+    this.requireSignedToken =
+      options.requireSignedToken ??
+      (typeof process !== 'undefined' && process.env?.NODE_ENV === 'production');
     this.signingSecret =
       options.signingSecret ||
-      process.env.UADUE_API_SIGNING_SECRET ||
+      (typeof process !== 'undefined' ? process.env?.UADUE_API_SIGNING_SECRET : undefined) ||
       'uadue_production_delivery_api_secret_key_32_bytes!';
     this.submissionStore =
       options.submissionStore ||
       backend.submissionStore ||
       new InMemoryCandidateSubmissionStore();
+  }
+
+  private getPausedAtMs(session: ExamSessionRecord): number {
+    const cfg = session.sessionConfiguration as Record<string, unknown> | undefined;
+    const rawNum = Number(cfg?.pausedAtMs);
+    if (Number.isFinite(rawNum) && rawNum > 0) return rawNum;
+    if (typeof cfg?.lastPausedAt === 'string') {
+      const parsed = new Date(cfg.lastPausedAt).getTime();
+      if (Number.isFinite(parsed) && parsed > 0) return parsed;
+    }
+    return NaN;
+  }
+
+  private computeRemainingSeconds(session: ExamSessionRecord, nowMs: number = Date.now()): number {
+    const startMs = new Date(session.actualStartedAt || session.createdAt).getTime();
+    const pausedAtMs = this.getPausedAtMs(session);
+    const activePauseMs =
+      session.sessionState === 'PAUSED' && Number.isFinite(pausedAtMs)
+        ? Math.max(0, nowMs - pausedAtMs)
+        : 0;
+    const accPauseMs = (session.accumulatedPauseSeconds || 0) * 1000;
+    const activeElapsedSeconds = Math.max(0, Math.floor((nowMs - startMs - accPauseMs - activePauseMs) / 1000));
+    return Math.max(0, session.durationSeconds - activeElapsedSeconds);
+  }
+
+  private computeDeadlineCutoffMs(session: ExamSessionRecord, nowMs: number = Date.now()): number {
+    const startMs = new Date(session.actualStartedAt || session.createdAt).getTime();
+    const pausedAtMs = this.getPausedAtMs(session);
+    const activePauseMs =
+      session.sessionState === 'PAUSED' && Number.isFinite(pausedAtMs)
+        ? Math.max(0, nowMs - pausedAtMs)
+        : 0;
+    const totalAllowedMs = (session.durationSeconds + (session.accumulatedPauseSeconds || 0)) * 1000 + activePauseMs;
+    return startMs + totalAllowedMs + 15000;
+  }
+
+  private async lookupEvaluationRun(
+    sessionId: string,
+    tenantId: string
+  ): Promise<CandidateEvaluationRunRecord | undefined> {
+    if (this.backend.getEvaluationRunsForSession) {
+      const runs = await this.backend.getEvaluationRunsForSession(sessionId, tenantId);
+      if (runs && runs.length > 0) return runs[0];
+    }
+    if (this.backend.getEvaluationRun) {
+      const run = await this.backend.getEvaluationRun(sessionId, tenantId);
+      if (run) return run;
+    }
+    return this.evaluationRuns.get(sessionId);
   }
 
   private async persistSession(session: ExamSessionRecord): Promise<void> {
@@ -267,7 +336,14 @@ export class CandidateDeliveryApi implements ICandidateDeliveryGateway {
       };
     }
 
-    // Direct principal from authenticated gateway (e.g. Supabase Auth)
+    if (this.requireSignedToken && !auth.trustedGatewayPrincipal) {
+      throw new CandidateApiError(
+        'UNAUTHENTICATED',
+        'Signed candidate sessionToken is required in production delivery mode.'
+      );
+    }
+
+    // Trusted internal gateway or unit-test principal
     return {
       candidateId: auth.candidateId.trim(),
       tenantId: auth.tenantId.trim(),
@@ -334,8 +410,18 @@ export class CandidateDeliveryApi implements ICandidateDeliveryGateway {
         );
       }
 
-      // If paused, resume
+      // If paused, accumulate elapsed pause time and resume
       if (session.sessionState === 'PAUSED') {
+        const nowMs = Date.now();
+        const pausedAtMs = this.getPausedAtMs(session);
+        if (Number.isFinite(pausedAtMs) && pausedAtMs > 0 && nowMs >= pausedAtMs) {
+          session.accumulatedPauseSeconds =
+            (session.accumulatedPauseSeconds || 0) + Math.floor((nowMs - pausedAtMs) / 1000);
+        }
+        const nextConfig = { ...(session.sessionConfiguration || {}) } as Record<string, unknown>;
+        delete nextConfig.pausedAtMs;
+        delete nextConfig.lastPausedAt;
+        session.sessionConfiguration = nextConfig;
         session.sessionState = 'ACTIVE';
         session.currentLeaseId = req.deviceLeaseId;
         session.leaseHeartbeatAt = nowIso;
@@ -381,13 +467,18 @@ export class CandidateDeliveryApi implements ICandidateDeliveryGateway {
       tenantId,
     });
 
+    const effectiveDeadlineIso = new Date(
+      new Date(session.actualStartedAt || session.createdAt).getTime() +
+        (session.durationSeconds + (session.accumulatedPauseSeconds || 0)) * 1000
+    ).toISOString();
+
     return {
       examSessionId: session.examSessionId,
       sessionState: session.sessionState,
       packageId: session.packageId,
       packageIntegritySeal: session.packageIntegritySeal,
       currentLeaseId: session.currentLeaseId,
-      scheduledDeadlineAt,
+      scheduledDeadlineAt: effectiveDeadlineIso,
       sessionToken,
     };
   }
@@ -448,10 +539,7 @@ export class CandidateDeliveryApi implements ICandidateDeliveryGateway {
       }
     );
 
-    const elapsedSeconds = Math.floor(
-      (Date.now() - new Date(session.actualStartedAt || session.createdAt).getTime()) / 1000
-    );
-    const timeRemainingSeconds = Math.max(0, session.durationSeconds - elapsedSeconds);
+    const timeRemainingSeconds = this.computeRemainingSeconds(session);
 
     return {
       paper: presentationPaper,
@@ -500,11 +588,10 @@ export class CandidateDeliveryApi implements ICandidateDeliveryGateway {
       );
     }
 
-    // Deadline authority with 15.0s receipt grace period
-    const startedAtMs = new Date(session.actualStartedAt || session.createdAt).getTime();
-    const deadlineAtMs = startedAtMs + session.durationSeconds * 1000;
-    const cutoffAtMs = deadlineAtMs + 15000; // 15-second grace period
-    if (Date.now() > cutoffAtMs) {
+    // Deadline authority with pause credit and 15.0s receipt grace period
+    const nowMs = Date.now();
+    const cutoffAtMs = this.computeDeadlineCutoffMs(session, nowMs);
+    if (nowMs > cutoffAtMs) {
       throw new CandidateApiError(
         'DEADLINE_EXCEEDED',
         `Submission deadline exceeded on session '${req.examSessionId}'. Current time past cutoff.`
@@ -639,12 +726,18 @@ export class CandidateDeliveryApi implements ICandidateDeliveryGateway {
       .update(`${receiptId}:${session.examSessionId}:${req.clientEventId}:${req.clientSequenceNumber}:${responseFingerprint}`)
       .digest('hex');
 
+    const nextServerSeq = Math.max(
+      req.clientSequenceNumber,
+      (this.sessionServerSequences.get(session.examSessionId) || 0) + 1
+    );
+    this.sessionServerSequences.set(session.examSessionId, nextServerSeq);
+
     const receipt: SubmissionReceipt = {
       receiptId,
       examSessionId: session.examSessionId,
       clientEventId: req.clientEventId,
       clientSequenceNumber: req.clientSequenceNumber,
-      serverSequenceNumber: req.clientSequenceNumber,
+      serverSequenceNumber: nextServerSeq,
       canonicalQuestionId: req.canonicalQuestionId,
       responseFingerprint,
       serverTimestamp: new Date().toISOString(),
@@ -659,6 +752,12 @@ export class CandidateDeliveryApi implements ICandidateDeliveryGateway {
       responseFingerprint,
       receipt,
       candidateResponse,
+      tenantId,
+      packageId: session.packageId,
+      packageIntegritySeal: session.packageIntegritySeal,
+      representationId: envelope.representationId,
+      eventType: 'QUESTION_RESPONSE_RECORDED',
+      clientTimestamp: envelope.clientTimestamp,
     };
 
     try {
@@ -667,8 +766,14 @@ export class CandidateDeliveryApi implements ICandidateDeliveryGateway {
       if (err instanceof CandidateApiError && err.code === 'EVENT_CONFLICT') {
         throw err;
       }
-      // In case of concurrent write collision or unique constraint violation,
-      // re-check persistent store to determine if it is an idempotent replay or conflict
+      const isDuplicateOrConflict =
+        err?.name === 'DeliveryUniqueConstraintError' ||
+        err?.code === '23505' ||
+        /unique constraint|duplicate key|already exists/i.test(err?.message || '');
+      if (!isDuplicateOrConflict) {
+        throw err;
+      }
+      // Unique constraint collision: check persistent store for idempotent replay vs tampered payload
       const recheck = await this.submissionStore.getSubmissionEvent(
         session.examSessionId,
         req.clientEventId
@@ -725,17 +830,24 @@ export class CandidateDeliveryApi implements ICandidateDeliveryGateway {
       );
     }
 
+    const nowMs = Date.now();
     session.sessionState = 'PAUSED';
     session.pauseCount += 1;
+    session.sessionConfiguration = {
+      ...(session.sessionConfiguration || {}),
+      pausedAtMs: nowMs,
+    };
     session.stateVersion += 1;
-    session.updatedAt = new Date().toISOString();
+    session.updatedAt = new Date(nowMs).toISOString();
 
     await this.persistSession(session);
 
-    const elapsedSeconds = Math.floor(
-      (Date.now() - new Date(session.actualStartedAt || session.createdAt).getTime()) / 1000
+    const startMs = new Date(session.actualStartedAt || session.createdAt).getTime();
+    const activeElapsedSeconds = Math.max(
+      0,
+      Math.floor((nowMs - startMs) / 1000) - (session.accumulatedPauseSeconds || 0)
     );
-    const remainingSeconds = Math.max(0, session.durationSeconds - elapsedSeconds);
+    const remainingSeconds = Math.max(0, session.durationSeconds - activeElapsedSeconds);
 
     return {
       sessionState: 'PAUSED',
@@ -764,18 +876,30 @@ export class CandidateDeliveryApi implements ICandidateDeliveryGateway {
       );
     }
 
+    const nowMs = Date.now();
+    const pausedAtMs = Number((session.sessionConfiguration as Record<string, unknown> | undefined)?.pausedAtMs);
+    if (Number.isFinite(pausedAtMs) && pausedAtMs > 0 && nowMs >= pausedAtMs) {
+      session.accumulatedPauseSeconds =
+        (session.accumulatedPauseSeconds || 0) + Math.floor((nowMs - pausedAtMs) / 1000);
+    }
+    const nextConfig = { ...(session.sessionConfiguration || {}) };
+    delete (nextConfig as Record<string, unknown>).pausedAtMs;
+
+    session.sessionConfiguration = nextConfig;
     session.sessionState = 'ACTIVE';
     session.currentLeaseId = req.deviceLeaseId;
-    session.leaseHeartbeatAt = new Date().toISOString();
+    session.leaseHeartbeatAt = new Date(nowMs).toISOString();
     session.stateVersion += 1;
-    session.updatedAt = new Date().toISOString();
+    session.updatedAt = new Date(nowMs).toISOString();
 
     await this.persistSession(session);
 
-    const elapsedSeconds = Math.floor(
-      (Date.now() - new Date(session.actualStartedAt || session.createdAt).getTime()) / 1000
+    const startMs = new Date(session.actualStartedAt || session.createdAt).getTime();
+    const activeElapsedSeconds = Math.max(
+      0,
+      Math.floor((nowMs - startMs) / 1000) - (session.accumulatedPauseSeconds || 0)
     );
-    const remainingSeconds = Math.max(0, session.durationSeconds - elapsedSeconds);
+    const remainingSeconds = Math.max(0, session.durationSeconds - activeElapsedSeconds);
 
     return {
       sessionState: 'ACTIVE',
@@ -805,13 +929,7 @@ export class CandidateDeliveryApi implements ICandidateDeliveryGateway {
 
     // Idempotent submission: if already SUBMITTED, return existing receipt
     if (session.sessionState === 'SUBMITTED') {
-      let existingRun: CandidateEvaluationRunRecord | undefined = undefined;
-      if (this.backend.getEvaluationRun) {
-        existingRun = (await this.backend.getEvaluationRun(session.examSessionId, tenantId)) || undefined;
-      }
-      if (!existingRun) {
-        existingRun = this.evaluationRuns.get(session.examSessionId);
-      }
+      const existingRun = await this.lookupEvaluationRun(session.examSessionId, tenantId);
       return {
         examSessionId: session.examSessionId,
         sessionState: 'SUBMITTED',
@@ -827,23 +945,31 @@ export class CandidateDeliveryApi implements ICandidateDeliveryGateway {
       );
     }
 
-    // Device Lease check if provided
-    if (req.deviceLeaseId && session.currentLeaseId !== req.deviceLeaseId) {
+    // Device Lease enforcement on fresh submission
+    if (session.currentLeaseId && req.deviceLeaseId !== session.currentLeaseId) {
       throw new CandidateApiError(
         'LEASE_MISMATCH',
-        `Device lease revoked on session '${req.examSessionId}'. Active lease is '${session.currentLeaseId}', submission provided '${req.deviceLeaseId}'.`
+        `Device lease revoked or missing on session '${req.examSessionId}'. Active lease is '${session.currentLeaseId}', submission provided '${req.deviceLeaseId || 'none'}'.`
       );
     }
 
-    // Deadline authority with 15.0s receipt grace period
-    const startedAtMs = new Date(session.actualStartedAt || session.createdAt).getTime();
-    const deadlineAtMs = startedAtMs + session.durationSeconds * 1000;
-    const cutoffAtMs = deadlineAtMs + 15000;
-    if (Date.now() > cutoffAtMs) {
+    // Deadline authority with pause credit and 15.0s receipt grace period
+    const submitNowMs = Date.now();
+    const cutoffAtMs = this.computeDeadlineCutoffMs(session, submitNowMs);
+    if (submitNowMs > cutoffAtMs) {
       throw new CandidateApiError(
         'DEADLINE_EXCEEDED',
         `Submission deadline exceeded on session '${req.examSessionId}'. Current time past cutoff.`
       );
+    }
+
+    // Accumulate ongoing pause if submitted while PAUSED
+    if (session.sessionState === 'PAUSED') {
+      const pausedAtMs = this.getPausedAtMs(session);
+      if (Number.isFinite(pausedAtMs) && pausedAtMs > 0 && submitNowMs >= pausedAtMs) {
+        session.accumulatedPauseSeconds =
+          (session.accumulatedPauseSeconds || 0) + Math.floor((submitNowMs - pausedAtMs) / 1000);
+      }
     }
 
     // Terminal transition
@@ -861,6 +987,12 @@ export class CandidateDeliveryApi implements ICandidateDeliveryGateway {
       evalInput = (await this.backend.buildEvaluationInput(session)) || undefined;
     }
     if (!evalInput) {
+      if (typeof process !== 'undefined' && process.env?.NODE_ENV === 'production') {
+        throw new CandidateApiError(
+          'MISSING_EVALUATION_INPUT',
+          `Cannot score submitted session '${session.examSessionId}' without authoritative evaluation input.`
+        );
+      }
       evalInput = {
         policyVersion: {
           policyVersionId: 'spv_default_1',
@@ -907,17 +1039,37 @@ export class CandidateDeliveryApi implements ICandidateDeliveryGateway {
     if (this.backend.saveEvaluationRun) {
       try {
         await this.backend.saveEvaluationRun(evalRun);
-      } catch {
-        // In concurrent race conditions, an identical run may have been inserted by a peer request.
-      }
-      if (this.backend.getEvaluationRun) {
-        const canonicalPersisted = await this.backend.getEvaluationRun(session.examSessionId, tenantId);
-        if (canonicalPersisted) {
-          finalEvalRun = canonicalPersisted;
+      } catch (err: any) {
+        const isDuplicate =
+          err?.name === 'DeliveryUniqueConstraintError' ||
+          err?.code === '23505' ||
+          /unique constraint|duplicate key|already exists/i.test(err?.message || '');
+        if (!isDuplicate) {
+          throw err;
         }
+      }
+      const canonicalPersisted = await this.lookupEvaluationRun(session.examSessionId, tenantId);
+      if (canonicalPersisted) {
+        finalEvalRun = canonicalPersisted;
       }
     }
     this.evaluationRuns.set(session.examSessionId, finalEvalRun);
+    const mappedItemScores: CandidateQuestionScoreRecord[] = coreResult.itemScores.map((item) => ({
+      questionScoreId: `qs_${item.evaluationId}`,
+      evaluationRunId: finalEvalRun.evaluationRunId,
+      tenantId,
+      canonicalQuestionId: item.canonicalQuestionId,
+      candidateResponseRaw: item.candidateResponseRaw,
+      resolvedCorrectKey: item.resolvedCorrectKey,
+      isCorrect: item.isCorrect,
+      isPartiallyCorrect: item.isPartiallyCorrect,
+      marksAwarded: item.marksAwarded,
+      penaltyDeducted: item.penaltyDeducted,
+      netScore: item.netScore,
+      disposition: item.scoringDisposition,
+      createdAt: submittedAtIso,
+    }));
+    this.evaluationItemScores.set(session.examSessionId, mappedItemScores);
 
     return {
       examSessionId: session.examSessionId,
@@ -951,13 +1103,7 @@ export class CandidateDeliveryApi implements ICandidateDeliveryGateway {
       );
     }
 
-    let evalRun: CandidateEvaluationRunRecord | undefined = undefined;
-    if (this.backend.getEvaluationRun) {
-      evalRun = (await this.backend.getEvaluationRun(session.examSessionId, tenantId)) || undefined;
-    }
-    if (!evalRun) {
-      evalRun = this.evaluationRuns.get(session.examSessionId);
-    }
+    const evalRun = await this.lookupEvaluationRun(session.examSessionId, tenantId);
 
     if (!evalRun) {
       throw new CandidateApiError(
@@ -966,26 +1112,31 @@ export class CandidateDeliveryApi implements ICandidateDeliveryGateway {
       );
     }
 
+    const totalQ = evalRun.questionsAttempted + evalRun.questionsUnanswered;
     // Build minimal presentation paper structure for projection mapping
     const mockPaper: any = {
       id: session.packageId,
       examId: 'competitive_exam',
       title: 'Examination Result',
-      totalQuestions: evalRun.questionsAttempted + evalRun.questionsUnanswered,
-      totalMarks: evalRun.questionsAttempted + evalRun.questionsUnanswered,
+      totalQuestions: totalQ,
+      totalMarks: totalQ,
       sections: [
         {
           id: 'sec_all',
           name: 'All Questions',
-          questionCount: evalRun.questionsAttempted + evalRun.questionsUnanswered,
-          maxMarks: evalRun.questionsAttempted + evalRun.questionsUnanswered,
+          questionCount: totalQ,
+          maxMarks: totalQ,
           startIndex: 0,
-          endIndex: 0,
+          endIndex: Math.max(0, totalQ - 1),
         },
       ],
     };
 
-    const result = CanonicalPlayerAdapter.projectEvaluationRunToCandidateResult(evalRun, [], mockPaper);
+    let itemScores = this.evaluationItemScores.get(session.examSessionId) || [];
+    if (itemScores.length === 0 && this.backend.getQuestionScores) {
+      itemScores = (await this.backend.getQuestionScores(evalRun.evaluationRunId, tenantId)) || [];
+    }
+    const result = CanonicalPlayerAdapter.projectEvaluationRunToCandidateResult(evalRun, itemScores, mockPaper);
 
     return {
       result,

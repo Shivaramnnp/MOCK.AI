@@ -18,6 +18,7 @@
 
 import {
   QuestionCandidate,
+  OptionCandidate,
 } from '../contracts/questionGraph';
 import { computeDeterministicHash } from '../contracts/identity';
 import {
@@ -116,6 +117,13 @@ export class CanonicalQuestionSynthesizer {
       return a.candidatePhysicalInstanceId.localeCompare(b.candidatePhysicalInstanceId);
     });
 
+    // Build option lookup map & optional DocumentGraph text resolver
+    const docNodes = input.documentGraph?.nodes;
+    const optMap = new Map<string, OptionCandidate>();
+    for (const o of input.optionCandidates || []) {
+      optMap.set(o.optionCandidateId, o);
+    }
+
     for (const member of sortedMembers) {
       const cand = candPhysMap.get(member.candidatePhysicalInstanceId)!;
       const memberRole = member.representationRole;
@@ -128,9 +136,24 @@ export class CanonicalQuestionSynthesizer {
         sourcePageNumber: cand.startPageNumber,
       };
 
-      // Construct Stem AST Nodes
+      // Construct Stem AST Nodes (resolve real document text when DocumentGraph is supplied)
       const stemAST: CanonicalASTNode[] = [];
-      const rawStemText = cand.languageRepresentations?.[0]?.stemNodeIds?.join(' ') || `[Source Candidate ${cand.candidateId} Stem]`;
+      const memberRep =
+        cand.languageRepresentations?.find((r) => r.languageScript === member.languageScript) ||
+        cand.languageRepresentations?.[0];
+      const stemIds = (cand.stemNodeIds && cand.stemNodeIds.length > 0 ? cand.stemNodeIds : undefined) ||
+        memberRep?.stemNodeIds ||
+        [];
+      const resolvedStemLines = docNodes
+        ? stemIds
+            .map((nid) => docNodes.get(nid)?.textContent?.trim())
+            .filter((t): t is string => Boolean(t && t.length > 0))
+        : [];
+      const rawStemText =
+        resolvedStemLines.length > 0
+          ? resolvedStemLines.join('\n')
+          : cand.languageRepresentations?.[0]?.stemNodeIds?.join(' ') ||
+            `[Source Candidate ${cand.candidateId} Stem]`;
 
       const textNode: CanonicalASTNode = {
         nodeId: `ast_text_${cand.physicalInstanceId}_stem`,
@@ -194,27 +217,41 @@ export class CanonicalQuestionSynthesizer {
       const options: CanonicalOption[] = [];
       for (let i = 0; i < (cand.optionCandidateIds || []).length; i++) {
         const optId = cand.optionCandidateIds[i];
+        const optCand = optMap.get(optId);
+        const optNodeIds =
+          optCand?.contentNodeIds && optCand.contentNodeIds.length > 0
+            ? optCand.contentNodeIds
+            : [optId];
+        const resolvedOptLines = docNodes
+          ? optNodeIds
+              .map((nid) => docNodes.get(nid)?.textContent?.trim())
+              .filter((t): t is string => Boolean(t && t.length > 0))
+          : [];
+        const rawOptText =
+          resolvedOptLines.length > 0 ? resolvedOptLines.join(' ') : `[Option ${optId}]`;
+        const optLabel = optCand?.markerLabel || `(${String.fromCharCode(65 + i)})`;
+
         const optProvenance: CanonicalASTNodeProvenance = {
           sourcePhysicalCandidateId: cand.candidateId,
           sourcePhysicalInstanceId: cand.physicalInstanceId,
-          sourcePhysicalNodeIds: [optId],
+          sourcePhysicalNodeIds: optNodeIds,
           sourcePageNumber: cand.startPageNumber,
         };
 
         const optNode: CanonicalASTNode = {
           nodeId: `ast_opt_${cand.physicalInstanceId}_${optId}`,
           nodeType: 'TEXT',
-          rawContent: `[Option ${optId}]`,
-          normalizedContent: `[Option ${optId}]`.trim(),
+          rawContent: rawOptText,
+          normalizedContent: rawOptText.trim(),
           isSemanticInterpretationResolved: true,
           provenance: [optProvenance],
         };
 
         options.push({
           optionId: optId,
-          sourceLabel: `(${String.fromCharCode(65 + i)})`,
-          sourceRawText: `[Option ${optId}]`,
-          normalizedText: `[Option ${optId}]`.trim(),
+          sourceLabel: optLabel,
+          sourceRawText: rawOptText,
+          normalizedText: rawOptText.trim(),
           astNodes: [optNode],
           associatedAssetIds: [],
           provenance: [optProvenance],
@@ -359,6 +396,8 @@ export class CanonicalQuestionSynthesizer {
         this.synthesizeCanonicalQuestion({
           family: fam,
           candidates: input.candidates,
+          documentGraph: input.documentGraph,
+          optionCandidates: input.optionCandidates,
           sourceSnapshotId: input.sourceSnapshotId,
           sourceDocumentId: input.sourceDocumentId,
           canonicalizerAlgorithmId: input.canonicalizerAlgorithmId,

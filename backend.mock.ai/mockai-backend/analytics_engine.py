@@ -180,8 +180,13 @@ def get_subject_summary(user_id: str):
                     "level": _classify_accuracy(avg_acc, r[2] or 0)
                 })
 
-            weakest = subjects[0]["subject"] if subjects else None
-            strongest = subjects[-1]["subject"] if subjects else None
+            if len(subjects) == 1:
+                only = subjects[0]
+                weakest = only["subject"] if only["avg_accuracy"] < 70.0 else None
+                strongest = only["subject"] if only["avg_accuracy"] >= 70.0 else None
+            else:
+                weakest = subjects[0]["subject"] if subjects else None
+                strongest = subjects[-1]["subject"] if subjects else None
 
             return {
                 "subjects": subjects,

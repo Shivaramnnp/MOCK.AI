@@ -92,6 +92,7 @@ CREATE OR REPLACE FUNCTION public.sync_community_comment_count()
 RETURNS TRIGGER
 LANGUAGE plpgsql
 SECURITY DEFINER
+SET search_path = public, pg_temp
 AS $$
 BEGIN
     IF TG_OP = 'INSERT' THEN
@@ -114,26 +115,40 @@ CREATE TRIGGER trg_sync_community_comment_count
     AFTER INSERT OR DELETE ON public.community_comments
     FOR EACH ROW EXECUTE FUNCTION public.sync_community_comment_count();
 
--- 8. RPC: Atomic Support Toggle with Count Synchronization
-CREATE OR REPLACE FUNCTION public.toggle_community_post_support(p_post_id TEXT, p_user_id UUID)
+-- 8. RPC: Atomic Support Toggle with Count Synchronization (strict caller identity)
+CREATE OR REPLACE FUNCTION public.toggle_community_post_support(p_post_id TEXT, p_user_id UUID DEFAULT NULL)
 RETURNS JSONB
 LANGUAGE plpgsql
 SECURITY DEFINER
 SET search_path = public, auth, pg_temp
 AS $$
 DECLARE
+    v_caller_id UUID;
     v_exists BOOLEAN;
     v_new_count INT;
     v_is_supported BOOLEAN;
 BEGIN
+    v_caller_id := COALESCE(
+        auth.uid(),
+        CASE WHEN current_setting('request.jwt.claim.role', true) = 'service_role' THEN p_user_id ELSE NULL END
+    );
+
+    IF v_caller_id IS NULL THEN
+        RAISE EXCEPTION '401: Unauthorized - Authenticated session required to toggle post support';
+    END IF;
+
+    IF auth.uid() IS NOT NULL AND p_user_id IS NOT NULL AND p_user_id IS DISTINCT FROM auth.uid() THEN
+        RAISE EXCEPTION '403: Forbidden - Cannot toggle support on behalf of another user';
+    END IF;
+
     SELECT EXISTS (
         SELECT 1 FROM public.community_supports
-        WHERE post_id = p_post_id AND user_id = p_user_id
+        WHERE post_id = p_post_id AND user_id = v_caller_id
     ) INTO v_exists;
 
     IF v_exists THEN
         DELETE FROM public.community_supports
-        WHERE post_id = p_post_id AND user_id = p_user_id;
+        WHERE post_id = p_post_id AND user_id = v_caller_id;
 
         UPDATE public.community_posts
         SET support_count = GREATEST(0, support_count - 1)
@@ -143,7 +158,7 @@ BEGIN
         v_is_supported := false;
     ELSE
         INSERT INTO public.community_supports (post_id, user_id)
-        VALUES (p_post_id, p_user_id);
+        VALUES (p_post_id, v_caller_id);
 
         UPDATE public.community_posts
         SET support_count = support_count + 1
@@ -161,7 +176,8 @@ BEGIN
 END;
 $$;
 
-GRANT EXECUTE ON FUNCTION public.toggle_community_post_support(TEXT, UUID) TO anon, authenticated, service_role;
+REVOKE ALL ON FUNCTION public.toggle_community_post_support(TEXT, UUID) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.toggle_community_post_support(TEXT, UUID) TO authenticated, service_role;
 
 -- 9. Enable Row Level Security (RLS)
 ALTER TABLE public.community_posts ENABLE ROW LEVEL SECURITY;
@@ -171,18 +187,86 @@ ALTER TABLE public.community_reports ENABLE ROW LEVEL SECURITY;
 
 -- 10. RLS Policies
 -- Community Posts:
--- Anyone (including anon) can view non-hidden posts
+-- Anyone (including anon) can view non-hidden posts; verified staff can also inspect hidden posts
 DROP POLICY IF EXISTS "Public view non-hidden community posts" ON public.community_posts;
 CREATE POLICY "Public view non-hidden community posts"
     ON public.community_posts FOR SELECT
-    USING (is_hidden = false);
+    USING (is_hidden = false OR public.check_is_staff(auth.uid()));
 
--- Authenticated users can create community posts
+-- Authenticated unrestricted users can create community posts (with non-privileged defaults)
 DROP POLICY IF EXISTS "Authenticated users create community posts" ON public.community_posts;
 CREATE POLICY "Authenticated users create community posts"
     ON public.community_posts FOR INSERT
     TO authenticated
-    WITH CHECK (auth.uid() = author_id);
+    WITH CHECK (
+        auth.uid() = author_id
+        AND author_role <> 'STAFF'
+        AND status = 'OPEN'
+        AND is_pinned = false
+        AND is_hidden = false
+        AND support_count = 0
+        AND comment_count = 0
+        AND NOT EXISTS (
+            SELECT 1 FROM public.community_user_restrictions r
+            WHERE r.user_id = auth.uid()
+              AND r.status IN ('POSTING_RESTRICTED', 'SUSPENDED', 'BANNED')
+              AND (r.expires_at IS NULL OR r.expires_at > NOW())
+        )
+    );
+
+-- Protect moderation/counter fields when an author edits their own post directly
+CREATE OR REPLACE FUNCTION public.guard_community_post_fields()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, auth, pg_temp
+AS $$
+BEGIN
+    IF public.is_service_role_caller() OR public.check_is_staff(auth.uid()) THEN
+        RETURN NEW;
+    END IF;
+
+    IF TG_OP = 'INSERT' THEN
+        IF NEW.author_role = 'STAFF' THEN
+            NEW.author_role := 'STUDENT';
+        END IF;
+        NEW.status := 'OPEN';
+        NEW.priority := 'NORMAL';
+        NEW.support_count := 0;
+        NEW.comment_count := 0;
+        NEW.duplicate_of_id := NULL;
+        NEW.resolution_notes := NULL;
+        NEW.resolved_by_name := NULL;
+        NEW.resolved_at := NULL;
+        NEW.is_pinned := false;
+        NEW.is_hidden := false;
+        RETURN NEW;
+    END IF;
+
+    IF TG_OP = 'UPDATE' THEN
+        NEW.author_id := OLD.author_id;
+        NEW.author_role := OLD.author_role;
+        NEW.status := OLD.status;
+        NEW.priority := OLD.priority;
+        NEW.support_count := OLD.support_count;
+        NEW.comment_count := OLD.comment_count;
+        NEW.duplicate_of_id := OLD.duplicate_of_id;
+        NEW.resolution_notes := OLD.resolution_notes;
+        NEW.resolved_by_name := OLD.resolved_by_name;
+        NEW.resolved_at := OLD.resolved_at;
+        NEW.is_pinned := OLD.is_pinned;
+        NEW.is_hidden := OLD.is_hidden;
+        RETURN NEW;
+    END IF;
+
+    RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_guard_community_post_fields ON public.community_posts;
+CREATE TRIGGER trg_guard_community_post_fields
+    BEFORE INSERT OR UPDATE ON public.community_posts
+    FOR EACH ROW EXECUTE FUNCTION public.guard_community_post_fields();
 
 -- Authors can update their own posts
 DROP POLICY IF EXISTS "Authors update own community posts" ON public.community_posts;
@@ -200,26 +284,37 @@ CREATE POLICY "Authors delete own community posts"
     USING (auth.uid() = author_id);
 
 -- Community Comments:
--- Anyone can read non-hidden comments
+-- Anyone can read non-hidden comments; verified staff can inspect hidden comments
 DROP POLICY IF EXISTS "Public view non-hidden comments" ON public.community_comments;
 CREATE POLICY "Public view non-hidden comments"
     ON public.community_comments FOR SELECT
-    USING (is_hidden = false);
+    USING (is_hidden = false OR public.check_is_staff(auth.uid()));
 
--- Authenticated users can post comments
+-- Authenticated unrestricted users can post non-official comments
 DROP POLICY IF EXISTS "Authenticated users post comments" ON public.community_comments;
 CREATE POLICY "Authenticated users post comments"
     ON public.community_comments FOR INSERT
     TO authenticated
-    WITH CHECK (auth.uid() = author_id);
+    WITH CHECK (
+        auth.uid() = author_id
+        AND is_official_response = false
+        AND author_role <> 'STAFF'
+        AND is_hidden = false
+        AND NOT EXISTS (
+            SELECT 1 FROM public.community_user_restrictions r
+            WHERE r.user_id = auth.uid()
+              AND r.status IN ('POSTING_RESTRICTED', 'SUSPENDED', 'BANNED')
+              AND (r.expires_at IS NULL OR r.expires_at > NOW())
+        )
+    );
 
--- Authors can edit/delete own comments
+-- Authors can edit/delete own non-official comments
 DROP POLICY IF EXISTS "Authors update own comments" ON public.community_comments;
 CREATE POLICY "Authors update own comments"
     ON public.community_comments FOR UPDATE
     TO authenticated
     USING (auth.uid() = author_id)
-    WITH CHECK (auth.uid() = author_id);
+    WITH CHECK (auth.uid() = author_id AND is_official_response = false AND author_role <> 'STAFF');
 
 -- Community Supports:
 -- Authenticated users can view their own supports
@@ -251,10 +346,26 @@ CREATE POLICY "Users submit reports"
     TO authenticated
     WITH CHECK (auth.uid() = reporter_id);
 
+DROP POLICY IF EXISTS "Staff view community reports" ON public.community_reports;
+CREATE POLICY "Staff view community reports"
+    ON public.community_reports FOR SELECT
+    TO authenticated
+    USING (public.check_is_staff(auth.uid()));
+
+DROP POLICY IF EXISTS "Staff update community reports" ON public.community_reports;
+CREATE POLICY "Staff update community reports"
+    ON public.community_reports FOR UPDATE
+    TO authenticated
+    USING (public.check_is_staff(auth.uid()))
+    WITH CHECK (public.check_is_staff(auth.uid()));
+
 -- ==============================================================================
--- 10. Custom Exam & Custom Year Fields for Community Posts
+-- 10. Custom Exam, Edit Tracking & Author Avatar Fields for Community Posts
 -- ==============================================================================
 ALTER TABLE public.community_posts
+    ADD COLUMN IF NOT EXISTS author_avatar_url TEXT,
+    ADD COLUMN IF NOT EXISTS is_edited BOOLEAN NOT NULL DEFAULT false,
+    ADD COLUMN IF NOT EXISTS edited_at TIMESTAMPTZ,
     ADD COLUMN IF NOT EXISTS custom_exam_name TEXT,
     ADD COLUMN IF NOT EXISTS custom_exam_normalized TEXT,
     ADD COLUMN IF NOT EXISTS custom_exam_authority TEXT,

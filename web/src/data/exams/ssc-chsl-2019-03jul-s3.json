@@ -198,10 +198,13 @@
         "primaryTopicName": "Coding & Decoding",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "REVIEW_REQUIRED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "VERIFIED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0.74
-      }
+        "confidence": 0.95
+      },
+      "topicId": "coding_decoding"
     },
     {
       "id": "ssc-chsl-2019-03jul-s3-q4",
@@ -725,10 +728,13 @@
         "primaryTopicName": "Coding & Decoding",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "REVIEW_REQUIRED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "VERIFIED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0.74
-      }
+        "confidence": 0.95
+      },
+      "topicId": "coding_decoding"
     },
     {
       "id": "ssc-chsl-2019-03jul-s3-q13",
@@ -841,6 +847,11 @@
           "type": "text",
           "content": "Select the option that depicts how the given transparent sheet of paper would appear if it is folded at the dotted line.",
           "confidence": "VERIFIED"
+        },
+        {
+          "type": "diagram",
+          "assetUrl": "/exam-assets/ssc/chsl/2019/03jul-s3/q15_diag.png",
+          "confidence": "VERIFIED"
         }
       ],
       "contentTypes": [
@@ -852,13 +863,81 @@
         "",
         ""
       ],
-      "optionImages": null,
-      "richOptions": null,
+      "optionImages": [
+        "/exam-assets/ssc/chsl/2019/03jul-s3/q15_opt_a.png",
+        "/exam-assets/ssc/chsl/2019/03jul-s3/q15_opt_b.png",
+        "/exam-assets/ssc/chsl/2019/03jul-s3/q15_opt_c.png",
+        "/exam-assets/ssc/chsl/2019/03jul-s3/q15_opt_d.png"
+      ],
+      "richOptions": [
+        {
+          "id": "A",
+          "text": "",
+          "imageUrl": "/exam-assets/ssc/chsl/2019/03jul-s3/q15_opt_a.png",
+          "contentBlocks": [
+            {
+              "type": "image",
+              "assetUrl": "/exam-assets/ssc/chsl/2019/03jul-s3/q15_opt_a.png",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "image"
+          ]
+        },
+        {
+          "id": "B",
+          "text": "",
+          "imageUrl": "/exam-assets/ssc/chsl/2019/03jul-s3/q15_opt_b.png",
+          "contentBlocks": [
+            {
+              "type": "image",
+              "assetUrl": "/exam-assets/ssc/chsl/2019/03jul-s3/q15_opt_b.png",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "image"
+          ]
+        },
+        {
+          "id": "C",
+          "text": "",
+          "imageUrl": "/exam-assets/ssc/chsl/2019/03jul-s3/q15_opt_c.png",
+          "contentBlocks": [
+            {
+              "type": "image",
+              "assetUrl": "/exam-assets/ssc/chsl/2019/03jul-s3/q15_opt_c.png",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "image"
+          ]
+        },
+        {
+          "id": "D",
+          "text": "",
+          "imageUrl": "/exam-assets/ssc/chsl/2019/03jul-s3/q15_opt_d.png",
+          "contentBlocks": [
+            {
+              "type": "image",
+              "assetUrl": "/exam-assets/ssc/chsl/2019/03jul-s3/q15_opt_d.png",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "image"
+          ]
+        }
+      ],
       "correctAnswer": "A",
       "correctAnswerIndex": 0,
       "explanation": "The official answer key provided by Staff Selection Commission is Option (A).",
-      "diagramUrl": null,
-      "diagramUrls": null,
+      "diagramUrl": "/exam-assets/ssc/chsl/2019/03jul-s3/q15_diag.png",
+      "diagramUrls": [
+        "/exam-assets/ssc/chsl/2019/03jul-s3/q15_diag.png"
+      ],
       "questionAssets": null,
       "marks": 2,
       "negativeMarks": 0.5,
@@ -1088,16 +1167,20 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "REVIEW_REQUIRED",
-      "topic": "Uncategorized",
+      "topic": "Uncategorized (OCR Blank - Manual Review)",
       "topicMetadata": {
         "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicName": "Uncategorized (OCR Blank - Manual Review)",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "REVIEW_REQUIRED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.0,
+        "reviewNotes": "OCR_BLANK_STEM_REQUIRES_MANUAL_RECOVERY"
+      },
+      "topicId": "uncategorized"
     },
     {
       "id": "ssc-chsl-2019-03jul-s3-q19",
@@ -1370,16 +1453,20 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "REVIEW_REQUIRED",
-      "topic": "Uncategorized",
+      "topic": "Uncategorized (OCR Blank - Manual Review)",
       "topicMetadata": {
         "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicName": "Uncategorized (OCR Blank - Manual Review)",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "REVIEW_REQUIRED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.0,
+        "reviewNotes": "OCR_BLANK_STEM_REQUIRES_MANUAL_RECOVERY"
+      },
+      "topicId": "uncategorized"
     },
     {
       "id": "ssc-chsl-2019-03jul-s3-q23",
@@ -2069,10 +2156,13 @@
         "primaryTopicName": "Static GK & Current Affairs",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "REVIEW_REQUIRED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "VERIFIED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0.74
-      }
+        "confidence": 0.8
+      },
+      "topicId": "current_affairs_static_gk"
     },
     {
       "id": "ssc-chsl-2019-03jul-s3-q33",
@@ -2269,10 +2359,13 @@
         "primaryTopicName": "Static GK & Current Affairs",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "REVIEW_REQUIRED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "VERIFIED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0.74
-      }
+        "confidence": 0.95
+      },
+      "topicId": "current_affairs_static_gk"
     },
     {
       "id": "ssc-chsl-2019-03jul-s3-q37",
@@ -2413,16 +2506,19 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "VERIFIED",
-      "topic": "Uncategorized",
+      "topic": "General Science",
       "topicMetadata": {
-        "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicId": "general_science",
+        "primaryTopicName": "General Science",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "VERIFIED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.8
+      },
+      "topicId": "general_science"
     },
     {
       "id": "ssc-chsl-2019-03jul-s3-q40",
@@ -2563,16 +2659,19 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "VERIFIED",
-      "topic": "Uncategorized",
+      "topic": "General Science",
       "topicMetadata": {
-        "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicId": "general_science",
+        "primaryTopicName": "General Science",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "VERIFIED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.8
+      },
+      "topicId": "general_science"
     },
     {
       "id": "ssc-chsl-2019-03jul-s3-q43",
@@ -2713,16 +2812,19 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "VERIFIED",
-      "topic": "Uncategorized",
+      "topic": "Geography",
       "topicMetadata": {
-        "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicId": "geography",
+        "primaryTopicName": "Geography",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "VERIFIED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.8
+      },
+      "topicId": "geography"
     },
     {
       "id": "ssc-chsl-2019-03jul-s3-q46",
@@ -2913,16 +3015,19 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "VERIFIED",
-      "topic": "Uncategorized",
+      "topic": "Static GK & Current Affairs",
       "topicMetadata": {
-        "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicId": "current_affairs_static_gk",
+        "primaryTopicName": "Static GK & Current Affairs",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "VERIFIED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.98
+      },
+      "topicId": "current_affairs_static_gk"
     },
     {
       "id": "ssc-chsl-2019-03jul-s3-q50",
@@ -3190,16 +3295,19 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "VERIFIED",
-      "topic": "Uncategorized",
+      "topic": "Algebra",
       "topicMetadata": {
-        "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicId": "algebra",
+        "primaryTopicName": "Algebra",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "VERIFIED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.95
+      },
+      "topicId": "algebra"
     },
     {
       "id": "ssc-chsl-2019-03jul-s3-q54",
@@ -3524,16 +3632,20 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "VERIFIED",
-      "topic": "Uncategorized",
+      "topic": "Geometry",
       "topicMetadata": {
-        "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicId": "geometry",
+        "primaryTopicName": "Geometry",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "VERIFIED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.8,
+        "reviewNotes": "Diagram-based geometric figure"
+      },
+      "topicId": "geometry"
     },
     {
       "id": "ssc-chsl-2019-03jul-s3-q59",
@@ -3778,16 +3890,19 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "REVIEW_REQUIRED",
-      "topic": "Uncategorized",
+      "topic": "Algebra",
       "topicMetadata": {
-        "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicId": "algebra",
+        "primaryTopicName": "Algebra",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "VERIFIED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.95
+      },
+      "topicId": "algebra"
     },
     {
       "id": "ssc-chsl-2019-03jul-s3-q61",
@@ -4026,16 +4141,20 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "REVIEW_REQUIRED",
-      "topic": "Uncategorized",
+      "topic": "Geometry",
       "topicMetadata": {
-        "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicId": "geometry",
+        "primaryTopicName": "Geometry",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "VERIFIED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.8,
+        "reviewNotes": "Diagram-based geometric figure"
+      },
+      "topicId": "geometry"
     },
     {
       "id": "ssc-chsl-2019-03jul-s3-q63",
@@ -4272,16 +4391,20 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "REVIEW_REQUIRED",
-      "topic": "Uncategorized",
+      "topic": "Uncategorized (OCR Blank - Manual Review)",
       "topicMetadata": {
         "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicName": "Uncategorized (OCR Blank - Manual Review)",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "REVIEW_REQUIRED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.0,
+        "reviewNotes": "OCR_BLANK_STEM_REQUIRES_MANUAL_RECOVERY"
+      },
+      "topicId": "uncategorized"
     },
     {
       "id": "ssc-chsl-2019-03jul-s3-q65",
@@ -4406,16 +4529,20 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "REVIEW_REQUIRED",
-      "topic": "Uncategorized",
+      "topic": "Geometry",
       "topicMetadata": {
-        "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicId": "geometry",
+        "primaryTopicName": "Geometry",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "VERIFIED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.8,
+        "reviewNotes": "Diagram-based geometric figure"
+      },
+      "topicId": "geometry"
     },
     {
       "id": "ssc-chsl-2019-03jul-s3-q66",
@@ -4768,16 +4895,20 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "REVIEW_REQUIRED",
-      "topic": "Uncategorized",
+      "topic": "Geometry",
       "topicMetadata": {
-        "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicId": "geometry",
+        "primaryTopicName": "Geometry",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "VERIFIED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.8,
+        "reviewNotes": "Diagram-based geometric figure"
+      },
+      "topicId": "geometry"
     },
     {
       "id": "ssc-chsl-2019-03jul-s3-q69",
@@ -5113,16 +5244,19 @@
       "tier": "Tier 1",
       "language": "English",
       "verificationStatus": "VERIFIED",
-      "topic": "Uncategorized",
+      "topic": "Algebra",
       "topicMetadata": {
-        "primaryTopicId": "uncategorized",
-        "primaryTopicName": "Uncategorized",
+        "primaryTopicId": "algebra",
+        "primaryTopicName": "Algebra",
         "secondaryTopicIds": [],
         "secondaryTopicNames": [],
-        "classificationStatus": "UNCLASSIFIED",
+        "subtopicId": null,
+        "subtopicName": null,
+        "classificationStatus": "VERIFIED",
         "classificationSource": "RULE_BASED",
-        "confidence": 0
-      }
+        "confidence": 0.95
+      },
+      "topicId": "algebra"
     },
     {
       "id": "ssc-chsl-2019-03jul-s3-q73",

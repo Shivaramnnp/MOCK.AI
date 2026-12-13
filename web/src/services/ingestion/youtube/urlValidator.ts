@@ -99,6 +99,12 @@ export function extractYouTubeVideoId(url: string): string | null {
       return vPathMatch[1];
     }
 
+    // Pattern 6: /live/VIDEO_ID
+    const liveMatch = parsed.pathname.match(/\/live\/([0-9A-Za-z_-]{11})/);
+    if (liveMatch && isValidVideoId(liveMatch[1])) {
+      return liveMatch[1];
+    }
+
     return null;
   } catch {
     return null;

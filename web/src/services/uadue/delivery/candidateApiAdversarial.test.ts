@@ -1,3 +1,4 @@
+// @vitest-environment node
 /**
  * UADUE Phase 3.6 — Candidate Delivery API Adversarial & Security Test Battery
  * Specification: UADUE-P3.6-API-001 (Server-Authoritative Boundary & Adversarial Rejection)

@@ -66,12 +66,19 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({ user, onNavi
     const handleNewNotif = (e: any) => {
       const notif = e.detail as CommunityNotification;
       if (notif && (!user?.uid || notif.userId === user.uid || notif.recipientUserId === user.uid)) {
-        setNotifications((prev) => [notif, ...prev.filter((n) => n.id !== notif.id)]);
-        setUnreadCount((prev) => (notif.isRead ? prev : prev + 1));
+        setNotifications((prev) => {
+          const exists = prev.some((n) => n.id === notif.id);
+          if (!exists && !notif.isRead) {
+            setUnreadCount((count) => count + 1);
+          }
+          return [notif, ...prev.filter((n) => n.id !== notif.id)];
+        });
       }
     };
 
     const handleUpdated = () => {
+      // Avoid redundant double-reload immediately after handleNewNotif if notification bell is idle;
+      // refresh unread count and list safely
       loadNotifications();
     };
 

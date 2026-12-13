@@ -6,23 +6,23 @@ import {
   Edit3,
   Share2,
   Trash2,
-  Upload,
   CheckCircle2,
   Circle,
   Clock,
-  TrendingUp,
   Search,
   BookOpen,
-  Store,
   Flame,
   ChevronRight,
+  ChevronDown,
   Target,
   AlertCircle,
+  Compass,
 } from 'lucide-react';
 import { TestHistory, DailyTask, DailyInsight, UserProfile, ExamTestSession } from '../types';
 import { AdSlot } from '../components/ads/AdSlot';
 import { PlatformStatsBar } from '../components/PlatformStatsBar';
 import { AnalyticsService } from '../services/analyticsService';
+import { ExamFocusGoal } from '../services/storage';
 
 interface HomeScreenProps {
   tests: TestHistory[];
@@ -39,8 +39,20 @@ interface HomeScreenProps {
   onEditTest: (test: TestHistory) => void;
   onDeleteTest: (testId: string) => void;
   onPublishTest?: (test: TestHistory) => void;
-  onTopicPractice?: () => void;
+  onTopicPractice?: (examId?: string) => void;
+  onGateDaPrep?: () => void;
+  onBrowseExams?: () => void;
+  onSelectExam?: (examId: string) => void;
+  examFocus?: ExamFocusGoal;
+  onChangeExamFocus?: (goal: ExamFocusGoal) => void;
 }
+
+const GOAL_OPTIONS: { id: ExamFocusGoal; label: string }[] = [
+  { id: 'all', label: 'All Exams' },
+  { id: 'gate-da', label: 'GATE DA' },
+  { id: 'ssc-chsl', label: 'SSC CHSL' },
+  { id: 'gate', label: 'GATE (All)' },
+];
 
 export const HomeScreen: React.FC<HomeScreenProps> = ({
   tests,
@@ -56,11 +68,23 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   onStartTest,
   onEditTest,
   onDeleteTest,
-  onPublishTest,
   onTopicPractice,
+  onGateDaPrep,
+  onBrowseExams,
+  onSelectExam,
+  examFocus,
+  onChangeExamFocus,
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const [localGoal, setLocalGoal] = useState<ExamFocusGoal>(examFocus ?? 'all');
+  const [insightsOpen, setInsightsOpen] = useState(false);
+
+  const activeGoal = examFocus ?? localGoal;
+  const handleGoalChange = (goal: ExamFocusGoal) => {
+    setLocalGoal(goal);
+    onChangeExamFocus?.(goal);
+  };
 
   // Calculate statistics from authoritative analytics service
   const overallStats = useMemo(
@@ -68,6 +92,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
     [profile?.uid, tests]
   );
   const avgScore = overallStats.avgScore;
+  const completedTasksCount = dailyTasks.filter((t) => t.isDone).length;
 
   const unfinishedTest = tests.find((t) => t.lastTakenAt === null);
 
@@ -81,211 +106,236 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
     return matchesCategory && matchesSearch;
   });
 
-  const handleShare = (test: TestHistory) => {
+  const handleShare = async (test: TestHistory) => {
     const jsonStr = JSON.stringify(test, null, 2);
     if (navigator.clipboard) {
-      navigator.clipboard.writeText(jsonStr);
-      alert(`Test "${test.title}" copied to clipboard as JSON!`);
+      try {
+        await navigator.clipboard.writeText(jsonStr);
+        alert(`Test "${test.title}" copied to clipboard as JSON!`);
+      } catch {
+        alert('Unable to copy test JSON to clipboard.');
+      }
     }
   };
 
-  return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-24 space-y-8 animate-in fade-in duration-300">
-      {/* ── Header & Key Stats ────────────────────────────────────────── */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-brand-primary/10 via-brand-variant/10 to-transparent p-6 sm:p-8 border border-brand-primary/15">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-primary/10 text-brand-primary text-xs font-bold uppercase tracking-wider mb-2">
-              <span>👋 Welcome back, {profile.fullName || 'Scholar'}</span>
-            </div>
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-display font-black text-surface-text dark:text-darkSurface-text">
-              Master Your Exams with AI
-            </h1>
-            <p className="text-sm sm:text-base text-surface-muted dark:text-darkSurface-muted mt-1 max-w-xl">
-              Turn lecture notes, textbooks, YouTube videos, and syllabus topics into adaptive, anxiety-free mock tests.
+  const renderPrimaryPracticeCard = () => {
+    if (activeGoal === 'gate-da') {
+      return (
+        <div
+          className="rounded-3xl bg-gradient-to-br from-indigo-900 via-indigo-800 to-purple-900 border border-indigo-700/40 p-6 text-white shadow-lg flex flex-col justify-between gap-4"
+          data-testid="home-gate-da-banner"
+        >
+          <div className="space-y-2">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/15 text-indigo-100">
+              Focused Goal • GATE DA
+            </span>
+            <h2 className="text-xl font-extrabold font-display">
+              Continue GATE DA Prep
+            </h2>
+            <p className="text-xs text-indigo-100/90 leading-relaxed">
+              Study 196 syllabus topics, track notes, take topic tests, and review mistakes in one place.
             </p>
           </div>
-
-          {/* Quick Stats Chips */}
-          <div className="flex flex-wrap sm:flex-nowrap items-center gap-3">
-            <div className="flex-1 sm:flex-none px-4 py-3 rounded-2xl bg-white dark:bg-darkSurface-elev1 border border-surface-border dark:border-darkSurface-border shadow-sm text-center">
-              <span className="text-xs text-surface-muted dark:text-darkSurface-muted font-medium block">
-                Total Tests
-              </span>
-              <span className="text-xl sm:text-2xl font-black text-surface-text dark:text-darkSurface-text">
-                {tests.length}
-              </span>
-            </div>
-
-            <div className="flex-1 sm:flex-none px-4 py-3 rounded-2xl bg-white dark:bg-darkSurface-elev1 border border-surface-border dark:border-darkSurface-border shadow-sm text-center">
-              <span className="text-xs text-surface-muted dark:text-darkSurface-muted font-medium block">
-                Avg. Score
-              </span>
-              <span className="text-xl sm:text-2xl font-black text-brand-primary">
-                {avgScore}%
-              </span>
-            </div>
-
-            <div className="flex-1 sm:flex-none px-4 py-3 rounded-2xl bg-white dark:bg-darkSurface-elev1 border border-surface-border dark:border-darkSurface-border shadow-sm text-center">
-              <span className="text-xs text-surface-muted dark:text-darkSurface-muted font-medium block">
-                Study Streak
-              </span>
-              <div className="flex items-center justify-center gap-1 text-xl sm:text-2xl font-black text-amber-500">
-                <Flame className="w-5 h-5 fill-amber-500" />
-                <span>{streakCount}d</span>
-              </div>
-            </div>
+          <div className="flex flex-wrap items-center gap-2.5 pt-2">
+            <button
+              type="button"
+              onClick={() => (onGateDaPrep ? onGateDaPrep() : onTopicPractice?.('gate'))}
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white text-indigo-900 font-bold text-xs shadow-sm hover:bg-indigo-50 transition-all"
+            >
+              <span>Open GATE DA Hub</span>
+              <ChevronRight className="w-4 h-4" />
+            </button>
+            {onTopicPractice && (
+              <button
+                type="button"
+                onClick={() => onTopicPractice('gate')}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs border border-white/20 transition-all"
+              >
+                <Target className="w-3.5 h-3.5" />
+                <span>Quick Topic Test</span>
+              </button>
+            )}
           </div>
         </div>
-      </div>
+      );
+    }
 
-      {/* ── Compact Platform Statistics Strip ───────────────────────── */}
-      <PlatformStatsBar variant="compact" />
-
-      {/* ── Daily AI Insight & Hero Create Button ─────────────────────── */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Daily AI Insight Card */}
-        <div className="lg:col-span-2 relative overflow-hidden rounded-3xl bg-white dark:bg-darkSurface-elev1 border border-surface-border dark:border-darkSurface-border p-6 shadow-sm flex flex-col justify-between">
-          <div className="flex items-start justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-brand-primary to-brand-variant flex items-center justify-center text-white shadow-glow shrink-0">
-                <Sparkles className="w-5 h-5" />
-              </div>
-              <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-brand-primary">
-                  Daily AI Learning Coach
-                </span>
-                <h3 className="font-bold text-base sm:text-lg text-surface-text dark:text-darkSurface-text">
-                  {dailyInsight.title}
-                </h3>
-              </div>
-            </div>
-            <span className="text-xs text-surface-muted dark:text-darkSurface-muted font-mono hidden sm:inline">
-              {dailyInsight.dateStr}
+    if (activeGoal === 'ssc-chsl' || activeGoal === 'gate') {
+      const isChsl = activeGoal === 'ssc-chsl';
+      const title = isChsl ? 'Practice SSC CHSL' : 'Practice GATE';
+      const subtitle = isChsl
+        ? 'Jump directly into Tier 1 & Tier 2 mock papers or chapter-wise practice.'
+        : 'Solve official previous-year GATE papers or focus on specific subjects.';
+      return (
+        <div className="rounded-3xl bg-white dark:bg-darkSurface-elev1 border border-brand-primary/25 p-6 shadow-sm flex flex-col justify-between gap-4">
+          <div className="space-y-2">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-primary/10 text-brand-primary">
+              Focused Goal • {isChsl ? 'SSC CHSL' : 'GATE'}
             </span>
+            <h2 className="text-xl font-extrabold font-display text-surface-text dark:text-darkSurface-text">
+              {title}
+            </h2>
+            <p className="text-xs text-surface-muted dark:text-darkSurface-muted leading-relaxed">
+              {subtitle}
+            </p>
           </div>
-
-          <p className="text-sm text-surface-muted dark:text-darkSurface-muted mt-3 leading-relaxed">
-            {dailyInsight.summary}
-          </p>
-
-          <div className="flex items-center justify-between mt-4 pt-3 border-t border-surface-border dark:border-darkSurface-border">
-            <div className="flex items-center gap-2 text-xs">
-              <span className="text-surface-muted dark:text-darkSurface-muted">Recommended Focus:</span>
-              <span className="font-bold text-brand-primary bg-brand-primary/10 px-2.5 py-0.5 rounded-full">
-                {dailyInsight.focusArea}
-              </span>
-            </div>
+          <div className="flex flex-wrap items-center gap-2.5 pt-2">
+            {onTopicPractice && (
+              <button
+                type="button"
+                onClick={() => onTopicPractice(activeGoal)}
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-primary text-white font-bold text-xs shadow-sm hover:brightness-110 transition-all"
+              >
+                <Target className="w-3.5 h-3.5" />
+                <span>Start Topic Practice</span>
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            )}
             <button
-              onClick={onOpenCreateModal}
-              className="text-xs font-bold text-brand-primary hover:text-brand-variant flex items-center gap-1"
+              type="button"
+              onClick={() => (onSelectExam ? onSelectExam(activeGoal) : onBrowseExams?.())}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-surface-elev2 dark:bg-darkSurface-elev2 text-surface-text dark:text-darkSurface-text font-semibold text-xs border border-surface-border dark:border-darkSurface-border hover:border-brand-primary/40 transition-all"
             >
-              <span>Practice now</span>
-              <ChevronRight className="w-3.5 h-3.5" />
+              <Compass className="w-3.5 h-3.5 text-brand-primary" />
+              <span>Full Mock Papers</span>
             </button>
           </div>
         </div>
+      );
+    }
 
-        {/* Hero "Create Test" CTA */}
-        <div
-          onClick={onOpenCreateModal}
-          className="group cursor-pointer rounded-3xl bg-gradient-to-br from-brand-primary via-indigo-600 to-brand-variant p-6 text-white shadow-xl hover:shadow-glow hover:scale-[1.01] active:scale-[0.99] transition-all flex flex-col justify-between"
-        >
+    return (
+      <div className="rounded-3xl bg-white dark:bg-darkSurface-elev1 border border-brand-primary/25 p-6 shadow-sm flex flex-col justify-between gap-4">
+        <div className="space-y-2">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+            Step 1 • Guided Practice
+          </span>
+          <h2 className="text-xl font-extrabold font-display text-surface-text dark:text-darkSurface-text">
+            Practice by Exam or Topic
+          </h2>
+          <p className="text-xs text-surface-muted dark:text-darkSurface-muted leading-relaxed">
+            Choose an exam and syllabus topic to start practicing right away with real previous-year questions.
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2 pt-2">
+          {onTopicPractice && (
+            <button
+              type="button"
+              onClick={() => onTopicPractice('gate')}
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-primary text-white font-bold text-xs shadow-sm hover:brightness-110 transition-all"
+            >
+              <Target className="w-3.5 h-3.5" />
+              <span>Topic Practice</span>
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          )}
+          {onBrowseExams && (
+            <button
+              type="button"
+              onClick={onBrowseExams}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-surface-elev2 dark:bg-darkSurface-elev2 text-surface-text dark:text-darkSurface-text font-semibold text-xs border border-surface-border dark:border-darkSurface-border hover:border-brand-primary/40 transition-all"
+            >
+              <Compass className="w-3.5 h-3.5 text-brand-primary" />
+              <span>Browse Exams</span>
+            </button>
+          )}
+          {onGateDaPrep && (
+            <button
+              type="button"
+              onClick={onGateDaPrep}
+              data-testid="home-gate-da-banner"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 font-bold text-xs border border-indigo-500/20 hover:bg-indigo-500/20 transition-all"
+            >
+              <span>GATE DA Hub</span>
+            </button>
+          )}
+        </div>
+      </div>
+    );
+  };
+
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-24 space-y-6 animate-in fade-in duration-300">
+      {/* ── Calm Header & Focus Goal Bar ──────────────────────────────── */}
+      <div className="rounded-3xl bg-gradient-to-r from-brand-primary/10 via-brand-variant/5 to-transparent p-5 sm:p-6 border border-brand-primary/15 space-y-4">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <div className="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-white mb-4 group-hover:rotate-12 transition-transform">
-              <Plus className="w-6 h-6" />
-            </div>
-            <h3 className="text-xl font-bold font-display">Generate New Test</h3>
-            <p className="text-xs text-white/80 mt-1">
-              Upload PDF, lecture notes, YouTube link, or type any subject for instant exam questions.
+            <h1 className="text-xl sm:text-2xl lg:text-3xl font-display font-black text-surface-text dark:text-darkSurface-text">
+              Welcome back, {profile.fullName || 'Scholar'}
+            </h1>
+            <p className="text-xs sm:text-sm text-surface-muted dark:text-darkSurface-muted mt-1">
+              Pick one path below to start practicing, or create a custom test from your own notes.
             </p>
           </div>
 
-          <div className="flex items-center justify-between mt-6 pt-4 border-t border-white/20">
-            <span className="text-xs font-semibold uppercase tracking-wider">10 Ingestion Sources</span>
-            <div className="w-8 h-8 rounded-full bg-white text-brand-primary flex items-center justify-center shadow-md">
-              <ChevronRight className="w-4 h-4" />
-            </div>
+          {/* Light Summary Pills */}
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <span className="px-3 py-1.5 rounded-xl bg-white dark:bg-darkSurface-elev1 border border-surface-border dark:border-darkSurface-border text-xs font-semibold text-surface-text dark:text-darkSurface-text">
+              {tests.length} Tests
+            </span>
+            <span className="px-3 py-1.5 rounded-xl bg-white dark:bg-darkSurface-elev1 border border-surface-border dark:border-darkSurface-border text-xs font-semibold text-brand-primary">
+              {avgScore}% Avg
+            </span>
+            <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs font-bold text-amber-600 dark:text-amber-400">
+              <Flame className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
+              <span>{streakCount}d Streak</span>
+            </span>
           </div>
+        </div>
+
+        {/* My Study Goal Selector */}
+        <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-brand-primary/10">
+          <span className="text-xs font-bold text-surface-muted dark:text-darkSurface-muted mr-1">
+            My Study Goal:
+          </span>
+          {GOAL_OPTIONS.map((goal) => {
+            const isSelected = activeGoal === goal.id;
+            return (
+              <button
+                key={goal.id}
+                type="button"
+                aria-pressed={isSelected}
+                onClick={() => handleGoalChange(goal.id)}
+                className={`px-3 py-1 rounded-full text-xs font-bold transition-all border ${
+                  isSelected
+                    ? 'bg-brand-primary text-white border-brand-primary shadow-sm'
+                    : 'bg-white/80 dark:bg-darkSurface-elev1 border-surface-border dark:border-darkSurface-border text-surface-muted dark:text-darkSurface-muted hover:text-surface-text dark:hover:text-darkSurface-text'
+                }`}
+              >
+                {goal.label}
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      {/* ── Topic-wise Practice Banner ─────────────────────────────── */}
-      {onTopicPractice && (
-        <div className="rounded-3xl bg-gradient-to-r from-emerald-500/10 via-teal-500/10 to-transparent border border-emerald-500/20 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-md shrink-0">
-              <Target className="w-6 h-6" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h3 className="text-base font-bold text-surface-text dark:text-darkSurface-text">
-                  Topic-wise Competitive Practice
-                </h3>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wide bg-emerald-500/20 text-emerald-700 dark:text-emerald-300">
-                  New
-                </span>
-              </div>
-              <p className="text-xs text-surface-muted dark:text-darkSurface-muted mt-0.5">
-                Practise specific syllabus topics (e.g. Linear Regression, Support Vector Machines, Calculus) using verified previous-year questions.
-              </p>
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={onTopicPractice}
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition-all active:scale-95 shrink-0"
-          >
-            <span>Start Topic Practice</span>
-            <ChevronRight className="w-4 h-4" />
-          </button>
-        </div>
-      )}
+      {/* ── Guided Two-Card Start Here Row ────────────────────────────── */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        {renderPrimaryPracticeCard()}
 
-      {/* ── Today's Tasks Checklist ──────────────────────────────────── */}
-      <div className="rounded-3xl bg-white dark:bg-darkSurface-elev1 border border-surface-border dark:border-darkSurface-border p-6 shadow-sm">
-        <div className="flex items-center justify-between mb-4">
-          <div className="flex items-center gap-2">
-            <Target className="w-5 h-5 text-brand-primary" />
-            <h3 className="font-bold text-base sm:text-lg text-surface-text dark:text-darkSurface-text">
-              Today's Study Checklist
-            </h3>
+        {/* Secondary Card: Custom Test Creator */}
+        <div className="rounded-3xl bg-gradient-to-br from-brand-primary via-indigo-600 to-brand-variant p-6 text-white shadow-lg flex flex-col justify-between gap-4">
+          <div className="space-y-2">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/20 text-white">
+              Step 2 • Custom AI Test
+            </span>
+            <h2 className="text-xl font-bold font-display">
+              Create Test from Notes
+            </h2>
+            <p className="text-xs text-white/85 leading-relaxed max-w-md">
+              Turn any topic name, PDF document, or YouTube lecture into an instant custom practice test.
+            </p>
           </div>
-          <span className="text-xs font-bold text-surface-muted dark:text-darkSurface-muted">
-            {dailyTasks.filter((t) => t.isDone).length} of {dailyTasks.length} completed
-          </span>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-          {dailyTasks.map((task) => (
-            <div
-              key={task.id}
-              onClick={() => onToggleTask(task.id)}
-              className={`cursor-pointer flex items-center gap-3 p-3.5 rounded-2xl border transition-all ${
-                task.isDone
-                  ? 'bg-emerald-500/5 border-emerald-500/20 text-emerald-600 dark:text-emerald-400'
-                  : 'bg-surface-elev2 dark:bg-darkSurface-elev2 border-surface-border dark:border-darkSurface-border text-surface-text dark:text-darkSurface-text hover:border-brand-primary'
-              }`}
+          <div>
+            <button
+              type="button"
+              onClick={onOpenCreateModal}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-brand-primary font-bold text-xs shadow-md hover:bg-indigo-50 active:scale-95 transition-all"
             >
-              {task.isDone ? (
-                <CheckCircle2 className="w-5 h-5 text-brand-green shrink-0" />
-              ) : (
-                <Circle className="w-5 h-5 text-surface-muted dark:text-darkSurface-muted shrink-0" />
-              )}
-              <div className="min-w-0 flex-1">
-                <p
-                  className={`text-xs sm:text-sm font-semibold truncate ${
-                    task.isDone ? 'line-through opacity-80' : ''
-                  }`}
-                >
-                  {task.title}
-                </p>
-                <span className="text-[10px] text-surface-muted dark:text-darkSurface-muted block">
-                  {task.description}
-                </span>
-              </div>
-            </div>
-          ))}
+              <Plus className="w-4 h-4" />
+              <span>Create Custom Test</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -514,7 +564,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {filteredTests.map((test) => {
-              const hasScore = test.bestScorePercent !== null;
+              const hasScore = test.bestScorePercent !== null && test.bestScorePercent !== undefined;
 
               return (
                 <div
@@ -610,10 +660,107 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           </div>
         )}
 
-        {/* ── Sponsored Learning Space (Non-Test Feed Banner) ────────── */}
-        <div className="mt-8">
-          <AdSlot placement="home_banner" />
+        {/* ── Collapsible Daily Coach, Study Checklist & Platform Stats ─── */}
+        <div className="rounded-3xl bg-white dark:bg-darkSurface-elev1 border border-surface-border dark:border-darkSurface-border shadow-sm overflow-hidden mt-6">
+          <button
+            type="button"
+            aria-expanded={insightsOpen}
+            onClick={() => setInsightsOpen((prev) => !prev)}
+            className="w-full px-5 sm:px-6 py-4 flex items-center justify-between gap-4 text-left hover:bg-surface-elev2/40 dark:hover:bg-darkSurface-elev2/40 transition-colors"
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-9 h-9 rounded-xl bg-brand-primary/10 text-brand-primary flex items-center justify-center shrink-0">
+                <Sparkles className="w-4 h-4" />
+              </div>
+              <div className="min-w-0">
+                <h3 className="font-bold text-sm sm:text-base text-surface-text dark:text-darkSurface-text truncate">
+                  Daily Coach, Checklist & Platform Stats
+                </h3>
+                <p className="text-xs text-surface-muted dark:text-darkSurface-muted truncate">
+                  {completedTasksCount}/{dailyTasks.length} checklist tasks complete • Focus: {dailyInsight.focusArea}
+                </p>
+              </div>
+            </div>
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-primary shrink-0">
+              <span>{insightsOpen ? 'Hide' : 'Show'}</span>
+              <ChevronDown className={`w-4 h-4 transition-transform ${insightsOpen ? 'rotate-180' : ''}`} />
+            </span>
+          </button>
+
+          {insightsOpen && (
+            <div className="px-5 sm:px-6 pb-6 pt-3 border-t border-surface-border dark:border-darkSurface-border space-y-5 animate-in fade-in duration-150">
+              <PlatformStatsBar variant="compact" />
+
+              <div className="rounded-2xl bg-surface-elev2/40 dark:bg-darkSurface-elev2/40 border border-surface-border dark:border-darkSurface-border p-4 space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-brand-primary">
+                    Daily AI Learning Coach
+                  </span>
+                  <span className="text-xs text-surface-muted dark:text-darkSurface-muted font-mono">
+                    {dailyInsight.dateStr}
+                  </span>
+                </div>
+                <h4 className="font-bold text-sm text-surface-text dark:text-darkSurface-text">
+                  {dailyInsight.title}
+                </h4>
+                <p className="text-xs text-surface-muted dark:text-darkSurface-muted leading-relaxed">
+                  {dailyInsight.summary}
+                </p>
+              </div>
+
+              {dailyTasks.length > 0 && (
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold uppercase tracking-wider text-surface-muted dark:text-darkSurface-muted">
+                      Today's Study Checklist
+                    </span>
+                    <span className="text-xs font-bold text-surface-muted dark:text-darkSurface-muted">
+                      {completedTasksCount} of {dailyTasks.length} completed
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    {dailyTasks.map((task) => (
+                      <div
+                        key={task.id}
+                        onClick={() => onToggleTask(task.id)}
+                        className={`cursor-pointer flex items-center gap-3 p-3.5 rounded-2xl border transition-all ${
+                          task.isDone
+                            ? 'bg-emerald-500/5 border-emerald-500/20 text-emerald-600 dark:text-emerald-400'
+                            : 'bg-surface-elev2 dark:bg-darkSurface-elev2 border-surface-border dark:border-darkSurface-border text-surface-text dark:text-darkSurface-text hover:border-brand-primary'
+                        }`}
+                      >
+                        {task.isDone ? (
+                          <CheckCircle2 className="w-5 h-5 text-brand-green shrink-0" />
+                        ) : (
+                          <Circle className="w-5 h-5 text-surface-muted dark:text-darkSurface-muted shrink-0" />
+                        )}
+                        <div className="min-w-0 flex-1">
+                          <p
+                            className={`text-xs sm:text-sm font-semibold truncate ${
+                              task.isDone ? 'line-through opacity-80' : ''
+                            }`}
+                          >
+                            {task.title}
+                          </p>
+                          <span className="text-[10px] text-surface-muted dark:text-darkSurface-muted block">
+                            {task.description}
+                          </span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
         </div>
+
+        {/* ── Non-distracting footer slot only outside Single-Exam Focus Mode ── */}
+        {activeGoal === 'all' && (
+          <div className="mt-6">
+            <AdSlot placement="home_banner" />
+          </div>
+        )}
       </div>
     </div>
   );

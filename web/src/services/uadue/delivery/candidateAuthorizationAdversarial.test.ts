@@ -1,3 +1,4 @@
+// @vitest-environment node
 /**
  * UADUE Phase 3.6 — Candidate Authorization & Authoritative Security Binding Adversarial Suite
  * Specification: UADUE-P3.6-AUTH-001

@@ -45,18 +45,19 @@ import { STANDARD_SECURITY_POLICY, SecurityBoundaryPolicy } from '../contracts/s
 import { PdfSourceScanner } from './pdf/pdfSourceScanner';
 
 export async function computeSha256(data: Uint8Array): Promise<string> {
-  if (typeof crypto !== 'undefined' && crypto.subtle) {
-    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+  if (typeof globalThis.crypto !== 'undefined' && globalThis.crypto.subtle) {
+    const ab = new ArrayBuffer(data.byteLength);
+    new Uint8Array(ab).set(data);
+    const hashBuffer = await globalThis.crypto.subtle.digest('SHA-256', ab);
     return Array.from(new Uint8Array(hashBuffer))
       .map((b) => b.toString(16).padStart(2, '0'))
       .join('');
   }
-  let hash = 0;
-  for (let i = 0; i < data.length; i++) {
-    hash = (hash << 5) - hash + data[i];
-    hash |= 0;
+  if (typeof process !== 'undefined' && process.versions?.node) {
+    const nodeCrypto = await import('node:crypto');
+    return nodeCrypto.createHash('sha256').update(data).digest('hex');
   }
-  return Math.abs(hash).toString(16).padStart(64, '0');
+  throw new Error('[PdfNativeSourceAdapter] Cryptographic SHA-256 digest unavailable in this runtime.');
 }
 
 export function canonicalJsonStringify(obj: any): string {
@@ -305,8 +306,9 @@ export class PdfNativeSourceAdapter implements UadueSourceAdapter<Uint8Array | A
       const fnArray = opList.fnArray || [];
       const argsArray = opList.argsArray || [];
 
-      // Content stream entry based on genuine PDF stream object
-      const primaryContentObjNum = scannedPage?.contentObjectNumbers?.[0];
+      // Content stream entry based on genuine PDF stream object(s)
+      const contentObjNums = scannedPage?.contentObjectNumbers || [];
+      const primaryContentObjNum = contentObjNums[0];
       const primaryContentObj = primaryContentObjNum ? scanResult.objects.get(primaryContentObjNum) : undefined;
 
       const streamHash = primaryContentObj?.rawStreamSha256
@@ -340,12 +342,42 @@ export class PdfNativeSourceAdapter implements UadueSourceAdapter<Uint8Array | A
         operatorCount: fnArray.length,
       });
 
-      // Extract /Name Do calls from decoded or raw content streams of this page
-      const streamText = primaryContentObj?.decodedStreamBytes
-        ? new TextDecoder('latin1').decode(primaryContentObj.decodedStreamBytes)
-        : primaryContentObj?.rawStreamBytes
-          ? new TextDecoder('latin1').decode(primaryContentObj.rawStreamBytes)
-          : '';
+      for (let sIdx = 1; sIdx < contentObjNums.length; sIdx++) {
+        const extraObjNum = contentObjNums[sIdx];
+        const extraObj = scanResult.objects.get(extraObjNum);
+        if (!extraObj) continue;
+        contentStreams.push({
+          streamId: `stream_obj_${extraObjNum}_${sIdx}`,
+          pageNumber: pageNum,
+          streamIndex: sIdx,
+          pdfObjectNumber: extraObjNum,
+          pdfGenerationNumber: extraObj.generation || 0,
+          byteLength: extraObj.declaredLength || extraObj.streamRange?.length,
+          declaredLength: extraObj.declaredLength,
+          rawStreamSha256: extraObj.rawStreamSha256,
+          decodedStreamSha256: extraObj.decodedStreamSha256,
+          filterChain: extraObj.filterChain || [],
+          byteRange: extraObj.streamRange
+            ? { startByte: extraObj.streamRange.start, endByte: extraObj.streamRange.end }
+            : undefined,
+          sha256: extraObj.rawStreamSha256 || streamHash,
+          operatorCount: fnArray.length,
+        });
+      }
+
+      // Extract /Name Do calls across ALL decoded or raw content streams of this page
+      const streamTextParts: string[] = [];
+      for (const objNum of contentObjNums) {
+        const obj = scanResult.objects.get(objNum);
+        if (!obj) continue;
+        const part = obj.decodedStreamBytes
+          ? new TextDecoder('latin1').decode(obj.decodedStreamBytes)
+          : obj.rawStreamBytes
+            ? new TextDecoder('latin1').decode(obj.rawStreamBytes)
+            : '';
+        if (part) streamTextParts.push(part);
+      }
+      const streamText = streamTextParts.join('\n');
       const doCalls = Array.from(streamText.matchAll(/\/([A-Za-z0-9_]+)\s+Do\b/g)).map((m) => m[1]);
       let doCallIndex = 0;
 
@@ -530,21 +562,26 @@ export class PdfNativeSourceAdapter implements UadueSourceAdapter<Uint8Array | A
             }
           }
 
-          let minX = viewport.width;
-          let minY = viewport.height;
-          let maxX = 0;
-          let maxY = 0;
+          const ctm = graphicsStack.ctm;
+          let minX = Infinity;
+          let minY = Infinity;
+          let maxX = -Infinity;
+          let maxY = -Infinity;
           for (let i = 0; i < ptsArray.length; i += 2) {
-            const px = ptsArray[i];
-            const py = ptsArray[i + 1];
-            if (px !== undefined && py !== undefined) {
-              minX = Math.min(minX, px);
-              maxX = Math.max(maxX, px);
-              minY = Math.min(minY, py);
-              maxY = Math.max(maxY, py);
+            const rawX = ptsArray[i];
+            const rawY = ptsArray[i + 1];
+            if (rawX !== undefined && rawY !== undefined) {
+              // Transform user-space coordinates via active CTM and flip to top-left viewport space
+              const ux = ctm.a * rawX + ctm.c * rawY + ctm.e;
+              const uy = ctm.b * rawX + ctm.d * rawY + ctm.f;
+              const vy = viewport.height - uy;
+              minX = Math.min(minX, ux);
+              maxX = Math.max(maxX, ux);
+              minY = Math.min(minY, vy);
+              maxY = Math.max(maxY, vy);
             }
           }
-          if (minX > maxX) {
+          if (!Number.isFinite(minX) || !Number.isFinite(maxX) || !Number.isFinite(minY) || !Number.isFinite(maxY)) {
             minX = 0;
             maxX = 10;
             minY = 0;
@@ -868,6 +905,7 @@ export class PdfNativeSourceAdapter implements UadueSourceAdapter<Uint8Array | A
     for (const pageGeom of snapshot.pageGeometries) {
       const pageNum = pageGeom.pageNumber;
       const pageGlyphs = snapshot.glyphRuns.filter((g) => g.pageNumber === pageNum);
+      const pageRasters = snapshot.rasterXObjects.filter((r) => r.pageNumber === pageNum);
 
       const elements: DocumentIRElement[] = [];
       const readingOrder: string[] = [];
@@ -898,6 +936,44 @@ export class PdfNativeSourceAdapter implements UadueSourceAdapter<Uint8Array | A
         };
 
         elements.push(element);
+        readingOrder.push(elementId);
+      }
+
+      for (let i = 0; i < pageRasters.length; i++) {
+        const rx = pageRasters[i];
+        const elementId = `doc_${snapshot.sourceSha256.slice(0, 8)}_p${pageNum}_img_${i}`;
+        elements.push({
+          elementId,
+          pageNumber: pageNum,
+          type: 'IMAGE_BITMAP',
+          bbox: rx.geometry.bbox,
+          geometry: rx.geometry,
+          rawContent: `[Image XObject: ${rx.xObjectId}]`,
+          confidence: 1.0,
+          mediaRefId: rx.xObjectId,
+          readingOrderIndex: readingOrderCounter++,
+          drawingOrderIndex: rx.drawingOrderIndex,
+        });
+        readingOrder.push(elementId);
+      }
+
+      const pageVectorPaths = snapshot.vectorPaths.filter((vp) => vp.pathId.startsWith(`path_p${pageNum}_`) && !vp.isDecorative);
+      for (let i = 0; i < pageVectorPaths.length; i++) {
+        const vp = pageVectorPaths[i];
+        const opMatch = vp.pathId.match(/_(\d+)$/);
+        const drawOrder = opMatch ? parseInt(opMatch[1], 10) : i;
+        const elementId = `doc_${snapshot.sourceSha256.slice(0, 8)}_p${pageNum}_vec_${i}`;
+        elements.push({
+          elementId,
+          pageNumber: pageNum,
+          type: 'VECTOR_GRAPHIC',
+          bbox: vp.geometry.bbox,
+          geometry: vp.geometry,
+          confidence: 1.0,
+          vectorData: vp,
+          readingOrderIndex: readingOrderCounter++,
+          drawingOrderIndex: drawOrder,
+        });
         readingOrder.push(elementId);
       }
 

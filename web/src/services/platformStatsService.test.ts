@@ -113,18 +113,19 @@ describe('platformStatsService', () => {
     });
 
     it('correctly aggregates remote paper count with local canonical catalog', async () => {
+      const expectedHigherCount = Object.keys(EXAM_PAPERS_MAP).length + 50;
       vi.spyOn(supabaseContent, 'isContentBackendAvailable').mockReturnValue(true);
       vi.spyOn(supabaseContent, 'getContentClient').mockReturnValue({
         from: vi.fn().mockReturnValue({
           select: vi.fn().mockResolvedValue({
-            count: 350,
+            count: expectedHigherCount,
             error: null,
           }),
         }),
       } as any);
 
       const stats = await fetchPlatformStats(true);
-      expect(stats.availablePapers).toBe(350);
+      expect(stats.availablePapers).toBe(expectedHigherCount);
     });
 
     it('exports getPlatformStats as canonical function and preserves valid cached data on network glitch', async () => {

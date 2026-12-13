@@ -90,6 +90,24 @@ export interface StaffClassificationRpcResult {
   deduplicated: boolean;
 }
 
+export interface ManualClassificationRpcParams {
+  questionId: string;
+  examId: string;
+  taxonomyId: string;
+  disciplineId?: string | null;
+  paperId: string;
+  subjectId: string;
+  subjectName: string;
+  topicId: string;
+  topicName: string;
+  subtopicId?: string | null;
+  subtopicName?: string | null;
+  correctionReason?: string | null;
+  expectedStaffUserId: string;
+  expectedUpdatedAt?: number | null;
+  clientRequestId?: string;
+}
+
 export interface StaffSyncResponse {
   ok: boolean;
   serverResult?: StaffClassificationRpcResult;
@@ -165,7 +183,11 @@ export function validateCloudExamPaper(
   }
   const p = payload as Record<string, any>;
 
-  if (typeof p.id !== 'string' || !p.id.startsWith('practice_') || p.id.length > 160) {
+  if (
+    typeof p.id !== 'string' ||
+    (!p.id.startsWith('practice_') && !p.id.startsWith('mock_gate_da_')) ||
+    p.id.length > 160
+  ) {
     return undefined;
   }
   if (expectedPaperId && p.id !== expectedPaperId) {
@@ -440,7 +462,7 @@ export class TopicPracticeCloudSync {
     paperId: string,
     userId?: string
   ): Promise<ExamPaper | undefined> {
-    if (!paperId.startsWith('practice_')) return undefined;
+    if (!paperId.startsWith('practice_') && !paperId.startsWith('mock_gate_da_')) return undefined;
     if (!userId || !isRemoteUser(userId)) return undefined;
     const client = supabaseService.getClient();
     if (!client) return undefined;
@@ -705,9 +727,121 @@ export class TopicPracticeCloudSync {
   }
 
   /**
-   * Hydrate authoritative non-PII classification decisions (VERIFIED, REJECTED,
-   * PENDING_REVIEW, REVIEW_REQUIRED) from Supabase via `get_public_topic_classifications` RPC
-   * with full pagination beyond PostgREST's 1,000-row limit.
+   * Execute an atomic manual staff question classification + immutable audit entry
+   * via `staff_classify_question_manual` RPC.
+   * Strictly sets classification_status = 'STAFF_CLASSIFIED', classification_source = 'MANUAL_STAFF',
+   * and verified_at = NULL (never promotes to STAFF_VERIFIED).
+   */
+  static async syncManualQuestionClassificationRemote(
+    params: ManualClassificationRpcParams
+  ): Promise<StaffSyncResponse> {
+    if (!isRemoteUser(params.expectedStaffUserId)) {
+      return {
+        ok: false,
+        error: 'Authenticated staff account required to save manual classifications.',
+        errorCode: 'AUTH_REQUIRED',
+        permanentFailure: true,
+      };
+    }
+
+    const client = supabaseService.getClient();
+    if (!client) {
+      return {
+        ok: false,
+        error: 'Supabase client is unavailable.',
+        errorCode: 'CLIENT_UNAVAILABLE',
+      };
+    }
+
+    const isAuthed = await this.verifyActiveAuthUser(client, params.expectedStaffUserId);
+    if (!isAuthed) {
+      return {
+        ok: false,
+        error: 'Active Supabase session does not match the staff reviewer account. Please sign in again.',
+        errorCode: 'SESSION_MISMATCH',
+        permanentFailure: true,
+      };
+    }
+
+    const requestId =
+      params.clientRequestId ||
+      `req_manual_${params.questionId}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+
+    const rpcArgs = {
+      p_question_id: params.questionId,
+      p_exam_id: params.examId,
+      p_taxonomy_id: params.taxonomyId,
+      p_discipline_id: params.disciplineId || null,
+      p_source_paper_id: params.paperId,
+      p_subject_id: params.subjectId,
+      p_subject_name: params.subjectName || params.subjectId,
+      p_topic_id: params.topicId,
+      p_topic_name: params.topicName,
+      p_subtopic_id: params.subtopicId || null,
+      p_subtopic_name: params.subtopicName || null,
+      p_correction_reason: (params.correctionReason || '').trim() || null,
+      p_expected_updated_at: params.expectedUpdatedAt
+        ? new Date(params.expectedUpdatedAt).toISOString()
+        : null,
+      p_client_request_id: requestId,
+    };
+
+    try {
+      const res: any = await withTimeout(
+        client.rpc('staff_classify_question_manual', rpcArgs)
+      );
+
+      if (res?.error) {
+        const rawMsg = res.error.message || 'Server rejected manual classification update.';
+        const isMissingRpc =
+          res.error.code === 'PGRST202' ||
+          res.error.code === '42883' ||
+          /Could not find the function.*staff_classify_question_manual/i.test(rawMsg);
+        const msg = isMissingRpc
+          ? 'Database migration required: RPC "public.staff_classify_question_manual" is missing from the Supabase schema cache. Run supabase/migrations/20261211_manual_question_classification.sql in Supabase Dashboard -> SQL Editor (Project 1) and retry.'
+          : rawMsg;
+        const permanent = isMissingRpc || isPermanentRejectionError(res.error);
+        this.emitStatus({ state: 'error', lastError: msg }, params.expectedStaffUserId);
+        return {
+          ok: false,
+          error: msg,
+          errorCode: res.error.code || (isMissingRpc ? 'PGRST202' : undefined),
+          permanentFailure: permanent,
+        };
+      }
+
+      const data = res?.data as StaffClassificationRpcResult | null;
+      if (!data || !data.audit_id || !data.reviewed_by) {
+        return {
+          ok: false,
+          error: 'Invalid confirmation returned from manual classification RPC.',
+          errorCode: 'INVALID_RPC_RESPONSE',
+        };
+      }
+
+      this.emitStatus(
+        { state: 'synced', lastSyncedAt: Date.now(), lastError: null },
+        params.expectedStaffUserId
+      );
+      return {
+        ok: true,
+        serverResult: data,
+      };
+    } catch (err: any) {
+      const msg = err?.message || 'Network error while saving manual classification.';
+      this.emitStatus({ state: 'offline', lastError: msg }, params.expectedStaffUserId);
+      return {
+        ok: false,
+        error: msg,
+        errorCode: 'NETWORK_ERROR',
+      };
+    }
+  }
+
+  /**
+   * Hydrate authoritative non-PII classification decisions (VERIFIED, STAFF_CLASSIFIED,
+   * PROVISIONAL_RULE, REJECTED, PENDING_REVIEW, REVIEW_REQUIRED) from Supabase via
+   * `get_public_topic_classifications` RPC with full pagination beyond PostgREST's 1,000-row limit.
    */
   static async hydrateVerifiedClassificationsRemote(examId?: string): Promise<HydrationResult> {
     const client = supabaseService.getClient();
@@ -748,21 +882,26 @@ export class TopicPracticeCloudSync {
             : row.verified_at
             ? new Date(row.verified_at).getTime()
             : Date.now();
-          const isVerified = row.classification_status === 'VERIFIED';
+          const hasTopicMapping =
+            row.classification_status === 'VERIFIED' ||
+            row.classification_status === 'STAFF_CLASSIFIED' ||
+            row.classification_status === 'PROVISIONAL_RULE';
 
           hydrated[row.question_id] = {
             examId: row.exam_id,
             subjectId: row.subject_id,
             paperId: row.source_paper_id,
-            primaryTopicId: isVerified ? row.topic_id || null : null,
-            primaryTopicName: isVerified ? row.topic_name || null : null,
+            disciplineId: row.discipline_id ?? null,
+            taxonomyId: row.taxonomy_id ?? null,
+            primaryTopicId: hasTopicMapping ? row.topic_id || null : null,
+            primaryTopicName: hasTopicMapping ? row.topic_name || null : null,
             secondaryTopicIds: [],
             secondaryTopicNames: [],
-            subtopicId: isVerified ? row.subtopic_id || null : null,
-            subtopicName: isVerified ? row.subtopic_name || null : null,
+            subtopicId: hasTopicMapping ? row.subtopic_id || null : null,
+            subtopicName: hasTopicMapping ? row.subtopic_name || null : null,
             classificationStatus: row.classification_status as TopicClassificationStatus,
             classificationSource: (row.classification_source || 'STAFF') as TopicClassificationSource,
-            confidence: Number(row.confidence ?? (isVerified ? 1.0 : 0)),
+            confidence: Number(row.confidence ?? (hasTopicMapping ? 1.0 : 0)),
             reviewedAt: row.verified_at ? new Date(row.verified_at).getTime() : serverTs,
             serverUpdatedAt: serverTs,
             reviewedBy: null,

@@ -118,8 +118,29 @@ export class CanonicalPostgresPersistenceAdapter {
 
   constructor(
     config: PostgresAdapterConfig | Pool,
-    serviceSigningSecret: string = 'uadue-phase2d8-default-hmac-secret-key-32b'
+    serviceSigningSecret?: string
   ) {
+    const resolvedSecret =
+      serviceSigningSecret ??
+      process.env.UADUE_SERVICE_SIGNING_SECRET ??
+      'uadue-phase2d8-default-hmac-secret-key-32b';
+
+    const configIsTest =
+      !(config instanceof Pool) && config.isTestEnvironment === true;
+    if (
+      typeof process !== 'undefined' &&
+      process.env.NODE_ENV === 'production' &&
+      !configIsTest &&
+      (!serviceSigningSecret ||
+        serviceSigningSecret === 'uadue-phase2d8-default-hmac-secret-key-32b') &&
+      !process.env.UADUE_SERVICE_SIGNING_SECRET
+    ) {
+      throw new DatabaseConfigurationError(
+        'MISSING_SERVICE_SIGNING_SECRET',
+        'Production canonical persistence requires UADUE_SERVICE_SIGNING_SECRET or an explicit non-default signing secret.'
+      );
+    }
+    this.serviceSigningSecret = resolvedSecret;
     if (config instanceof Pool) {
       this.tenantPool = config;
     } else {
@@ -213,7 +234,6 @@ export class CanonicalPostgresPersistenceAdapter {
         });
       }
     }
-    this.serviceSigningSecret = serviceSigningSecret;
   }
 
   public getPool(): Pool {
@@ -492,7 +512,6 @@ export class CanonicalPostgresPersistenceAdapter {
       });
 
       if (derivedId !== pkg.packageId) {
-        await client.query('ROLLBACK');
         throw new PersistenceIntegrityError(
           pkg.packageId,
           `Pre-commit identity mismatch! Expected ${pkg.packageId}, reconstructed derivedId ${derivedId}.`
@@ -500,7 +519,6 @@ export class CanonicalPostgresPersistenceAdapter {
       }
 
       if (derivedSeal !== pkg.packageIntegritySeal) {
-        await client.query('ROLLBACK');
         throw new PersistenceIntegrityError(
           pkg.packageId,
           `Pre-commit content seal mismatch! Expected ${pkg.packageIntegritySeal}, reconstructed derivedSeal ${derivedSeal}.`
@@ -540,6 +558,7 @@ export class CanonicalPostgresPersistenceAdapter {
           'VALIDATION_RECORDED',
           null,
           JSON.stringify({
+            ...pkg.validationReport,
             validationStatus: pkg.validationReport.validationStatus,
             validationFingerprint: pkg.validationReport.validationFingerprint,
             passedInvariantCount: pkg.validationReport.passedInvariantCount,
@@ -625,12 +644,10 @@ export class CanonicalPostgresPersistenceAdapter {
         }
 
         if (latestPubEvent.publicationRequestFingerprint === incomingFingerprint) {
-          // IDENTICAL RETRY: Return existing receipt idempotently
-          await client.query('COMMIT');
+          // IDENTICAL RETRY: Return existing receipt idempotently (withTransaction commits cleanly)
           return this.reconstructReceiptFromEvent(latestPubEvent, packageIntegritySeal);
         } else {
           // CONFLICTING REQUEST: Payload, authority, scope, or config mismatch
-          await client.query('ROLLBACK');
           throw new PublicationConflictError(
             packageId,
             `Publication request conflicts with active publication. Persistent fingerprint is ${latestPubEvent.publicationRequestFingerprint}, incoming is ${incomingFingerprint}.`
@@ -640,7 +657,6 @@ export class CanonicalPostgresPersistenceAdapter {
 
       // 4. Lifecycle State Precondition: Package must be in VALIDATED state
       if (currentState !== 'VALIDATED') {
-        await client.query('ROLLBACK');
         throw new InvalidLifecycleTransitionError(
           currentState,
           'PUBLICATION_ISSUED',
@@ -1102,9 +1118,18 @@ export class CanonicalPostgresPersistenceAdapter {
         throw new TableConstraintError('chk_no_self_supersession', 'A package cannot supersede itself.');
       }
 
-      // Cycle check
+      // Transitive cycle check across full supersession DAG
       const cycleCheck = await client.query(
-        'SELECT 1 FROM public.canonical_package_supersessions WHERE predecessor_package_id = $1 AND successor_package_id = $2',
+        `WITH RECURSIVE reachable(node_id) AS (
+           SELECT successor_package_id
+           FROM public.canonical_package_supersessions
+           WHERE predecessor_package_id = $1
+           UNION
+           SELECT s.successor_package_id
+           FROM public.canonical_package_supersessions s
+           INNER JOIN reachable r ON s.predecessor_package_id = r.node_id
+         )
+         SELECT 1 FROM reachable WHERE node_id = $2 LIMIT 1`,
         [successorPackageId, predecessorPackageId]
       );
       if (cycleCheck.rows.length > 0) {

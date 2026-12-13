@@ -78,20 +78,31 @@ export class ScoringEvaluationAdapter {
   public async evaluateSession(
     options: ScoringEvaluationOptions
   ): Promise<EvaluationRunResult> {
-    // 1. Session verification & Terminal state check (P3-I07)
-    const session = await this.adapter.getExamSession(options.examSessionId, options.tenantId);
-    if (!session) {
-      throw new EvaluationError(`Exam session not found: ${options.examSessionId}; fails closed`);
+    // Fail-closed preflight input validation
+    if (!options.scoringPolicy || !options.scoringPolicy.policyVersionId) {
+      throw new EvaluationError('Missing scoring policy version; fails closed');
     }
-    if (session.sessionState !== 'SUBMITTED' && session.sessionState !== 'EXPIRED') {
-      throw new EvaluationError(
-        `Cannot evaluate session '${options.examSessionId}' in non-terminal state '${session.sessionState}'. Session must be SUBMITTED or EXPIRED; fails closed`
-      );
+    if (!options.authoritativeKeys || options.authoritativeKeys.length === 0) {
+      throw new EvaluationError('Missing authoritative answer keys; fails closed');
     }
 
-    // 2. Fail-closed package and integrity seal verification against PostgreSQL
-    const client = await this.adapter.getPool().connect();
-    try {
+    return this.adapter.withTransaction(options.tenantId, async (client) => {
+      // 1. Acquire authoritative lock on exam session and verify terminal state (P3-I07)
+      const sessionRes = await client.query(
+        `SELECT * FROM public.exam_sessions WHERE exam_session_id = $1 FOR UPDATE`,
+        [options.examSessionId]
+      );
+      if (sessionRes.rows.length === 0) {
+        throw new EvaluationError(`Exam session not found: ${options.examSessionId}; fails closed`);
+      }
+      const sRow = sessionRes.rows[0];
+      if (sRow.session_state !== 'SUBMITTED' && sRow.session_state !== 'EXPIRED') {
+        throw new EvaluationError(
+          `Cannot evaluate session '${options.examSessionId}' in non-terminal state '${sRow.session_state}'. Session must be SUBMITTED or EXPIRED; fails closed`
+        );
+      }
+
+      // 2. Fail-closed package and integrity seal verification inside tenant RLS transaction
       const pkgRes = await client.query(
         `SELECT package_id, package_integrity_seal FROM public.canonical_assessment_packages WHERE package_id = $1`,
         [options.packageId]
@@ -104,74 +115,85 @@ export class ScoringEvaluationAdapter {
           `Package integrity seal mismatch: expected ${pkgRes.rows[0].package_integrity_seal}, received ${options.packageIntegritySeal}; fails closed`
         );
       }
-      if (session.packageId !== options.packageId || session.packageIntegritySeal !== options.packageIntegritySeal) {
+      if (sRow.package_id !== options.packageId || sRow.package_integrity_seal !== options.packageIntegritySeal) {
         throw new EvaluationError(
           `Session package or seal does not match evaluation contract; fails closed`
         );
       }
-    } finally {
-      client.release();
-    }
 
-    // 3. Fail-closed policy and answer key verification
-    if (!options.scoringPolicy || !options.scoringPolicy.policyVersionId) {
-      throw new EvaluationError('Missing scoring policy version; fails closed');
-    }
-    if (!options.authoritativeKeys || options.authoritativeKeys.length === 0) {
-      throw new EvaluationError('Missing authoritative answer keys; fails closed');
-    }
+      // 3. Corrigendum DAG traversal & head resolution under session lock
+      const priorRunsRes = await client.query(
+        `SELECT * FROM public.candidate_evaluation_runs
+         WHERE exam_session_id = $1
+         ORDER BY run_iteration DESC`,
+        [options.examSessionId]
+      );
+      const priorRuns = priorRunsRes.rows.map((r: any) => ({
+        evaluationRunId: r.evaluation_run_id as string,
+        scoringPolicyVersion: r.scoring_policy_version as string,
+        packageIntegritySeal: r.package_integrity_seal as string,
+        packageId: r.package_id as string,
+        evaluationContractTuple: r.evaluation_contract_tuple as Record<string, unknown>,
+        runIteration: Number(r.run_iteration),
+        supersedesRunId: r.supersedes_run_id as string | null,
+      }));
 
-    // 4. Corrigendum DAG traversal & head resolution
-    const priorRuns = await this.adapter.getEvaluationRunsForSession(
-      options.examSessionId,
-      options.tenantId
-    );
+      let runIteration = 1;
+      let supersedesRunId: string | null = null;
+      if (priorRuns.length > 0) {
+        const latestRun = priorRuns[0];
+        runIteration = latestRun.runIteration + 1;
+        supersedesRunId = latestRun.evaluationRunId;
 
-    let runIteration = 1;
-    let supersedesRunId: string | null = null;
-    if (priorRuns.length > 0) {
-      const latestRun = priorRuns[0];
-      runIteration = latestRun.runIteration + 1;
-      supersedesRunId = latestRun.evaluationRunId;
+        const isIdenticalContract =
+          latestRun.scoringPolicyVersion === options.scoringPolicy.policyVersionId &&
+          latestRun.packageIntegritySeal === options.packageIntegritySeal &&
+          latestRun.packageId === options.packageId;
 
-      // Fail-closed against silent identical re-runs
-      const isIdenticalContract =
-        latestRun.scoringPolicyVersion === options.scoringPolicy.policyVersionId &&
-        latestRun.packageIntegritySeal === options.packageIntegritySeal &&
-        latestRun.packageId === options.packageId;
+        const priorTuple = latestRun.evaluationContractTuple;
+        const priorKeyCount = Number(priorTuple?.authoritativeKeyCount ?? 0);
+        if (isIdenticalContract && priorKeyCount === options.authoritativeKeys.length) {
+          const priorKeysHash = priorTuple?.authoritativeKeysHash as string;
+          const currentKeysHash = computeCanonicalSha256('keys', {
+            keys: options.authoritativeKeys.map((k) => ({
+              id: k.canonicalQuestionId,
+              resId: k.resolution.resolutionVersionId,
+            })),
+          });
+          if (priorKeysHash === currentKeysHash) {
+            throw new EvaluationError(
+              `Identical evaluation contract re-run rejected: run ${latestRun.evaluationRunId} already exists for this exact contract; fails closed under append-only DAG invariant`
+            );
+          }
+        }
 
-      // Check if authoritative key versions are identical
-      const priorTuple = latestRun.evaluationContractTuple as Record<string, unknown>;
-      const priorKeyCount = Number(priorTuple?.authoritativeKeyCount ?? 0);
-      if (isIdenticalContract && priorKeyCount === options.authoritativeKeys.length) {
-        const priorKeysHash = priorTuple?.authoritativeKeysHash as string;
-        const currentKeysHash = computeCanonicalSha256('keys', {
-          keys: options.authoritativeKeys.map((k) => ({
-            id: k.canonicalQuestionId,
-            resId: k.resolution.resolutionVersionId,
-          })),
-        });
-        if (priorKeysHash === currentKeysHash) {
+        const existingSuccessors = priorRuns.filter((r) => r.supersedesRunId === supersedesRunId);
+        if (existingSuccessors.length > 0) {
           throw new EvaluationError(
-            `Identical evaluation contract re-run rejected: run ${latestRun.evaluationRunId} already exists for this exact contract; fails closed under append-only DAG invariant`
+            `Forked successor rejected: predecessor ${supersedesRunId} is already superseded by ${existingSuccessors[0].evaluationRunId}; fails closed under single-head DAG invariant`
           );
         }
       }
 
-      // Check for forked successors
-      const existingSuccessors = priorRuns.filter((r) => r.supersedesRunId === supersedesRunId);
-      if (existingSuccessors.length > 0) {
-        throw new EvaluationError(
-          `Forked successor rejected: predecessor ${supersedesRunId} is already superseded by ${existingSuccessors[0].evaluationRunId}; fails closed under single-head DAG invariant`
-        );
-      }
-    }
-
-    // 5. Retrieve candidate question states (Attempt Snapshot)
-    const questionStates = await this.adapter.getAllQuestionStates(
-      options.examSessionId,
-      options.tenantId
-    );
+      // 4. Retrieve candidate question states inside the same locked transaction
+      const qStateRes = await client.query(
+        `SELECT * FROM public.candidate_question_states WHERE exam_session_id = $1 ORDER BY canonical_question_id`,
+        [options.examSessionId]
+      );
+      const questionStates: CandidateQuestionStateRecord[] = qStateRes.rows.map((r: any) => ({
+        stateId: r.state_id,
+        examSessionId: r.exam_session_id,
+        tenantId: r.tenant_id,
+        canonicalQuestionId: r.canonical_question_id,
+        currentStateVersion: r.current_state_version,
+        selectedOptionId: r.selected_option_id,
+        responsePayload: r.response_payload,
+        payloadFingerprint: r.payload_fingerprint,
+        lastServerSequence: Number(r.last_server_sequence),
+        lastClientEventId: r.last_client_event_id,
+        isAnswered: r.is_answered,
+        updatedAt: r.updated_at.toISOString(),
+      }));
     const qStateMap = new Map<string, CandidateQuestionStateRecord>();
     for (const qs of questionStates) {
       qStateMap.set(qs.canonicalQuestionId, qs);
@@ -331,42 +353,112 @@ export class ScoringEvaluationAdapter {
       evaluatedAt: nowIso,
     };
 
-    // 11. Atomically persist evaluation run and granular question scores
-    await this.adapter.createEvaluationRun(runRecord);
-    await this.adapter.recordQuestionScores(questionScores);
+      // 11. Atomically persist evaluation run, granular question scores, and governance audit event
+      await client.query(
+        `INSERT INTO public.candidate_evaluation_runs (
+          evaluation_run_id, exam_session_id, tenant_id, package_id, package_integrity_seal,
+          scoring_policy_version, answer_key_version, evaluation_contract_tuple, run_iteration,
+          supersedes_run_id, total_raw_score, total_normalized_score, questions_attempted,
+          questions_correct, questions_incorrect, questions_unanswered, evaluation_signature,
+          evaluated_at
+        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18)`,
+        [
+          runRecord.evaluationRunId,
+          runRecord.examSessionId,
+          runRecord.tenantId,
+          runRecord.packageId,
+          runRecord.packageIntegritySeal,
+          runRecord.scoringPolicyVersion,
+          runRecord.answerKeyVersion,
+          JSON.stringify(runRecord.evaluationContractTuple),
+          runRecord.runIteration,
+          runRecord.supersedesRunId,
+          runRecord.totalRawScore,
+          runRecord.totalNormalizedScore,
+          runRecord.questionsAttempted,
+          runRecord.questionsCorrect,
+          runRecord.questionsIncorrect,
+          runRecord.questionsUnanswered,
+          runRecord.evaluationSignature,
+          runRecord.evaluatedAt,
+        ]
+      );
 
-    // 12. Record governance audit event
-    await this.adapter.recordAuditEvent({
-      auditEventId: computeCanonicalSha256('aud_eval', {
+      if (questionScores.length > 0) {
+        const colsPerRow = 13;
+        const placeholders: string[] = [];
+        const values: unknown[] = [];
+        for (let i = 0; i < questionScores.length; i++) {
+          const s = questionScores[i];
+          const base = i * colsPerRow;
+          placeholders.push(
+            `($${base + 1}, $${base + 2}, $${base + 3}, $${base + 4}, $${base + 5}, $${base + 6}, $${base + 7}, $${base + 8}, $${base + 9}, $${base + 10}, $${base + 11}, $${base + 12}, $${base + 13})`
+          );
+          values.push(
+            s.questionScoreId,
+            s.evaluationRunId,
+            s.tenantId,
+            s.canonicalQuestionId,
+            JSON.stringify(s.candidateResponseRaw),
+            JSON.stringify(s.resolvedCorrectKey),
+            s.isCorrect,
+            s.isPartiallyCorrect,
+            s.marksAwarded,
+            s.penaltyDeducted,
+            s.netScore,
+            s.disposition,
+            s.createdAt
+          );
+        }
+        await client.query(
+          `INSERT INTO public.candidate_question_scores (
+            question_score_id, evaluation_run_id, tenant_id, canonical_question_id,
+            candidate_response_raw, resolved_correct_key, is_correct, is_partially_correct,
+            marks_awarded, penalty_deducted, net_score, disposition, created_at
+          ) VALUES ${placeholders.join(', ')}`,
+          values
+        );
+      }
+
+      const auditEventId = computeCanonicalSha256('aud_eval', {
         evaluationRunId,
         evaluatedAt: nowIso,
-      }),
-      tenantId: options.tenantId,
-      eventType: 'EVALUATION_RUN_COMPLETED',
-      severity: 'INFO',
-      actorType: 'SYSTEM',
-      actorId: 'scoring_evaluator_adapter',
-      resourceType: 'candidate_evaluation_runs',
-      resourceId: evaluationRunId,
-      eventPayload: {
-        examSessionId: options.examSessionId,
-        runIteration,
-        supersedesRunId,
-        totalRawScore: evaluation.totalRawScore,
-        totalNormalizedScore: evaluation.totalNormalizedScore,
-        questionsAttempted: evaluation.questionsAttempted,
-        questionsCorrect: evaluation.questionsCorrect,
-        questionsIncorrect: evaluation.questionsIncorrect,
-        questionsUnanswered: evaluation.questionsUnanswered,
-        evaluationSignature,
-      },
-      recordedAt: nowIso,
-    });
+      });
+      await client.query(
+        `INSERT INTO public.audit_events (
+          audit_event_id, tenant_id, event_type, severity, actor_type, actor_id,
+          resource_type, resource_id, event_payload, recorded_at
+        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
+        [
+          auditEventId,
+          options.tenantId,
+          'EVALUATION_RUN_COMPLETED',
+          'INFO',
+          'SYSTEM',
+          'scoring_evaluator_adapter',
+          'candidate_evaluation_runs',
+          evaluationRunId,
+          JSON.stringify({
+            examSessionId: options.examSessionId,
+            runIteration,
+            supersedesRunId,
+            totalRawScore: evaluation.totalRawScore,
+            totalNormalizedScore: evaluation.totalNormalizedScore,
+            questionsAttempted: evaluation.questionsAttempted,
+            questionsCorrect: evaluation.questionsCorrect,
+            questionsIncorrect: evaluation.questionsIncorrect,
+            questionsUnanswered: evaluation.questionsUnanswered,
+            evaluationSignature,
+          }),
+          nowIso,
+        ]
+      );
 
-    return {
-      run: runRecord,
-      questionScores,
-    };
+      return {
+        run: runRecord,
+        questionScores,
+      };
+    });
   }
 
   /**

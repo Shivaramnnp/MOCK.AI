@@ -29,6 +29,48 @@ import {
   ReportDefectParams,
 } from '../types';
 import { EXAM_PAPERS_MAP, COMPETITIVE_EXAMS_CATALOG } from '../data/exams/catalog';
+import {
+  TopicClassificationStore,
+  StaffClassificationAuditEntry,
+  StoredStaffClassification,
+} from './taxonomy/topicClassificationStore';
+import {
+  validateManualClassificationSelection,
+  evaluateQuestionClassificationEligibility,
+} from './taxonomy/manualClassificationService';
+import { TopicPracticeCloudSync } from './practice/topicPracticeCloudSync';
+import { TopicPracticeService } from './practice/topicPracticeService';
+
+export interface ManualClassifyQuestionParams {
+  questionId: string;
+  paperId: string;
+  examId: string;
+  disciplineOrTierId?: string | null;
+  taxonomyId?: string | null;
+  subjectId: string;
+  topicId: string;
+  subtopicId?: string | null;
+  correctionReason?: string;
+  staffId: string;
+  expectedUpdatedAt?: number | null;
+  clientRequestId?: string;
+}
+
+export interface ManualClassifyQuestionResult {
+  success: boolean;
+  metadata?: StoredStaffClassification;
+  auditEntry?: StaffClassificationAuditEntry;
+  error?: string;
+  errorCode?: string;
+  conflict?: boolean;
+  deduplicated?: boolean;
+}
+
+export const OWNER_RESET_EMAIL = 'shivaramnnp@gmail.com';
+
+export function canResetAllPaperTesting(email?: string | null): boolean {
+  return Boolean(email && email.trim().toLowerCase() === OWNER_RESET_EMAIL);
+}
 
 class StaffService {
   private authCache: Map<string, { status: StaffAuthStatus; timestamp: number }> = new Map();
@@ -131,6 +173,29 @@ class StaffService {
     if (!userId) return false;
     const status = await this.getStaffAuthStatus(userId);
     return status.isStaff;
+  }
+
+  /**
+   * Helper: check if a user is authorized to manually classify or correct question topics.
+   */
+  async checkCanClassifyQuestions(
+    userId?: string | null
+  ): Promise<{ allowed: boolean; status: StaffAuthStatus }> {
+    if (!userId) {
+      return { allowed: false, status: { isStaff: false, role: null, permissions: [] } };
+    }
+    const status = await this.getStaffAuthStatus(userId);
+    if (!status.isStaff) {
+      return { allowed: false, status };
+    }
+    const allowedRoles = new Set(['SUPER_ADMIN', 'ADMIN', 'CONTENT_REVIEWER', 'MODERATOR', 'STAFF']);
+    const perms = Array.isArray(status.permissions) ? status.permissions : [];
+    const hasExplicitPerm =
+      perms.includes('ALL') ||
+      perms.includes('can_manage_content') ||
+      perms.includes('can_classify_questions');
+    const allowed = Boolean((status.role && allowedRoles.has(status.role)) || hasExplicitPerm);
+    return { allowed, status };
   }
 
   /**
@@ -505,31 +570,57 @@ class StaffService {
 
     if (client) {
       try {
+        let mergedDetails: Record<string, unknown> | undefined;
+        if (notes) {
+          const { data: existingRow } = await client
+            .from('review_queue_items')
+            .select('details')
+            .eq('id', itemId)
+            .maybeSingle();
+          const prevDetails =
+            existingRow?.details && typeof existingRow.details === 'object' ? existingRow.details : {};
+          mergedDetails = { ...prevDetails, staffNotes: notes };
+        }
+
+        const updatePayload: Record<string, unknown> = {
+          status: action,
+          reviewed_by: staffId,
+          reviewed_at: now,
+          updated_at: now,
+        };
+        if (mergedDetails) {
+          updatePayload.details = mergedDetails;
+        }
+
         const { error } = await client
           .from('review_queue_items')
-          .update({
-            status: action,
-            reviewed_by: staffId,
-            reviewed_at: now,
-            updated_at: now,
-            details: notes ? { staffNotes: notes } : undefined,
-          })
+          .update(updatePayload)
           .eq('id', itemId);
 
         if (!error) return true;
+        console.warn('[StaffService] Remote review queue update error:', error.message);
+        return false;
       } catch (err) {
         console.warn('[StaffService] Remote review queue update failed:', err);
+        return false;
       }
     }
 
-    // Local cache fallback
+    // Local storage fallback only when Supabase client is unavailable
     if (typeof localStorage !== 'undefined') {
       try {
         const raw = localStorage.getItem(LOCAL_KEY);
         let items = raw ? JSON.parse(raw) : [];
         items = items.map((it: any) =>
           it.id === itemId
-            ? { ...it, status: action, reviewedBy: staffId, reviewedAt: now, updatedAt: now }
+            ? {
+                ...it,
+                status: action,
+                reviewedBy: staffId,
+                reviewedAt: now,
+                updatedAt: now,
+                ...(notes ? { details: { ...(it.details || {}), staffNotes: notes } } : {}),
+              }
             : it
         );
         localStorage.setItem(LOCAL_KEY, JSON.stringify(items));
@@ -538,16 +629,22 @@ class StaffService {
         return false;
       }
     }
-    return true;
+    return false;
   }
 
   // ── Paper Testing Centre & Defect Logging (Stage 1) ──────────────────────
 
   private getAllLocalTestingSessions(): StaffPaperTestingSession[] {
-    if (typeof localStorage === 'undefined') return [];
+    if (typeof localStorage === 'undefined') {
+      return [];
+    }
     try {
       const raw = localStorage.getItem('mockai_staff_testing_sessions_index');
-      return raw ? JSON.parse(raw) : [];
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+      return [];
     } catch {
       return [];
     }
@@ -556,7 +653,7 @@ class StaffService {
   private updateTestingSessionsIndex(session: StaffPaperTestingSession): void {
     if (typeof localStorage === 'undefined') return;
     try {
-      const list = this.getAllLocalTestingSessions();
+      const list = [...this.getAllLocalTestingSessions()];
       const idx = list.findIndex((s) => s.paperId === session.paperId && s.staffId === session.staffId);
       if (idx >= 0) {
         list[idx] = session;
@@ -568,12 +665,44 @@ class StaffService {
   }
 
   public getAllLocalDefects(): StaffQuestionDefect[] {
-    if (typeof localStorage === 'undefined') return [];
+    if (typeof localStorage === 'undefined') {
+      return [];
+    }
     try {
       const raw = localStorage.getItem('mockai_staff_question_defects');
-      return raw ? JSON.parse(raw) : [];
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+      return [];
     } catch {
       return [];
+    }
+  }
+
+  /**
+   * Reset and clear all testing sessions, reviews, and defects.
+   * Restricted exclusively to shivaramnnp@gmail.com (fail-closed otherwise).
+   */
+  public clearAllTestingSessionsAndDefects(actorEmail?: string | null): boolean {
+    if (!canResetAllPaperTesting(actorEmail)) {
+      return false;
+    }
+    if (typeof localStorage === 'undefined') return false;
+    try {
+      localStorage.removeItem('mockai_staff_testing_sessions_index');
+      localStorage.removeItem('mockai_staff_question_defects');
+      const keysToRemove: string[] = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (key && (key.startsWith('mockai_staff_test_session_') || key.startsWith('mockai_staff_testing_session_'))) {
+          keysToRemove.push(key);
+        }
+      }
+      keysToRemove.forEach((k) => localStorage.removeItem(k));
+      return true;
+    } catch {
+      return false;
     }
   }
 
@@ -595,6 +724,14 @@ class StaffService {
 
       const totalQuestions = paper.questions?.length || 0;
       const testedQuestions = session?.testedCount || 0;
+      let unclassifiedQuestions = 0;
+      if (Array.isArray(paper.questions)) {
+        for (const q of paper.questions) {
+          if (evaluateQuestionClassificationEligibility(q, paper, paper.examId).isStrictlyUnclassified) {
+            unclassifiedQuestions++;
+          }
+        }
+      }
       let status: StaffPaperTestingSummary['status'] = 'NOT_STARTED';
 
       if (unresolvedDefects.length > 0) {
@@ -614,6 +751,7 @@ class StaffService {
         testedQuestions,
         reportedDefects: paperDefects.length,
         unresolvedDefects: unresolvedDefects.length,
+        unclassifiedQuestions,
         status,
         lastTestedAt: session?.updatedAt,
       };
@@ -627,7 +765,11 @@ class StaffService {
         if (!matchesName && !matchesExam) return false;
       }
       if (statusFilter && statusFilter !== 'ALL') {
-        if (s.status !== statusFilter) return false;
+        if (statusFilter === 'NEEDS_CLASSIFICATION') {
+          if ((s.unclassifiedQuestions || 0) <= 0) return false;
+        } else if (s.status !== statusFilter) {
+          return false;
+        }
       }
       return true;
     });
@@ -957,6 +1099,29 @@ class StaffService {
     return { success: true, defect: newDefect };
   }
 
+  private mapRemoteDefectRow(d: any): StaffQuestionDefect {
+    return {
+      defectId: d.defect_id,
+      paperId: d.paper_id,
+      questionId: d.question_id,
+      questionNumber: d.question_number,
+      reportingStaffId: d.reporting_staff_id,
+      reportingStaffEmail: d.reporting_staff_email,
+      defectCategory: d.defect_category,
+      defectDescription: d.defect_description,
+      evidenceReference: d.evidence_reference,
+      staffNotes: d.staff_notes,
+      questionSnapshot: d.question_snapshot,
+      questionFingerprint: d.question_fingerprint,
+      status: d.status,
+      repairHistory: d.repair_history,
+      storageBackend: 'remote_db',
+      isPendingSync: false,
+      createdAt: d.created_at,
+      updatedAt: d.updated_at,
+    };
+  }
+
   /**
    * Fetch defects for a specific paper.
    */
@@ -964,7 +1129,7 @@ class StaffService {
     const localDefects = this.getAllLocalDefects().filter((d) => d.paperId === paperId);
     const client = supabaseService.getClient();
 
-    if (client) {
+    if (client && typeof (client as any).from === 'function') {
       try {
         const fetchPromise = client
           .from('staff_question_defects')
@@ -978,27 +1143,7 @@ class StaffService {
         const { data, error } = (await Promise.race([fetchPromise, timeoutPromise])) as any;
 
         if (!error && Array.isArray(data)) {
-          const remoteDefects: StaffQuestionDefect[] = data.map((d: any) => ({
-            defectId: d.defect_id,
-            paperId: d.paper_id,
-            questionId: d.question_id,
-            questionNumber: d.question_number,
-            reportingStaffId: d.reporting_staff_id,
-            reportingStaffEmail: d.reporting_staff_email,
-            defectCategory: d.defect_category,
-            defectDescription: d.defect_description,
-            evidenceReference: d.evidence_reference,
-            staffNotes: d.staff_notes,
-            questionSnapshot: d.question_snapshot,
-            questionFingerprint: d.question_fingerprint,
-            status: d.status,
-            repairHistory: d.repair_history,
-            storageBackend: 'remote_db' as const,
-            isPendingSync: false,
-            createdAt: d.created_at,
-            updatedAt: d.updated_at,
-          }));
-
+          const remoteDefects = data.map((d: any) => this.mapRemoteDefectRow(d));
           const remoteIds = new Set(remoteDefects.map((d) => d.defectId));
           const unsyncedLocal = localDefects.filter((d) => !remoteIds.has(d.defectId));
           return [...remoteDefects, ...unsyncedLocal];
@@ -1012,19 +1157,71 @@ class StaffService {
   }
 
   /**
-   * Fetch all staff defects with optional filter.
+   * Fetch all staff defects across papers (Supabase Shared DB merged with unsynced local drafts).
    */
-  async getAllStaffDefects(filter?: { status?: StaffDefectStatus; category?: StaffDefectCategory }): Promise<StaffQuestionDefect[]> {
-    const defects = this.getAllLocalDefects();
-    return defects.filter((d) => {
-      if (filter?.status && d.status !== filter.status) return false;
-      if (filter?.category && d.defectCategory !== filter.category) return false;
-      return true;
-    });
+  async getAllStaffDefects(filter?: {
+    status?: StaffDefectStatus;
+    category?: StaffDefectCategory;
+    paperId?: string;
+    search?: string;
+  }): Promise<StaffQuestionDefect[]> {
+    const localDefects = this.getAllLocalDefects();
+    let merged: StaffQuestionDefect[] = localDefects;
+    const client = supabaseService.getClient();
+
+    if (client && typeof (client as any).from === 'function') {
+      try {
+        const fetchPromise = client
+          .from('staff_question_defects')
+          .select('*')
+          .order('created_at', { ascending: false })
+          .limit(500);
+
+        const timeoutPromise = new Promise<{ data: null; error: Error }>((_, reject) =>
+          setTimeout(() => reject(new Error('Supabase all defects fetch timeout')), 3000)
+        );
+
+        const { data, error } = (await Promise.race([fetchPromise, timeoutPromise])) as any;
+
+        if (!error && Array.isArray(data)) {
+          const remoteDefects = data.map((d: any) => this.mapRemoteDefectRow(d));
+          const remoteIds = new Set(remoteDefects.map((d) => d.defectId));
+          const unsyncedLocal = localDefects.filter((d) => !remoteIds.has(d.defectId));
+          merged = [...remoteDefects, ...unsyncedLocal];
+        }
+      } catch (err) {
+        console.warn('[StaffService] Remote getAllStaffDefects fallback:', err);
+      }
+    }
+
+    const q = filter?.search?.trim().toLowerCase() || '';
+    return merged
+      .filter((d) => {
+        if (filter?.status && d.status !== filter.status) return false;
+        if (filter?.category && d.defectCategory !== filter.category) return false;
+        if (filter?.paperId && d.paperId !== filter.paperId) return false;
+        if (q) {
+          const hay = [
+            d.defectId,
+            d.paperId,
+            d.questionId,
+            `q${d.questionNumber}`,
+            d.defectDescription,
+            d.reportingStaffEmail || '',
+            d.questionSnapshot?.questionText || '',
+          ]
+            .join(' ')
+            .toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      })
+      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
   }
 
   /**
    * Update defect status (e.g. approve, reject, queue_for_repair).
+   * Works for both locally cached drafts and remote Shared DB records.
    */
   async updateDefectStatus(
     defectId: string,
@@ -1038,45 +1235,255 @@ class StaffService {
     const LOCAL_DEFECTS_KEY = 'mockai_staff_question_defects';
     const defects = this.getAllLocalDefects();
     const idx = defects.findIndex((d) => d.defectId === defectId);
-    if (idx === -1) return false;
-
     const now = new Date().toISOString();
-    const history = defects[idx].repairHistory || [];
-    history.push({
+
+    const newHistoryEntry = {
       timestamp: now,
       action: `STATUS_CHANGE_TO_${newStatus.toUpperCase()}`,
       staffId,
       notes: notes || `Status updated to ${newStatus}`,
-    });
-
-    defects[idx] = {
-      ...defects[idx],
-      status: newStatus,
-      repairHistory: history,
-      updatedAt: now,
     };
 
-    if (typeof localStorage !== 'undefined') {
-      localStorage.setItem(LOCAL_DEFECTS_KEY, JSON.stringify(defects));
+    if (idx !== -1) {
+      const history = [...(defects[idx].repairHistory || []), newHistoryEntry];
+      defects[idx] = {
+        ...defects[idx],
+        status: newStatus,
+        repairHistory: history,
+        updatedAt: now,
+      };
+
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem(LOCAL_DEFECTS_KEY, JSON.stringify(defects));
+      }
+
+      const client = supabaseService.getClient();
+      if (client && typeof (client as any).from === 'function') {
+        try {
+          await client
+            .from('staff_question_defects')
+            .update({
+              status: newStatus,
+              repair_history: history,
+              updated_at: now,
+            })
+            .eq('defect_id', defectId);
+        } catch (err) {
+          console.warn('[StaffService] Remote defect status update fallback:', err);
+        }
+      }
+      return true;
     }
 
+    // Defect exists in Shared DB (not yet in this browser's local cache)
     const client = supabaseService.getClient();
-    if (client) {
-      try {
-        await client
-          .from('staff_question_defects')
-          .update({
-            status: newStatus,
-            repair_history: history,
-            updated_at: now,
-          })
-          .eq('defect_id', defectId);
-      } catch (err) {
-        console.warn('[StaffService] Remote defect status update fallback:', err);
+    if (!client || typeof (client as any).from !== 'function') return false;
+
+    try {
+      const { data: existingRow, error: fetchErr } = await client
+        .from('staff_question_defects')
+        .select('*')
+        .eq('defect_id', defectId)
+        .maybeSingle();
+
+      if (fetchErr || !existingRow) return false;
+
+      const history = [
+        ...(Array.isArray(existingRow.repair_history) ? existingRow.repair_history : []),
+        newHistoryEntry,
+      ];
+
+      const { error: updateErr } = await client
+        .from('staff_question_defects')
+        .update({
+          status: newStatus,
+          repair_history: history,
+          updated_at: now,
+        })
+        .eq('defect_id', defectId);
+
+      if (updateErr) return false;
+      return true;
+    } catch (err) {
+      console.warn('[StaffService] Remote-only defect status update failed:', err);
+      return false;
+    }
+  }
+
+  /**
+   * Manually assign or correct a question's canonical syllabus classification
+   * inside the Question Verification Verdict workflow.
+   *
+   * Strictly preserves question content, answer keys, and verification verdict/trust status
+   * (sets classificationStatus = 'STAFF_CLASSIFIED', classificationSource = 'MANUAL_STAFF',
+   * never promotes to STAFF_VERIFIED).
+   */
+  async classifyQuestionManually(
+    params: ManualClassifyQuestionParams
+  ): Promise<ManualClassifyQuestionResult> {
+    if (!params.questionId || !params.questionId.trim()) {
+      return { success: false, error: 'Question ID is required.', errorCode: '22023' };
+    }
+
+    // 1. Verify staff authorization (never trust client role flags alone)
+    const auth = await this.checkCanClassifyQuestions(params.staffId);
+    if (!auth.allowed) {
+      return {
+        success: false,
+        error: 'Unauthorized: Verified staff classification permissions are required.',
+        errorCode: '42501',
+      };
+    }
+
+    // 2. Validate examination, discipline/tier, subject, topic, and subtopic against canonical taxonomy
+    const validation = validateManualClassificationSelection({
+      examId: params.examId,
+      disciplineOrTierId: params.disciplineOrTierId,
+      taxonomyId: params.taxonomyId,
+      subjectId: params.subjectId,
+      topicId: params.topicId,
+      subtopicId: params.subtopicId,
+    });
+    if (!validation.valid) {
+      return {
+        success: false,
+        error: validation.error,
+        errorCode: '22023',
+      };
+    }
+
+    // 3. Resolve previous classification provenance for audit trail & concurrency guard
+    const paper = params.paperId ? EXAM_PAPERS_MAP[params.paperId] : undefined;
+    const question = paper?.questions?.find((q) => q.id === params.questionId);
+    const prevEval = question
+      ? evaluateQuestionClassificationEligibility(question, paper, paper?.examId)
+      : null;
+    const existingOverride = TopicClassificationStore.getOverride(params.questionId, params.staffId);
+
+    const prevMeta = prevEval?.metadata || existingOverride;
+    const previousStatus = prevMeta?.classificationStatus || 'UNCLASSIFIED';
+    const previousExamId = (prevMeta as any)?.examId || paper?.examId || null;
+    const previousSubjectId = (prevMeta as any)?.subjectId || null;
+    const previousTopicId = prevMeta?.primaryTopicId || null;
+    const previousSubtopicId = prevMeta?.subtopicId || null;
+
+    // 4. Idempotency by clientRequestId (local replay guard)
+    if (params.clientRequestId) {
+      const auditHistory = TopicClassificationStore.getAuditLog(params.questionId, params.staffId);
+      const existingReq = auditHistory.find((a) => a.id === params.clientRequestId);
+      if (existingReq && existingOverride) {
+        return {
+          success: true,
+          metadata: existingOverride,
+          auditEntry: existingReq,
+          deduplicated: true,
+        };
       }
     }
 
-    return true;
+    // 5. Optimistic concurrency check against fresher override
+    const latestTs = existingOverride?.serverUpdatedAt || existingOverride?.reviewedAt || null;
+    if (
+      params.expectedUpdatedAt != null &&
+      latestTs != null &&
+      latestTs > params.expectedUpdatedAt
+    ) {
+      return {
+        success: false,
+        conflict: true,
+        errorCode: 'STALE_WRITE_CONFLICT',
+        error: 'This question was classified more recently by another staff member. Please review the latest state and retry.',
+      };
+    }
+
+    // 6. Execute remote atomic RPC when Supabase client is configured (fail closed on rejection)
+    const client = supabaseService.getClient();
+    let confirmedStaffId = params.staffId;
+    let confirmedTimestamp = Date.now();
+    let confirmedAuditId = params.clientRequestId;
+    let deduplicated = false;
+
+    if (client) {
+      const rpcRes = await TopicPracticeCloudSync.syncManualQuestionClassificationRemote({
+        questionId: params.questionId,
+        examId: validation.examId,
+        taxonomyId: validation.taxonomyId,
+        disciplineId: validation.disciplineOrTierId,
+        paperId: params.paperId || 'manual_staff_entry',
+        subjectId: validation.subject.id,
+        subjectName: validation.subject.name,
+        topicId: validation.topic.id,
+        topicName: validation.topic.name,
+        subtopicId: validation.subtopic?.id || null,
+        subtopicName: validation.subtopic?.name || null,
+        correctionReason: params.correctionReason,
+        expectedStaffUserId: params.staffId,
+        expectedUpdatedAt: params.expectedUpdatedAt ?? latestTs ?? null,
+        clientRequestId: params.clientRequestId,
+      });
+
+      if (!rpcRes.ok || !rpcRes.serverResult) {
+        const isConflict =
+          rpcRes.errorCode === 'P0001' ||
+          Boolean(rpcRes.error?.toUpperCase().includes('STALE_WRITE_CONFLICT'));
+        return {
+          success: false,
+          error: rpcRes.error || 'Failed to persist manual classification on server.',
+          errorCode: rpcRes.errorCode,
+          conflict: isConflict,
+        };
+      }
+
+      confirmedStaffId = rpcRes.serverResult.reviewed_by;
+      confirmedTimestamp = rpcRes.serverResult.updated_at
+        ? new Date(rpcRes.serverResult.updated_at).getTime()
+        : Date.now();
+      confirmedAuditId = rpcRes.serverResult.audit_id;
+      deduplicated = Boolean(rpcRes.serverResult.deduplicated);
+    }
+
+    // 7. Persist confirmed classification + immutable staff audit entry locally
+    const { metadata, auditEntry } = TopicClassificationStore.saveStaffDecision({
+      questionId: params.questionId,
+      examId: validation.examId,
+      paperId: params.paperId || 'manual_staff_entry',
+      subjectId: validation.subject.id,
+      disciplineId: validation.disciplineOrTierId,
+      taxonomyId: validation.taxonomyId,
+      topicId: validation.topic.id,
+      topicName: validation.topic.name,
+      subtopicId: validation.subtopic?.id || null,
+      subtopicName: validation.subtopic?.name || null,
+      canonicalConceptId: validation.topic.canonicalConceptId || null,
+      status: 'STAFF_CLASSIFIED',
+      classificationSource: 'MANUAL_STAFF',
+      previousStatus,
+      previousExamId,
+      previousSubjectId,
+      previousTopicId,
+      previousSubtopicId,
+      correctionReason: params.correctionReason,
+      reviewNotes: params.correctionReason,
+      reviewedBy: confirmedStaffId,
+      reviewedAt: confirmedTimestamp,
+      auditId: confirmedAuditId,
+    });
+
+    TopicPracticeService.clearIndexCache();
+    if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
+      window.dispatchEvent(
+        new CustomEvent('mockai:classification-updated', {
+          detail: { questionId: params.questionId, paperId: params.paperId },
+        })
+      );
+    }
+
+    return {
+      success: true,
+      metadata,
+      auditEntry,
+      deduplicated,
+    };
   }
 }
 

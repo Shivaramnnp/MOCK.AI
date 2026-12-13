@@ -45,6 +45,19 @@ export const AddProviderModal: React.FC<AddProviderModalProps> = ({
     latencyMs?: number;
   }>({ tested: false, success: false });
 
+  useEffect(() => {
+    if (!isOpen) return;
+    setSelectedProviderId(initialProviderId);
+    const def = AI_PROVIDER_REGISTRY.find((p) => p.id === initialProviderId) || supportedProviders[0];
+    const defaultModel = def?.supportedModels.find((m) => m.isDefault)?.id || def?.supportedModels[0]?.id || '';
+    setSelectedModel(defaultModel);
+    setApiKey('');
+    setShowKey(false);
+    setIsDefault(false);
+    setIsTesting(false);
+    setTestResult({ tested: false, success: false });
+  }, [isOpen, initialProviderId]);
+
   const currentProviderDef = AI_PROVIDER_REGISTRY.find((p) => p.id === selectedProviderId) || supportedProviders[0];
   const activeModel = selectedModel || currentProviderDef.supportedModels.find((m) => m.isDefault)?.id || currentProviderDef.supportedModels[0]?.id || '';
 

@@ -326,6 +326,8 @@ export class CanonicalPipelineOrchestrator {
       const irResult = this.canonicalSynthesizer.synthesizeCanonicalQuestion({
         family,
         candidates: sortedCandidates,
+        documentGraph: input.documentGraph,
+        optionCandidates: questionGraph.options,
       });
 
       if (irResult.isCanonicalized && irResult.canonicalQuestion) {

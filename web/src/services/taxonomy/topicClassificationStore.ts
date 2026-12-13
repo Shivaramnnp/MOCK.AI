@@ -1,4 +1,8 @@
-import { QuestionTopicMetadata, TopicClassificationStatus } from '../../types';
+import {
+  QuestionTopicMetadata,
+  TopicClassificationSource,
+  TopicClassificationStatus,
+} from '../../types';
 
 const LEGACY_OVERRIDES_KEY = 'mockai_staff_topic_classifications_v1';
 const LEGACY_AUDIT_LOG_KEY = 'mockai_staff_topic_audit_log_v1';
@@ -14,12 +18,20 @@ export interface StaffClassificationAuditEntry {
   examId: string;
   paperId: string;
   subjectId: string;
+  disciplineId?: string | null;
+  taxonomyId?: string | null;
   topicId: string | null;
   topicName: string | null;
   subtopicId: string | null;
   subtopicName: string | null;
+  previousExamId?: string | null;
+  previousSubjectId?: string | null;
+  previousTopicId?: string | null;
+  previousSubtopicId?: string | null;
   status: TopicClassificationStatus;
   previousStatus: TopicClassificationStatus | null;
+  classificationSource?: TopicClassificationSource;
+  correctionReason?: string | null;
   reviewNotes: string;
   reviewedBy: string;
   reviewedAt: number;
@@ -29,6 +41,8 @@ export interface StoredStaffClassification extends QuestionTopicMetadata {
   examId: string;
   subjectId: string;
   paperId: string;
+  disciplineId?: string | null;
+  taxonomyId?: string | null;
   /** Authoritative server timestamp (epoch ms) when confirmed by Supabase */
   serverUpdatedAt?: number | null;
 }
@@ -45,12 +59,15 @@ function stripSensitiveStaffFields(item: StoredStaffClassification): StoredStaff
     examId: item.examId,
     subjectId: item.subjectId,
     paperId: item.paperId,
+    disciplineId: item.disciplineId ?? null,
+    taxonomyId: item.taxonomyId ?? null,
     primaryTopicId: item.primaryTopicId,
     primaryTopicName: item.primaryTopicName,
     secondaryTopicIds: item.secondaryTopicIds || [],
     secondaryTopicNames: item.secondaryTopicNames || [],
     subtopicId: item.subtopicId ?? null,
     subtopicName: item.subtopicName ?? null,
+    canonicalConceptId: item.canonicalConceptId ?? null,
     classificationStatus: item.classificationStatus,
     classificationSource: item.classificationSource,
     confidence: item.confidence,
@@ -214,12 +231,21 @@ export class TopicClassificationStore {
     examId: string;
     paperId: string;
     subjectId: string;
+    disciplineId?: string | null;
+    taxonomyId?: string | null;
     topicId: string | null;
     topicName: string | null;
     subtopicId?: string | null;
     subtopicName?: string | null;
+    canonicalConceptId?: string | null;
     status: TopicClassificationStatus;
+    classificationSource?: TopicClassificationSource;
     previousStatus?: TopicClassificationStatus | null;
+    previousExamId?: string | null;
+    previousSubjectId?: string | null;
+    previousTopicId?: string | null;
+    previousSubtopicId?: string | null;
+    correctionReason?: string;
     reviewNotes?: string;
     reviewedBy: string;
     reviewedAt?: number;
@@ -234,25 +260,36 @@ export class TopicClassificationStore {
 
     const staffId = params.reviewedBy.trim();
     const now = params.reviewedAt ?? Date.now();
-    const trimmedNotes = (params.reviewNotes || '').trim();
+    const trimmedNotes = (params.reviewNotes || params.correctionReason || '').trim();
+    const trimmedReason = (params.correctionReason || params.reviewNotes || '').trim();
 
-    if (params.status === 'VERIFIED' && (!params.topicId || params.topicId === 'uncategorized')) {
-      throw new Error('Cannot verify a question without assigning a canonical syllabus topic.');
+    if (
+      (params.status === 'VERIFIED' || params.status === 'STAFF_CLASSIFIED') &&
+      (!params.topicId || params.topicId === 'uncategorized')
+    ) {
+      throw new Error('Cannot classify or verify a question without assigning a canonical syllabus topic.');
     }
+
+    const effectiveSource: TopicClassificationSource =
+      params.classificationSource ||
+      (params.status === 'STAFF_CLASSIFIED' ? 'MANUAL_STAFF' : 'STAFF');
 
     const metadata: StoredStaffClassification = {
       examId: params.examId,
       subjectId: params.subjectId,
       paperId: params.paperId,
+      disciplineId: params.disciplineId ?? null,
+      taxonomyId: params.taxonomyId ?? null,
       primaryTopicId: params.status === 'REJECTED' ? null : params.topicId,
       primaryTopicName: params.status === 'REJECTED' ? null : params.topicName,
       secondaryTopicIds: [],
       secondaryTopicNames: [],
       subtopicId: params.status === 'REJECTED' ? null : params.subtopicId || null,
       subtopicName: params.status === 'REJECTED' ? null : params.subtopicName || null,
+      canonicalConceptId: params.status === 'REJECTED' ? null : params.canonicalConceptId || null,
       classificationStatus: params.status,
-      classificationSource: 'STAFF',
-      confidence: params.status === 'VERIFIED' ? 1.0 : 0,
+      classificationSource: effectiveSource,
+      confidence: params.status === 'VERIFIED' || params.status === 'STAFF_CLASSIFIED' ? 1.0 : 0,
       reviewedBy: staffId,
       reviewedAt: now,
       serverUpdatedAt: now,
@@ -281,12 +318,20 @@ export class TopicClassificationStore {
       examId: params.examId,
       paperId: params.paperId,
       subjectId: params.subjectId,
+      disciplineId: params.disciplineId ?? null,
+      taxonomyId: params.taxonomyId ?? null,
       topicId: metadata.primaryTopicId,
       topicName: metadata.primaryTopicName,
       subtopicId: metadata.subtopicId || null,
       subtopicName: metadata.subtopicName || null,
+      previousExamId: params.previousExamId ?? null,
+      previousSubjectId: params.previousSubjectId ?? null,
+      previousTopicId: params.previousTopicId ?? null,
+      previousSubtopicId: params.previousSubtopicId ?? null,
       status: params.status,
       previousStatus: params.previousStatus || null,
+      classificationSource: effectiveSource,
+      correctionReason: trimmedReason || null,
       reviewNotes: trimmedNotes,
       reviewedBy: staffId,
       reviewedAt: now,

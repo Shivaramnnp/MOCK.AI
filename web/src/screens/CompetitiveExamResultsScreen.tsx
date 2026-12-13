@@ -24,7 +24,9 @@ import {
   Check,
   AlertCircle,
   Upload,
+  Info,
 } from 'lucide-react';
+import { getClassificationTrustLevel } from '../services/practice/topicPracticeService';
 import { ExamPaper, ExamTestSession, CompetitiveQuestion, ExamResultSummary } from '../types';
 import { LatexRenderer } from '../components/LatexRenderer';
 import { StructuredContentRenderer, OptionContentRenderer } from '../components/StructuredContentRenderer';
@@ -130,12 +132,16 @@ export const CompetitiveExamResultsScreen: React.FC<CompetitiveExamResultsScreen
   };
 
   // Filter questions for review
-  const filteredQuestions = questions
+  const evaluatedQuestions = questions
     .map((q, idx) => {
       const userChoice = userAnswers[idx];
       const qMarks = q.marks !== undefined ? q.marks : (paper.markingScheme?.marksPerCorrect ?? 2);
       const qNegative =
-        q.negativeMarks !== undefined ? q.negativeMarks : (paper.markingScheme?.negativeMarks ?? 0);
+        q.negativeMarks !== undefined
+          ? q.negativeMarks
+          : q.questionType === 'MSQ' || q.questionType === 'NAT'
+          ? 0
+          : (paper.markingScheme?.negativeMarks ?? 0);
 
       let isAttempted = false;
       let isCorrect = false;
@@ -199,27 +205,18 @@ export const CompetitiveExamResultsScreen: React.FC<CompetitiveExamResultsScreen
       } else if (q.questionType === 'NAT') {
         const userNat = session.userNatAnswers?.[idx];
         isAttempted = typeof userNat === 'string' && userNat.trim().length > 0;
-        if (isAttempted && userNat) {
-          const numVal = parseFloat(userNat.trim());
-          if (!isNaN(numVal)) {
-            const tolerance = 1e-4;
-            if (q.answerRanges && q.answerRanges.length > 0) {
-              isCorrect = q.answerRanges.some(
-                (r) => numVal >= r.min - tolerance && numVal <= r.max + tolerance
-              );
-            } else if (q.answerRange) {
-              isCorrect =
-                numVal >= q.answerRange.min - tolerance && numVal <= q.answerRange.max + tolerance;
-            }
-          }
+        if (isAttempted && userNat && ExamService.hasQuestionKey(q)) {
+          isCorrect = ExamService.isNatAnswerCorrect(userNat, q);
           isWrong = !isCorrect;
-        } else {
+        } else if (!isAttempted) {
           isSkipped = true;
         }
       } else {
         isAttempted = userChoice !== undefined && userChoice !== null;
-        isCorrect = isAttempted && userChoice === q.correctAnswerIndex;
-        isWrong = isAttempted && userChoice !== q.correctAnswerIndex;
+        if (isAttempted && ExamService.hasQuestionKey(q)) {
+          isCorrect = userChoice === q.correctAnswerIndex;
+          isWrong = userChoice !== q.correctAnswerIndex;
+        }
         isSkipped = !isAttempted;
       }
 
@@ -245,7 +242,25 @@ export const CompetitiveExamResultsScreen: React.FC<CompetitiveExamResultsScreen
         isSkipped,
         isMarked,
       };
-    })
+    });
+
+  const hasMixedMarking =
+    new Set(
+      questions.map((q) => `${q.marks ?? paper.markingScheme?.marksPerCorrect ?? 2}/${q.negativeMarks ?? paper.markingScheme?.negativeMarks ?? 0}`)
+    ).size > 1;
+
+  const positiveMarksEarned = Number(
+    evaluatedQuestions
+      .reduce((sum, item) => sum + (item.isCorrect ? item.qMarks : 0), 0)
+      .toFixed(2)
+  );
+  const penaltyMarksDeducted = Number(
+    evaluatedQuestions
+      .reduce((sum, item) => sum + (item.isWrong ? item.qNegative : 0), 0)
+      .toFixed(2)
+  );
+
+  const filteredQuestions = evaluatedQuestions
     .filter((item) => {
       // Section filter
       if (selectedSectionFilter !== 'all' && item.q.sectionId !== selectedSectionFilter) {
@@ -362,6 +377,14 @@ export const CompetitiveExamResultsScreen: React.FC<CompetitiveExamResultsScreen
           </button>
         </div>
       </div>
+
+      {/* ── Provisional Practice Notice Banner ── */}
+      {((paper as any).isProvisionalPractice || paper.questions.some((q) => getClassificationTrustLevel(q.topicMetadata) === 'RULE_BASED_PROVISIONAL')) && (
+        <div className="rounded-2xl p-4 bg-amber-500/10 border border-amber-500/25 flex items-center gap-3 text-xs text-amber-900 dark:text-amber-200" data-testid="results-provisional-banner">
+          <Info className="w-4 h-4 text-amber-600 shrink-0" />
+          <span>This test includes accepted provisional questions. Their classification has not necessarily received staff verification.</span>
+        </div>
+      )}
 
       {isDescriptive ? (
         /* ═══════════════════════════════════════════════════════════════════
@@ -690,6 +713,8 @@ export const CompetitiveExamResultsScreen: React.FC<CompetitiveExamResultsScreen
                 <p className="text-xs text-surface-muted dark:text-darkSurface-muted">
                   {isScoreUnavailable
                     ? 'Official answer key has not been attached. Scoring will be computed automatically once answer key is uploaded.'
+                    : hasMixedMarking
+                    ? 'Calculated using official per-question marks and negative marking scheme.'
                     : `Calculated at +${paper.markingScheme?.marksPerCorrect ?? 2} marks per correct answer and -${paper.markingScheme?.negativeMarks ?? 0} marks per incorrect answer.`}
                 </p>
               </div>
@@ -734,7 +759,7 @@ export const CompetitiveExamResultsScreen: React.FC<CompetitiveExamResultsScreen
                         <CheckCircle2 className="w-3.5 h-3.5" /> Correct
                       </span>
                       <span className="font-bold">
-                        {result.correctCount ?? 0} (+{(result.correctCount ?? 0) * (paper.markingScheme?.marksPerCorrect ?? 2)})
+                        {result.correctCount ?? 0} (+{positiveMarksEarned})
                       </span>
                     </div>
                     <div className="flex items-center justify-between text-xs">
@@ -742,7 +767,7 @@ export const CompetitiveExamResultsScreen: React.FC<CompetitiveExamResultsScreen
                         <XCircle className="w-3.5 h-3.5" /> Incorrect
                       </span>
                       <span className="font-bold">
-                        {result.wrongCount ?? 0} (-{(result.wrongCount ?? 0) * (paper.markingScheme?.negativeMarks ?? 0)})
+                        {result.wrongCount ?? 0} (-{penaltyMarksDeducted})
                       </span>
                     </div>
                     <div className="flex items-center justify-between text-xs">
@@ -1074,12 +1099,23 @@ export const CompetitiveExamResultsScreen: React.FC<CompetitiveExamResultsScreen
                           const meta = q.topicMetadata;
                           const topicName = meta?.primaryTopicName || (typeof q.topic === 'string' ? q.topic : null);
                           const subtopicName = meta?.subtopicName || q.subtopic;
+                          const trust = getClassificationTrustLevel(meta);
                           return (
                             <>
                               {topicName && (
                                 <span className="px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 text-[10px] font-semibold">
                                   {topicName}
                                   {subtopicName ? ` • ${subtopicName}` : ''}
+                                </span>
+                              )}
+                              {trust === 'STAFF_VERIFIED' && (
+                                <span className="px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-[10px] font-bold" data-testid="results-trust-badge">
+                                  Verified
+                                </span>
+                              )}
+                              {trust === 'RULE_BASED_PROVISIONAL' && (
+                                <span className="px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-[10px] font-bold" data-testid="results-trust-badge">
+                                  Provisional
                                 </span>
                               )}
                               {q.examId && (
@@ -1117,7 +1153,7 @@ export const CompetitiveExamResultsScreen: React.FC<CompetitiveExamResultsScreen
                         ) : isWrong ? (
                           <span className="inline-flex items-center gap-1 text-xs font-bold text-red-500 bg-red-500/10 px-2.5 py-0.5 rounded-full">
                             <XCircle className="w-3.5 h-3.5" />
-                            <span>Wrong (-{qNegative})</span>
+                            <span>Wrong (-{Number(qNegative.toFixed(2))})</span>
                           </span>
                         ) : (
                           <span className="text-xs font-semibold text-surface-muted bg-surface-elev2 dark:bg-darkSurface-elev2 px-2.5 py-0.5 rounded-full">
@@ -1234,8 +1270,12 @@ export const CompetitiveExamResultsScreen: React.FC<CompetitiveExamResultsScreen
                           const optLetter = q.richOptions?.[optIndex]?.id || ['A', 'B', 'C', 'D', 'E', 'F'][optIndex] || String.fromCharCode(65 + optIndex);
                           const userMsq = session.userMsqAnswers?.[idx] || [];
                           const isUserPick = userMsq.includes(optIndex);
-                          const isCorrectOpt = q.correctAnswerSet
+                          const isCorrectOpt = q.correctAnswerSets && q.correctAnswerSets.length > 0
+                            ? q.correctAnswerSets.some((set) => set.includes(optLetter))
+                            : q.correctAnswerSet && q.correctAnswerSet.length > 0
                             ? q.correctAnswerSet.includes(optLetter)
+                            : q.correctAnswerIndices && q.correctAnswerIndices.length > 0
+                            ? q.correctAnswerIndices.includes(optIndex)
                             : false;
                           const richOpt = q.richOptions?.[optIndex];
                           const optImage = richOpt?.imageUrl || q.optionImages?.[optIndex] || null;

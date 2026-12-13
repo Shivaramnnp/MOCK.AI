@@ -2,6 +2,17 @@ import { ClassModel, AssignmentModel, Question, UserProfile } from '../types';
 import { storage } from './storage';
 import { supabaseService } from './supabase';
 
+async function readJsonSafe<T = any>(res: Response): Promise<T | null> {
+  if (!res.ok) return null;
+  const ct = res.headers.get('content-type') || '';
+  if (!ct.toLowerCase().includes('application/json')) return null;
+  try {
+    return (await res.json()) as T;
+  } catch {
+    return null;
+  }
+}
+
 export class ClassroomService {
   /**
    * Sync any locally cached classes to the shared backend/dev server.
@@ -49,8 +60,8 @@ export class ClassroomService {
     // 2. Fetch from shared dev server API (localhost multi-window sync)
     try {
       const res = await fetch('/api/classroom/classes');
-      if (res.ok) {
-        const remoteClasses: ClassModel[] = await res.json();
+      const remoteClasses = await readJsonSafe<ClassModel[]>(res);
+      if (Array.isArray(remoteClasses)) {
         remoteClasses.forEach((rc) => {
           const id = rc.classId || (rc as any).id;
           const existing = mergedMap.get(id);
@@ -81,8 +92,11 @@ export class ClassroomService {
     try {
       const client = supabaseService.getClient();
       if (client) {
-        const { data: supaClasses } = await client.from('classes').select('*');
-        if (supaClasses && Array.isArray(supaClasses) && supaClasses.length > 0) {
+        const { data: supaClasses, error: supaErr } = await client.from('classes').select('*');
+        if (supaErr) {
+          console.warn('[ClassroomService] Supabase getClasses error:', supaErr.message);
+        }
+        if (!supaErr && Array.isArray(supaClasses) && supaClasses.length > 0) {
           const classIds = supaClasses.map((sc) => sc.id);
           // Batched single query for all class members across all classes (eliminates N+1 queries)
           const { data: allMembers } = await client
@@ -134,13 +148,15 @@ export class ClassroomService {
     }
 
     const mergedList = Array.from(mergedMap.values());
-    storage.saveClasses(mergedList);
 
-    // Filter for visible classes
+    // Scope cached classes strictly to visible classes for the current profile
     const isTeacher = profile.role === 'TEACHER';
-    return isTeacher
+    const visibleClasses = isTeacher
       ? mergedList.filter((c) => c.teacherId === profile.uid)
       : mergedList.filter((c) => c.studentIds?.includes(profile.uid));
+
+    storage.saveClasses(visibleClasses);
+    return visibleClasses;
   }
 
   /**
@@ -164,13 +180,16 @@ export class ClassroomService {
     try {
       const client = supabaseService.getClient();
       if (client) {
-        await client.from('classes').insert({
+        const { error } = await client.from('classes').insert({
           id: newClass.classId,
           name: newClass.name,
           teacher_id: teacherId,
           teacher_name: teacherName,
           join_code: newClass.joinCode,
         });
+        if (error) {
+          console.warn('[ClassroomService] Could not sync created class to Supabase:', error.message);
+        }
       }
     } catch (err) {
       console.warn('Non-fatal: could not sync class to Supabase:', err);
@@ -217,10 +236,9 @@ export class ClassroomService {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ joinCode: cleanCode, studentId, studentName }),
       });
-      if (res.ok) {
-        const data = await res.json();
+      const data = await readJsonSafe<any>(res);
+      if (data) {
         if (data.success && data.class) {
-          // Persist the enrolled class to the student's local storage
           const classes = storage.getClasses();
           const existingIdx = classes.findIndex((c) => c.classId === data.class.classId);
           if (existingIdx >= 0) {
@@ -238,10 +256,51 @@ export class ClassroomService {
       // Dev API not reachable
     }
 
-    // 3. Try Supabase cloud database
+    // 3. Try Supabase cloud database (prefer scoped SECURITY DEFINER RPC)
     try {
       const client = supabaseService.getClient();
       if (client) {
+        const { data: rpcRes, error: rpcErr } = await client.rpc('join_class_by_code', {
+          p_join_code: cleanCode,
+          p_student_name: studentName,
+        });
+
+        if (!rpcErr && rpcRes && typeof rpcRes === 'object') {
+          if (!rpcRes.success) {
+            if (rpcRes.message && !String(rpcRes.message).includes('Class not found')) {
+              return { success: false, message: rpcRes.message };
+            }
+          } else if (rpcRes.class) {
+            const c = rpcRes.class;
+            const classes = storage.getClasses();
+            const existingIdx = classes.findIndex((item) => item.classId === c.classId);
+            const prevIds = existingIdx >= 0 ? classes[existingIdx].studentIds || [] : [];
+            const prevNames = existingIdx >= 0 ? classes[existingIdx].studentNames || {} : {};
+            const enrolledClass: ClassModel = {
+              classId: c.classId,
+              name: c.name,
+              teacherId: c.teacherId,
+              teacherName: c.teacherName || '',
+              joinCode: c.joinCode,
+              studentIds: Array.from(new Set([...prevIds, studentId])),
+              studentNames: { ...prevNames, [studentId]: studentName },
+              createdAt: Number(c.createdAt) || Date.now(),
+            };
+            if (existingIdx >= 0) {
+              classes[existingIdx] = enrolledClass;
+            } else {
+              classes.unshift(enrolledClass);
+            }
+            storage.saveClasses(classes);
+            return {
+              success: true,
+              message: rpcRes.message || `Successfully enrolled in ${enrolledClass.name}!`,
+              targetClass: enrolledClass,
+            };
+          }
+        }
+
+        // Legacy fallback when RPC is not yet deployed
         const { data: supaClass, error: findError } = await client
           .from('classes')
           .select('*')
@@ -253,27 +312,33 @@ export class ClassroomService {
             return { success: false, message: 'You are the instructor of this class.' };
           }
 
-          // Insert into class_members in Supabase
-          await client.from('class_members').upsert({
-            class_id: supaClass.id,
-            student_id: studentId,
-            student_name: studentName,
-          });
+          const { error: upsertErr } = await client.from('class_members').upsert(
+            {
+              class_id: supaClass.id,
+              student_id: studentId,
+              student_name: studentName,
+            },
+            { onConflict: 'class_id,student_id' }
+          );
+          if (upsertErr) {
+            console.warn('[ClassroomService] class_members upsert error:', upsertErr.message);
+          }
 
-          // Construct and save locally
+          const classes = storage.getClasses();
+          const existingIdx = classes.findIndex((c) => c.classId === supaClass.id);
+          const prevIds = existingIdx >= 0 ? classes[existingIdx].studentIds || [] : [];
+          const prevNames = existingIdx >= 0 ? classes[existingIdx].studentNames || {} : {};
           const enrolledClass: ClassModel = {
             classId: supaClass.id,
             name: supaClass.name,
             teacherId: supaClass.teacher_id,
             teacherName: supaClass.teacher_name || '',
             joinCode: supaClass.join_code,
-            studentIds: [studentId],
-            studentNames: { [studentId]: studentName },
+            studentIds: Array.from(new Set([...prevIds, studentId])),
+            studentNames: { ...prevNames, [studentId]: studentName },
             createdAt: new Date(supaClass.created_at).getTime(),
           };
 
-          const classes = storage.getClasses();
-          const existingIdx = classes.findIndex((c) => c.classId === enrolledClass.classId);
           if (existingIdx >= 0) {
             classes[existingIdx] = enrolledClass;
           } else {
@@ -349,7 +414,7 @@ export class ClassroomService {
   }
 
   /**
-   * Fetch all assignments across dev server and local storage.
+   * Fetch all assignments across Supabase, dev server, and local storage.
    */
   static async getAssignments(profile: UserProfile): Promise<AssignmentModel[]> {
     const localList = storage.getAssignments();
@@ -359,8 +424,8 @@ export class ClassroomService {
 
     try {
       const res = await fetch('/api/classroom/assignments');
-      if (res.ok) {
-        const remoteAsgs: AssignmentModel[] = await res.json();
+      const remoteAsgs = await readJsonSafe<AssignmentModel[]>(res);
+      if (Array.isArray(remoteAsgs)) {
         remoteAsgs.forEach((ra) => {
           const id = ra.assignmentId || (ra as any).id;
           const existing = mergedMap.get(id);
@@ -377,22 +442,72 @@ export class ClassroomService {
       }
     } catch {}
 
-    const mergedList = Array.from(mergedMap.values());
-    storage.saveAssignments(mergedList);
+    // Fetch authoritative assignments from Supabase public.assignments
+    try {
+      const client = supabaseService.getClient();
+      if (client) {
+        const { data: supaAsgs, error } = await client
+          .from('assignments')
+          .select('*')
+          .order('assigned_at', { ascending: false });
 
+        if (!error && Array.isArray(supaAsgs)) {
+          supaAsgs.forEach((sa: any) => {
+            const id = String(sa.id || '');
+            if (!id) return;
+            const mapped: AssignmentModel = {
+              assignmentId: id,
+              classId: String(sa.class_id || ''),
+              className: sa.class_name || 'General Class',
+              testTitle: sa.test_title || '',
+              assignedBy: String(sa.assigned_by || ''),
+              assignedByName: sa.assigned_by_name || '',
+              dueDate: sa.due_date ? new Date(sa.due_date).getTime() : null,
+              assignedAt: sa.assigned_at ? new Date(sa.assigned_at).getTime() : Date.now(),
+              questions: Array.isArray(sa.questions) ? sa.questions : [],
+              studentSubmissions: sa.student_submissions || {},
+            };
+            const existing = mergedMap.get(id);
+            if (existing) {
+              mergedMap.set(id, {
+                ...existing,
+                ...mapped,
+                studentSubmissions: {
+                  ...(existing.studentSubmissions || {}),
+                  ...(mapped.studentSubmissions || {}),
+                },
+              });
+            } else {
+              mergedMap.set(id, mapped);
+            }
+          });
+        }
+      }
+    } catch (err) {
+      console.warn('[ClassroomService] Supabase getAssignments fallback:', err);
+    }
+
+    const mergedList = Array.from(mergedMap.values());
     const isTeacher = profile.role === 'TEACHER';
     const classes = storage.getClasses();
     const enrolledClassIds = new Set(
       classes.filter((c) => c.studentIds?.includes(profile.uid)).map((c) => c.classId)
     );
 
-    return isTeacher
-      ? mergedList.filter((a) => a.assignedBy === profile.uid || classes.some((c) => c.classId === a.classId && c.teacherId === profile.uid))
+    const visibleAssignments = isTeacher
+      ? mergedList.filter(
+          (a) =>
+            a.assignedBy === profile.uid ||
+            classes.some((c) => c.classId === a.classId && c.teacherId === profile.uid)
+        )
       : mergedList.filter((a) => enrolledClassIds.has(a.classId));
+
+    storage.saveAssignments(visibleAssignments);
+    return visibleAssignments;
   }
 
   /**
-   * Create an assignment and sync to dev server.
+   * Create an assignment and sync to Supabase and dev server.
    */
   static async createAssignment(
     classId: string,
@@ -412,6 +527,28 @@ export class ClassroomService {
       });
     } catch {}
 
+    try {
+      const client = supabaseService.getClient();
+      if (client) {
+        const { error } = await client.from('assignments').insert({
+          id: asg.assignmentId,
+          class_id: asg.classId,
+          class_name: asg.className,
+          test_title: asg.testTitle,
+          assigned_by: asg.assignedBy,
+          assigned_by_name: asg.assignedByName,
+          due_date: asg.dueDate ? new Date(asg.dueDate).toISOString() : null,
+          questions: asg.questions,
+          student_submissions: asg.studentSubmissions || {},
+        });
+        if (error) {
+          console.warn('[ClassroomService] Supabase createAssignment error:', error.message);
+        }
+      }
+    } catch (err) {
+      console.warn('[ClassroomService] Supabase createAssignment fallback:', err);
+    }
+
     return asg;
   }
 
@@ -428,10 +565,20 @@ export class ClassroomService {
         body: JSON.stringify({ assignmentId }),
       });
     } catch {}
+
+    try {
+      const client = supabaseService.getClient();
+      if (client) {
+        const { error } = await client.from('assignments').delete().eq('id', assignmentId);
+        if (error) {
+          console.warn('[ClassroomService] Supabase deleteAssignment error:', error.message);
+        }
+      }
+    } catch {}
   }
 
   /**
-   * Submit an assignment test score.
+   * Submit an assignment test score via scoped Supabase RPC and dev server fallback.
    */
   static async submitAssignment(
     assignmentId: string,
@@ -449,5 +596,22 @@ export class ClassroomService {
         body: JSON.stringify({ assignmentId, studentId, score, total, studentName }),
       });
     } catch {}
+
+    try {
+      const client = supabaseService.getClient();
+      if (client) {
+        const { error } = await client.rpc('submit_classroom_assignment', {
+          p_assignment_id: assignmentId,
+          p_score: score,
+          p_total: total,
+          p_student_name: studentName || '',
+        });
+        if (error) {
+          console.warn('[ClassroomService] Supabase submitAssignment RPC error:', error.message);
+        }
+      }
+    } catch (err) {
+      console.warn('[ClassroomService] Supabase submitAssignment fallback:', err);
+    }
   }
 }

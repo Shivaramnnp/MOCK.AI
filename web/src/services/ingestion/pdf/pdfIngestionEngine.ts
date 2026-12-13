@@ -220,12 +220,14 @@ export async function ingestPdfDocument(
     const options = segmentOptions(b.rawOptionLines, b.associatedAssets);
 
     // Format Answer
+    // Never fabricate an answer key when the PDF does not supply one;
+    // Stage 8 Quality Gate marks unkeyed extractions as REVIEW_REQUIRED until paired.
     const answer: CanonicalAnswer = {
       questionType: b.questionType,
-      correctOptionId: options.length > 0 ? options[0].id : undefined,
-      correctOptionIndex: options.length > 0 ? 0 : undefined,
-      correctOptionIds: b.questionType === 'MSQ' ? options.map((o) => o.id) : undefined,
-      modelSolution: b.questionType === 'NAT' ? 'Numerical Answer' : undefined,
+      correctOptionId: undefined,
+      correctOptionIndex: undefined,
+      correctOptionIds: undefined,
+      modelSolution: undefined,
     };
 
     // Format Scoring

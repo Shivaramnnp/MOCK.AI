@@ -98,6 +98,8 @@ export class PartitionOrchestrator {
     }
 
     const batchSize = Math.max(1, options?.batchSize || 4);
+    const overlap = Math.max(0, Math.min(batchSize - 1, options?.overlappingPages || 0));
+    const step = Math.max(1, batchSize - overlap);
     let currentStart = 1;
     let partIdx = 0;
 
@@ -113,7 +115,8 @@ export class PartitionOrchestrator {
         configHash: `${this.configVersion}_b${batchSize}`,
         algorithmVersion: this.algorithmVersion,
       });
-      currentStart = currentEnd + 1;
+      if (currentEnd >= totalPages) break;
+      currentStart += step;
       partIdx++;
     }
 
@@ -218,7 +221,10 @@ export class PartitionOrchestrator {
     const mergedGraph = await this.mergePartitions(documentId, sourceSha256, qGraphsToMerge);
 
     const totalDurationMs = Date.now() - startTime;
-    const peakHeapUsedBytes = process.memoryUsage().heapUsed;
+    const peakHeapUsedBytes =
+      typeof process !== 'undefined' && typeof process.memoryUsage === 'function'
+        ? process.memoryUsage().heapUsed
+        : 0;
 
     return {
       mergedGraph,
@@ -345,12 +351,24 @@ export class PartitionOrchestrator {
         const isSameNum =
           q1.identityCandidate.detectedNumber === q2.identityCandidate.detectedNumber;
 
-        if (isFacingPage && isSameNum) {
+        const script1 = q1.languageRepresentations?.[0]?.languageScript;
+        const script2 = q2.languageRepresentations?.[0]?.languageScript;
+        const hasDistinctScripts = Boolean(script1 && script2 && script1 !== script2);
+
+        if (isFacingPage && isSameNum && hasDistinctScripts) {
           const relId = `rel_${q1.candidateId}_${q2.candidateId}`;
           if (!relationshipMap.has(relId)) {
             // New cross-batch relationship discovered across partition boundary!
             q1.isBilingual = true;
             q2.isBilingual = true;
+            if (q1.languageRepresentations && q2.languageRepresentations) {
+              const rep1 = q1.languageRepresentations[0];
+              const rep2 = q2.languageRepresentations[0];
+              if (rep1 && rep2) {
+                q1.languageRepresentations = [rep1, rep2];
+                q2.languageRepresentations = [rep2, rep1];
+              }
+            }
 
             const evidence: RelationshipEvidence[] = [
               {
@@ -368,6 +386,14 @@ export class PartitionOrchestrator {
                 sourceNodeIds: [q1.numberNodeId || '', q2.numberNodeId || ''].filter(Boolean),
                 description: `Matching question numeral: ${q1.identityCandidate.detectedNumber}`,
                 confidence: 0.99,
+              },
+              {
+                evidenceId: `ev_script_${q1.startPageNumber}_${q2.startPageNumber}`,
+                evidenceType: 'DISTINCT_SCRIPT_DETECTION',
+                evidenceStrength: 'HARD',
+                sourceNodeIds: [],
+                description: `Distinct page scripts: Page ${q1.startPageNumber} (${script1}) vs Page ${q2.startPageNumber} (${script2})`,
+                confidence: 0.98,
               },
             ];
 

@@ -228,7 +228,7 @@ def submit_exam(session_id: int, user_id: str, answers: list):
                     topic_results[topic] = {"correct": 0, "total": 0}
                 topic_results[topic]["total"] += 1
 
-                if selected == actual:
+                if selected and actual and selected == actual:
                     correct += 1
                     topic_results[topic]["correct"] += 1
 

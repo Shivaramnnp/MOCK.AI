@@ -250,6 +250,13 @@ export class CanonicalProjectionGateway {
       );
     }
 
+    if (!this.authorizer && typeof process !== 'undefined' && process.env.NODE_ENV === 'production') {
+      throw new ProjectionAuthorizationError(
+        'FORBIDDEN_AUDIT_AUTHORIZATION',
+        'Production internal audit projection requires a bound CandidateSessionAuthorizer.'
+      );
+    }
+
     if (this.authorizer && !this.authorizer.verifyPrivilegedAuditContext(auditContext)) {
       throw new ProjectionAuthorizationError(
         'FORBIDDEN_AUDIT_AUTHORIZATION',
@@ -370,6 +377,13 @@ export class CanonicalProjectionGateway {
       );
     }
 
+    if (!this.authorizer && typeof process !== 'undefined' && process.env.NODE_ENV === 'production') {
+      throw new ProjectionAuthorizationError(
+        'FORBIDDEN_AUDIT_AUTHORIZATION',
+        'Production privileged staff review projection requires a bound CandidateSessionAuthorizer.'
+      );
+    }
+
     if (this.authorizer && !this.authorizer.verifyPrivilegedAuditContext(auditContext)) {
       throw new ProjectionAuthorizationError(
         'FORBIDDEN_AUDIT_AUTHORIZATION',
@@ -452,16 +466,66 @@ export class CanonicalProjectionGateway {
 
     let targetTenantId: string;
     if ((securityContext as any).isVerifiedCandidateContext === true) {
-      targetTenantId = (securityContext as VerifiedCandidateSessionContext).tenantId;
-    } else {
-      const candidateCtx = securityContext as CandidateProjectionSecurityContext;
-      if (!candidateCtx.tenantId || typeof candidateCtx.tenantId !== 'string' || candidateCtx.tenantId.trim() === '') {
+      const verified = securityContext as VerifiedCandidateSessionContext;
+      if (!this.authorizer && typeof process !== 'undefined' && process.env.NODE_ENV === 'production') {
         throw new ProjectionAuthorizationError(
-          'TENANT_ID_REQUIRED',
-          'Post-exam projection requires a verified, non-empty tenantId.'
+          'AUTHORIZER_REQUIRED_IN_PRODUCTION',
+          'Production Tier 4 Post-Exam Projection requires a bound CandidateSessionAuthorizer.'
         );
       }
-      targetTenantId = candidateCtx.tenantId;
+      if (this.authorizer) {
+        if (!this.authorizer.verifyContext(verified)) {
+          throw new ProjectionAuthorizationError(
+            'INVALID_VERIFIED_CONTEXT',
+            'Tampered or expired verified session context signature.'
+          );
+        }
+        const isTerminal = await this.authorizer.verifySessionIsTerminal(
+          verified.examSessionId,
+          verified.tenantId
+        );
+        if (!isTerminal) {
+          throw new ProjectionAuthorizationError(
+            'SESSION_NOT_TERMINAL',
+            `Tier 4 Post-Exam Projection requires a SUBMITTED or EXPIRED session for '${verified.examSessionId}'.`
+          );
+        }
+      }
+      targetTenantId = verified.tenantId;
+    } else {
+      const candidateCtx = securityContext as CandidateProjectionSecurityContext;
+      if (
+        this.authorizer ||
+        (typeof process !== 'undefined' && process.env.NODE_ENV === 'production')
+      ) {
+        if (!this.authorizer) {
+          throw new ProjectionAuthorizationError(
+            'AUTHORIZER_REQUIRED_IN_PRODUCTION',
+            'Production Tier 4 Post-Exam Projection requires a bound CandidateSessionAuthorizer.'
+          );
+        }
+        if (!candidateCtx.sessionToken) {
+          throw new ProjectionAuthorizationError(
+            'AUTH_CONTEXT_REQUIRED',
+            'Tier 4 Post-Exam Projection requires a signed sessionToken when authorizer is enforced.'
+          );
+        }
+        const verified = await this.authorizer.authorizeTerminalCandidateSession({
+          credentials: { token: candidateCtx.sessionToken },
+          examSessionId: candidateCtx.examSessionId,
+          requestedPackageId: packageId,
+          tenantId: candidateCtx.tenantId,
+        });
+        targetTenantId = verified.tenantId;
+      } else {
+        if (!candidateCtx.tenantId || typeof candidateCtx.tenantId !== 'string' || candidateCtx.tenantId.trim() === '') {
+          throw new ProjectionAuthorizationError(
+            'TENANT_ID_REQUIRED',
+            'Post-exam projection requires a verified, non-empty tenantId.'
+          );
+        }
+        targetTenantId = candidateCtx.tenantId;
+      }
     }
 
     const pkg = await this.adapter.reconstructPackageForTenant(packageId, targetTenantId);
@@ -489,6 +553,13 @@ export class CanonicalProjectionGateway {
       throw new ProjectionAuthorizationError(
         'FORBIDDEN_AUDIT_AUTHORIZATION',
         'Privileged post-exam projection requires a cryptographically verified VerifiedPrivilegedAuditContext.'
+      );
+    }
+
+    if (!this.authorizer && typeof process !== 'undefined' && process.env.NODE_ENV === 'production') {
+      throw new ProjectionAuthorizationError(
+        'FORBIDDEN_AUDIT_AUTHORIZATION',
+        'Production privileged post-exam projection requires a bound CandidateSessionAuthorizer.'
       );
     }
 

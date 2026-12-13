@@ -13,6 +13,7 @@
 
 import {
   QuestionCandidate,
+  OptionCandidate,
   QuestionRelationshipCandidate,
   RelationshipEvidence,
   RelationshipEvidenceType,
@@ -382,6 +383,8 @@ export interface CanonicalQuestionIR {
 export interface CanonicalizationInput {
   family: LogicalQuestionFamily;
   candidates: QuestionCandidate[];
+  documentGraph?: DocumentGraph;
+  optionCandidates?: OptionCandidate[];
   sourceSnapshotId?: string;
   sourceDocumentId?: string;
   canonicalizerAlgorithmId?: string;
@@ -399,6 +402,8 @@ export interface CanonicalizationResult {
 export interface BatchCanonicalizationInput {
   families: LogicalQuestionFamily[];
   candidates: QuestionCandidate[];
+  documentGraph?: DocumentGraph;
+  optionCandidates?: OptionCandidate[];
   sourceSnapshotId?: string;
   sourceDocumentId?: string;
   canonicalizerAlgorithmId?: string;

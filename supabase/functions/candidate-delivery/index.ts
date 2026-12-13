@@ -39,6 +39,8 @@ export interface VerifiedPrincipal {
 }
 
 const DEFAULT_ALLOWED_ORIGINS = [
+  'http://localhost:3000',
+  'http://127.0.0.1:3000',
   'http://localhost:5173',
   'http://localhost:4173',
   'http://127.0.0.1:5173',
@@ -69,6 +71,9 @@ const SAFE_DOMAIN_CODES = new Set([
   'QUESTION_NOT_FOUND',
   'INVALID_QUESTION',
   'INVALID_OPTION',
+  'INVALID_NUMERIC_INPUT',
+  'MISSING_EVALUATION_INPUT',
+  'EVALUATION_NOT_FOUND',
   'INVALID_REQUEST',
   'MALFORMED_JSON',
   'PAYLOAD_TOO_LARGE',
@@ -93,7 +98,7 @@ export function getCorsHeaders(requestOrigin: string | null): Record<string, str
   const allowed = resolveAllowedOrigin(requestOrigin);
   const headers: Record<string, string> = {
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Authorization, Content-Type, X-Tenant-Id',
+    'Access-Control-Allow-Headers': 'Authorization, Content-Type, X-Tenant-Id, apikey, x-client-info',
     'Access-Control-Max-Age': '86400',
     'Vary': 'Origin',
   };
@@ -120,6 +125,13 @@ function errorResponse(code: string, message: string, status = 400, req?: Reques
   return jsonResponse(payload, status, req);
 }
 
+function decodeBase64UrlUtf8(segment: string): string {
+  const b64 = segment.replace(/-/g, '+').replace(/_/g, '/');
+  const pad = b64.length % 4 === 0 ? '' : '='.repeat(4 - (b64.length % 4));
+  const bytes = Uint8Array.from(atob(b64 + pad), (c) => c.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+
 /**
  * Pure Web-Crypto HMAC-SHA256 JWT verifier compatible with Deno, Node 18+, and browser environments.
  */
@@ -131,7 +143,7 @@ export async function verifyCandidateJwt(
     expectedAudience?: string;
   }
 ): Promise<VerifiedPrincipal | null> {
-  if (!token || typeof token !== 'string') return null;
+  if (!token || typeof token !== 'string' || !secret) return null;
   const parts = token.split('.');
   if (parts.length !== 3) return null;
 
@@ -139,7 +151,7 @@ export async function verifyCandidateJwt(
 
   // 1. Decode & validate JOSE header
   try {
-    const headerJson = atob(headerB64.replace(/-/g, '+').replace(/_/g, '/'));
+    const headerJson = decodeBase64UrlUtf8(headerB64);
     const header = JSON.parse(headerJson);
     if (!header || typeof header !== 'object' || header.alg !== 'HS256') {
       // Rejects "none", "RS256", "ES256", or invalid/missing algorithm
@@ -171,7 +183,7 @@ export async function verifyCandidateJwt(
     if (!isValid) return null;
 
     // 4. Payload parsing & validation
-    const payloadJson = atob(payloadB64.replace(/-/g, '+').replace(/_/g, '/'));
+    const payloadJson = decodeBase64UrlUtf8(payloadB64);
     const payload = JSON.parse(payloadJson);
 
     // Expiration check
@@ -335,7 +347,7 @@ export async function handleCandidateDeliveryRequest(
       (typeof (globalThis as any).Deno !== 'undefined'
         ? (globalThis as any).Deno.env.get('SUPABASE_JWT_SECRET')
         : (globalThis as any).process?.env?.SUPABASE_JWT_SECRET) ||
-      'mockai_staging_jwt_secret_default_32b!';
+      '';
 
     const supabaseUrl =
       options.supabaseUrl ||
@@ -359,10 +371,12 @@ export async function handleCandidateDeliveryRequest(
 
     const audience = options.expectedAudience || envAudience;
 
-    principal = await verifyCandidateJwt(token, secret, {
-      expectedIssuer: issuer,
-      expectedAudience: audience,
-    });
+    if (secret) {
+      principal = await verifyCandidateJwt(token, secret, {
+        expectedIssuer: issuer,
+        expectedAudience: audience,
+      });
+    }
 
     // If local cryptographic verification fails or token uses asymmetric signing (RS256/ES256),
     // fall back to authoritative Supabase Auth server verification when SUPABASE_URL is configured
@@ -392,16 +406,42 @@ export async function handleCandidateDeliveryRequest(
   }
 
   const { candidateId, tenantId } = principal;
-  const tokenString = authHeader.replace(/^Bearer\s+/i, '').trim();
+  // Gateway already authenticated principal; do not pass upstream Supabase tokens back as local HS256 sessionToken
   const authContext = {
     candidateId,
     tenantId,
-    sessionToken: tokenString.includes('.') ? tokenString : undefined,
     authHeader,
+    trustedGatewayPrincipal: true,
   };
 
   const url = new URL(req.url);
-  const pathname = url.pathname.replace(/^\/candidate-delivery/, '').replace(/\/+$/, '') || '/';
+  const pathname =
+    url.pathname
+      .replace(/^\/functions\/v1/, '')
+      .replace(/^\/candidate-delivery/, '')
+      .replace(/\/+$/, '') || '/';
+
+  // Reject privileged bypass flags in query parameters (GET/POST)
+  for (const key of ['isInternalAudit', 'service_role', 'isAdmin', 'role']) {
+    if (url.searchParams.has(key)) {
+      return errorResponse(
+        'PRIVILEGED_BYPASS_FORBIDDEN',
+        'Candidate endpoints strictly reject privileged audit or role bypass parameters.',
+        403,
+        req
+      );
+    }
+  }
+
+  // Fail closed with explicit 503 if runtime gateway was not configured
+  if (!deliveryApiGateway) {
+    return errorResponse(
+      'SERVICE_UNAVAILABLE',
+      'Candidate delivery backend gateway is not configured in this runtime.',
+      503,
+      req
+    );
+  }
 
   // Helper to safely parse and validate JSON body
   async function parseJsonBody(): Promise<any> {
@@ -417,7 +457,7 @@ export async function handleCandidateDeliveryRequest(
 
       // Enforce zero privileged bypass flags from client
       if (body && typeof body === 'object') {
-        if ('isInternalAudit' in body || 'service_role' in body || 'isAdmin' in body) {
+        if ('isInternalAudit' in body || 'service_role' in body || 'isAdmin' in body || 'role' in body) {
           throw new Error('PRIVILEGED_BYPASS_FORBIDDEN');
         }
       }
@@ -548,13 +588,25 @@ export async function handleCandidateDeliveryRequest(
   }
 }
 
+export async function initializeEdgeDeliveryGateway(): Promise<any | undefined> {
+  if ((globalThis as any).__candidateDeliveryGateway) {
+    return (globalThis as any).__candidateDeliveryGateway;
+  }
+  const initFactory = (globalThis as any).__initCandidateDeliveryGateway;
+  if (typeof initFactory === 'function') {
+    (globalThis as any).__candidateDeliveryGateway = await initFactory();
+    return (globalThis as any).__candidateDeliveryGateway;
+  }
+  return undefined;
+}
+
 // ── Standalone Deno Runtime Execution Entrypoint ─────────────────────────────
 if (
   typeof (globalThis as any).Deno !== 'undefined' &&
   typeof (globalThis as any).Deno.serve === 'function'
 ) {
   (globalThis as any).Deno.serve(async (req: Request) => {
-    // Lazy initialized delivery backend for Supabase Edge Functions runtime
-    return handleCandidateDeliveryRequest(req, (globalThis as any).__candidateDeliveryGateway);
+    const gateway = await initializeEdgeDeliveryGateway();
+    return handleCandidateDeliveryRequest(req, gateway);
   });
 }

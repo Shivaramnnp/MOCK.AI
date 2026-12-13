@@ -30,7 +30,7 @@ import {
   CommunityPostStatus,
   UserProfile,
 } from '../../types';
-import { communityService } from '../../services/communityService';
+import { communityService, sanitizeExternalUrl } from '../../services/communityService';
 
 export interface PostDetailModalProps {
   postId: string | null;
@@ -306,11 +306,11 @@ export const PostDetailModal: React.FC<PostDetailModalProps> = ({
                         🏛️ Authority / State: <strong className="text-surface-text dark:text-darkSurface-text font-semibold">{post.customExamAuthority || post.metadata?.customExamAuthority}</strong>
                       </p>
                     )}
-                    {post.metadata?.sourceUrl && (
+                    {sanitizeExternalUrl(post.metadata?.sourceUrl) && (
                       <a
-                        href={post.metadata.sourceUrl}
+                        href={sanitizeExternalUrl(post.metadata?.sourceUrl)}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="text-[11px] text-brand-primary hover:underline inline-flex items-center gap-1 mt-1 block"
                       >
                         <span>Official Source Link</span>
@@ -318,18 +318,20 @@ export const PostDetailModal: React.FC<PostDetailModalProps> = ({
                       </a>
                     )}
                   </div>
-                  {post.status === 'RESOLVED' && onNavigateToPaper && (
-                    <button
-                      onClick={() => {
-                        onClose();
-                        onNavigateToPaper(post.metadata?.examId || 'ssc-chsl');
-                      }}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-bold text-xs shadow-sm self-start sm:self-auto shrink-0"
-                    >
-                      <span>Open Ingested Paper</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-                  )}
+                  {post.status === 'RESOLVED' &&
+                    onNavigateToPaper &&
+                    (post.metadata?.paperId || post.metadata?.examId) && (
+                      <button
+                        onClick={() => {
+                          onClose();
+                          onNavigateToPaper(post.metadata?.paperId || post.metadata?.examId || 'ssc-chsl');
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-bold text-xs shadow-sm self-start sm:self-auto shrink-0"
+                      >
+                        <span>Open Ingested Paper</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </button>
+                    )}
                 </div>
               )}
 

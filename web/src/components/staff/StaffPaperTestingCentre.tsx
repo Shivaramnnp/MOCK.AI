@@ -27,6 +27,10 @@ import {
   Save,
   Check,
   RotateCcw,
+  Trash2,
+  Tags,
+  ChevronDown,
+  ChevronUp,
 } from 'lucide-react';
 import {
   UserProfile,
@@ -38,10 +42,23 @@ import {
   StaffQuestionVerdict,
   STAFF_DEFECT_CATEGORY_LABELS,
 } from '../../types';
-import { staffService } from '../../services/staffService';
+import { staffService, canResetAllPaperTesting } from '../../services/staffService';
 import { EXAM_PAPERS_MAP, COMPETITIVE_EXAMS_CATALOG } from '../../data/exams/catalog';
 import { LatexRenderer } from '../LatexRenderer';
 import { StructuredContentRenderer } from '../StructuredContentRenderer';
+import { TopicClassificationStore } from '../../services/taxonomy/topicClassificationStore';
+import { TopicPracticeCloudSync } from '../../services/practice/topicPracticeCloudSync';
+import {
+  getClassificationExaminations,
+  getDisciplinesForExamination,
+  resolveEffectiveTaxonomyId,
+  getSubjectsForTaxonomy,
+  getTopicsForSubject,
+  getSubtopicsForTopic,
+  validateManualClassificationSelection,
+  evaluateQuestionClassificationEligibility,
+  resolveInitialClassificationSelection,
+} from '../../services/taxonomy/manualClassificationService';
 
 interface StaffPaperTestingCentreProps {
   user: UserProfile | null;
@@ -83,8 +100,49 @@ export const StaffPaperTestingCentre: React.FC<StaffPaperTestingCentreProps> = (
   const [isSavingVerdict, setIsSavingVerdict] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
+  // Manual Question Classification State (separate from Question Verification Verdict)
+  const [canClassifyQuestions, setCanClassifyQuestions] = useState(false);
+  const [classificationRevision, setClassificationRevision] = useState(0);
+  const [isClassifying, setIsClassifying] = useState(false);
+  const [classExamId, setClassExamId] = useState('');
+  const [classDisciplineId, setClassDisciplineId] = useState('');
+  const [classSubjectId, setClassSubjectId] = useState('');
+  const [classTopicId, setClassTopicId] = useState('');
+  const [classSubtopicId, setClassSubtopicId] = useState('');
+  const [classReason, setClassReason] = useState('');
+  const [isSavingClassification, setIsSavingClassification] = useState(false);
+  const [classificationError, setClassificationError] = useState<string | null>(null);
+  const [classificationSuccess, setClassificationSuccess] = useState<string | null>(null);
+  const [paletteUnclassifiedOnly, setPaletteUnclassifiedOnly] = useState(false);
+
   // Concurrency guard to prevent duplicate clicks and rapid key events during saving
   const isSavingRef = useRef(false);
+  const isSavingClassificationRef = useRef(false);
+
+  useEffect(() => {
+    let mounted = true;
+    if (!user?.uid) {
+      setCanClassifyQuestions(false);
+      TopicClassificationStore.setActiveStaffUser(null);
+      return;
+    }
+    staffService
+      .checkCanClassifyQuestions(user.uid)
+      .then((res) => {
+        if (!mounted) return;
+        setCanClassifyQuestions(res.allowed);
+        TopicClassificationStore.setActiveStaffUser(res.allowed ? user.uid : null);
+        setClassificationRevision((r) => r + 1);
+      })
+      .catch(() => {
+        if (!mounted) return;
+        setCanClassifyQuestions(false);
+        TopicClassificationStore.setActiveStaffUser(null);
+      });
+    return () => {
+      mounted = false;
+    };
+  }, [user?.uid]);
 
   // Protection against concurrent/looping paper session loading
   const loadingPaperIdRef = useRef<string | null>(null);
@@ -112,6 +170,16 @@ export const StaffPaperTestingCentre: React.FC<StaffPaperTestingCentreProps> = (
 
   useEffect(() => {
     loadSummaries();
+  }, [loadSummaries]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const handleUpdated = () => {
+      setClassificationRevision((r) => r + 1);
+      loadSummaries();
+    };
+    window.addEventListener('mockai:classification-updated', handleUpdated);
+    return () => window.removeEventListener('mockai:classification-updated', handleUpdated);
   }, [loadSummaries]);
 
   // Load Specific Paper Session
@@ -166,12 +234,16 @@ export const StaffPaperTestingCentre: React.FC<StaffPaperTestingCentreProps> = (
     }
 
     try {
-      const [activeSession, defects] = await Promise.all([
+      const [activeSession, defects, hydrationRes] = await Promise.all([
         staffService.getPaperTestingSession(paperId, staffId),
         staffService.getPaperDefects(paperId),
+        TopicPracticeCloudSync.hydrateVerifiedClassificationsRemote(paper?.examId).catch(() => ({ applied: 0 })),
       ]);
       setSession(activeSession);
       setPaperDefects(defects);
+      if (hydrationRes && hydrationRes.applied > 0) {
+        setClassificationRevision((r) => r + 1);
+      }
       const updatedTotalQ = paper?.questions?.length || activeSession.totalQuestions || 1;
       const safeIndex = Math.min(Math.max(0, activeSession.currentQuestionIndex || 0), updatedTotalQ - 1);
       setCurrentQuestionIndex(safeIndex);
@@ -219,6 +291,11 @@ export const StaffPaperTestingCentre: React.FC<StaffPaperTestingCentreProps> = (
     setEvidenceReference('');
     setStaffNotes('');
     setSubmitError(null);
+    setIsClassifying(false);
+    setClassReason('');
+    setClassificationError(null);
+    setClassificationSuccess(null);
+    setPaletteUnclassifiedOnly(false);
     if (typeof window !== 'undefined') {
       window.location.hash = 'staff#paper-testing';
     }
@@ -250,9 +327,238 @@ export const StaffPaperTestingCentre: React.FC<StaffPaperTestingCentreProps> = (
     return paperDefects.filter((d) => d.questionId === qid || (currentQuestion.id && d.questionId === currentQuestion.id));
   }, [paperDefects, currentQuestion, currentQuestionIndex]);
 
-  // Safe Navigation Guard: protects against duplicate saves and unsaved defect notes
+  // Manual Classification Evaluation & Dependent Taxonomy Selectors
+  const currentClassificationEval = useMemo(() => {
+    if (!currentQuestion) return null;
+    return evaluateQuestionClassificationEligibility(currentQuestion, currentPaper, currentPaper?.examId);
+  }, [currentQuestion, currentPaper, classificationRevision]);
+
+  const unclassifiedQuestionIndices = useMemo(() => {
+    const indices = new Set<number>();
+    if (!currentPaper?.questions) return indices;
+    currentPaper.questions.forEach((q, idx) => {
+      if (evaluateQuestionClassificationEligibility(q, currentPaper, currentPaper.examId).isStrictlyUnclassified) {
+        indices.add(idx);
+      }
+    });
+    return indices;
+  }, [currentPaper, classificationRevision]);
+
+  const needsClassificationIndices = useMemo(() => {
+    const indices = new Set<number>();
+    if (!currentPaper?.questions) return indices;
+    currentPaper.questions.forEach((q, idx) => {
+      if (evaluateQuestionClassificationEligibility(q, currentPaper, currentPaper.examId).needsClassification) {
+        indices.add(idx);
+      }
+    });
+    return indices;
+  }, [currentPaper, classificationRevision]);
+
+  const classificationExams = useMemo(() => getClassificationExaminations(), []);
+  const classificationDisciplines = useMemo(
+    () => getDisciplinesForExamination(classExamId),
+    [classExamId]
+  );
+  const effectiveClassificationTaxonomyId = useMemo(
+    () => resolveEffectiveTaxonomyId(classExamId, classDisciplineId || null) || classExamId,
+    [classExamId, classDisciplineId]
+  );
+  const classificationSubjects = useMemo(
+    () => getSubjectsForTaxonomy(effectiveClassificationTaxonomyId),
+    [effectiveClassificationTaxonomyId]
+  );
+  const classificationTopics = useMemo(
+    () => getTopicsForSubject(effectiveClassificationTaxonomyId, classSubjectId),
+    [effectiveClassificationTaxonomyId, classSubjectId]
+  );
+  const classificationSubtopics = useMemo(
+    () => getSubtopicsForTopic(effectiveClassificationTaxonomyId, classSubjectId, classTopicId),
+    [effectiveClassificationTaxonomyId, classSubjectId, classTopicId]
+  );
+  const classificationValidation = useMemo(() => {
+    if (!classExamId || !classSubjectId || !classTopicId) return null;
+    return validateManualClassificationSelection({
+      examId: classExamId,
+      disciplineOrTierId: classDisciplineId || null,
+      taxonomyId: effectiveClassificationTaxonomyId,
+      subjectId: classSubjectId,
+      topicId: classTopicId,
+      subtopicId: classSubtopicId || null,
+    });
+  }, [
+    classExamId,
+    classDisciplineId,
+    effectiveClassificationTaxonomyId,
+    classSubjectId,
+    classTopicId,
+    classSubtopicId,
+  ]);
+
+  const handleOpenClassification = useCallback(() => {
+    if (!canClassifyQuestions || !currentQuestion || !currentClassificationEval) return;
+    const init = resolveInitialClassificationSelection(currentPaper, currentQuestion, currentClassificationEval);
+    setClassExamId(init.examId);
+    setClassDisciplineId(init.disciplineOrTierId);
+    setClassSubjectId(init.subjectId);
+    setClassTopicId(init.topicId);
+    setClassSubtopicId(init.subtopicId);
+    setClassReason('');
+    setClassificationError(null);
+    setClassificationSuccess(null);
+    setIsClassifying(true);
+  }, [canClassifyQuestions, currentQuestion, currentClassificationEval, currentPaper]);
+
+  const handleCancelClassification = useCallback(() => {
+    setIsClassifying(false);
+    setClassReason('');
+    setClassificationError(null);
+  }, []);
+
+  const handleClassExamChange = useCallback(
+    (nextExamId: string) => {
+      setClassExamId(nextExamId);
+      const nextDisciplines = getDisciplinesForExamination(nextExamId);
+      if (nextDisciplines.length > 0) {
+        const paperMatchesExam = currentPaper?.examId?.toLowerCase() === nextExamId.toLowerCase();
+        const paperInitial =
+          paperMatchesExam && currentQuestion && currentClassificationEval
+            ? resolveInitialClassificationSelection(currentPaper, currentQuestion, currentClassificationEval)
+                .disciplineOrTierId
+            : '';
+        setClassDisciplineId(
+          paperInitial && nextDisciplines.some((d) => d.id === paperInitial)
+            ? paperInitial
+            : nextDisciplines[0].id
+        );
+      } else {
+        setClassDisciplineId('');
+      }
+      setClassSubjectId('');
+      setClassTopicId('');
+      setClassSubtopicId('');
+      setClassificationError(null);
+    },
+    [currentPaper, currentQuestion, currentClassificationEval]
+  );
+
+  const handleClassDisciplineChange = useCallback((nextDiscId: string) => {
+    setClassDisciplineId(nextDiscId);
+    setClassSubjectId('');
+    setClassTopicId('');
+    setClassSubtopicId('');
+    setClassificationError(null);
+  }, []);
+
+  const handleClassSubjectChange = useCallback((nextSubjectId: string) => {
+    setClassSubjectId(nextSubjectId);
+    setClassTopicId('');
+    setClassSubtopicId('');
+    setClassificationError(null);
+  }, []);
+
+  const handleClassTopicChange = useCallback((nextTopicId: string) => {
+    setClassTopicId(nextTopicId);
+    setClassSubtopicId('');
+    setClassificationError(null);
+  }, []);
+
+  const handleSaveClassification = useCallback(
+    async (e: React.FormEvent) => {
+      e.preventDefault();
+      if (
+        isSavingClassificationRef.current ||
+        isSavingClassification ||
+        !canClassifyQuestions ||
+        !currentQuestion ||
+        !session ||
+        !user
+      ) {
+        return;
+      }
+
+      const validation = validateManualClassificationSelection({
+        examId: classExamId,
+        disciplineOrTierId: classDisciplineId || null,
+        taxonomyId: effectiveClassificationTaxonomyId,
+        subjectId: classSubjectId,
+        topicId: classTopicId,
+        subtopicId: classSubtopicId || null,
+      });
+
+      if (!validation.valid) {
+        setClassificationError(validation.error);
+        return;
+      }
+
+      isSavingClassificationRef.current = true;
+      setIsSavingClassification(true);
+      setClassificationError(null);
+      setClassificationSuccess(null);
+
+      try {
+        const qid = currentQuestion.id || `q_${currentQuestionIndex + 1}`;
+        const prevMeta = currentClassificationEval?.metadata as any;
+        const res = await staffService.classifyQuestionManually({
+          questionId: qid,
+          paperId: session.paperId,
+          examId: validation.examId,
+          disciplineOrTierId: validation.disciplineOrTierId,
+          taxonomyId: validation.taxonomyId,
+          subjectId: validation.subject.id,
+          topicId: validation.topic.id,
+          subtopicId: validation.subtopic?.id || null,
+          correctionReason: classReason,
+          staffId: user.uid,
+          expectedUpdatedAt: prevMeta?.serverUpdatedAt ?? prevMeta?.reviewedAt ?? null,
+        });
+
+        if (!res.success) {
+          setClassificationError(res.error || 'Failed to save classification.');
+          return;
+        }
+
+        setClassificationRevision((r) => r + 1);
+        setIsClassifying(false);
+        setClassReason('');
+        setClassificationError(null);
+        setClassificationSuccess('Classification saved successfully.');
+        loadSummaries();
+      } catch (err: any) {
+        setClassificationError(err?.message || 'Unexpected error saving classification.');
+      } finally {
+        isSavingClassificationRef.current = false;
+        setIsSavingClassification(false);
+      }
+    },
+    [
+      isSavingClassification,
+      canClassifyQuestions,
+      currentQuestion,
+      session,
+      user,
+      classExamId,
+      classDisciplineId,
+      effectiveClassificationTaxonomyId,
+      classSubjectId,
+      classTopicId,
+      classSubtopicId,
+      classReason,
+      currentQuestionIndex,
+      currentClassificationEval,
+      loadSummaries,
+    ]
+  );
+
+  // Safe Navigation Guard: protects against duplicate saves and unsaved defect/classification notes
   const canSafelyNavigate = useCallback(() => {
-    if (isSavingRef.current || isSavingVerdict || isSubmittingDefect) {
+    if (
+      isSavingRef.current ||
+      isSavingVerdict ||
+      isSubmittingDefect ||
+      isSavingClassificationRef.current ||
+      isSavingClassification
+    ) {
       return false;
     }
     if (isReportingDefect && defectDescription.trim()) {
@@ -263,8 +569,24 @@ export const StaffPaperTestingCentre: React.FC<StaffPaperTestingCentreProps> = (
         return false;
       }
     }
+    if (isClassifying && classReason.trim()) {
+      const confirmLeave = window.confirm(
+        'You have unsaved notes in the classification form. Are you sure you want to navigate away and discard them?'
+      );
+      if (!confirmLeave) {
+        return false;
+      }
+    }
     return true;
-  }, [isSavingVerdict, isSubmittingDefect, isReportingDefect, defectDescription]);
+  }, [
+    isSavingVerdict,
+    isSubmittingDefect,
+    isSavingClassification,
+    isReportingDefect,
+    defectDescription,
+    isClassifying,
+    classReason,
+  ]);
 
   // Navigate to Previous Question
   const handleGoPrevious = useCallback(() => {
@@ -276,6 +598,10 @@ export const StaffPaperTestingCentre: React.FC<StaffPaperTestingCentreProps> = (
     setEvidenceReference('');
     setStaffNotes('');
     setSubmitError(null);
+    setIsClassifying(false);
+    setClassReason('');
+    setClassificationError(null);
+    setClassificationSuccess(null);
     setCurrentQuestionIndex((prev) => Math.max(0, prev - 1));
   }, [currentQuestionIndex, canSafelyNavigate]);
 
@@ -290,6 +616,10 @@ export const StaffPaperTestingCentre: React.FC<StaffPaperTestingCentreProps> = (
     setEvidenceReference('');
     setStaffNotes('');
     setSubmitError(null);
+    setIsClassifying(false);
+    setClassReason('');
+    setClassificationError(null);
+    setClassificationSuccess(null);
     setCurrentQuestionIndex((prev) => Math.min(totalQ - 1, prev + 1));
   }, [currentPaper, currentQuestionIndex, canSafelyNavigate]);
 
@@ -303,6 +633,10 @@ export const StaffPaperTestingCentre: React.FC<StaffPaperTestingCentreProps> = (
     setEvidenceReference('');
     setStaffNotes('');
     setSubmitError(null);
+    setIsClassifying(false);
+    setClassReason('');
+    setClassificationError(null);
+    setClassificationSuccess(null);
     setCurrentQuestionIndex(targetIndex);
   }, [currentQuestionIndex, canSafelyNavigate]);
 
@@ -502,13 +836,13 @@ export const StaffPaperTestingCentre: React.FC<StaffPaperTestingCentreProps> = (
         return;
       }
 
-      // If defect reporting panel is open, do not intercept keys
-      if (isReportingDefect) {
+      // If defect reporting or classification panel is open, do not intercept keys
+      if (isReportingDefect || isClassifying) {
         return;
       }
 
       // 4. Prevent actions while saving or submitting
-      if (isSavingRef.current || isSavingVerdict || isSubmittingDefect) {
+      if (isSavingRef.current || isSavingVerdict || isSubmittingDefect || isSavingClassificationRef.current || isSavingClassification) {
         return;
       }
 
@@ -552,8 +886,10 @@ export const StaffPaperTestingCentre: React.FC<StaffPaperTestingCentreProps> = (
     session,
     currentQuestionIndex,
     isReportingDefect,
+    isClassifying,
     isSavingVerdict,
     isSubmittingDefect,
+    isSavingClassification,
     handleMarkVerdict,
     handleGoPrevious,
     handleGoNext,
@@ -568,7 +904,13 @@ export const StaffPaperTestingCentre: React.FC<StaffPaperTestingCentreProps> = (
         const matchesExam = s.examName.toLowerCase().includes(q) || s.examId.toLowerCase().includes(q);
         if (!matchesName && !matchesExam) return false;
       }
-      if (statusFilter !== 'ALL' && s.status !== statusFilter) return false;
+      if (statusFilter !== 'ALL') {
+        if (statusFilter === 'NEEDS_CLASSIFICATION') {
+          if ((s.unclassifiedQuestions || 0) <= 0) return false;
+        } else if (s.status !== statusFilter) {
+          return false;
+        }
+      }
       if (examFilter !== 'ALL' && s.examId !== examFilter) return false;
       return true;
     });
@@ -581,7 +923,8 @@ export const StaffPaperTestingCentre: React.FC<StaffPaperTestingCentreProps> = (
     const inProgressPapers = summaries.filter((s) => s.status === 'IN_PROGRESS' || s.status === 'HAS_DEFECTS').length;
     const totalDefects = summaries.reduce((acc, s) => acc + s.reportedDefects, 0);
     const unresolvedDefects = summaries.reduce((acc, s) => acc + s.unresolvedDefects, 0);
-    return { totalPapers, completedPapers, inProgressPapers, totalDefects, unresolvedDefects };
+    const unclassifiedQuestions = summaries.reduce((acc, s) => acc + (s.unclassifiedQuestions || 0), 0);
+    return { totalPapers, completedPapers, inProgressPapers, totalDefects, unresolvedDefects, unclassifiedQuestions };
   }, [summaries]);
 
   // ── VIEW 1: ACTIVE QUESTION REVIEW INTERFACE ──────────────────────────────
@@ -591,11 +934,16 @@ export const StaffPaperTestingCentre: React.FC<StaffPaperTestingCentreProps> = (
     const currentQId = currentQuestion ? (currentQuestion.id || `q_${currentQuestionIndex + 1}`) : '';
     const currentVerdict = currentQId ? session.questionReviews[currentQId]?.verdict : undefined;
 
+    // 1-by-1 Paper Sequencing
+    const currentPaperIndex = summaries.findIndex((s) => s.paperId === activePaperId);
+    const prevPaper = currentPaperIndex > 0 ? summaries[currentPaperIndex - 1] : null;
+    const nextPaper = currentPaperIndex >= 0 && currentPaperIndex < summaries.length - 1 ? summaries[currentPaperIndex + 1] : null;
+
     return (
       <div className="space-y-6 animate-in fade-in duration-200">
         {/* Navigation & Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-2xl bg-white dark:bg-darkSurface-elev1 border border-surface-border dark:border-darkSurface-border shadow-sm">
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={closePaperTesting}
@@ -605,6 +953,35 @@ export const StaffPaperTestingCentre: React.FC<StaffPaperTestingCentreProps> = (
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Paper Testing Centre</span>
             </button>
+
+            {/* Step through papers 1-by-1 */}
+            <div className="flex items-center gap-1 border-l border-surface-border dark:border-darkSurface-border pl-3">
+              <button
+                type="button"
+                data-testid="prev-paper-btn"
+                disabled={!prevPaper}
+                onClick={() => prevPaper && openPaperTesting(prevPaper.paperId, true)}
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-surface-elev2 dark:bg-darkSurface-elev2 hover:bg-surface-elev3 text-surface-text dark:text-darkSurface-text text-xs font-semibold transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+                title={prevPaper ? `Previous Paper: ${prevPaper.paperName}` : 'No previous paper'}
+              >
+                <ChevronLeft className="w-3.5 h-3.5" />
+                <span className="hidden md:inline">Prev Paper</span>
+              </button>
+              <span className="text-[11px] font-mono text-surface-muted px-1.5 select-none whitespace-nowrap">
+                {currentPaperIndex >= 0 ? currentPaperIndex + 1 : 1} / {summaries.length || 313}
+              </span>
+              <button
+                type="button"
+                data-testid="next-paper-btn"
+                disabled={!nextPaper}
+                onClick={() => nextPaper && openPaperTesting(nextPaper.paperId, true)}
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-surface-elev2 dark:bg-darkSurface-elev2 hover:bg-surface-elev3 text-surface-text dark:text-darkSurface-text text-xs font-semibold transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+                title={nextPaper ? `Next Paper: ${nextPaper.paperName}` : 'No next paper'}
+              >
+                <span className="hidden md:inline">Next Paper</span>
+                <ChevronRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
             <div>
               <h2 className="text-base font-bold text-surface-text dark:text-darkSurface-text flex items-center gap-2">
                 <span>{currentPaper.title || currentPaper.examName}</span>
@@ -651,29 +1028,70 @@ export const StaffPaperTestingCentre: React.FC<StaffPaperTestingCentreProps> = (
                 </p>
               </div>
             </div>
-            <button
-              type="button"
-              onClick={closePaperTesting}
-              className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-sm shrink-0"
-            >
-              Return to Dashboard
-            </button>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={closePaperTesting}
+                className="px-3.5 py-2 rounded-xl bg-surface-elev2 dark:bg-darkSurface-elev2 hover:bg-surface-elev3 text-surface-text dark:text-darkSurface-text text-xs font-bold transition-all shadow-sm"
+              >
+                Return to Dashboard
+              </button>
+              {nextPaper && (
+                <button
+                  type="button"
+                  data-testid="banner-next-paper-btn"
+                  onClick={() => openPaperTesting(nextPaper.paperId, true)}
+                  className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-sm flex items-center gap-1.5"
+                >
+                  <span>Next Paper</span>
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              )}
+            </div>
           </div>
         )}
 
         {/* Question Palette Strip */}
         <div className="p-4 rounded-2xl bg-white dark:bg-darkSurface-elev1 border border-surface-border dark:border-darkSurface-border shadow-sm">
-          <div className="flex items-center justify-between mb-3 text-xs font-semibold text-surface-muted">
-            <span>QUESTION PALETTE</span>
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-3 text-xs font-semibold text-surface-muted">
+            <div className="flex items-center gap-2">
+              <span>QUESTION PALETTE</span>
+              {unclassifiedQuestionIndices.size > 0 && (
+                <button
+                  type="button"
+                  data-testid="palette-unclassified-filter-btn"
+                  aria-pressed={paletteUnclassifiedOnly}
+                  onClick={() => setPaletteUnclassifiedOnly((prev) => !prev)}
+                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold border transition-all ${
+                    paletteUnclassifiedOnly
+                      ? 'bg-violet-600 text-white border-violet-600 shadow-sm'
+                      : 'bg-violet-500/10 text-violet-700 dark:text-violet-300 border-violet-500/30 hover:bg-violet-500/20'
+                  }`}
+                >
+                  <Tags className="w-3 h-3" />
+                  <span>Unclassified ({unclassifiedQuestionIndices.size})</span>
+                </button>
+              )}
+              {needsClassificationIndices.size > unclassifiedQuestionIndices.size && (
+                <span className="text-[11px] text-amber-700 dark:text-amber-300 font-semibold">
+                  · {needsClassificationIndices.size} Unresolved/Unclassified
+                </span>
+              )}
+            </div>
             <div className="flex items-center gap-3 text-[11px]">
               <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block" /> Pass</span>
               <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block" /> Review</span>
               <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full bg-red-500 inline-block" /> Defect</span>
+              <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full bg-violet-500 inline-block" /> Unclassified</span>
               <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full bg-surface-border dark:bg-darkSurface-border inline-block" /> Untested</span>
             </div>
           </div>
           <div className="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto p-1">
             {currentPaper.questions.map((q, idx) => {
+              const isNeedsClass = unclassifiedQuestionIndices.has(idx);
+              if (paletteUnclassifiedOnly && !isNeedsClass) {
+                return null;
+              }
               const rev = session.questionReviews[q.id || `q_${idx + 1}`];
               const isCurrent = idx === currentQuestionIndex;
               let bg = 'bg-surface-elev2 dark:bg-darkSurface-elev2 text-surface-text dark:text-darkSurface-text border-surface-border dark:border-darkSurface-border';
@@ -690,15 +1108,27 @@ export const StaffPaperTestingCentre: React.FC<StaffPaperTestingCentreProps> = (
                 <button
                   key={q.id || idx}
                   type="button"
+                  data-unclassified={isNeedsClass ? 'true' : 'false'}
                   onClick={() => handleSelectQuestionIndex(idx)}
-                  className={`w-8 h-8 rounded-lg text-xs font-mono transition-all border ${bg} ${
+                  className={`relative w-8 h-8 rounded-lg text-xs font-mono transition-all border ${bg} ${
                     isCurrent ? 'ring-2 ring-brand-primary ring-offset-2 dark:ring-offset-darkSurface-elev1 scale-105 z-10' : 'hover:brightness-95'
                   }`}
                 >
                   {idx + 1}
+                  {isNeedsClass && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-violet-500 ring-1 ring-white dark:ring-darkSurface-elev1"
+                    />
+                  )}
                 </button>
               );
             })}
+            {paletteUnclassifiedOnly && unclassifiedQuestionIndices.size === 0 && (
+              <span className="text-xs text-emerald-600 dark:text-emerald-400 font-medium py-1">
+                All questions in this paper have valid topic classifications.
+              </span>
+            )}
           </div>
         </div>
 
@@ -750,7 +1180,7 @@ export const StaffPaperTestingCentre: React.FC<StaffPaperTestingCentreProps> = (
               {(() => {
                 const contentBlockAssetUrls = new Set(
                   (currentQuestion.contentBlocks || [])
-                    .filter((b) => b.type === 'image' && b.assetUrl)
+                    .filter((b) => (b.type === 'image' || b.type === 'diagram') && b.assetUrl)
                     .map((b) => b.assetUrl)
                 );
                 const unrenderedDiagramUrls = (
@@ -920,7 +1350,7 @@ export const StaffPaperTestingCentre: React.FC<StaffPaperTestingCentreProps> = (
 
                   <button
                     type="button"
-                    disabled={isSavingVerdict || isSubmittingDefect}
+                    disabled={isSavingVerdict || isSubmittingDefect || isSavingClassification}
                     onClick={() => setIsReportingDefect(true)}
                     title="Report Defect (M)"
                     className={`py-2.5 px-3 rounded-xl border text-xs font-bold flex flex-col items-center gap-1 transition-all disabled:opacity-50 disabled:cursor-not-allowed ${
@@ -933,6 +1363,390 @@ export const StaffPaperTestingCentre: React.FC<StaffPaperTestingCentreProps> = (
                     <span>Report Defect</span>
                   </button>
                 </div>
+
+                {/* Question Classification Section (Strictly separated from Verification Verdict) */}
+                {currentClassificationEval && (
+                  <div
+                    data-testid="question-classification-section"
+                    className="pt-4 border-t border-surface-border dark:border-darkSurface-border space-y-3"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-surface-text dark:text-darkSurface-text flex items-center gap-1.5">
+                        <Tags className="w-3.5 h-3.5 text-violet-500" />
+                        <span>Question Classification</span>
+                      </h4>
+                      <span
+                        data-testid="classification-status-badge"
+                        className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                          currentClassificationEval.needsClassification
+                            ? 'bg-violet-500/15 text-violet-700 dark:text-violet-300 border border-violet-500/30'
+                            : currentClassificationEval.trustLevel === 'STAFF_VERIFIED'
+                            ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30'
+                            : 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30'
+                        }`}
+                      >
+                        {currentClassificationEval.displayStatusLabel}
+                      </span>
+                    </div>
+
+                    <div className="p-3 rounded-2xl bg-surface-elev2/70 dark:bg-darkSurface-elev2 border border-surface-border dark:border-darkSurface-border space-y-1.5 text-xs">
+                      <div className="flex items-start justify-between gap-2">
+                        <span className="text-surface-muted dark:text-darkSurface-muted shrink-0">
+                          Current Classification:
+                        </span>
+                        <span
+                          data-testid="current-classification-value"
+                          className="font-bold text-right text-surface-text dark:text-darkSurface-text"
+                        >
+                          {currentClassificationEval.displayCurrentClassification}
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-surface-muted dark:text-darkSurface-muted">
+                          Classification Status:
+                        </span>
+                        <span
+                          data-testid="classification-status-value"
+                          className={`font-semibold ${
+                            currentClassificationEval.needsClassification
+                              ? 'text-violet-700 dark:text-violet-300'
+                              : 'text-surface-text dark:text-darkSurface-text'
+                          }`}
+                        >
+                          {currentClassificationEval.needsClassification
+                            ? 'Needs Classification'
+                            : currentClassificationEval.metadata.classificationStatus}
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-surface-muted dark:text-darkSurface-muted">
+                          Trust Status:
+                        </span>
+                        <span
+                          data-testid="classification-trust-value"
+                          className="font-mono text-[11px] font-semibold text-surface-text dark:text-darkSurface-text"
+                        >
+                          {currentClassificationEval.trustLevel}
+                        </span>
+                      </div>
+                      {currentClassificationEval.metadata.primaryTopicId &&
+                        currentClassificationEval.metadata.primaryTopicId !== 'uncategorized' && (
+                          <div className="flex items-center justify-between gap-2 text-[11px]">
+                            <span className="text-surface-muted dark:text-darkSurface-muted">
+                              Canonical Topic ID:
+                            </span>
+                            <span
+                              data-testid="canonical-topic-id-value"
+                              className="font-mono text-surface-text dark:text-darkSurface-text"
+                            >
+                              {currentClassificationEval.metadata.primaryTopicId}
+                            </span>
+                          </div>
+                        )}
+                      {currentClassificationEval.metadata.classificationSource && (
+                        <div className="flex items-center justify-between gap-2 text-[11px]">
+                          <span className="text-surface-muted dark:text-darkSurface-muted">
+                            Provenance Source:
+                          </span>
+                          <span
+                            data-testid="classification-source-value"
+                            className="font-mono text-surface-text dark:text-darkSurface-text"
+                          >
+                            {currentClassificationEval.metadata.classificationSource}
+                          </span>
+                        </div>
+                      )}
+                    </div>
+
+                    {classificationSuccess && (
+                      <div
+                        role="status"
+                        data-testid="classification-save-success"
+                        className="p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-xs font-semibold text-emerald-700 dark:text-emerald-300 flex items-center gap-2"
+                      >
+                        <CheckCircle2 className="w-4 h-4 shrink-0" />
+                        <span>{classificationSuccess}</span>
+                      </div>
+                    )}
+
+                    {canClassifyQuestions && !isClassifying && (
+                      <button
+                        type="button"
+                        data-testid="classify-question-btn"
+                        disabled={isSavingVerdict || isSubmittingDefect || isSavingClassification}
+                        onClick={handleOpenClassification}
+                        className={`w-full py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition-all disabled:opacity-50 ${
+                          currentClassificationEval.needsClassification
+                            ? 'bg-violet-600 hover:bg-violet-700 text-white border-violet-600 shadow-sm'
+                            : 'bg-surface-elev2 dark:bg-darkSurface-elev2 hover:bg-surface-elev3 text-surface-text dark:text-darkSurface-text border-surface-border dark:border-darkSurface-border'
+                        }`}
+                      >
+                        <Tags className="w-3.5 h-3.5" />
+                        <span>
+                          {currentClassificationEval.needsClassification
+                            ? 'Classify Question'
+                            : 'Correct Classification'}
+                        </span>
+                        <ChevronDown className="w-3.5 h-3.5" />
+                      </button>
+                    )}
+
+                    {/* Inline Manual Classification Interface */}
+                    {canClassifyQuestions && isClassifying && (
+                      <form
+                        onSubmit={handleSaveClassification}
+                        data-testid="manual-classification-form"
+                        className="p-3.5 rounded-2xl bg-surface-elev1 dark:bg-darkSurface-elev2 border border-violet-500/30 space-y-3 animate-in fade-in"
+                      >
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs font-bold text-violet-700 dark:text-violet-300 flex items-center gap-1.5">
+                            <Tags className="w-3.5 h-3.5" />
+                            <span>Assign Canonical Taxonomy</span>
+                          </span>
+                          <button
+                            type="button"
+                            onClick={handleCancelClassification}
+                            className="text-xs text-surface-muted hover:text-surface-text flex items-center gap-1"
+                          >
+                            <ChevronUp className="w-3.5 h-3.5" />
+                            <span>Collapse</span>
+                          </button>
+                        </div>
+
+                        {currentClassificationEval.hasStaffClassification && (
+                          <div className="p-2 rounded-xl bg-amber-500/10 border border-amber-500/25 text-[11px] text-amber-800 dark:text-amber-300">
+                            Existing staff classification present ({currentClassificationEval.displayCurrentClassification}). Saving will append an immutable correction audit entry without altering question verification status.
+                          </div>
+                        )}
+
+                        {classificationError && (
+                          <div
+                            role="alert"
+                            data-testid="classification-error"
+                            className="p-2.5 rounded-xl bg-red-500/15 border border-red-500/30 text-xs text-red-600 dark:text-red-400"
+                          >
+                            {classificationError}
+                          </div>
+                        )}
+
+                        {/* 1. Examination Selector */}
+                        <div>
+                          <label
+                            htmlFor="classify-exam-select"
+                            className="block text-[11px] font-bold text-surface-muted mb-1"
+                          >
+                            Examination *
+                          </label>
+                          <select
+                            id="classify-exam-select"
+                            data-testid="classify-exam-select"
+                            aria-label="Examination"
+                            value={classExamId}
+                            onChange={(e) => handleClassExamChange(e.target.value)}
+                            className="w-full text-xs p-2 rounded-xl border border-surface-border dark:border-darkSurface-border bg-white dark:bg-darkSurface-elev1 text-surface-text dark:text-darkSurface-text focus:outline-none focus:ring-1 focus:ring-violet-500"
+                          >
+                            <option value="">-- Select Examination --</option>
+                            {classificationExams.map((ex) => (
+                              <option key={ex.id} value={ex.id}>
+                                {ex.name}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+
+                        {/* 2. Discipline / Tier Selector (when applicable) */}
+                        {classificationDisciplines.length > 0 && (
+                          <div>
+                            <label
+                              htmlFor="classify-discipline-select"
+                              className="block text-[11px] font-bold text-surface-muted mb-1"
+                            >
+                              Discipline / Tier *
+                            </label>
+                            <select
+                              id="classify-discipline-select"
+                              data-testid="classify-discipline-select"
+                              aria-label="Discipline or Tier"
+                              value={classDisciplineId}
+                              onChange={(e) => handleClassDisciplineChange(e.target.value)}
+                              className="w-full text-xs p-2 rounded-xl border border-surface-border dark:border-darkSurface-border bg-white dark:bg-darkSurface-elev1 text-surface-text dark:text-darkSurface-text focus:outline-none focus:ring-1 focus:ring-violet-500"
+                            >
+                              <option value="">-- Select Discipline / Tier --</option>
+                              {classificationDisciplines.map((d) => (
+                                <option key={d.id} value={d.id}>
+                                  {d.name}
+                                </option>
+                              ))}
+                            </select>
+                          </div>
+                        )}
+
+                        {/* 3. Subject Selector */}
+                        <div>
+                          <label
+                            htmlFor="classify-subject-select"
+                            className="block text-[11px] font-bold text-surface-muted mb-1"
+                          >
+                            Subject *
+                          </label>
+                          <select
+                            id="classify-subject-select"
+                            data-testid="classify-subject-select"
+                            aria-label="Subject"
+                            value={classSubjectId}
+                            disabled={!classExamId || classificationSubjects.length === 0}
+                            onChange={(e) => handleClassSubjectChange(e.target.value)}
+                            className="w-full text-xs p-2 rounded-xl border border-surface-border dark:border-darkSurface-border bg-white dark:bg-darkSurface-elev1 text-surface-text dark:text-darkSurface-text focus:outline-none focus:ring-1 focus:ring-violet-500 disabled:opacity-50"
+                          >
+                            <option value="">-- Select Subject --</option>
+                            {classificationSubjects.map((subj) => (
+                              <option key={subj.id} value={subj.id}>
+                                {subj.name}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+
+                        {/* 4. Topic Selector */}
+                        <div>
+                          <label
+                            htmlFor="classify-topic-select"
+                            className="block text-[11px] font-bold text-surface-muted mb-1"
+                          >
+                            Topic *
+                          </label>
+                          <select
+                            id="classify-topic-select"
+                            data-testid="classify-topic-select"
+                            aria-label="Topic"
+                            value={classTopicId}
+                            disabled={!classSubjectId || classificationTopics.length === 0}
+                            onChange={(e) => handleClassTopicChange(e.target.value)}
+                            className="w-full text-xs p-2 rounded-xl border border-surface-border dark:border-darkSurface-border bg-white dark:bg-darkSurface-elev1 text-surface-text dark:text-darkSurface-text focus:outline-none focus:ring-1 focus:ring-violet-500 disabled:opacity-50"
+                          >
+                            <option value="">-- Select Topic --</option>
+                            {classificationTopics.map((top) => (
+                              <option key={top.id} value={top.id}>
+                                {top.name}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+
+                        {/* 5. Subtopic Selector (when applicable) */}
+                        {classificationSubtopics.length > 0 && (
+                          <div>
+                            <label
+                              htmlFor="classify-subtopic-select"
+                              className="block text-[11px] font-bold text-surface-muted mb-1"
+                            >
+                              Subtopic (Optional — Deepest Level)
+                            </label>
+                            <select
+                              id="classify-subtopic-select"
+                              data-testid="classify-subtopic-select"
+                              aria-label="Subtopic"
+                              value={classSubtopicId}
+                              onChange={(e) => {
+                                setClassSubtopicId(e.target.value);
+                                setClassificationError(null);
+                              }}
+                              className="w-full text-xs p-2 rounded-xl border border-surface-border dark:border-darkSurface-border bg-white dark:bg-darkSurface-elev1 text-surface-text dark:text-darkSurface-text focus:outline-none focus:ring-1 focus:ring-violet-500"
+                            >
+                              <option value="">-- No Subtopic / Topic Level --</option>
+                              {classificationSubtopics.map((sub) => (
+                                <option key={sub.id} value={sub.id}>
+                                  {sub.name}
+                                </option>
+                              ))}
+                            </select>
+                          </div>
+                        )}
+
+                        {/* Optional Correction / Audit Reason */}
+                        <div>
+                          <label
+                            htmlFor="classify-reason-input"
+                            className="block text-[11px] font-bold text-surface-muted mb-1"
+                          >
+                            Reason / Syllabus Note (Optional)
+                          </label>
+                          <input
+                            id="classify-reason-input"
+                            data-testid="classify-reason-input"
+                            type="text"
+                            value={classReason}
+                            onChange={(e) => setClassReason(e.target.value)}
+                            placeholder="e.g. Pin-jointed truss stability belongs to Structural Engineering"
+                            className="w-full text-xs p-2 rounded-xl border border-surface-border dark:border-darkSurface-border bg-white dark:bg-darkSurface-elev1 text-surface-text dark:text-darkSurface-text focus:outline-none focus:ring-1 focus:ring-violet-500"
+                          />
+                        </div>
+
+                        {/* Selected Classification Preview */}
+                        <div
+                          data-testid="selected-classification-preview"
+                          className="p-2.5 rounded-xl bg-violet-500/10 border border-violet-500/25 text-[11px] space-y-1"
+                        >
+                          <div className="font-bold text-violet-800 dark:text-violet-300">
+                            Selected Classification Preview
+                          </div>
+                          {classificationValidation && classificationValidation.valid ? (
+                            <>
+                              <div className="text-surface-text dark:text-darkSurface-text font-semibold">
+                                {[
+                                  classificationValidation.examName,
+                                  classificationValidation.subject.name,
+                                  classificationValidation.topic.name,
+                                  classificationValidation.subtopic?.name,
+                                ]
+                                  .filter(Boolean)
+                                  .join(' → ')}
+                              </div>
+                              <div className="font-mono text-[10px] text-surface-muted">
+                                Canonical Topic ID: {classificationValidation.topic.id}
+                                {classificationValidation.subtopic
+                                  ? ` | Subtopic ID: ${classificationValidation.subtopic.id}`
+                                  : ''}
+                              </div>
+                            </>
+                          ) : (
+                            <div className="text-surface-muted">
+                              Select an examination, subject, and canonical topic to preview.
+                            </div>
+                          )}
+                          <div className="text-[10px] text-surface-muted italic">
+                            Saves classification provenance only (MANUAL_STAFF). Does not mark Pass or verify answer key.
+                          </div>
+                        </div>
+
+                        <div className="flex items-center gap-2 pt-1">
+                          <button
+                            type="button"
+                            data-testid="cancel-classification-btn"
+                            onClick={handleCancelClassification}
+                            disabled={isSavingClassification}
+                            className="flex-1 py-2 px-3 rounded-xl border border-surface-border dark:border-darkSurface-border bg-white dark:bg-darkSurface-elev1 hover:bg-surface-elev2 text-xs font-bold text-surface-text dark:text-darkSurface-text transition-all disabled:opacity-50"
+                          >
+                            Cancel
+                          </button>
+                          <button
+                            type="submit"
+                            data-testid="save-classification-btn"
+                            disabled={
+                              isSavingClassification ||
+                              !classificationValidation ||
+                              !classificationValidation.valid
+                            }
+                            className="flex-1 py-2 px-3 rounded-xl bg-violet-600 hover:bg-violet-700 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-bold shadow-sm transition-all flex items-center justify-center gap-1.5"
+                          >
+                            <Save className="w-3.5 h-3.5" />
+                            <span>{isSavingClassification ? 'Saving...' : 'Save Classification'}</span>
+                          </button>
+                        </div>
+                      </form>
+                    )}
+                  </div>
+                )}
 
                 {/* Direct Question Navigation within Review Card */}
                 <div className="flex items-center justify-between gap-2 pt-3 border-t border-surface-border dark:border-darkSurface-border">
@@ -1158,7 +1972,7 @@ export const StaffPaperTestingCentre: React.FC<StaffPaperTestingCentreProps> = (
   return (
     <div className="space-y-6">
       {/* Metrics Banner */}
-      <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-6 gap-3">
         <div className="p-4 rounded-2xl bg-white dark:bg-darkSurface-elev1 border border-surface-border dark:border-darkSurface-border">
           <p className="text-xs text-surface-muted font-bold uppercase tracking-wider">Total Papers</p>
           <p className="text-2xl font-black font-mono text-surface-text dark:text-darkSurface-text mt-1">{metrics.totalPapers}</p>
@@ -1175,10 +1989,32 @@ export const StaffPaperTestingCentre: React.FC<StaffPaperTestingCentreProps> = (
           <p className="text-xs text-surface-muted font-bold uppercase tracking-wider">Total Defects</p>
           <p className="text-2xl font-black font-mono text-red-600 dark:text-red-400 mt-1">{metrics.totalDefects}</p>
         </div>
-        <div className="p-4 rounded-2xl bg-white dark:bg-darkSurface-elev1 border border-surface-border dark:border-darkSurface-border col-span-2 sm:col-span-1">
+        <div className="p-4 rounded-2xl bg-white dark:bg-darkSurface-elev1 border border-surface-border dark:border-darkSurface-border">
           <p className="text-xs text-surface-muted font-bold uppercase tracking-wider">Unresolved</p>
           <p className="text-2xl font-black font-mono text-red-600 dark:text-red-400 mt-1">{metrics.unresolvedDefects}</p>
         </div>
+        <button
+          type="button"
+          data-testid="metric-needs-classification-btn"
+          onClick={() =>
+            setStatusFilter((prev) => (prev === 'NEEDS_CLASSIFICATION' ? 'ALL' : 'NEEDS_CLASSIFICATION'))
+          }
+          className={`p-4 rounded-2xl border text-left transition-all ${
+            statusFilter === 'NEEDS_CLASSIFICATION'
+              ? 'bg-violet-500/15 border-violet-500 ring-1 ring-violet-500'
+              : 'bg-white dark:bg-darkSurface-elev1 border-surface-border dark:border-darkSurface-border hover:border-violet-500/40'
+          }`}
+        >
+          <p className="text-xs text-violet-600 dark:text-violet-400 font-bold uppercase tracking-wider">
+            Needs Classification
+          </p>
+          <p
+            data-testid="metric-unclassified-count"
+            className="text-2xl font-black font-mono text-violet-600 dark:text-violet-400 mt-1"
+          >
+            {metrics.unclassifiedQuestions}
+          </p>
+        </button>
       </div>
 
       {/* Search and Filters Bar */}
@@ -1211,6 +2047,7 @@ export const StaffPaperTestingCentre: React.FC<StaffPaperTestingCentreProps> = (
 
           {/* Status Filter */}
           <select
+            aria-label="Paper status filter"
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
             className="text-xs px-3 py-2 rounded-xl bg-surface-elev2 dark:bg-darkSurface-elev2 border border-surface-border dark:border-darkSurface-border text-surface-text dark:text-darkSurface-text focus:outline-none"
@@ -1220,6 +2057,7 @@ export const StaffPaperTestingCentre: React.FC<StaffPaperTestingCentreProps> = (
             <option value="IN_PROGRESS">In Progress</option>
             <option value="HAS_DEFECTS">Has Defects</option>
             <option value="COMPLETED">Completed</option>
+            <option value="NEEDS_CLASSIFICATION">Needs Classification</option>
           </select>
 
           <button
@@ -1230,6 +2068,24 @@ export const StaffPaperTestingCentre: React.FC<StaffPaperTestingCentreProps> = (
           >
             <RotateCcw className="w-4 h-4" />
           </button>
+
+          {canResetAllPaperTesting(user?.email) && (
+            <button
+              type="button"
+              data-testid="reset-all-paper-testing-btn"
+              onClick={() => {
+                if (window.confirm('Are you sure you want to remove all verification progress and defects for all papers?')) {
+                  staffService.clearAllTestingSessionsAndDefects(user?.email);
+                  loadSummaries();
+                }
+              }}
+              className="px-3 py-1.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-600 dark:text-red-400 border border-red-500/25 text-xs font-bold transition-all flex items-center gap-1.5"
+              title="Remove All Verification Progress"
+            >
+              <Trash2 className="w-3.5 h-3.5" />
+              <span>Reset All Papers</span>
+            </button>
+          )}
         </div>
       </div>
 
@@ -1305,6 +2161,17 @@ export const StaffPaperTestingCentre: React.FC<StaffPaperTestingCentreProps> = (
                     <div className="flex items-center gap-1.5 text-xs text-red-600 dark:text-red-400 font-medium">
                       <Bug className="w-3.5 h-3.5" />
                       <span>{summary.reportedDefects} Defect(s) ({summary.unresolvedDefects} unresolved)</span>
+                    </div>
+                  )}
+
+                  {/* Unclassified Questions Tag */}
+                  {(summary.unclassifiedQuestions || 0) > 0 && (
+                    <div
+                      data-testid="paper-unclassified-badge"
+                      className="flex items-center gap-1.5 text-xs text-violet-700 dark:text-violet-300 font-medium"
+                    >
+                      <Tags className="w-3.5 h-3.5" />
+                      <span>{summary.unclassifiedQuestions} Needs Classification</span>
                     </div>
                   )}
 

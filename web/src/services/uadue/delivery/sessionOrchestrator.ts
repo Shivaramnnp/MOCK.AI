@@ -316,6 +316,15 @@ export class SessionOrchestrator {
     reason: string;
   }): Promise<SessionTransitionResult> {
     return this.adapter.withTransaction(params.tenantId, async (client) => {
+      const existing = await this.findExistingTransition(
+        client,
+        params.sessionId,
+        params.transitionRequestId
+      );
+      if (existing) {
+        return existing;
+      }
+
       const session = await this.fetchSessionForUpdate(client, params.sessionId);
       if (session.pauseCount >= this.maxAllowedPauses) {
         throw new SessionPauseLimitExceededError(
@@ -360,6 +369,15 @@ export class SessionOrchestrator {
     leaseId: string;
   }): Promise<SessionTransitionResult> {
     return this.adapter.withTransaction(params.tenantId, async (client) => {
+      const existing = await this.findExistingTransition(
+        client,
+        params.sessionId,
+        params.transitionRequestId
+      );
+      if (existing) {
+        return existing;
+      }
+
       const session = await this.fetchSessionForUpdate(client, params.sessionId);
       const lastPausedAtStr = session.sessionConfiguration?.lastPausedAt as string | undefined;
       const now = Date.now();
@@ -384,12 +402,16 @@ export class SessionOrchestrator {
           newAccumulatedPauseSeconds: session.accumulatedPauseSeconds + pauseDurationSeconds,
           newPauseCount: session.pauseCount + 1,
         },
-        applyMutations: (s, nowIso) => ({
-          accumulatedPauseSeconds: s.accumulatedPauseSeconds + pauseDurationSeconds,
-          pauseCount: s.pauseCount + 1,
-          currentLeaseId: params.leaseId,
-          leaseHeartbeatAt: nowIso,
-        }),
+        applyMutations: (s, nowIso) => {
+          const { lastPausedAt: _cleared, ...remainingConfig } = s.sessionConfiguration || {};
+          return {
+            accumulatedPauseSeconds: s.accumulatedPauseSeconds + pauseDurationSeconds,
+            pauseCount: s.pauseCount + 1,
+            currentLeaseId: params.leaseId,
+            leaseHeartbeatAt: nowIso,
+            sessionConfiguration: remainingConfig,
+          };
+        },
       });
     });
   }
@@ -427,18 +449,30 @@ export class SessionOrchestrator {
 
       const timerStatus = this.calculateTimer(session);
 
-      // Auto-expire if timer depleted
+      // Auto-expire if timer depleted (must reuse active client lock to prevent self-deadlock)
       if (timerStatus.remainingSeconds <= 0 && session.sessionState === 'ACTIVE') {
-        await this.expireSession({
-          sessionId: params.sessionId,
+        const expireIso = new Date().toISOString();
+        await this.executeTransitionWithClient(client, {
+          session,
           tenantId: params.tenantId,
-          transitionRequestId: `auto_expire_${params.sessionId}_${Date.now()}`,
-          reason: 'Heartbeat observed timer expiration',
+          transitionRequestId: `auto_expire_${params.sessionId}_${session.stateVersion}`,
+          targetState: 'EXPIRED',
+          expectedState: ['ACTIVE', 'RECOVERY_PENDING'],
+          actorType: 'SYSTEM',
+          actorId: 'SERVER_TIMER',
+          eventType: 'SESSION_EXPIRED',
+          receiptPayload: {
+            expiredAt: expireIso,
+            reason: 'Heartbeat observed timer expiration',
+          },
+          applyMutations: (_s, nowIso) => ({
+            expiredAt: nowIso,
+          }),
         });
         return {
           examSessionId: params.sessionId,
           leaseId: params.leaseId,
-          leaseHeartbeatAt: new Date().toISOString(),
+          leaseHeartbeatAt: expireIso,
           remainingSeconds: 0,
           sessionState: 'EXPIRED',
         };
@@ -595,14 +629,20 @@ export class SessionOrchestrator {
     }
 
     const startMs = new Date(session.actualStartedAt).getTime();
-    const totalAllowedMs = (session.durationSeconds + session.accumulatedPauseSeconds) * 1000;
+    const rawLastPaused = session.sessionConfiguration?.lastPausedAt;
+    const pausedAtMs = typeof rawLastPaused === 'string' ? new Date(rawLastPaused).getTime() : NaN;
+    const ongoingPauseMs =
+      session.sessionState === 'PAUSED' && Number.isFinite(pausedAtMs)
+        ? Math.max(0, now - pausedAtMs)
+        : 0;
+    const totalAllowedMs = (session.durationSeconds + session.accumulatedPauseSeconds) * 1000 + ongoingPauseMs;
     const deadlineMs = startMs + totalAllowedMs;
     const graceCutoffMs = deadlineMs + this.transportGraceSeconds * 1000;
 
     const deadlineIso = new Date(deadlineMs).toISOString();
     const graceCutoffIso = new Date(graceCutoffMs).toISOString();
 
-    const elapsedMs = Math.max(0, now - startMs - session.accumulatedPauseSeconds * 1000);
+    const elapsedMs = Math.max(0, now - startMs - session.accumulatedPauseSeconds * 1000 - ongoingPauseMs);
     const elapsedSeconds = Math.floor(elapsedMs / 1000);
     const remainingSeconds = Math.max(0, Math.ceil((deadlineMs - now) / 1000));
     const isExpired = remainingSeconds <= 0 || session.sessionState === 'EXPIRED';
@@ -629,6 +669,32 @@ export class SessionOrchestrator {
   // Private Atomic Orchestration Helpers
   // ==========================================================================
 
+  private async findExistingTransition(
+    client: PoolClient,
+    sessionId: string,
+    transitionRequestId: string
+  ): Promise<SessionTransitionResult | null> {
+    const existingTx = await client.query(
+      `SELECT * FROM public.exam_session_transitions 
+       WHERE exam_session_id = $1 AND transition_request_id = $2`,
+      [sessionId, transitionRequestId]
+    );
+    if (existingTx.rows.length === 0) {
+      return null;
+    }
+    const row = existingTx.rows[0];
+    return {
+      transitionId: row.transition_id,
+      examSessionId: row.exam_session_id,
+      fromState: row.from_state,
+      toState: row.to_state,
+      fromVersion: row.from_version,
+      toVersion: row.to_version,
+      idempotentReplay: true,
+      receipt: row.transition_receipt,
+    };
+  }
+
   private async executeTransition(params: {
     sessionId: string;
     tenantId: string;
@@ -646,23 +712,13 @@ export class SessionOrchestrator {
   }): Promise<SessionTransitionResult> {
     return this.adapter.withTransaction(params.tenantId, async (client) => {
       // 1. Check idempotency: Return existing receipt if (session_id, request_id) already committed
-      const existingTx = await client.query(
-        `SELECT * FROM public.exam_session_transitions 
-         WHERE exam_session_id = $1 AND transition_request_id = $2`,
-        [params.sessionId, params.transitionRequestId]
+      const existing = await this.findExistingTransition(
+        client,
+        params.sessionId,
+        params.transitionRequestId
       );
-      if (existingTx.rows.length > 0) {
-        const row = existingTx.rows[0];
-        return {
-          transitionId: row.transition_id,
-          examSessionId: row.exam_session_id,
-          fromState: row.from_state,
-          toState: row.to_state,
-          fromVersion: row.from_version,
-          toVersion: row.to_version,
-          idempotentReplay: true,
-          receipt: row.transition_receipt,
-        };
+      if (existing) {
+        return existing;
       }
 
       // 2. Fetch and row-lock the session

@@ -1,0 +1,5156 @@
+{
+  "examCode": "gate-da",
+  "examName": "GATE Data Science & Artificial Intelligence (DA)",
+  "officialSyllabusReference": "GATE Organizing Committee (IISc / IITs)",
+  "totalOfficialTopics": 196,
+  "topics": [
+    {
+      "sno": 1,
+      "id": "gate_da_t001_counting",
+      "name": "Counting",
+      "canonicalName": "Counting",
+      "canonicalConceptId": "concept_counting",
+      "sectionId": "gate_da_sec_1",
+      "sectionName": "Section 1 — Probability and Statistics",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "counting",
+        "count",
+        "number of ways",
+        "pigeonhole",
+        "how many ways"
+      ],
+      "aliases": [
+        "counting",
+        "counting"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 2,
+      "id": "gate_da_t002_permutations",
+      "name": "Permutations",
+      "canonicalName": "Permutations",
+      "canonicalConceptId": "concept_permutations",
+      "sectionId": "gate_da_sec_1",
+      "sectionName": "Section 1 — Probability and Statistics",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "permutation",
+        "arrangements",
+        "ordered selection",
+        "npr",
+        "arrange n items",
+        "permutations"
+      ],
+      "aliases": [
+        "permutations",
+        "permutations"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 3,
+      "id": "gate_da_t003_combinations",
+      "name": "Combinations",
+      "canonicalName": "Combinations",
+      "canonicalConceptId": "concept_combinations",
+      "sectionId": "gate_da_sec_1",
+      "sectionName": "Section 1 — Probability and Statistics",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "combination",
+        "selection",
+        "ncr",
+        "choose r",
+        "binomial coefficient",
+        "combinations"
+      ],
+      "aliases": [
+        "combinations",
+        "combinations"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 4,
+      "id": "gate_da_t004_probability_axioms",
+      "name": "Probability axioms",
+      "canonicalName": "Probability axioms",
+      "canonicalConceptId": "concept_probability_axioms",
+      "sectionId": "gate_da_sec_1",
+      "sectionName": "Section 1 — Probability and Statistics",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "probability axioms",
+        "kolmogorov axioms",
+        "non-negativity",
+        "additivity",
+        "axiom of probability"
+      ],
+      "aliases": [
+        "probability axioms",
+        "probability axioms"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 5,
+      "id": "gate_da_t005_sample_space",
+      "name": "Sample space",
+      "canonicalName": "Sample space",
+      "canonicalConceptId": "concept_sample_space",
+      "sectionId": "gate_da_sec_1",
+      "sectionName": "Section 1 — Probability and Statistics",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "sample space",
+        "outcomes",
+        "elementary events",
+        "omega"
+      ],
+      "aliases": [
+        "sample space",
+        "sample space"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 6,
+      "id": "gate_da_t006_events",
+      "name": "Events",
+      "canonicalName": "Events",
+      "canonicalConceptId": "concept_events",
+      "sectionId": "gate_da_sec_1",
+      "sectionName": "Section 1 — Probability and Statistics",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "events",
+        "union of events",
+        "intersection of events",
+        "complement event"
+      ],
+      "aliases": [
+        "events",
+        "events"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 7,
+      "id": "gate_da_t007_independent_events",
+      "name": "Independent events",
+      "canonicalName": "Independent events",
+      "canonicalConceptId": "concept_independent_events",
+      "sectionId": "gate_da_sec_1",
+      "sectionName": "Section 1 — Probability and Statistics",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "independent events",
+        "statistically independent",
+        "p(a and b) = p(a)p(b)",
+        "mutual independence"
+      ],
+      "aliases": [
+        "independent events",
+        "independent events"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 8,
+      "id": "gate_da_t008_mutually_exclusive_events",
+      "name": "Mutually exclusive events",
+      "canonicalName": "Mutually exclusive events",
+      "canonicalConceptId": "concept_mutually_exclusive_events",
+      "sectionId": "gate_da_sec_1",
+      "sectionName": "Section 1 — Probability and Statistics",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "mutually exclusive",
+        "disjoint events",
+        "p(a and b) = 0",
+        "cannot occur together",
+        "mutually exclusive events"
+      ],
+      "aliases": [
+        "mutually exclusive events",
+        "mutually exclusive events"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 9,
+      "id": "gate_da_t009_marginal_probability",
+      "name": "Marginal probability",
+      "canonicalName": "Marginal probability",
+      "canonicalConceptId": "concept_marginal_probability",
+      "sectionId": "gate_da_sec_1",
+      "sectionName": "Section 1 — Probability and Statistics",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "marginal probability",
+        "marginal distribution",
+        "sum rule of probability",
+        "marginal pmf",
+        "marginal pdf"
+      ],
+      "aliases": [
+        "marginal probability",
+        "marginal probability"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 10,
+      "id": "gate_da_t010_conditional_probability",
+      "name": "Conditional probability",
+      "canonicalName": "Conditional probability",
+      "canonicalConceptId": "concept_conditional_probability",
+      "sectionId": "gate_da_sec_1",
+      "sectionName": "Section 1 — Probability and Statistics",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "conditional probability",
+        "p(a|b)",
+        "given that",
+        "conditioned on",
+        "conditional distribution"
+      ],
+      "aliases": [
+        "conditional probability",
+        "conditional probability"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 11,
+      "id": "gate_da_t011_joint_probability",
+      "name": "Joint probability",
+      "canonicalName": "Joint probability",
+      "canonicalConceptId": "concept_joint_probability",
+      "sectionId": "gate_da_sec_1",
+      "sectionName": "Section 1 — Probability and Statistics",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "joint probability",
+        "joint distribution",
+        "p(x, y)",
+        "joint pmf",
+        "joint pdf"
+      ],
+      "aliases": [
+        "joint probability",
+        "joint probability"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 12,
+      "id": "gate_da_t012_bayes_theorem",
+      "name": "Bayes' Theorem",
+      "canonicalName": "Bayes' Theorem",
+      "canonicalConceptId": "concept_bayes_theorem",
+      "sectionId": "gate_da_sec_1",
+      "sectionName": "Section 1 — Probability and Statistics",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "bayes' theorem",
+        "bayes rule",
+        "posterior probability",
+        "prior probability",
+        "likelihood",
+        "bayes"
+      ],
+      "aliases": [
+        "bayes' theorem",
+        "bayes theorem"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 13,
+      "id": "gate_da_t013_conditional_expectation",
+      "name": "Conditional expectation",
+      "canonicalName": "Conditional expectation",
+      "canonicalConceptId": "concept_conditional_expectation",
+      "sectionId": "gate_da_sec_1",
+      "sectionName": "Section 1 — Probability and Statistics",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "conditional expectation",
+        "e[x|y]",
+        "law of total expectation",
+        "conditional mean"
+      ],
+      "aliases": [
+        "conditional expectation",
+        "conditional expectation"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 14,
+      "id": "gate_da_t014_conditional_variance",
+      "name": "Conditional variance",
+      "canonicalName": "Conditional variance",
+      "canonicalConceptId": "concept_conditional_variance",
+      "sectionId": "gate_da_sec_1",
+      "sectionName": "Section 1 — Probability and Statistics",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "conditional variance",
+        "var(x|y)",
+        "law of total variance",
+        "eve's law"
+      ],
+      "aliases": [
+        "conditional variance",
+        "conditional variance"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 15,
+      "id": "gate_da_t015_mean",
+      "name": "Mean",
+      "canonicalName": "Mean",
+      "canonicalConceptId": "concept_mean",
+      "sectionId": "gate_da_sec_1",
+      "sectionName": "Section 1 — Probability and Statistics",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "mean",
+        "expected value",
+        "expectation",
+        "first moment",
+        "arithmetic mean",
+        "e[x]"
+      ],
+      "aliases": [
+        "mean",
+        "mean"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 16,
+      "id": "gate_da_t016_median",
+      "name": "Median",
+      "canonicalName": "Median",
+      "canonicalConceptId": "concept_median",
+      "sectionId": "gate_da_sec_1",
+      "sectionName": "Section 1 — Probability and Statistics",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "median",
+        "50th percentile",
+        "middle value",
+        "median of distribution"
+      ],
+      "aliases": [
+        "median",
+        "median"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 17,
+      "id": "gate_da_t017_mode",
+      "name": "Mode",
+      "canonicalName": "Mode",
+      "canonicalConceptId": "concept_mode",
+      "sectionId": "gate_da_sec_1",
+      "sectionName": "Section 1 — Probability and Statistics",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "mode",
+        "modal value",
+        "unimodal",
+        "bimodal",
+        "highest density point"
+      ],
+      "aliases": [
+        "mode",
+        "mode"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 18,
+      "id": "gate_da_t018_standard_deviation",
+      "name": "Standard deviation",
+      "canonicalName": "Standard deviation",
+      "canonicalConceptId": "concept_standard_deviation",
+      "sectionId": "gate_da_sec_1",
+      "sectionName": "Section 1 — Probability and Statistics",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "standard deviation",
+        "variance",
+        "var(x)",
+        "sigma",
+        "second central moment",
+        "dispersion"
+      ],
+      "aliases": [
+        "standard deviation",
+        "standard deviation"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 19,
+      "id": "gate_da_t019_correlation",
+      "name": "Correlation",
+      "canonicalName": "Correlation",
+      "canonicalConceptId": "concept_correlation",
+      "sectionId": "gate_da_sec_1",
+      "sectionName": "Section 1 — Probability and Statistics",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "correlation",
+        "pearson correlation",
+        "correlation coefficient",
+        "rho",
+        "spearman correlation"
+      ],
+      "aliases": [
+        "correlation",
+        "correlation"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 20,
+      "id": "gate_da_t020_covariance",
+      "name": "Covariance",
+      "canonicalName": "Covariance",
+      "canonicalConceptId": "concept_covariance",
+      "sectionId": "gate_da_sec_1",
+      "sectionName": "Section 1 — Probability and Statistics",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "covariance",
+        "cov(x,y)",
+        "covariance matrix",
+        "uncorrelated"
+      ],
+      "aliases": [
+        "covariance",
+        "covariance"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 21,
+      "id": "gate_da_t021_random_variables",
+      "name": "Random variables",
+      "canonicalName": "Random variables",
+      "canonicalConceptId": "concept_random_variables",
+      "sectionId": "gate_da_sec_1",
+      "sectionName": "Section 1 — Probability and Statistics",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "random variables",
+        "random variable",
+        "mapping from sample space",
+        "stochastic variable"
+      ],
+      "aliases": [
+        "random variables",
+        "random variables"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 22,
+      "id": "gate_da_t022_discrete_random_variables",
+      "name": "Discrete random variables",
+      "canonicalName": "Discrete random variables",
+      "canonicalConceptId": "concept_discrete_random_variables",
+      "sectionId": "gate_da_sec_1",
+      "sectionName": "Section 1 — Probability and Statistics",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "discrete random variables",
+        "discrete random variable",
+        "countable support",
+        "integer-valued"
+      ],
+      "aliases": [
+        "discrete random variables",
+        "discrete random variables"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 23,
+      "id": "gate_da_t023_probability_mass_functions_pmf",
+      "name": "Probability mass functions (PMF)",
+      "canonicalName": "Probability mass functions (PMF)",
+      "canonicalConceptId": "concept_probability_mass_functions_pmf",
+      "sectionId": "gate_da_sec_1",
+      "sectionName": "Section 1 — Probability and Statistics",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "probability mass function",
+        "pmf",
+        "p(x = x)",
+        "probability mass",
+        "probability mass functions (pmf)"
+      ],
+      "aliases": [
+        "probability mass functions (pmf)",
+        "probability mass functions pmf"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 24,
+      "id": "gate_da_t024_discrete_uniform_distribution",
+      "name": "Discrete uniform distribution",
+      "canonicalName": "Discrete uniform distribution",
+      "canonicalConceptId": "concept_discrete_uniform_distribution",
+      "sectionId": "gate_da_sec_1",
+      "sectionName": "Section 1 — Probability and Statistics",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "discrete uniform distribution",
+        "discrete uniform",
+        "equally likely integers"
+      ],
+      "aliases": [
+        "discrete uniform distribution",
+        "discrete uniform distribution"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 25,
+      "id": "gate_da_t025_bernoulli_distribution",
+      "name": "Bernoulli distribution",
+      "canonicalName": "Bernoulli distribution",
+      "canonicalConceptId": "concept_bernoulli_distribution",
+      "sectionId": "gate_da_sec_1",
+      "sectionName": "Section 1 — Probability and Statistics",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "bernoulli distribution",
+        "bernoulli trial",
+        "bernoulli(p)",
+        "success failure indicator"
+      ],
+      "aliases": [
+        "bernoulli distribution",
+        "bernoulli distribution"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 26,
+      "id": "gate_da_t026_binomial_distribution",
+      "name": "Binomial distribution",
+      "canonicalName": "Binomial distribution",
+      "canonicalConceptId": "concept_binomial_distribution",
+      "sectionId": "gate_da_sec_1",
+      "sectionName": "Section 1 — Probability and Statistics",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "binomial distribution",
+        "binomial(n,p)",
+        "n independent trials",
+        "binomial coefficients"
+      ],
+      "aliases": [
+        "binomial distribution",
+        "binomial distribution"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 27,
+      "id": "gate_da_t027_continuous_random_variables",
+      "name": "Continuous random variables",
+      "canonicalName": "Continuous random variables",
+      "canonicalConceptId": "concept_continuous_random_variables",
+      "sectionId": "gate_da_sec_1",
+      "sectionName": "Section 1 — Probability and Statistics",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "continuous random variables",
+        "continuous random variable",
+        "uncountable support",
+        "interval support"
+      ],
+      "aliases": [
+        "continuous random variables",
+        "continuous random variables"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 28,
+      "id": "gate_da_t028_probability_density_functions_pdf",
+      "name": "Probability density functions (PDF)",
+      "canonicalName": "Probability density functions (PDF)",
+      "canonicalConceptId": "concept_probability_density_functions_pdf",
+      "sectionId": "gate_da_sec_1",
+      "sectionName": "Section 1 — Probability and Statistics",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "probability density function",
+        "pdf",
+        "f_x(x)",
+        "density function",
+        "probability density",
+        "probability density functions (pdf)"
+      ],
+      "aliases": [
+        "probability density functions (pdf)",
+        "probability density functions pdf"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 29,
+      "id": "gate_da_t029_continuous_uniform_distribution",
+      "name": "Continuous uniform distribution",
+      "canonicalName": "Continuous uniform distribution",
+      "canonicalConceptId": "concept_continuous_uniform_distribution",
+      "sectionId": "gate_da_sec_1",
+      "sectionName": "Section 1 — Probability and Statistics",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "continuous uniform distribution",
+        "uniform(a,b)",
+        "continuous uniform",
+        "rectangular distribution"
+      ],
+      "aliases": [
+        "continuous uniform distribution",
+        "continuous uniform distribution"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 30,
+      "id": "gate_da_t030_exponential_distribution",
+      "name": "Exponential distribution",
+      "canonicalName": "Exponential distribution",
+      "canonicalConceptId": "concept_exponential_distribution",
+      "sectionId": "gate_da_sec_1",
+      "sectionName": "Section 1 — Probability and Statistics",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "exponential distribution",
+        "exp(lambda)",
+        "memoryless property",
+        "hazard rate",
+        "arrival time"
+      ],
+      "aliases": [
+        "exponential distribution",
+        "exponential distribution"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 31,
+      "id": "gate_da_t031_poisson_distribution",
+      "name": "Poisson distribution",
+      "canonicalName": "Poisson distribution",
+      "canonicalConceptId": "concept_poisson_distribution",
+      "sectionId": "gate_da_sec_1",
+      "sectionName": "Section 1 — Probability and Statistics",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "poisson distribution",
+        "poisson(lambda)",
+        "poisson process",
+        "rare events distribution"
+      ],
+      "aliases": [
+        "poisson distribution",
+        "poisson distribution"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 32,
+      "id": "gate_da_t032_normal_distribution",
+      "name": "Normal distribution",
+      "canonicalName": "Normal distribution",
+      "canonicalConceptId": "concept_normal_distribution",
+      "sectionId": "gate_da_sec_1",
+      "sectionName": "Section 1 — Probability and Statistics",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "normal distribution",
+        "gaussian distribution",
+        "bell-shaped curve",
+        "n(mu, sigma^2)"
+      ],
+      "aliases": [
+        "normal distribution",
+        "normal distribution"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 33,
+      "id": "gate_da_t033_standard_normal_distribution",
+      "name": "Standard normal distribution",
+      "canonicalName": "Standard normal distribution",
+      "canonicalConceptId": "concept_standard_normal_distribution",
+      "sectionId": "gate_da_sec_1",
+      "sectionName": "Section 1 — Probability and Statistics",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "standard normal distribution",
+        "standard normal",
+        "n(0,1)",
+        "z-score",
+        "phi(z)"
+      ],
+      "aliases": [
+        "standard normal distribution",
+        "standard normal distribution"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 34,
+      "id": "gate_da_t034_t_distribution",
+      "name": "t-distribution",
+      "canonicalName": "t-distribution",
+      "canonicalConceptId": "concept_t_distribution",
+      "sectionId": "gate_da_sec_1",
+      "sectionName": "Section 1 — Probability and Statistics",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "t-distribution",
+        "student's t",
+        "degrees of freedom",
+        "heavy-tailed"
+      ],
+      "aliases": [
+        "t-distribution",
+        "t distribution"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 35,
+      "id": "gate_da_t035_chi_squared_distribution",
+      "name": "Chi-squared distribution",
+      "canonicalName": "Chi-squared distribution",
+      "canonicalConceptId": "concept_chi_squared_distribution",
+      "sectionId": "gate_da_sec_1",
+      "sectionName": "Section 1 — Probability and Statistics",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "chi-squared distribution",
+        "chi-square distribution",
+        "sum of squared standard normal",
+        "chi^2"
+      ],
+      "aliases": [
+        "chi-squared distribution",
+        "chi squared distribution"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 36,
+      "id": "gate_da_t036_cumulative_distribution_function_cdf",
+      "name": "Cumulative distribution function (CDF)",
+      "canonicalName": "Cumulative distribution function (CDF)",
+      "canonicalConceptId": "concept_cumulative_distribution_function_cdf",
+      "sectionId": "gate_da_sec_1",
+      "sectionName": "Section 1 — Probability and Statistics",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "cumulative distribution function",
+        "cdf",
+        "f(x) = p(x <= x)",
+        "cumulative probability",
+        "cumulative distribution function (cdf)"
+      ],
+      "aliases": [
+        "cumulative distribution function (cdf)",
+        "cumulative distribution function cdf"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 37,
+      "id": "gate_da_t037_conditional_pdf",
+      "name": "Conditional PDF",
+      "canonicalName": "Conditional PDF",
+      "canonicalConceptId": "concept_conditional_pdf",
+      "sectionId": "gate_da_sec_1",
+      "sectionName": "Section 1 — Probability and Statistics",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "conditional pdf",
+        "conditional probability density",
+        "f(x|y)",
+        "joint over marginal"
+      ],
+      "aliases": [
+        "conditional pdf",
+        "conditional pdf"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 38,
+      "id": "gate_da_t038_central_limit_theorem_clt",
+      "name": "Central Limit Theorem (CLT)",
+      "canonicalName": "Central Limit Theorem (CLT)",
+      "canonicalConceptId": "concept_central_limit_theorem_clt",
+      "sectionId": "gate_da_sec_1",
+      "sectionName": "Section 1 — Probability and Statistics",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "central limit theorem",
+        "clt",
+        "sum of iid random variables",
+        "asymptotic normality",
+        "central limit theorem (clt)"
+      ],
+      "aliases": [
+        "central limit theorem (clt)",
+        "central limit theorem clt"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 39,
+      "id": "gate_da_t039_confidence_interval",
+      "name": "Confidence interval",
+      "canonicalName": "Confidence interval",
+      "canonicalConceptId": "concept_confidence_interval",
+      "sectionId": "gate_da_sec_1",
+      "sectionName": "Section 1 — Probability and Statistics",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "confidence interval",
+        "margin of error",
+        "95% confidence",
+        "interval estimation"
+      ],
+      "aliases": [
+        "confidence interval",
+        "confidence interval"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 40,
+      "id": "gate_da_t040_z_test",
+      "name": "z-test",
+      "canonicalName": "z-test",
+      "canonicalConceptId": "concept_z_test",
+      "sectionId": "gate_da_sec_1",
+      "sectionName": "Section 1 — Probability and Statistics",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "z-test",
+        "z statistic",
+        "known population variance test",
+        "large sample test"
+      ],
+      "aliases": [
+        "z-test",
+        "z test"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 41,
+      "id": "gate_da_t041_t_test",
+      "name": "t-test",
+      "canonicalName": "t-test",
+      "canonicalConceptId": "concept_t_test",
+      "sectionId": "gate_da_sec_1",
+      "sectionName": "Section 1 — Probability and Statistics",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "t-test",
+        "student's t-test",
+        "one-sample t",
+        "two-sample t",
+        "paired t-test"
+      ],
+      "aliases": [
+        "t-test",
+        "t test"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 42,
+      "id": "gate_da_t042_chi_squared_test",
+      "name": "Chi-squared test",
+      "canonicalName": "Chi-squared test",
+      "canonicalConceptId": "concept_chi_squared_test",
+      "sectionId": "gate_da_sec_1",
+      "sectionName": "Section 1 — Probability and Statistics",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "chi-squared test",
+        "chi-square test",
+        "goodness of fit test",
+        "contingency table test"
+      ],
+      "aliases": [
+        "chi-squared test",
+        "chi squared test"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 43,
+      "id": "gate_da_t043_vector_spaces",
+      "name": "Vector spaces",
+      "canonicalName": "Vector spaces",
+      "canonicalConceptId": "concept_vector_spaces",
+      "sectionId": "gate_da_sec_2",
+      "sectionName": "Section 2 — Linear Algebra",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "vector space",
+        "vector spaces",
+        "axioms of vector space",
+        "linear vector space"
+      ],
+      "aliases": [
+        "vector spaces",
+        "vector spaces"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 44,
+      "id": "gate_da_t044_subspaces",
+      "name": "Subspaces",
+      "canonicalName": "Subspaces",
+      "canonicalConceptId": "concept_subspaces",
+      "sectionId": "gate_da_sec_2",
+      "sectionName": "Section 2 — Linear Algebra",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "subspaces",
+        "subspace",
+        "linear subspace",
+        "closure under addition and scalar"
+      ],
+      "aliases": [
+        "subspaces",
+        "subspaces"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 45,
+      "id": "gate_da_t045_linear_dependence_of_vectors",
+      "name": "Linear dependence of vectors",
+      "canonicalName": "Linear dependence of vectors",
+      "canonicalConceptId": "concept_linear_dependence_of_vectors",
+      "sectionId": "gate_da_sec_2",
+      "sectionName": "Section 2 — Linear Algebra",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "linear dependence",
+        "linearly dependent vectors",
+        "linear dependence of vectors"
+      ],
+      "aliases": [
+        "linear dependence of vectors",
+        "linear dependence of vectors"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 46,
+      "id": "gate_da_t046_linear_independence_of_vectors",
+      "name": "Linear independence of vectors",
+      "canonicalName": "Linear independence of vectors",
+      "canonicalConceptId": "concept_linear_independence_of_vectors",
+      "sectionId": "gate_da_sec_2",
+      "sectionName": "Section 2 — Linear Algebra",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "linear independence",
+        "linearly independent vectors",
+        "linear independence of vectors"
+      ],
+      "aliases": [
+        "linear independence of vectors",
+        "linear independence of vectors"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 47,
+      "id": "gate_da_t047_matrices",
+      "name": "Matrices",
+      "canonicalName": "Matrices",
+      "canonicalConceptId": "concept_matrices",
+      "sectionId": "gate_da_sec_2",
+      "sectionName": "Section 2 — Linear Algebra",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "matrices",
+        "matrix",
+        "square matrix",
+        "transpose",
+        "symmetric matrix",
+        "skew-symmetric"
+      ],
+      "aliases": [
+        "matrices",
+        "matrices"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 48,
+      "id": "gate_da_t048_projection_matrices",
+      "name": "Projection matrices",
+      "canonicalName": "Projection matrices",
+      "canonicalConceptId": "concept_projection_matrices",
+      "sectionId": "gate_da_sec_2",
+      "sectionName": "Section 2 — Linear Algebra",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "projection matrix",
+        "projection matrices",
+        "p^2 = p",
+        "orthogonal projector"
+      ],
+      "aliases": [
+        "projection matrices",
+        "projection matrices"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 49,
+      "id": "gate_da_t049_orthogonal_matrices",
+      "name": "Orthogonal matrices",
+      "canonicalName": "Orthogonal matrices",
+      "canonicalConceptId": "concept_orthogonal_matrices",
+      "sectionId": "gate_da_sec_2",
+      "sectionName": "Section 2 — Linear Algebra",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "orthogonal matrix",
+        "orthogonal matrices",
+        "q^t q = i",
+        "orthonormal columns"
+      ],
+      "aliases": [
+        "orthogonal matrices",
+        "orthogonal matrices"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 50,
+      "id": "gate_da_t050_idempotent_matrices",
+      "name": "Idempotent matrices",
+      "canonicalName": "Idempotent matrices",
+      "canonicalConceptId": "concept_idempotent_matrices",
+      "sectionId": "gate_da_sec_2",
+      "sectionName": "Section 2 — Linear Algebra",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "idempotent matrix",
+        "idempotent matrices",
+        "a^2 = a",
+        "idempotence"
+      ],
+      "aliases": [
+        "idempotent matrices",
+        "idempotent matrices"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 51,
+      "id": "gate_da_t051_partition_matrices_and_their_properties",
+      "name": "Partition matrices and their properties",
+      "canonicalName": "Partition matrices and their properties",
+      "canonicalConceptId": "concept_partition_matrices_and_their_properties",
+      "sectionId": "gate_da_sec_2",
+      "sectionName": "Section 2 — Linear Algebra",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "partition matrices",
+        "block matrix",
+        "partitioned matrix",
+        "block diagonal matrix",
+        "partition matrices and their properties"
+      ],
+      "aliases": [
+        "partition matrices and their properties",
+        "partition matrices and their properties"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 52,
+      "id": "gate_da_t052_quadratic_forms",
+      "name": "Quadratic forms",
+      "canonicalName": "Quadratic forms",
+      "canonicalConceptId": "concept_quadratic_forms",
+      "sectionId": "gate_da_sec_2",
+      "sectionName": "Section 2 — Linear Algebra",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "quadratic forms",
+        "quadratic form",
+        "x^t a x",
+        "positive definite",
+        "positive semi-definite"
+      ],
+      "aliases": [
+        "quadratic forms",
+        "quadratic forms"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 53,
+      "id": "gate_da_t053_systems_of_linear_equations",
+      "name": "Systems of linear equations",
+      "canonicalName": "Systems of linear equations",
+      "canonicalConceptId": "concept_systems_of_linear_equations",
+      "sectionId": "gate_da_sec_2",
+      "sectionName": "Section 2 — Linear Algebra",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "systems of linear equations",
+        "linear system",
+        "ax = b",
+        "homogeneous system"
+      ],
+      "aliases": [
+        "systems of linear equations",
+        "systems of linear equations"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 54,
+      "id": "gate_da_t054_solutions_of_linear_equations",
+      "name": "Solutions of linear equations",
+      "canonicalName": "Solutions of linear equations",
+      "canonicalConceptId": "concept_solutions_of_linear_equations",
+      "sectionId": "gate_da_sec_2",
+      "sectionName": "Section 2 — Linear Algebra",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "solutions of linear equations",
+        "particular solution",
+        "null space solution",
+        "infinitely many solutions"
+      ],
+      "aliases": [
+        "solutions of linear equations",
+        "solutions of linear equations"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 55,
+      "id": "gate_da_t055_gaussian_elimination",
+      "name": "Gaussian elimination",
+      "canonicalName": "Gaussian elimination",
+      "canonicalConceptId": "concept_gaussian_elimination",
+      "sectionId": "gate_da_sec_2",
+      "sectionName": "Section 2 — Linear Algebra",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "gaussian elimination",
+        "row echelon form",
+        "reduced row echelon form",
+        "rref",
+        "pivoting"
+      ],
+      "aliases": [
+        "gaussian elimination",
+        "gaussian elimination"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 56,
+      "id": "gate_da_t056_eigenvalues",
+      "name": "Eigenvalues",
+      "canonicalName": "Eigenvalues",
+      "canonicalConceptId": "concept_eigenvalues",
+      "sectionId": "gate_da_sec_2",
+      "sectionName": "Section 2 — Linear Algebra",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "eigenvalues",
+        "eigenvalue",
+        "characteristic polynomial",
+        "det(a - lambda i) = 0"
+      ],
+      "aliases": [
+        "eigenvalues",
+        "eigenvalues"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 57,
+      "id": "gate_da_t057_eigenvectors",
+      "name": "Eigenvectors",
+      "canonicalName": "Eigenvectors",
+      "canonicalConceptId": "concept_eigenvectors",
+      "sectionId": "gate_da_sec_2",
+      "sectionName": "Section 2 — Linear Algebra",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "eigenvectors",
+        "eigenvector",
+        "eigenspace",
+        "av = lambda v"
+      ],
+      "aliases": [
+        "eigenvectors",
+        "eigenvectors"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 58,
+      "id": "gate_da_t058_determinants",
+      "name": "Determinants",
+      "canonicalName": "Determinants",
+      "canonicalConceptId": "concept_determinants",
+      "sectionId": "gate_da_sec_2",
+      "sectionName": "Section 2 — Linear Algebra",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "determinants",
+        "determinant",
+        "det(a)",
+        "cofactor expansion",
+        "cramer's rule"
+      ],
+      "aliases": [
+        "determinants",
+        "determinants"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 59,
+      "id": "gate_da_t059_rank_of_a_matrix",
+      "name": "Rank of a matrix",
+      "canonicalName": "Rank of a matrix",
+      "canonicalConceptId": "concept_rank_of_a_matrix",
+      "sectionId": "gate_da_sec_2",
+      "sectionName": "Section 2 — Linear Algebra",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "rank of a matrix",
+        "matrix rank",
+        "row rank",
+        "column rank",
+        "full rank"
+      ],
+      "aliases": [
+        "rank of a matrix",
+        "rank of a matrix"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 60,
+      "id": "gate_da_t060_nullity",
+      "name": "Nullity",
+      "canonicalName": "Nullity",
+      "canonicalConceptId": "concept_nullity",
+      "sectionId": "gate_da_sec_2",
+      "sectionName": "Section 2 — Linear Algebra",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "nullity",
+        "null space",
+        "dimension of null space",
+        "rank-nullity theorem"
+      ],
+      "aliases": [
+        "nullity",
+        "nullity"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 61,
+      "id": "gate_da_t061_projections",
+      "name": "Projections",
+      "canonicalName": "Projections",
+      "canonicalConceptId": "concept_projections",
+      "sectionId": "gate_da_sec_2",
+      "sectionName": "Section 2 — Linear Algebra",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "projections",
+        "orthogonal projection of a vector",
+        "projecting onto a subspace"
+      ],
+      "aliases": [
+        "projections",
+        "projections"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 62,
+      "id": "gate_da_t062_lu_decomposition",
+      "name": "LU decomposition",
+      "canonicalName": "LU decomposition",
+      "canonicalConceptId": "concept_lu_decomposition",
+      "sectionId": "gate_da_sec_2",
+      "sectionName": "Section 2 — Linear Algebra",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "lu decomposition",
+        "lu factorization",
+        "lower triangular upper triangular",
+        "plu"
+      ],
+      "aliases": [
+        "lu decomposition",
+        "lu decomposition"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 63,
+      "id": "gate_da_t063_singular_value_decomposition_svd",
+      "name": "Singular Value Decomposition (SVD)",
+      "canonicalName": "Singular Value Decomposition (SVD)",
+      "canonicalConceptId": "concept_singular_value_decomposition_svd",
+      "sectionId": "gate_da_sec_2",
+      "sectionName": "Section 2 — Linear Algebra",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "singular value decomposition",
+        "svd",
+        "singular values",
+        "u sigma v^t",
+        "singular value decomposition (svd)"
+      ],
+      "aliases": [
+        "singular value decomposition (svd)",
+        "singular value decomposition svd"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 64,
+      "id": "gate_da_t064_functions_of_a_single_variable",
+      "name": "Functions of a single variable",
+      "canonicalName": "Functions of a single variable",
+      "canonicalConceptId": "concept_functions_of_a_single_variable",
+      "sectionId": "gate_da_sec_3",
+      "sectionName": "Section 3 — Calculus and Optimization",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "functions of a single variable",
+        "single variable function",
+        "domain and range",
+        "f: r -> r"
+      ],
+      "aliases": [
+        "functions of a single variable",
+        "functions of a single variable"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 65,
+      "id": "gate_da_t065_limits",
+      "name": "Limits",
+      "canonicalName": "Limits",
+      "canonicalConceptId": "concept_limits",
+      "sectionId": "gate_da_sec_3",
+      "sectionName": "Section 3 — Calculus and Optimization",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "limits",
+        "limit",
+        "lim x->",
+        "l'hopital's rule",
+        "left hand limit",
+        "right hand limit"
+      ],
+      "aliases": [
+        "limits",
+        "limits"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 66,
+      "id": "gate_da_t066_continuity",
+      "name": "Continuity",
+      "canonicalName": "Continuity",
+      "canonicalConceptId": "concept_continuity",
+      "sectionId": "gate_da_sec_3",
+      "sectionName": "Section 3 — Calculus and Optimization",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "continuity",
+        "continuous function",
+        "intermediate value theorem",
+        "discontinuity"
+      ],
+      "aliases": [
+        "continuity",
+        "continuity"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 67,
+      "id": "gate_da_t067_differentiability",
+      "name": "Differentiability",
+      "canonicalName": "Differentiability",
+      "canonicalConceptId": "concept_differentiability",
+      "sectionId": "gate_da_sec_3",
+      "sectionName": "Section 3 — Calculus and Optimization",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "differentiability",
+        "derivative",
+        "differentiable function",
+        "first derivative",
+        "f'(x)"
+      ],
+      "aliases": [
+        "differentiability",
+        "differentiability"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 68,
+      "id": "gate_da_t068_taylor_series",
+      "name": "Taylor series",
+      "canonicalName": "Taylor series",
+      "canonicalConceptId": "concept_taylor_series",
+      "sectionId": "gate_da_sec_3",
+      "sectionName": "Section 3 — Calculus and Optimization",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "taylor series",
+        "maclaurin series",
+        "taylor expansion",
+        "taylor's theorem",
+        "power series"
+      ],
+      "aliases": [
+        "taylor series",
+        "taylor series"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 69,
+      "id": "gate_da_t069_maxima",
+      "name": "Maxima",
+      "canonicalName": "Maxima",
+      "canonicalConceptId": "concept_maxima",
+      "sectionId": "gate_da_sec_3",
+      "sectionName": "Section 3 — Calculus and Optimization",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "maxima",
+        "local maximum",
+        "global maximum",
+        "first derivative test for maxima"
+      ],
+      "aliases": [
+        "maxima",
+        "maxima"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 70,
+      "id": "gate_da_t070_minima",
+      "name": "Minima",
+      "canonicalName": "Minima",
+      "canonicalConceptId": "concept_minima",
+      "sectionId": "gate_da_sec_3",
+      "sectionName": "Section 3 — Calculus and Optimization",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "minima",
+        "local minimum",
+        "global minimum",
+        "second derivative test for minima"
+      ],
+      "aliases": [
+        "minima",
+        "minima"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 71,
+      "id": "gate_da_t071_optimization_involving_a_single_variable",
+      "name": "Optimization involving a single variable",
+      "canonicalName": "Optimization involving a single variable",
+      "canonicalConceptId": "concept_optimization_involving_a_single_variable",
+      "sectionId": "gate_da_sec_3",
+      "sectionName": "Section 3 — Calculus and Optimization",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "optimization involving a single variable",
+        "single variable optimization",
+        "critical points",
+        "stationary points"
+      ],
+      "aliases": [
+        "optimization involving a single variable",
+        "optimization involving a single variable"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 72,
+      "id": "gate_da_t072_programming_in_python",
+      "name": "Programming in Python",
+      "canonicalName": "Programming in Python",
+      "canonicalConceptId": "concept_programming_in_python",
+      "sectionId": "gate_da_sec_4",
+      "sectionName": "Section 4 — Programming, Data Structures and Algorithms",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "programming in python",
+        "python",
+        "python list",
+        "dict in python",
+        "python function",
+        "list comprehension"
+      ],
+      "aliases": [
+        "programming in python",
+        "programming in python"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 73,
+      "id": "gate_da_t073_stacks",
+      "name": "Stacks",
+      "canonicalName": "Stacks",
+      "canonicalConceptId": "concept_stacks",
+      "sectionId": "gate_da_sec_4",
+      "sectionName": "Section 4 — Programming, Data Structures and Algorithms",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "stacks",
+        "stack",
+        "lifo",
+        "push and pop",
+        "stack overflow"
+      ],
+      "aliases": [
+        "stacks",
+        "stacks"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 74,
+      "id": "gate_da_t074_queues",
+      "name": "Queues",
+      "canonicalName": "Queues",
+      "canonicalConceptId": "concept_queues",
+      "sectionId": "gate_da_sec_4",
+      "sectionName": "Section 4 — Programming, Data Structures and Algorithms",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "queues",
+        "queue",
+        "fifo",
+        "enqueue dequeue",
+        "circular queue"
+      ],
+      "aliases": [
+        "queues",
+        "queues"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 75,
+      "id": "gate_da_t075_linked_lists",
+      "name": "Linked lists",
+      "canonicalName": "Linked lists",
+      "canonicalConceptId": "concept_linked_lists",
+      "sectionId": "gate_da_sec_4",
+      "sectionName": "Section 4 — Programming, Data Structures and Algorithms",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "linked lists",
+        "linked list",
+        "singly linked list",
+        "doubly linked list",
+        "node pointer"
+      ],
+      "aliases": [
+        "linked lists",
+        "linked lists"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 76,
+      "id": "gate_da_t076_trees",
+      "name": "Trees",
+      "canonicalName": "Trees",
+      "canonicalConceptId": "concept_trees",
+      "sectionId": "gate_da_sec_4",
+      "sectionName": "Section 4 — Programming, Data Structures and Algorithms",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "trees",
+        "binary tree",
+        "binary search tree",
+        "bst",
+        "tree traversal",
+        "avl tree",
+        "heap"
+      ],
+      "aliases": [
+        "trees",
+        "trees"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 77,
+      "id": "gate_da_t077_hash_tables",
+      "name": "Hash tables",
+      "canonicalName": "Hash tables",
+      "canonicalConceptId": "concept_hash_tables",
+      "sectionId": "gate_da_sec_4",
+      "sectionName": "Section 4 — Programming, Data Structures and Algorithms",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "hash tables",
+        "hash table",
+        "hash map",
+        "collision resolution",
+        "chaining",
+        "open addressing"
+      ],
+      "aliases": [
+        "hash tables",
+        "hash tables"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 78,
+      "id": "gate_da_t078_linear_search",
+      "name": "Linear search",
+      "canonicalName": "Linear search",
+      "canonicalConceptId": "concept_linear_search",
+      "sectionId": "gate_da_sec_4",
+      "sectionName": "Section 4 — Programming, Data Structures and Algorithms",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "linear search",
+        "sequential search",
+        "o(n) search"
+      ],
+      "aliases": [
+        "linear search",
+        "linear search"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 79,
+      "id": "gate_da_t079_binary_search",
+      "name": "Binary search",
+      "canonicalName": "Binary search",
+      "canonicalConceptId": "concept_binary_search",
+      "sectionId": "gate_da_sec_4",
+      "sectionName": "Section 4 — Programming, Data Structures and Algorithms",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "binary search",
+        "search in sorted array",
+        "o(log n) search"
+      ],
+      "aliases": [
+        "binary search",
+        "binary search"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 80,
+      "id": "gate_da_t080_selection_sort",
+      "name": "Selection sort",
+      "canonicalName": "Selection sort",
+      "canonicalConceptId": "concept_selection_sort",
+      "sectionId": "gate_da_sec_4",
+      "sectionName": "Section 4 — Programming, Data Structures and Algorithms",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "selection sort",
+        "selection sort algorithm"
+      ],
+      "aliases": [
+        "selection sort",
+        "selection sort"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 81,
+      "id": "gate_da_t081_bubble_sort",
+      "name": "Bubble sort",
+      "canonicalName": "Bubble sort",
+      "canonicalConceptId": "concept_bubble_sort",
+      "sectionId": "gate_da_sec_4",
+      "sectionName": "Section 4 — Programming, Data Structures and Algorithms",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "bubble sort",
+        "bubble sort algorithm",
+        "adjacent swaps"
+      ],
+      "aliases": [
+        "bubble sort",
+        "bubble sort"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 82,
+      "id": "gate_da_t082_insertion_sort",
+      "name": "Insertion sort",
+      "canonicalName": "Insertion sort",
+      "canonicalConceptId": "concept_insertion_sort",
+      "sectionId": "gate_da_sec_4",
+      "sectionName": "Section 4 — Programming, Data Structures and Algorithms",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "insertion sort",
+        "insertion sort algorithm",
+        "insert into sorted part"
+      ],
+      "aliases": [
+        "insertion sort",
+        "insertion sort"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 83,
+      "id": "gate_da_t083_divide_and_conquer",
+      "name": "Divide and conquer",
+      "canonicalName": "Divide and conquer",
+      "canonicalConceptId": "concept_divide_and_conquer",
+      "sectionId": "gate_da_sec_4",
+      "sectionName": "Section 4 — Programming, Data Structures and Algorithms",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "divide and conquer",
+        "divide and conquer strategy",
+        "master theorem",
+        "recurrence relation"
+      ],
+      "aliases": [
+        "divide and conquer",
+        "divide and conquer"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 84,
+      "id": "gate_da_t084_mergesort",
+      "name": "Mergesort",
+      "canonicalName": "Mergesort",
+      "canonicalConceptId": "concept_mergesort",
+      "sectionId": "gate_da_sec_4",
+      "sectionName": "Section 4 — Programming, Data Structures and Algorithms",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "mergesort",
+        "merge sort",
+        "merge step",
+        "o(n log n) sorting"
+      ],
+      "aliases": [
+        "mergesort",
+        "mergesort"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 85,
+      "id": "gate_da_t085_quicksort",
+      "name": "Quicksort",
+      "canonicalName": "Quicksort",
+      "canonicalConceptId": "concept_quicksort",
+      "sectionId": "gate_da_sec_4",
+      "sectionName": "Section 4 — Programming, Data Structures and Algorithms",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "quicksort",
+        "quick sort",
+        "partition step",
+        "pivot element",
+        "lomuto partition"
+      ],
+      "aliases": [
+        "quicksort",
+        "quicksort"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 86,
+      "id": "gate_da_t086_introduction_to_graph_theory",
+      "name": "Introduction to graph theory",
+      "canonicalName": "Introduction to graph theory",
+      "canonicalConceptId": "concept_introduction_to_graph_theory",
+      "sectionId": "gate_da_sec_4",
+      "sectionName": "Section 4 — Programming, Data Structures and Algorithms",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "introduction to graph theory",
+        "graph theory",
+        "directed graph",
+        "undirected graph",
+        "adjacency matrix"
+      ],
+      "aliases": [
+        "introduction to graph theory",
+        "introduction to graph theory"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 87,
+      "id": "gate_da_t087_graph_traversals",
+      "name": "Graph traversals",
+      "canonicalName": "Graph traversals",
+      "canonicalConceptId": "concept_graph_traversals",
+      "sectionId": "gate_da_sec_4",
+      "sectionName": "Section 4 — Programming, Data Structures and Algorithms",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "graph traversals",
+        "breadth first search",
+        "depth first search",
+        "bfs",
+        "dfs"
+      ],
+      "aliases": [
+        "graph traversals",
+        "graph traversals"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 88,
+      "id": "gate_da_t088_shortest_path_algorithms",
+      "name": "Shortest path algorithms",
+      "canonicalName": "Shortest path algorithms",
+      "canonicalConceptId": "concept_shortest_path_algorithms",
+      "sectionId": "gate_da_sec_4",
+      "sectionName": "Section 4 — Programming, Data Structures and Algorithms",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "shortest path algorithms",
+        "dijkstra's algorithm",
+        "bellman ford",
+        "single source shortest path"
+      ],
+      "aliases": [
+        "shortest path algorithms",
+        "shortest path algorithms"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 89,
+      "id": "gate_da_t089_entity_relationship_er_model",
+      "name": "Entity-Relationship (ER) model",
+      "canonicalName": "Entity-Relationship (ER) model",
+      "canonicalConceptId": "concept_entity_relationship_er_model",
+      "sectionId": "gate_da_sec_5",
+      "sectionName": "Section 5 — Database Management and Warehousing",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "entity-relationship",
+        "er model",
+        "er diagram",
+        "entity set",
+        "relationship set",
+        "entity-relationship (er) model"
+      ],
+      "aliases": [
+        "entity-relationship (er) model",
+        "entity relationship er model"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 90,
+      "id": "gate_da_t090_relational_model",
+      "name": "Relational model",
+      "canonicalName": "Relational model",
+      "canonicalConceptId": "concept_relational_model",
+      "sectionId": "gate_da_sec_5",
+      "sectionName": "Section 5 — Database Management and Warehousing",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "relational model",
+        "relational database",
+        "tuple",
+        "relation schema"
+      ],
+      "aliases": [
+        "relational model",
+        "relational model"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 91,
+      "id": "gate_da_t091_relational_algebra",
+      "name": "Relational algebra",
+      "canonicalName": "Relational algebra",
+      "canonicalConceptId": "concept_relational_algebra",
+      "sectionId": "gate_da_sec_5",
+      "sectionName": "Section 5 — Database Management and Warehousing",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "relational algebra",
+        "select project join",
+        "cartesian product",
+        "natural join",
+        "division operator"
+      ],
+      "aliases": [
+        "relational algebra",
+        "relational algebra"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 92,
+      "id": "gate_da_t092_tuple_relational_calculus",
+      "name": "Tuple relational calculus",
+      "canonicalName": "Tuple relational calculus",
+      "canonicalConceptId": "concept_tuple_relational_calculus",
+      "sectionId": "gate_da_sec_5",
+      "sectionName": "Section 5 — Database Management and Warehousing",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "tuple relational calculus",
+        "trc",
+        "domain relational calculus",
+        "drc"
+      ],
+      "aliases": [
+        "tuple relational calculus",
+        "tuple relational calculus"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 93,
+      "id": "gate_da_t093_sql",
+      "name": "SQL",
+      "canonicalName": "SQL",
+      "canonicalConceptId": "concept_sql",
+      "sectionId": "gate_da_sec_5",
+      "sectionName": "Section 5 — Database Management and Warehousing",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "sql",
+        "sql query",
+        "select from where",
+        "group by having",
+        "join in sql",
+        "nested subquery"
+      ],
+      "aliases": [
+        "sql",
+        "sql"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 94,
+      "id": "gate_da_t094_integrity_constraints",
+      "name": "Integrity constraints",
+      "canonicalName": "Integrity constraints",
+      "canonicalConceptId": "concept_integrity_constraints",
+      "sectionId": "gate_da_sec_5",
+      "sectionName": "Section 5 — Database Management and Warehousing",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "integrity constraints",
+        "primary key",
+        "foreign key",
+        "referential integrity",
+        "check constraint"
+      ],
+      "aliases": [
+        "integrity constraints",
+        "integrity constraints"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 95,
+      "id": "gate_da_t095_normal_forms",
+      "name": "Normal forms",
+      "canonicalName": "Normal forms",
+      "canonicalConceptId": "concept_normal_forms",
+      "sectionId": "gate_da_sec_5",
+      "sectionName": "Section 5 — Database Management and Warehousing",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "normal forms",
+        "bcnf",
+        "3nf",
+        "2nf",
+        "1nf",
+        "functional dependencies",
+        "lossless join"
+      ],
+      "aliases": [
+        "normal forms",
+        "normal forms"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 96,
+      "id": "gate_da_t096_file_organization",
+      "name": "File organization",
+      "canonicalName": "File organization",
+      "canonicalConceptId": "concept_file_organization",
+      "sectionId": "gate_da_sec_5",
+      "sectionName": "Section 5 — Database Management and Warehousing",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "file organization",
+        "heap file",
+        "sequential file",
+        "clustered file organization"
+      ],
+      "aliases": [
+        "file organization",
+        "file organization"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 97,
+      "id": "gate_da_t097_indexing",
+      "name": "Indexing",
+      "canonicalName": "Indexing",
+      "canonicalConceptId": "concept_indexing",
+      "sectionId": "gate_da_sec_5",
+      "sectionName": "Section 5 — Database Management and Warehousing",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "indexing",
+        "b tree",
+        "b+ tree",
+        "dense index",
+        "sparse index",
+        "primary index"
+      ],
+      "aliases": [
+        "indexing",
+        "indexing"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 98,
+      "id": "gate_da_t098_data_types",
+      "name": "Data types",
+      "canonicalName": "Data types",
+      "canonicalConceptId": "concept_data_types",
+      "sectionId": "gate_da_sec_5",
+      "sectionName": "Section 5 — Database Management and Warehousing",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "data types",
+        "sql data types",
+        "varchar",
+        "numeric data types",
+        "blob"
+      ],
+      "aliases": [
+        "data types",
+        "data types"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 99,
+      "id": "gate_da_t099_data_normalization",
+      "name": "Data normalization",
+      "canonicalName": "Data normalization",
+      "canonicalConceptId": "concept_data_normalization",
+      "sectionId": "gate_da_sec_5",
+      "sectionName": "Section 5 — Database Management and Warehousing",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "data normalization",
+        "min-max normalization",
+        "z-score normalization",
+        "feature scaling"
+      ],
+      "aliases": [
+        "data normalization",
+        "data normalization"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 100,
+      "id": "gate_da_t100_discretization",
+      "name": "Discretization",
+      "canonicalName": "Discretization",
+      "canonicalConceptId": "concept_discretization",
+      "sectionId": "gate_da_sec_5",
+      "sectionName": "Section 5 — Database Management and Warehousing",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "discretization",
+        "binning",
+        "equal width binning",
+        "equal frequency binning"
+      ],
+      "aliases": [
+        "discretization",
+        "discretization"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 101,
+      "id": "gate_da_t101_sampling",
+      "name": "Sampling",
+      "canonicalName": "Sampling",
+      "canonicalConceptId": "concept_sampling",
+      "sectionId": "gate_da_sec_5",
+      "sectionName": "Section 5 — Database Management and Warehousing",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "sampling",
+        "stratified sampling",
+        "random sampling",
+        "sampling with replacement"
+      ],
+      "aliases": [
+        "sampling",
+        "sampling"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 102,
+      "id": "gate_da_t102_compression",
+      "name": "Compression",
+      "canonicalName": "Compression",
+      "canonicalConceptId": "concept_compression",
+      "sectionId": "gate_da_sec_5",
+      "sectionName": "Section 5 — Database Management and Warehousing",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "compression",
+        "data compression",
+        "run length encoding",
+        "huffman coding"
+      ],
+      "aliases": [
+        "compression",
+        "compression"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 103,
+      "id": "gate_da_t103_data_warehouse_modelling",
+      "name": "Data warehouse modelling",
+      "canonicalName": "Data warehouse modelling",
+      "canonicalConceptId": "concept_data_warehouse_modelling",
+      "sectionId": "gate_da_sec_5",
+      "sectionName": "Section 5 — Database Management and Warehousing",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "data warehouse modelling",
+        "data warehouse",
+        "olap",
+        "etl",
+        "star schema",
+        "fact constellation"
+      ],
+      "aliases": [
+        "data warehouse modelling",
+        "data warehouse modelling"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 104,
+      "id": "gate_da_t104_schemas_for_multidimensional_data_models",
+      "name": "Schemas for multidimensional data models",
+      "canonicalName": "Schemas for multidimensional data models",
+      "canonicalConceptId": "concept_schemas_for_multidimensional_data_models",
+      "sectionId": "gate_da_sec_5",
+      "sectionName": "Section 5 — Database Management and Warehousing",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "schemas for multidimensional data models",
+        "snowflake schema",
+        "multidimensional schema",
+        "dimension table"
+      ],
+      "aliases": [
+        "schemas for multidimensional data models",
+        "schemas for multidimensional data models"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 105,
+      "id": "gate_da_t105_concept_hierarchies",
+      "name": "Concept hierarchies",
+      "canonicalName": "Concept hierarchies",
+      "canonicalConceptId": "concept_concept_hierarchies",
+      "sectionId": "gate_da_sec_5",
+      "sectionName": "Section 5 — Database Management and Warehousing",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "concept hierarchies",
+        "concept hierarchy",
+        "drill down",
+        "roll up",
+        "lattice of cuboids"
+      ],
+      "aliases": [
+        "concept hierarchies",
+        "concept hierarchies"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 106,
+      "id": "gate_da_t106_measures_categorization_and_computations",
+      "name": "Measures — categorization and computations",
+      "canonicalName": "Measures — categorization and computations",
+      "canonicalConceptId": "concept_measures_categorization_and_computations",
+      "sectionId": "gate_da_sec_5",
+      "sectionName": "Section 5 — Database Management and Warehousing",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "measures — categorization and computations",
+        "additive measures",
+        "semi-additive measures",
+        "algebraic measures"
+      ],
+      "aliases": [
+        "measures — categorization and computations",
+        "measures categorization and computations"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 107,
+      "id": "gate_da_t107_regression_problems",
+      "name": "Regression problems",
+      "canonicalName": "Regression problems",
+      "canonicalConceptId": "concept_regression_problems",
+      "sectionId": "gate_da_sec_6",
+      "sectionName": "Section 6 — Machine Learning",
+      "subSection": "A. Supervised Learning",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "regression problems",
+        "regression task",
+        "continuous target prediction",
+        "mean squared error loss"
+      ],
+      "aliases": [
+        "regression problems",
+        "regression problems"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 108,
+      "id": "gate_da_t108_classification_problems",
+      "name": "Classification problems",
+      "canonicalName": "Classification problems",
+      "canonicalConceptId": "concept_classification_problems",
+      "sectionId": "gate_da_sec_6",
+      "sectionName": "Section 6 — Machine Learning",
+      "subSection": "A. Supervised Learning",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "classification problems",
+        "classification task",
+        "discrete class label",
+        "cross-entropy loss"
+      ],
+      "aliases": [
+        "classification problems",
+        "classification problems"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 109,
+      "id": "gate_da_t109_simple_linear_regression",
+      "name": "Simple linear regression",
+      "canonicalName": "Simple linear regression",
+      "canonicalConceptId": "concept_simple_linear_regression",
+      "sectionId": "gate_da_sec_6",
+      "sectionName": "Section 6 — Machine Learning",
+      "subSection": "A. Supervised Learning",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "simple linear regression",
+        "univariate linear regression",
+        "y = beta_0 + beta_1 x",
+        "ordinary least squares"
+      ],
+      "aliases": [
+        "simple linear regression",
+        "simple linear regression"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 110,
+      "id": "gate_da_t110_multiple_linear_regression",
+      "name": "Multiple linear regression",
+      "canonicalName": "Multiple linear regression",
+      "canonicalConceptId": "concept_multiple_linear_regression",
+      "sectionId": "gate_da_sec_6",
+      "sectionName": "Section 6 — Machine Learning",
+      "subSection": "A. Supervised Learning",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "multiple linear regression",
+        "multivariate linear regression",
+        "y = x beta",
+        "multiple predictors"
+      ],
+      "aliases": [
+        "multiple linear regression",
+        "multiple linear regression"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 111,
+      "id": "gate_da_t111_ridge_regression",
+      "name": "Ridge regression",
+      "canonicalName": "Ridge regression",
+      "canonicalConceptId": "concept_ridge_regression",
+      "sectionId": "gate_da_sec_6",
+      "sectionName": "Section 6 — Machine Learning",
+      "subSection": "A. Supervised Learning",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "ridge regression",
+        "l2 regularization",
+        "tikhonov regularization",
+        "shrinkage penalty"
+      ],
+      "aliases": [
+        "ridge regression",
+        "ridge regression"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 112,
+      "id": "gate_da_t112_logistic_regression",
+      "name": "Logistic regression",
+      "canonicalName": "Logistic regression",
+      "canonicalConceptId": "concept_logistic_regression",
+      "sectionId": "gate_da_sec_6",
+      "sectionName": "Section 6 — Machine Learning",
+      "subSection": "A. Supervised Learning",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "logistic regression",
+        "sigmoid function",
+        "log-odds",
+        "logit",
+        "binary classification model"
+      ],
+      "aliases": [
+        "logistic regression",
+        "logistic regression"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 113,
+      "id": "gate_da_t113_k_nearest_neighbour_k_nn",
+      "name": "k-Nearest Neighbour (k-NN)",
+      "canonicalName": "k-Nearest Neighbour (k-NN)",
+      "canonicalConceptId": "concept_k_nearest_neighbour_k_nn",
+      "sectionId": "gate_da_sec_6",
+      "sectionName": "Section 6 — Machine Learning",
+      "subSection": "A. Supervised Learning",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "k-nearest neighbour",
+        "k-nn",
+        "knn classifier",
+        "euclidean distance neighbor",
+        "k-nearest neighbour (k-nn)"
+      ],
+      "aliases": [
+        "k-nearest neighbour (k-nn)",
+        "k nearest neighbour k nn"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 114,
+      "id": "gate_da_t114_naive_bayes_classifier",
+      "name": "Naive Bayes classifier",
+      "canonicalName": "Naive Bayes classifier",
+      "canonicalConceptId": "concept_naive_bayes_classifier",
+      "sectionId": "gate_da_sec_6",
+      "sectionName": "Section 6 — Machine Learning",
+      "subSection": "A. Supervised Learning",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "naive bayes classifier",
+        "naive bayes",
+        "conditional independence assumption in classification"
+      ],
+      "aliases": [
+        "naive bayes classifier",
+        "naive bayes classifier"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 115,
+      "id": "gate_da_t115_linear_discriminant_analysis_lda",
+      "name": "Linear Discriminant Analysis (LDA)",
+      "canonicalName": "Linear Discriminant Analysis (LDA)",
+      "canonicalConceptId": "concept_linear_discriminant_analysis_lda",
+      "sectionId": "gate_da_sec_6",
+      "sectionName": "Section 6 — Machine Learning",
+      "subSection": "A. Supervised Learning",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "linear discriminant analysis",
+        "lda",
+        "fisher linear discriminant",
+        "between-class scatter",
+        "linear discriminant analysis (lda)"
+      ],
+      "aliases": [
+        "linear discriminant analysis (lda)",
+        "linear discriminant analysis lda"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 116,
+      "id": "gate_da_t116_support_vector_machine_svm",
+      "name": "Support Vector Machine (SVM)",
+      "canonicalName": "Support Vector Machine (SVM)",
+      "canonicalConceptId": "concept_support_vector_machine_svm",
+      "sectionId": "gate_da_sec_6",
+      "sectionName": "Section 6 — Machine Learning",
+      "subSection": "A. Supervised Learning",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "support vector machine",
+        "svm",
+        "hyperplane",
+        "margin maximization",
+        "support vectors",
+        "kernel trick",
+        "support vector machine (svm)"
+      ],
+      "aliases": [
+        "support vector machine (svm)",
+        "support vector machine svm"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 117,
+      "id": "gate_da_t117_decision_trees",
+      "name": "Decision trees",
+      "canonicalName": "Decision trees",
+      "canonicalConceptId": "concept_decision_trees",
+      "sectionId": "gate_da_sec_6",
+      "sectionName": "Section 6 — Machine Learning",
+      "subSection": "A. Supervised Learning",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "decision trees",
+        "decision tree",
+        "entropy",
+        "information gain",
+        "gini index",
+        "cart",
+        "id3"
+      ],
+      "aliases": [
+        "decision trees",
+        "decision trees"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 118,
+      "id": "gate_da_t118_bias_variance_trade_off",
+      "name": "Bias-variance trade-off",
+      "canonicalName": "Bias-variance trade-off",
+      "canonicalConceptId": "concept_bias_variance_trade_off",
+      "sectionId": "gate_da_sec_6",
+      "sectionName": "Section 6 — Machine Learning",
+      "subSection": "A. Supervised Learning",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "bias-variance trade-off",
+        "bias variance tradeoff",
+        "underfitting and overfitting",
+        "model complexity"
+      ],
+      "aliases": [
+        "bias-variance trade-off",
+        "bias variance trade off"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 119,
+      "id": "gate_da_t119_cross_validation",
+      "name": "Cross-validation",
+      "canonicalName": "Cross-validation",
+      "canonicalConceptId": "concept_cross_validation",
+      "sectionId": "gate_da_sec_6",
+      "sectionName": "Section 6 — Machine Learning",
+      "subSection": "A. Supervised Learning",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "cross-validation",
+        "model validation",
+        "train test split",
+        "validation set"
+      ],
+      "aliases": [
+        "cross-validation",
+        "cross validation"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 120,
+      "id": "gate_da_t120_leave_one_out_loo_cross_validation",
+      "name": "Leave-One-Out (LOO) cross-validation",
+      "canonicalName": "Leave-One-Out (LOO) cross-validation",
+      "canonicalConceptId": "concept_leave_one_out_loo_cross_validation",
+      "sectionId": "gate_da_sec_6",
+      "sectionName": "Section 6 — Machine Learning",
+      "subSection": "A. Supervised Learning",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "leave-one-out cross-validation",
+        "loocv",
+        "leave-one-out",
+        "leave-one-out (loo) cross-validation"
+      ],
+      "aliases": [
+        "leave-one-out (loo) cross-validation",
+        "leave one out loo cross validation"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 121,
+      "id": "gate_da_t121_k_fold_cross_validation",
+      "name": "k-fold cross-validation",
+      "canonicalName": "k-fold cross-validation",
+      "canonicalConceptId": "concept_k_fold_cross_validation",
+      "sectionId": "gate_da_sec_6",
+      "sectionName": "Section 6 — Machine Learning",
+      "subSection": "A. Supervised Learning",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "k-fold cross-validation",
+        "k-fold cv",
+        "stratified k-fold"
+      ],
+      "aliases": [
+        "k-fold cross-validation",
+        "k fold cross validation"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 122,
+      "id": "gate_da_t122_multi_layer_perceptron_mlp",
+      "name": "Multi-layer perceptron (MLP)",
+      "canonicalName": "Multi-layer perceptron (MLP)",
+      "canonicalConceptId": "concept_multi_layer_perceptron_mlp",
+      "sectionId": "gate_da_sec_6",
+      "sectionName": "Section 6 — Machine Learning",
+      "subSection": "A. Supervised Learning",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "multi-layer perceptron",
+        "mlp",
+        "hidden layers",
+        "feedforward neural net architecture",
+        "multi-layer perceptron (mlp)"
+      ],
+      "aliases": [
+        "multi-layer perceptron (mlp)",
+        "multi layer perceptron mlp"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 123,
+      "id": "gate_da_t123_feed_forward_neural_networks",
+      "name": "Feed-forward neural networks",
+      "canonicalName": "Feed-forward neural networks",
+      "canonicalConceptId": "concept_feed_forward_neural_networks",
+      "sectionId": "gate_da_sec_6",
+      "sectionName": "Section 6 — Machine Learning",
+      "subSection": "A. Supervised Learning",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "feed-forward neural networks",
+        "feed-forward neural network",
+        "backpropagation",
+        "activation function",
+        "relu"
+      ],
+      "aliases": [
+        "feed-forward neural networks",
+        "feed forward neural networks"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 124,
+      "id": "gate_da_t124_clustering_algorithms",
+      "name": "Clustering algorithms",
+      "canonicalName": "Clustering algorithms",
+      "canonicalConceptId": "concept_clustering_algorithms",
+      "sectionId": "gate_da_sec_6",
+      "sectionName": "Section 6 — Machine Learning",
+      "subSection": "B. Unsupervised Learning",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "clustering algorithms",
+        "unsupervised clustering",
+        "cluster analysis",
+        "partitioning methods"
+      ],
+      "aliases": [
+        "clustering algorithms",
+        "clustering algorithms"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 125,
+      "id": "gate_da_t125_k_means_clustering",
+      "name": "k-means clustering",
+      "canonicalName": "k-means clustering",
+      "canonicalConceptId": "concept_k_means_clustering",
+      "sectionId": "gate_da_sec_6",
+      "sectionName": "Section 6 — Machine Learning",
+      "subSection": "B. Unsupervised Learning",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "k-means clustering",
+        "k-means",
+        "lloyd's algorithm",
+        "cluster centroids"
+      ],
+      "aliases": [
+        "k-means clustering",
+        "k means clustering"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 126,
+      "id": "gate_da_t126_k_medoid_clustering",
+      "name": "k-medoid clustering",
+      "canonicalName": "k-medoid clustering",
+      "canonicalConceptId": "concept_k_medoid_clustering",
+      "sectionId": "gate_da_sec_6",
+      "sectionName": "Section 6 — Machine Learning",
+      "subSection": "B. Unsupervised Learning",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "k-medoid clustering",
+        "k-medoids",
+        "pam algorithm",
+        "medoid"
+      ],
+      "aliases": [
+        "k-medoid clustering",
+        "k medoid clustering"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 127,
+      "id": "gate_da_t127_hierarchical_clustering",
+      "name": "Hierarchical clustering",
+      "canonicalName": "Hierarchical clustering",
+      "canonicalConceptId": "concept_hierarchical_clustering",
+      "sectionId": "gate_da_sec_6",
+      "sectionName": "Section 6 — Machine Learning",
+      "subSection": "B. Unsupervised Learning",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "hierarchical clustering",
+        "dendrogram",
+        "agglomerative hierarchical",
+        "divisive hierarchical"
+      ],
+      "aliases": [
+        "hierarchical clustering",
+        "hierarchical clustering"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 128,
+      "id": "gate_da_t128_top_down_hierarchical_clustering",
+      "name": "Top-down hierarchical clustering",
+      "canonicalName": "Top-down hierarchical clustering",
+      "canonicalConceptId": "concept_top_down_hierarchical_clustering",
+      "sectionId": "gate_da_sec_6",
+      "sectionName": "Section 6 — Machine Learning",
+      "subSection": "B. Unsupervised Learning",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "top-down hierarchical clustering",
+        "divisive clustering"
+      ],
+      "aliases": [
+        "top-down hierarchical clustering",
+        "top down hierarchical clustering"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 129,
+      "id": "gate_da_t129_bottom_up_hierarchical_clustering",
+      "name": "Bottom-up hierarchical clustering",
+      "canonicalName": "Bottom-up hierarchical clustering",
+      "canonicalConceptId": "concept_bottom_up_hierarchical_clustering",
+      "sectionId": "gate_da_sec_6",
+      "sectionName": "Section 6 — Machine Learning",
+      "subSection": "B. Unsupervised Learning",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "bottom-up hierarchical clustering",
+        "agglomerative clustering"
+      ],
+      "aliases": [
+        "bottom-up hierarchical clustering",
+        "bottom up hierarchical clustering"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 130,
+      "id": "gate_da_t130_single_linkage_clustering",
+      "name": "Single-linkage clustering",
+      "canonicalName": "Single-linkage clustering",
+      "canonicalConceptId": "concept_single_linkage_clustering",
+      "sectionId": "gate_da_sec_6",
+      "sectionName": "Section 6 — Machine Learning",
+      "subSection": "B. Unsupervised Learning",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "single-linkage clustering",
+        "single linkage",
+        "minimum distance clustering"
+      ],
+      "aliases": [
+        "single-linkage clustering",
+        "single linkage clustering"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 131,
+      "id": "gate_da_t131_multiple_linkage_clustering",
+      "name": "Multiple-linkage clustering",
+      "canonicalName": "Multiple-linkage clustering",
+      "canonicalConceptId": "concept_multiple_linkage_clustering",
+      "sectionId": "gate_da_sec_6",
+      "sectionName": "Section 6 — Machine Learning",
+      "subSection": "B. Unsupervised Learning",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "multiple-linkage clustering",
+        "complete linkage",
+        "average linkage",
+        "ward's linkage"
+      ],
+      "aliases": [
+        "multiple-linkage clustering",
+        "multiple linkage clustering"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 132,
+      "id": "gate_da_t132_dimensionality_reduction",
+      "name": "Dimensionality reduction",
+      "canonicalName": "Dimensionality reduction",
+      "canonicalConceptId": "concept_dimensionality_reduction",
+      "sectionId": "gate_da_sec_6",
+      "sectionName": "Section 6 — Machine Learning",
+      "subSection": "B. Unsupervised Learning",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "dimensionality reduction",
+        "dimension reduction",
+        "curse of dimensionality",
+        "feature projection"
+      ],
+      "aliases": [
+        "dimensionality reduction",
+        "dimensionality reduction"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 133,
+      "id": "gate_da_t133_principal_component_analysis_pca",
+      "name": "Principal Component Analysis (PCA)",
+      "canonicalName": "Principal Component Analysis (PCA)",
+      "canonicalConceptId": "concept_principal_component_analysis_pca",
+      "sectionId": "gate_da_sec_6",
+      "sectionName": "Section 6 — Machine Learning",
+      "subSection": "B. Unsupervised Learning",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "principal component analysis",
+        "pca",
+        "eigenvectors of covariance matrix",
+        "variance explained",
+        "principal components",
+        "principal component analysis (pca)"
+      ],
+      "aliases": [
+        "principal component analysis (pca)",
+        "principal component analysis pca"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 134,
+      "id": "gate_da_t134_search_in_ai",
+      "name": "Search in AI",
+      "canonicalName": "Search in AI",
+      "canonicalConceptId": "concept_search_in_ai",
+      "sectionId": "gate_da_sec_7",
+      "sectionName": "Section 7 — Artificial Intelligence",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "search in ai",
+        "state space search",
+        "problem formulation in ai",
+        "search graph"
+      ],
+      "aliases": [
+        "search in ai",
+        "search in ai"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 135,
+      "id": "gate_da_t135_uninformed_search",
+      "name": "Uninformed search",
+      "canonicalName": "Uninformed search",
+      "canonicalConceptId": "concept_uninformed_search",
+      "sectionId": "gate_da_sec_7",
+      "sectionName": "Section 7 — Artificial Intelligence",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "uninformed search",
+        "blind search",
+        "breadth first search ai",
+        "depth first search ai",
+        "uniform cost search"
+      ],
+      "aliases": [
+        "uninformed search",
+        "uninformed search"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 136,
+      "id": "gate_da_t136_informed_search",
+      "name": "Informed search",
+      "canonicalName": "Informed search",
+      "canonicalConceptId": "concept_informed_search",
+      "sectionId": "gate_da_sec_7",
+      "sectionName": "Section 7 — Artificial Intelligence",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "informed search",
+        "heuristic search",
+        "a* search",
+        "greedy best first search",
+        "admissible heuristic"
+      ],
+      "aliases": [
+        "informed search",
+        "informed search"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 137,
+      "id": "gate_da_t137_adversarial_search",
+      "name": "Adversarial search",
+      "canonicalName": "Adversarial search",
+      "canonicalConceptId": "concept_adversarial_search",
+      "sectionId": "gate_da_sec_7",
+      "sectionName": "Section 7 — Artificial Intelligence",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "adversarial search",
+        "minimax algorithm",
+        "alpha-beta pruning",
+        "game playing ai"
+      ],
+      "aliases": [
+        "adversarial search",
+        "adversarial search"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 138,
+      "id": "gate_da_t138_logic_in_ai",
+      "name": "Logic in AI",
+      "canonicalName": "Logic in AI",
+      "canonicalConceptId": "concept_logic_in_ai",
+      "sectionId": "gate_da_sec_7",
+      "sectionName": "Section 7 — Artificial Intelligence",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "logic in ai",
+        "knowledge representation logic",
+        "inference rules",
+        "soundness and completeness"
+      ],
+      "aliases": [
+        "logic in ai",
+        "logic in ai"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 139,
+      "id": "gate_da_t139_propositional_logic",
+      "name": "Propositional logic",
+      "canonicalName": "Propositional logic",
+      "canonicalConceptId": "concept_propositional_logic",
+      "sectionId": "gate_da_sec_7",
+      "sectionName": "Section 7 — Artificial Intelligence",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "propositional logic",
+        "propositional calculus",
+        "truth table",
+        "tautology",
+        "cnf",
+        "satisfiability"
+      ],
+      "aliases": [
+        "propositional logic",
+        "propositional logic"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 140,
+      "id": "gate_da_t140_predicate_logic",
+      "name": "Predicate logic",
+      "canonicalName": "Predicate logic",
+      "canonicalConceptId": "concept_predicate_logic",
+      "sectionId": "gate_da_sec_7",
+      "sectionName": "Section 7 — Artificial Intelligence",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "predicate logic",
+        "first order logic",
+        "quantifiers",
+        "unification",
+        "fol inference"
+      ],
+      "aliases": [
+        "predicate logic",
+        "predicate logic"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 141,
+      "id": "gate_da_t141_reasoning_under_uncertainty",
+      "name": "Reasoning under uncertainty",
+      "canonicalName": "Reasoning under uncertainty",
+      "canonicalConceptId": "concept_reasoning_under_uncertainty",
+      "sectionId": "gate_da_sec_7",
+      "sectionName": "Section 7 — Artificial Intelligence",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "reasoning under uncertainty",
+        "probabilistic reasoning ai",
+        "uncertain knowledge"
+      ],
+      "aliases": [
+        "reasoning under uncertainty",
+        "reasoning under uncertainty"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 142,
+      "id": "gate_da_t142_conditional_independence_representation",
+      "name": "Conditional independence representation",
+      "canonicalName": "Conditional independence representation",
+      "canonicalConceptId": "concept_conditional_independence_representation",
+      "sectionId": "gate_da_sec_7",
+      "sectionName": "Section 7 — Artificial Intelligence",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "conditional independence representation",
+        "bayesian networks",
+        "d-separation",
+        "markov blanket"
+      ],
+      "aliases": [
+        "conditional independence representation",
+        "conditional independence representation"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 143,
+      "id": "gate_da_t143_exact_inference",
+      "name": "Exact inference",
+      "canonicalName": "Exact inference",
+      "canonicalConceptId": "concept_exact_inference",
+      "sectionId": "gate_da_sec_7",
+      "sectionName": "Section 7 — Artificial Intelligence",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "exact inference",
+        "exact probabilistic inference",
+        "enumeration algorithm"
+      ],
+      "aliases": [
+        "exact inference",
+        "exact inference"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 144,
+      "id": "gate_da_t144_variable_elimination",
+      "name": "Variable elimination",
+      "canonicalName": "Variable elimination",
+      "canonicalConceptId": "concept_variable_elimination",
+      "sectionId": "gate_da_sec_7",
+      "sectionName": "Section 7 — Artificial Intelligence",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "variable elimination",
+        "variable elimination algorithm",
+        "factor operations"
+      ],
+      "aliases": [
+        "variable elimination",
+        "variable elimination"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 145,
+      "id": "gate_da_t145_approximate_inference",
+      "name": "Approximate inference",
+      "canonicalName": "Approximate inference",
+      "canonicalConceptId": "concept_approximate_inference",
+      "sectionId": "gate_da_sec_7",
+      "sectionName": "Section 7 — Artificial Intelligence",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "approximate inference",
+        "approximate inference in bayes nets",
+        "loopy belief propagation"
+      ],
+      "aliases": [
+        "approximate inference",
+        "approximate inference"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 146,
+      "id": "gate_da_t146_inference_through_sampling",
+      "name": "Inference through sampling",
+      "canonicalName": "Inference through sampling",
+      "canonicalConceptId": "concept_inference_through_sampling",
+      "sectionId": "gate_da_sec_7",
+      "sectionName": "Section 7 — Artificial Intelligence",
+      "subSection": "",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "inference through sampling",
+        "monte carlo sampling",
+        "gibbs sampling",
+        "rejection sampling",
+        "likelihood weighting"
+      ],
+      "aliases": [
+        "inference through sampling",
+        "inference through sampling"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 147,
+      "id": "gate_da_t147_basic_english_grammar",
+      "name": "Basic English grammar",
+      "canonicalName": "Basic English grammar",
+      "canonicalConceptId": "concept_basic_english_grammar",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "A. Verbal Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "basic english grammar",
+        "grammatically correct",
+        "parts of speech",
+        "grammatical error"
+      ],
+      "aliases": [
+        "basic english grammar",
+        "basic english grammar"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 148,
+      "id": "gate_da_t148_tenses",
+      "name": "Tenses",
+      "canonicalName": "Tenses",
+      "canonicalConceptId": "concept_tenses",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "A. Verbal Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "tenses",
+        "past tense",
+        "present tense",
+        "future tense",
+        "perfect tense"
+      ],
+      "aliases": [
+        "tenses",
+        "tenses"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 149,
+      "id": "gate_da_t149_articles",
+      "name": "Articles",
+      "canonicalName": "Articles",
+      "canonicalConceptId": "concept_articles",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "A. Verbal Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "articles",
+        "definite article",
+        "indefinite article",
+        "use of a an the"
+      ],
+      "aliases": [
+        "articles",
+        "articles"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 150,
+      "id": "gate_da_t150_adjectives",
+      "name": "Adjectives",
+      "canonicalName": "Adjectives",
+      "canonicalConceptId": "concept_adjectives",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "A. Verbal Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "adjectives",
+        "comparative adjective",
+        "superlative adjective",
+        "degree of comparison"
+      ],
+      "aliases": [
+        "adjectives",
+        "adjectives"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 151,
+      "id": "gate_da_t151_prepositions",
+      "name": "Prepositions",
+      "canonicalName": "Prepositions",
+      "canonicalConceptId": "concept_prepositions",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "A. Verbal Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "prepositions",
+        "preposition of time",
+        "preposition of place",
+        "correct preposition"
+      ],
+      "aliases": [
+        "prepositions",
+        "prepositions"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 152,
+      "id": "gate_da_t152_conjunctions",
+      "name": "Conjunctions",
+      "canonicalName": "Conjunctions",
+      "canonicalConceptId": "concept_conjunctions",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "A. Verbal Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "conjunctions",
+        "coordinating conjunction",
+        "subordinating conjunction",
+        "correlative conjunction"
+      ],
+      "aliases": [
+        "conjunctions",
+        "conjunctions"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 153,
+      "id": "gate_da_t153_verb_noun_agreement",
+      "name": "Verb-noun agreement",
+      "canonicalName": "Verb-noun agreement",
+      "canonicalConceptId": "concept_verb_noun_agreement",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "A. Verbal Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "verb-noun agreement",
+        "subject-verb agreement",
+        "singular subject singular verb"
+      ],
+      "aliases": [
+        "verb-noun agreement",
+        "verb noun agreement"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 154,
+      "id": "gate_da_t154_other_parts_of_speech",
+      "name": "Other parts of speech",
+      "canonicalName": "Other parts of speech",
+      "canonicalConceptId": "concept_other_parts_of_speech",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "A. Verbal Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "other parts of speech",
+        "adverb",
+        "pronoun",
+        "interjection"
+      ],
+      "aliases": [
+        "other parts of speech",
+        "other parts of speech"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 155,
+      "id": "gate_da_t155_basic_vocabulary",
+      "name": "Basic vocabulary",
+      "canonicalName": "Basic vocabulary",
+      "canonicalConceptId": "concept_basic_vocabulary",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "A. Verbal Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "basic vocabulary",
+        "synonym",
+        "antonym",
+        "word meaning",
+        "vocabulary in context"
+      ],
+      "aliases": [
+        "basic vocabulary",
+        "basic vocabulary"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 156,
+      "id": "gate_da_t156_words_idioms_and_phrases_in_context",
+      "name": "Words, idioms and phrases in context",
+      "canonicalName": "Words, idioms and phrases in context",
+      "canonicalConceptId": "concept_words_idioms_and_phrases_in_context",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "A. Verbal Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "words, idioms and phrases in context",
+        "idiomatic expression",
+        "phrase in context",
+        "phrasal verb"
+      ],
+      "aliases": [
+        "words, idioms and phrases in context",
+        "words idioms and phrases in context"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 157,
+      "id": "gate_da_t157_reading_and_comprehension",
+      "name": "Reading and comprehension",
+      "canonicalName": "Reading and comprehension",
+      "canonicalConceptId": "concept_reading_and_comprehension",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "A. Verbal Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "reading and comprehension",
+        "reading comprehension passage",
+        "author's tone",
+        "inferred from passage"
+      ],
+      "aliases": [
+        "reading and comprehension",
+        "reading and comprehension"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 158,
+      "id": "gate_da_t158_narrative_sequencing",
+      "name": "Narrative sequencing",
+      "canonicalName": "Narrative sequencing",
+      "canonicalConceptId": "concept_narrative_sequencing",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "A. Verbal Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "narrative sequencing",
+        "coherent narrative",
+        "sentence sequence",
+        "narrative order"
+      ],
+      "aliases": [
+        "narrative sequencing",
+        "narrative sequencing"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 159,
+      "id": "gate_da_t159_data_interpretation",
+      "name": "Data interpretation",
+      "canonicalName": "Data interpretation",
+      "canonicalConceptId": "concept_data_interpretation",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "B. Quantitative Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "data interpretation",
+        "interpreting data",
+        "chart analysis",
+        "data table interpretation"
+      ],
+      "aliases": [
+        "data interpretation",
+        "data interpretation"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 160,
+      "id": "gate_da_t160_bar_graphs",
+      "name": "Bar graphs",
+      "canonicalName": "Bar graphs",
+      "canonicalConceptId": "concept_bar_graphs",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "B. Quantitative Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "bar graphs",
+        "bar chart",
+        "horizontal bar",
+        "vertical bar chart"
+      ],
+      "aliases": [
+        "bar graphs",
+        "bar graphs"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 161,
+      "id": "gate_da_t161_pie_charts",
+      "name": "Pie charts",
+      "canonicalName": "Pie charts",
+      "canonicalConceptId": "concept_pie_charts",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "B. Quantitative Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "pie charts",
+        "pie chart",
+        "sector angle in pie chart",
+        "percentage of pie"
+      ],
+      "aliases": [
+        "pie charts",
+        "pie charts"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 162,
+      "id": "gate_da_t162_other_data_graphs",
+      "name": "Other data graphs",
+      "canonicalName": "Other data graphs",
+      "canonicalConceptId": "concept_other_data_graphs",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "B. Quantitative Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "other data graphs",
+        "line graph",
+        "scatter plot",
+        "radar chart"
+      ],
+      "aliases": [
+        "other data graphs",
+        "other data graphs"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 163,
+      "id": "gate_da_t163_2_dimensional_plots",
+      "name": "2-dimensional plots",
+      "canonicalName": "2-dimensional plots",
+      "canonicalConceptId": "concept_2_dimensional_plots",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "B. Quantitative Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "2-dimensional plots",
+        "2d plot",
+        "cartesian coordinate plot",
+        "xy plot"
+      ],
+      "aliases": [
+        "2-dimensional plots",
+        "2 dimensional plots"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 164,
+      "id": "gate_da_t164_3_dimensional_plots",
+      "name": "3-dimensional plots",
+      "canonicalName": "3-dimensional plots",
+      "canonicalConceptId": "concept_3_dimensional_plots",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "B. Quantitative Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "3-dimensional plots",
+        "3d plot",
+        "surface plot",
+        "3d coordinate space"
+      ],
+      "aliases": [
+        "3-dimensional plots",
+        "3 dimensional plots"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 165,
+      "id": "gate_da_t165_maps",
+      "name": "Maps",
+      "canonicalName": "Maps",
+      "canonicalConceptId": "concept_maps",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "B. Quantitative Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "maps",
+        "reading maps",
+        "scale on map",
+        "contour map"
+      ],
+      "aliases": [
+        "maps",
+        "maps"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 166,
+      "id": "gate_da_t166_tables",
+      "name": "Tables",
+      "canonicalName": "Tables",
+      "canonicalConceptId": "concept_tables",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "B. Quantitative Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "tables",
+        "tabulated data",
+        "data table columns and rows"
+      ],
+      "aliases": [
+        "tables",
+        "tables"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 167,
+      "id": "gate_da_t167_numerical_computation",
+      "name": "Numerical computation",
+      "canonicalName": "Numerical computation",
+      "canonicalConceptId": "concept_numerical_computation",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "B. Quantitative Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "numerical computation",
+        "arithmetic computation",
+        "simplification of numbers",
+        "bodmas"
+      ],
+      "aliases": [
+        "numerical computation",
+        "numerical computation"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 168,
+      "id": "gate_da_t168_estimation",
+      "name": "Estimation",
+      "canonicalName": "Estimation",
+      "canonicalConceptId": "concept_estimation",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "B. Quantitative Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "estimation",
+        "approximate numerical calculation",
+        "order of magnitude estimation"
+      ],
+      "aliases": [
+        "estimation",
+        "estimation"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 169,
+      "id": "gate_da_t169_ratios",
+      "name": "Ratios",
+      "canonicalName": "Ratios",
+      "canonicalConceptId": "concept_ratios",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "B. Quantitative Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "ratios",
+        "ratio and proportion",
+        "ratio of quantities",
+        "proportional parts"
+      ],
+      "aliases": [
+        "ratios",
+        "ratios"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 170,
+      "id": "gate_da_t170_percentages",
+      "name": "Percentages",
+      "canonicalName": "Percentages",
+      "canonicalConceptId": "concept_percentages",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "B. Quantitative Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "percentages",
+        "percentage increase",
+        "percentage decrease",
+        "percent of a quantity"
+      ],
+      "aliases": [
+        "percentages",
+        "percentages"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 171,
+      "id": "gate_da_t171_powers",
+      "name": "Powers",
+      "canonicalName": "Powers",
+      "canonicalConceptId": "concept_powers",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "B. Quantitative Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "powers",
+        "power of a number",
+        "square and cube",
+        "base raised to power"
+      ],
+      "aliases": [
+        "powers",
+        "powers"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 172,
+      "id": "gate_da_t172_exponents",
+      "name": "Exponents",
+      "canonicalName": "Exponents",
+      "canonicalConceptId": "concept_exponents",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "B. Quantitative Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "exponents",
+        "laws of exponents",
+        "exponential notation",
+        "negative exponents"
+      ],
+      "aliases": [
+        "exponents",
+        "exponents"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 173,
+      "id": "gate_da_t173_logarithms",
+      "name": "Logarithms",
+      "canonicalName": "Logarithms",
+      "canonicalConceptId": "concept_logarithms",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "B. Quantitative Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "logarithms",
+        "logarithm properties",
+        "log base 10",
+        "natural logarithm ln"
+      ],
+      "aliases": [
+        "logarithms",
+        "logarithms"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 174,
+      "id": "gate_da_t174_permutations_and_combinations",
+      "name": "Permutations and combinations",
+      "canonicalName": "Permutations and combinations",
+      "canonicalConceptId": "concept_permutations_and_combinations",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "B. Quantitative Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "permutations and combinations",
+        "counting selections and arrangements",
+        "npr and ncr in ga"
+      ],
+      "aliases": [
+        "permutations and combinations",
+        "permutations and combinations"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 175,
+      "id": "gate_da_t175_series",
+      "name": "Series",
+      "canonicalName": "Series",
+      "canonicalConceptId": "concept_series",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "B. Quantitative Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "series",
+        "number series",
+        "arithmetic progression ap",
+        "geometric progression gp"
+      ],
+      "aliases": [
+        "series",
+        "series"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 176,
+      "id": "gate_da_t176_mensuration",
+      "name": "Mensuration",
+      "canonicalName": "Mensuration",
+      "canonicalConceptId": "concept_mensuration",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "B. Quantitative Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "mensuration",
+        "area of plane figures",
+        "volume of solids",
+        "perimeter and surface area"
+      ],
+      "aliases": [
+        "mensuration",
+        "mensuration"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 177,
+      "id": "gate_da_t177_geometry",
+      "name": "Geometry",
+      "canonicalName": "Geometry",
+      "canonicalConceptId": "concept_geometry",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "B. Quantitative Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "geometry",
+        "triangles and circles geometry",
+        "parallel lines angles",
+        "pythagoras theorem"
+      ],
+      "aliases": [
+        "geometry",
+        "geometry"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 178,
+      "id": "gate_da_t178_elementary_statistics",
+      "name": "Elementary statistics",
+      "canonicalName": "Elementary statistics",
+      "canonicalConceptId": "concept_elementary_statistics",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "B. Quantitative Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "elementary statistics",
+        "mean median mode of dataset",
+        "range and standard deviation in ga"
+      ],
+      "aliases": [
+        "elementary statistics",
+        "elementary statistics"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 179,
+      "id": "gate_da_t179_elementary_probability",
+      "name": "Elementary probability",
+      "canonicalName": "Elementary probability",
+      "canonicalConceptId": "concept_elementary_probability",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "B. Quantitative Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "elementary probability",
+        "coin toss dice roll probability",
+        "favorable outcomes over total"
+      ],
+      "aliases": [
+        "elementary probability",
+        "elementary probability"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 180,
+      "id": "gate_da_t180_logic",
+      "name": "Logic",
+      "canonicalName": "Logic",
+      "canonicalConceptId": "concept_logic",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "C. Analytical Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "logic",
+        "logical statements",
+        "premise and conclusion",
+        "logical consistency"
+      ],
+      "aliases": [
+        "logic",
+        "logic"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 181,
+      "id": "gate_da_t181_deduction",
+      "name": "Deduction",
+      "canonicalName": "Deduction",
+      "canonicalConceptId": "concept_deduction",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "C. Analytical Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "deduction",
+        "deductive reasoning",
+        "syllogistic deduction",
+        "logically follows"
+      ],
+      "aliases": [
+        "deduction",
+        "deduction"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 182,
+      "id": "gate_da_t182_induction",
+      "name": "Induction",
+      "canonicalName": "Induction",
+      "canonicalConceptId": "concept_induction",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "C. Analytical Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "induction",
+        "inductive reasoning",
+        "generalizing from pattern",
+        "next in pattern"
+      ],
+      "aliases": [
+        "induction",
+        "induction"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 183,
+      "id": "gate_da_t183_analogy",
+      "name": "Analogy",
+      "canonicalName": "Analogy",
+      "canonicalConceptId": "concept_analogy",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "C. Analytical Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "analogy",
+        "verbal analogy",
+        "is to as",
+        "analogous relationship",
+        "pair analogy"
+      ],
+      "aliases": [
+        "analogy",
+        "analogy"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 184,
+      "id": "gate_da_t184_numerical_relations",
+      "name": "Numerical relations",
+      "canonicalName": "Numerical relations",
+      "canonicalConceptId": "concept_numerical_relations",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "C. Analytical Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "numerical relations",
+        "relation between numbers",
+        "number pattern puzzle"
+      ],
+      "aliases": [
+        "numerical relations",
+        "numerical relations"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 185,
+      "id": "gate_da_t185_numerical_reasoning",
+      "name": "Numerical reasoning",
+      "canonicalName": "Numerical reasoning",
+      "canonicalConceptId": "concept_numerical_reasoning",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "C. Analytical Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "numerical reasoning",
+        "mathematical reasoning",
+        "quantitative logic puzzle"
+      ],
+      "aliases": [
+        "numerical reasoning",
+        "numerical reasoning"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 186,
+      "id": "gate_da_t186_transformation_of_shapes",
+      "name": "Transformation of shapes",
+      "canonicalName": "Transformation of shapes",
+      "canonicalConceptId": "concept_transformation_of_shapes",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "D. Spatial Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "transformation of shapes",
+        "geometric transformation",
+        "shape transformation"
+      ],
+      "aliases": [
+        "transformation of shapes",
+        "transformation of shapes"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 187,
+      "id": "gate_da_t187_translation",
+      "name": "Translation",
+      "canonicalName": "Translation",
+      "canonicalConceptId": "concept_translation",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "D. Spatial Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "translation",
+        "sliding a shape",
+        "horizontal and vertical translation"
+      ],
+      "aliases": [
+        "translation",
+        "translation"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 188,
+      "id": "gate_da_t188_rotation",
+      "name": "Rotation",
+      "canonicalName": "Rotation",
+      "canonicalConceptId": "concept_rotation",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "D. Spatial Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "rotation",
+        "clockwise rotation",
+        "counter-clockwise rotation",
+        "rotated by degrees"
+      ],
+      "aliases": [
+        "rotation",
+        "rotation"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 189,
+      "id": "gate_da_t189_scaling",
+      "name": "Scaling",
+      "canonicalName": "Scaling",
+      "canonicalConceptId": "concept_scaling",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "D. Spatial Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "scaling",
+        "dilation of shape",
+        "enlargement and reduction of figure"
+      ],
+      "aliases": [
+        "scaling",
+        "scaling"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 190,
+      "id": "gate_da_t190_mirroring",
+      "name": "Mirroring",
+      "canonicalName": "Mirroring",
+      "canonicalConceptId": "concept_mirroring",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "D. Spatial Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "mirroring",
+        "mirror image",
+        "reflection across axis",
+        "lateral inversion"
+      ],
+      "aliases": [
+        "mirroring",
+        "mirroring"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 191,
+      "id": "gate_da_t191_assembling_shapes",
+      "name": "Assembling shapes",
+      "canonicalName": "Assembling shapes",
+      "canonicalConceptId": "concept_assembling_shapes",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "D. Spatial Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "assembling shapes",
+        "fitting pieces together",
+        "combining geometric fragments"
+      ],
+      "aliases": [
+        "assembling shapes",
+        "assembling shapes"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 192,
+      "id": "gate_da_t192_grouping_shapes",
+      "name": "Grouping shapes",
+      "canonicalName": "Grouping shapes",
+      "canonicalConceptId": "concept_grouping_shapes",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "D. Spatial Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "grouping shapes",
+        "classifying figures",
+        "odd figure out",
+        "grouping patterns"
+      ],
+      "aliases": [
+        "grouping shapes",
+        "grouping shapes"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 193,
+      "id": "gate_da_t193_paper_folding",
+      "name": "Paper folding",
+      "canonicalName": "Paper folding",
+      "canonicalConceptId": "concept_paper_folding",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "D. Spatial Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "paper folding",
+        "folded sheet of paper",
+        "crease lines in paper folding"
+      ],
+      "aliases": [
+        "paper folding",
+        "paper folding"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 194,
+      "id": "gate_da_t194_paper_cutting",
+      "name": "Paper cutting",
+      "canonicalName": "Paper cutting",
+      "canonicalConceptId": "concept_paper_cutting",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "D. Spatial Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "paper cutting",
+        "punched hole in folded paper",
+        "unfolded cut paper pattern"
+      ],
+      "aliases": [
+        "paper cutting",
+        "paper cutting"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 195,
+      "id": "gate_da_t195_patterns_in_2_dimensions",
+      "name": "Patterns in 2 dimensions",
+      "canonicalName": "Patterns in 2 dimensions",
+      "canonicalConceptId": "concept_patterns_in_2_dimensions",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "D. Spatial Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "patterns in 2 dimensions",
+        "2d pattern matrix",
+        "grid pattern completion"
+      ],
+      "aliases": [
+        "patterns in 2 dimensions",
+        "patterns in 2 dimensions"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    },
+    {
+      "sno": 196,
+      "id": "gate_da_t196_patterns_in_3_dimensions",
+      "name": "Patterns in 3 dimensions",
+      "canonicalName": "Patterns in 3 dimensions",
+      "canonicalConceptId": "concept_patterns_in_3_dimensions",
+      "sectionId": "gate_da_sec_8",
+      "sectionName": "Section 8 — General Aptitude",
+      "subSection": "D. Spatial Aptitude",
+      "nodeType": "TOPIC",
+      "keywords": [
+        "patterns in 3 dimensions",
+        "3d pattern folding",
+        "cube net",
+        "spatial pattern of solid"
+      ],
+      "aliases": [
+        "patterns in 3 dimensions",
+        "patterns in 3 dimensions"
+      ],
+      "provenance": {
+        "source": "OFFICIAL_GATE_DA_SYLLABUS",
+        "authority": "GATE Organizing Committee",
+        "syllabusYear": "2024-2026"
+      }
+    }
+  ]
+}

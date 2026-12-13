@@ -22,9 +22,16 @@ import {
   RotateCcw,
   ClipboardCheck,
   ChevronRight,
+  ChevronDown,
+  Search,
 } from 'lucide-react';
 import { ExamPaper } from '../types';
-import { COMPETITIVE_EXAMS_CATALOG } from '../data/exams/catalog';
+import {
+  COMPETITIVE_EXAMS_CATALOG,
+  ECET_BRANCHES,
+  GATE_DISCIPLINES,
+  SSC_CHSL_TIERS,
+} from '../data/exams/catalog';
 import {
   TopicPracticeService,
   PracticeTestConfig,
@@ -36,6 +43,12 @@ import {
 } from '../services/practice/topicPracticeService';
 import { TopicPracticeCloudSync } from '../services/practice/topicPracticeCloudSync';
 import { isRemoteUser } from '../services/examSessionService';
+import {
+  QuestionSourceMode,
+  getSavedQuestionSourceMode,
+  saveQuestionSourceMode,
+  PROVISIONAL_TRUST_NOTICE,
+} from '../services/practice/questionEligibilityService';
 
 export interface TopicPracticeScreenProps {
   initialExamId?: string;
@@ -53,6 +66,21 @@ export interface TopicPracticeScreenProps {
  * 2. TOPIC_PRACTICE — Topic-wise Test (focused practice by subject and topics)
  */
 export type TestingMode = 'FULL_LENGTH' | 'TOPIC_PRACTICE';
+
+export type SubjectAvailabilityStatus =
+  | 'Available for practice'
+  | 'Partially available'
+  | 'Classification in progress'
+  | 'Awaiting staff review'
+  | 'No questions currently available';
+
+export function getSubjectAvailabilityStatus(subj: SubjectCatalogItem): SubjectAvailabilityStatus {
+  if (subj.totalQuestions >= 20) return 'Available for practice';
+  if (subj.totalQuestions > 0) return 'Partially available';
+  if (subj.provisionalQuestions > 0) return 'Classification in progress';
+  if (subj.pendingReviewQuestions > 0 || subj.unclassifiedQuestions > 0) return 'Awaiting staff review';
+  return 'No questions currently available';
+}
 
 const DIFFICULTY_OPTIONS: Array<{ id: 'mixed' | 'easy' | 'hard'; label: string; shortLabel: string }> = [
   { id: 'mixed', label: 'Mixed / Balanced', shortLabel: 'Mixed / Balanced' },
@@ -79,7 +107,77 @@ export const TopicPracticeScreen: React.FC<TopicPracticeScreenProps> = ({
   onNavigateToFullLength,
 }) => {
   // Step & Selection State
-  const [selectedExamId, setSelectedExamId] = useState<string>(initialExamId);
+  const [selectedExamId, setSelectedExamId] = useState<string>(() => {
+    const lower = initialExamId.toLowerCase();
+    if (lower.startsWith('gate-') && lower !== 'gate') return 'gate';
+    if (lower.startsWith('ssc-chsl-') && lower !== 'ssc-chsl') return 'ssc-chsl';
+    if (lower.startsWith('ap-ecet-') && lower !== 'ap-ecet') return 'ap-ecet';
+    if ((lower.startsWith('tg-ecet-') || lower.startsWith('ts-ecet')) && lower !== 'tg-ecet') return 'tg-ecet';
+    if (lower === 'ts-eapcet' || lower === 'ts-eamcet' || lower === 'tg-eamcet') return 'tg-eapcet';
+    if (lower === 'ap-eamcet') return 'ap-eapcet';
+    return initialExamId;
+  });
+  const [selectedGateDiscipline, setSelectedGateDiscipline] = useState<string>(() => {
+    if (initialExamId.startsWith('gate-') && initialExamId !== 'gate') {
+      return initialExamId.replace('gate-', '');
+    }
+    return 'all';
+  });
+  const [selectedEcetBranch, setSelectedEcetBranch] = useState<string>(() => {
+    const m = initialExamId.toLowerCase().match(/^(?:ap|tg|ts)-ecet-([a-z]+)$/);
+    return m ? m[1] : 'all';
+  });
+  const [selectedSscTier, setSelectedSscTier] = useState<string>(() => {
+    if (initialExamId.includes('tier1') || initialExamId.includes('tier-1')) return 'tier1';
+    if (initialExamId.includes('tier2') || initialExamId.includes('tier-2')) return 'tier2';
+    return 'all';
+  });
+  const [disciplineSearchQuery, setDisciplineSearchQuery] = useState<string>('');
+  const [showAllDisciplines, setShowAllDisciplines] = useState<boolean>(false);
+  const [topicSearchQuery, setTopicSearchQuery] = useState<string>('');
+  const [showOnlyAvailableTopics, setShowOnlyAvailableTopics] = useState<boolean>(false);
+
+  const effectiveExamId = useMemo(() => {
+    if (selectedExamId === 'gate') {
+      if (selectedGateDiscipline && selectedGateDiscipline !== 'all') {
+        return `gate-${selectedGateDiscipline}`;
+      }
+      return 'gate';
+    }
+    if (selectedExamId === 'ap-ecet' || selectedExamId === 'tg-ecet') {
+      if (selectedEcetBranch && selectedEcetBranch !== 'all') {
+        return `${selectedExamId}-${selectedEcetBranch}`;
+      }
+      return selectedExamId;
+    }
+    if (selectedExamId === 'ssc-chsl') {
+      if (selectedSscTier === 'tier1') return 'ssc-chsl-tier1';
+      if (selectedSscTier === 'tier2') return 'ssc-chsl-tier2';
+      return 'ssc-chsl';
+    }
+    return selectedExamId;
+  }, [selectedExamId, selectedGateDiscipline, selectedEcetBranch, selectedSscTier]);
+
+  const activeTrackLabel = useMemo(() => {
+    if (selectedExamId === 'gate') {
+      if (selectedGateDiscipline === 'all') return 'All Disciplines / Core View';
+      const disc = GATE_DISCIPLINES.find((d) => d.code === selectedGateDiscipline);
+      return disc ? `${disc.name} (${disc.code.toUpperCase()})` : selectedGateDiscipline.toUpperCase();
+    }
+    if (selectedExamId === 'ap-ecet' || selectedExamId === 'tg-ecet') {
+      if (selectedEcetBranch === 'all') return 'All Engineering Branches (MPC + Core)';
+      const br = ECET_BRANCHES.find((b) => b.code === selectedEcetBranch);
+      return br ? `${br.name} (${br.label})` : selectedEcetBranch.toUpperCase();
+    }
+    if (selectedExamId === 'ssc-chsl') {
+      if (selectedSscTier === 'tier1') return 'Tier 1 (Computer-Based Exam)';
+      if (selectedSscTier === 'tier2') return 'Tier 2 (Computer Knowledge & Descriptive)';
+      return 'All Tiers (Combined Syllabus)';
+    }
+    const examMeta = COMPETITIVE_EXAMS_CATALOG.find((e) => e.id === selectedExamId);
+    return examMeta?.name || selectedExamId.toUpperCase();
+  }, [selectedExamId, selectedGateDiscipline, selectedEcetBranch, selectedSscTier]);
+
   const [selectedSubjectId, setSelectedSubjectId] = useState<string>(initialSubjectId || '');
   const [selectedTopicIds, setSelectedTopicIds] = useState<string[]>(
     initialTopicId ? [initialTopicId] : []
@@ -92,16 +190,22 @@ export const TopicPracticeScreen: React.FC<TopicPracticeScreenProps> = ({
   const [durationMinutes, setDurationMinutes] = useState<number>(30);
   const [difficulty, setDifficulty] = useState<'easy' | 'medium' | 'hard' | 'mixed'>('mixed');
   const [source, setSource] = useState<'pyq' | 'practice' | 'both'>('both');
-  // Trust pool mode: strictly defaults to VERIFIED ONLY (false); provisional requires explicit opt-in
-  const [includeProvisional, setIncludeProvisional] = useState<boolean>(false);
+  // Trust pool mode: defaults globally to Verified + Provisional across ALL exams, persisted in localStorage
+  const [sourceMode, setSourceModeState] = useState<QuestionSourceMode>(() => getSavedQuestionSourceMode());
+  const setSourceMode = (mode: QuestionSourceMode) => {
+    setSourceModeState(mode);
+    saveQuestionSourceMode(mode);
+  };
+  const includeProvisional = sourceMode !== 'VERIFIED_ONLY';
+  const provisionalOnly = sourceMode === 'PROVISIONAL_ONLY';
   const [catalogRevision, setCatalogRevision] = useState<number>(0);
 
   // Cloud-merged performance history & recommendations state
   const [performanceHistory, setPerformanceHistory] = useState<TopicPerformanceStat[]>(() =>
-    TopicPracticeService.getTopicPerformanceHistory(userId, initialExamId)
+    TopicPracticeService.getTopicPerformanceHistory(userId, effectiveExamId)
   );
   const [recommendations, setRecommendations] = useState<PracticeRecommendation[]>(() =>
-    TopicPracticeService.getRecommendations(userId, initialExamId)
+    TopicPracticeService.getRecommendations(userId, effectiveExamId)
   );
   const [historyCloudSynced, setHistoryCloudSynced] = useState<boolean>(false);
   const [historyCloudNote, setHistoryCloudNote] = useState<string | null>(null);
@@ -113,7 +217,7 @@ export const TopicPracticeScreen: React.FC<TopicPracticeScreenProps> = ({
   // Hydrate authoritative staff classifications (VERIFIED, REJECTED, PENDING_REVIEW) from Supabase
   useEffect(() => {
     let active = true;
-    TopicPracticeCloudSync.hydrateVerifiedClassificationsRemote(selectedExamId)
+    TopicPracticeCloudSync.hydrateVerifiedClassificationsRemote(effectiveExamId)
       .then((res) => {
         if (active && res.applied > 0) {
           TopicPracticeService.clearIndexCache();
@@ -124,15 +228,15 @@ export const TopicPracticeScreen: React.FC<TopicPracticeScreenProps> = ({
     return () => {
       active = false;
     };
-  }, [selectedExamId]);
+  }, [effectiveExamId]);
 
   // Fetch & merge cloud practice history + weak-topic recommendations (with honest offline status)
   useEffect(() => {
     let active = true;
     // Immediately render local baseline, then merge authoritative cloud rows
-    const localStats = TopicPracticeService.getTopicPerformanceHistory(userId, selectedExamId);
+    const localStats = TopicPracticeService.getTopicPerformanceHistory(userId, effectiveExamId);
     setPerformanceHistory(localStats);
-    setRecommendations(TopicPracticeService.buildRecommendationsFromStats(localStats, selectedExamId));
+    setRecommendations(TopicPracticeService.buildRecommendationsFromStats(localStats, effectiveExamId));
 
     if (!isRemoteUser(userId)) {
       setHistoryCloudSynced(false);
@@ -140,7 +244,7 @@ export const TopicPracticeScreen: React.FC<TopicPracticeScreenProps> = ({
       return;
     }
 
-    TopicPracticeService.getRecommendationsMerged(userId, selectedExamId)
+    TopicPracticeService.getRecommendationsMerged(userId, effectiveExamId)
       .then((merged) => {
         if (!active) return;
         setPerformanceHistory(merged.stats);
@@ -161,18 +265,16 @@ export const TopicPracticeScreen: React.FC<TopicPracticeScreenProps> = ({
     return () => {
       active = false;
     };
-  }, [userId, selectedExamId]);
+  }, [userId, effectiveExamId]);
 
   // Load Exam Catalog and taxonomy (recomputes after cloud classification hydration)
   const examCatalog = useMemo(() => {
-    return TopicPracticeService.getPracticeCatalog(selectedExamId);
-  }, [selectedExamId, catalogRevision]);
+    return TopicPracticeService.getPracticeCatalog(effectiveExamId);
+  }, [effectiveExamId, catalogRevision]);
 
-  // Available subjects: show subjects with verified questions OR (in provisional mode / transparently) provisional questions
+  // Available subjects: never hide a valid exam discipline; retain all subjects with truthful availability state
   const availableSubjects = useMemo(() => {
-    return examCatalog.subjects.filter(
-      (s) => s.totalQuestions > 0 || s.provisionalQuestions > 0
-    );
+    return examCatalog.subjects;
   }, [examCatalog]);
 
   // Set default subject if none selected or invalid for current exam
@@ -187,12 +289,10 @@ export const TopicPracticeScreen: React.FC<TopicPracticeScreenProps> = ({
               )
             )
           : undefined;
-        const defaultSubj =
-          subjectForInitialTopic ||
-          availableSubjects.find((s) => s.id === 'data_science_ai') ||
-          availableSubjects.find((s) => s.id === 'machine_learning') ||
-          availableSubjects[0];
-        setSelectedSubjectId(defaultSubj.id);
+        const defaultSubj = subjectForInitialTopic || availableSubjects[0];
+        if (defaultSubj) {
+          setSelectedSubjectId(defaultSubj.id);
+        }
       }
     }
   }, [availableSubjects, selectedSubjectId, initialTopicId]);
@@ -221,21 +321,27 @@ export const TopicPracticeScreen: React.FC<TopicPracticeScreenProps> = ({
     if (!selectedTopicIds.length) return 0;
     try {
       const matchingPool = TopicPracticeService.getMatchingQuestionPool(
-        selectedExamId,
+        effectiveExamId,
         selectedTopicIds,
         {
           difficulty,
           source,
           includeProvisional,
+          provisionalOnly,
         }
       );
       return matchingPool.length;
     } catch {
       return 0;
     }
-  }, [selectedExamId, selectedTopicIds, difficulty, source, includeProvisional, catalogRevision]);
+  }, [effectiveExamId, selectedTopicIds, difficulty, source, includeProvisional, provisionalOnly, catalogRevision]);
 
-  const poolTrustLabel = includeProvisional ? 'eligible (provisional)' : 'verified';
+  const poolTrustLabel =
+    sourceMode === 'VERIFIED_ONLY'
+      ? 'verified'
+      : sourceMode === 'PROVISIONAL_ONLY'
+      ? 'provisional'
+      : 'eligible (provisional)';
 
   // A, B, C synchronized validation: requestedCount vs eligibleCount vs plannedGeneratedCount
   const countValidation = useMemo(() => {
@@ -277,15 +383,47 @@ export const TopicPracticeScreen: React.FC<TopicPracticeScreenProps> = ({
     }));
   }, [currentSubject, selectedTopicIds]);
 
-  const getTopicPoolCount = (topic: { verifiedQuestionCount: number; provisionalQuestionCount: number }) =>
-    includeProvisional
-      ? topic.verifiedQuestionCount + topic.provisionalQuestionCount
-      : topic.verifiedQuestionCount;
+  const getTopicPoolCount = (topic: { id: string; verifiedQuestionCount: number; provisionalQuestionCount: number }) => {
+    if (difficulty !== 'mixed' || source !== 'both') {
+      try {
+        return TopicPracticeService.getMatchingQuestionPool(effectiveExamId, [topic.id], {
+          difficulty,
+          source,
+          includeProvisional,
+          provisionalOnly,
+        }).length;
+      } catch {
+        return 0;
+      }
+    }
+    if (sourceMode === 'VERIFIED_ONLY') return topic.verifiedQuestionCount;
+    if (sourceMode === 'PROVISIONAL_ONLY') return topic.provisionalQuestionCount;
+    return topic.verifiedQuestionCount + topic.provisionalQuestionCount;
+  };
 
   const selectableTopicCount = useMemo(() => {
     if (!currentSubject) return 0;
     return currentSubject.topics.filter((t) => getTopicPoolCount(t) > 0).length;
-  }, [currentSubject, includeProvisional]);
+  }, [currentSubject, sourceMode, difficulty, source]);
+
+  const displayedTopics = useMemo(() => {
+    if (!currentSubject) return [];
+    const q = topicSearchQuery.trim().toLowerCase();
+    const filtered = currentSubject.topics.filter((t) => {
+      const count = getTopicPoolCount(t);
+      if (showOnlyAvailableTopics && count === 0) return false;
+      if (!q) return true;
+      const matchesTopic = t.name.toLowerCase().includes(q);
+      const matchesSub = t.subtopics?.some((s) => s.name.toLowerCase().includes(q));
+      return matchesTopic || Boolean(matchesSub);
+    });
+    // Surface topics that actually have questions first so students don't have to scroll past empty topics
+    return [...filtered].sort((a, b) => {
+      const aHas = getTopicPoolCount(a) > 0 ? 1 : 0;
+      const bHas = getTopicPoolCount(b) > 0 ? 1 : 0;
+      return bHas - aHas;
+    });
+  }, [currentSubject, topicSearchQuery, showOnlyAvailableTopics, sourceMode, difficulty, source]);
 
   // Step completion calculation for 5-step progress indicator
   const stepStates = useMemo(() => {
@@ -395,7 +533,7 @@ export const TopicPracticeScreen: React.FC<TopicPracticeScreenProps> = ({
 
     try {
       const config: PracticeTestConfig = {
-        examId: selectedExamId,
+        examId: effectiveExamId,
         subjectId: selectedSubjectId,
         topicIds: selectedTopicIds,
         questionCount: countValidation.plannedGeneratedCount,
@@ -405,6 +543,8 @@ export const TopicPracticeScreen: React.FC<TopicPracticeScreenProps> = ({
         source,
         userId,
         includeProvisional,
+        provisionalOnly,
+        autoClamp: true,
       };
 
       const paper = TopicPracticeService.generatePracticeTest(config);
@@ -418,8 +558,10 @@ export const TopicPracticeScreen: React.FC<TopicPracticeScreenProps> = ({
   const selectedExam = COMPETITIVE_EXAMS_CATALOG.find((e) => e.id === selectedExamId);
 
   const markingSchemeLabel =
-    selectedExamId === 'gate'
+    selectedExamId === 'gate' || selectedExamId.startsWith('gate-')
       ? '1 mark MCQ: -0.33 | 2 mark MCQ: -0.66 | MSQ & NAT: 0 negative mark'
+      : selectedSscTier === 'tier2'
+      ? '+3.0 correct | -1.00 negative'
       : '+2.0 correct | -0.50 negative';
 
   const activeDifficultyLabel =
@@ -606,63 +748,55 @@ export const TopicPracticeScreen: React.FC<TopicPracticeScreenProps> = ({
                 </span>
               </div>
 
-              {/* Truthful 4-Bucket Classification Integrity Summary & Explicit Pool Trust Toggle */}
+              {/* Compact 4-Bucket Classification Strip & Explicit Pool Trust Toggle */}
               <div
                 aria-label="Question classification breakdown"
-                className="rounded-xl bg-surface-elev2/50 dark:bg-darkSurface-elev2/40 border border-surface-border dark:border-darkSurface-border p-3.5 space-y-3"
+                className="rounded-xl bg-surface-elev2/40 dark:bg-darkSurface-elev2/30 border border-surface-border dark:border-darkSurface-border px-3 py-2.5 space-y-2.5"
               >
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-                  <div className="rounded-lg bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-2">
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
-                      Verified Eligible
-                    </div>
-                    <div
+                <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                  <span className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1">
+                    <span className="font-bold text-emerald-700 dark:text-emerald-400">Verified Eligible</span>
+                    <span
                       data-testid="catalog-verified-count"
-                      className="text-sm font-black text-emerald-700 dark:text-emerald-300"
+                      className="font-black text-emerald-700 dark:text-emerald-300"
                     >
                       {examCatalog.totalVerifiedQuestions.toLocaleString()}
-                    </div>
-                  </div>
-                  <div className="rounded-lg bg-amber-500/10 border border-amber-500/20 px-2.5 py-2">
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
-                      Provisional
-                    </div>
-                    <div
+                    </span>
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-lg bg-amber-500/10 border border-amber-500/20 px-2.5 py-1">
+                    <span className="font-bold text-amber-700 dark:text-amber-400">Provisional</span>
+                    <span
                       data-testid="catalog-provisional-count"
-                      className="text-sm font-black text-amber-700 dark:text-amber-300"
+                      className="font-black text-amber-700 dark:text-amber-300"
                     >
                       {examCatalog.totalProvisionalQuestions.toLocaleString()}
-                    </div>
-                  </div>
-                  <div className="rounded-lg bg-sky-500/10 border border-sky-500/20 px-2.5 py-2">
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400">
-                      Pending Review
-                    </div>
-                    <div
+                    </span>
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-lg bg-sky-500/10 border border-sky-500/20 px-2.5 py-1">
+                    <span className="font-bold text-sky-700 dark:text-sky-400">Pending Review</span>
+                    <span
                       data-testid="catalog-pending-count"
-                      className="text-sm font-black text-sky-700 dark:text-sky-300"
+                      className="font-black text-sky-700 dark:text-sky-300"
                     >
                       {examCatalog.totalPendingReviewQuestions.toLocaleString()}
-                    </div>
-                  </div>
-                  <div className="rounded-lg bg-surface-elev1 dark:bg-darkSurface-elev1 border border-surface-border dark:border-darkSurface-border px-2.5 py-2">
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-surface-muted dark:text-darkSurface-muted">
-                      Unclassified
-                    </div>
-                    <div
+                    </span>
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-lg bg-surface-elev1 dark:bg-darkSurface-elev1 border border-surface-border dark:border-darkSurface-border px-2.5 py-1">
+                    <span className="font-bold text-surface-muted dark:text-darkSurface-muted">Unclassified</span>
+                    <span
                       data-testid="catalog-unclassified-count"
-                      className="text-sm font-black text-surface-text dark:text-darkSurface-text"
+                      className="font-black text-surface-text dark:text-darkSurface-text"
                     >
                       {examCatalog.totalUnclassifiedQuestions.toLocaleString()}
-                    </div>
-                  </div>
+                    </span>
+                  </span>
                 </div>
 
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-surface-border/60 dark:border-darkSurface-border/60">
                   <div className="text-[11px] text-surface-muted dark:text-darkSurface-muted leading-snug">
-                    {includeProvisional ? (
+                    {sourceMode !== 'VERIFIED_ONLY' ? (
                       <span className="font-semibold text-amber-700 dark:text-amber-300">
-                        Provisional Practice Mode active: includes automated rule-classified questions awaiting staff verification.
+                        {PROVISIONAL_TRUST_NOTICE}
                       </span>
                     ) : (
                       <span>
@@ -670,42 +804,61 @@ export const TopicPracticeScreen: React.FC<TopicPracticeScreenProps> = ({
                       </span>
                     )}
                   </div>
-                  <div className="inline-flex items-center gap-1.5 shrink-0" role="group" aria-label="Question trust mode">
+                  <div className="inline-flex items-center gap-1.5 shrink-0 flex-wrap" role="group" aria-label="Question trust mode">
                     <button
                       type="button"
-                      aria-pressed={!includeProvisional}
+                      data-testid="mode-verified-plus-provisional"
+                      aria-label="Verified + Provisional (Default) - Include Provisional"
+                      aria-pressed={sourceMode === 'VERIFIED_AND_PROVISIONAL'}
                       onClick={() => {
-                        setIncludeProvisional(false);
+                        setSourceMode('VERIFIED_AND_PROVISIONAL');
                         setErrorMessage(null);
                       }}
-                      className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold border transition-colors ${
-                        !includeProvisional
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors ${
+                        sourceMode === 'VERIFIED_AND_PROVISIONAL'
+                          ? 'bg-amber-600 text-white border-amber-600 shadow-sm'
+                          : 'bg-white dark:bg-darkSurface-elev1 text-surface-text dark:text-darkSurface-text border-surface-border dark:border-darkSurface-border hover:border-amber-500/60'
+                      }`}
+                    >
+                      Verified + Provisional (Default)
+                    </button>
+                    <button
+                      type="button"
+                      data-testid="mode-provisional-only"
+                      aria-pressed={sourceMode === 'PROVISIONAL_ONLY'}
+                      onClick={() => {
+                        setSourceMode('PROVISIONAL_ONLY');
+                        setErrorMessage(null);
+                      }}
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors ${
+                        sourceMode === 'PROVISIONAL_ONLY'
+                          ? 'bg-amber-600 text-white border-amber-600 shadow-sm'
+                          : 'bg-white dark:bg-darkSurface-elev1 text-surface-text dark:text-darkSurface-text border-surface-border dark:border-darkSurface-border hover:border-amber-500/60'
+                      }`}
+                    >
+                      Provisional Only
+                    </button>
+                    <button
+                      type="button"
+                      data-testid="mode-verified-only"
+                      aria-pressed={sourceMode === 'VERIFIED_ONLY'}
+                      onClick={() => {
+                        setSourceMode('VERIFIED_ONLY');
+                        setErrorMessage(null);
+                      }}
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors ${
+                        sourceMode === 'VERIFIED_ONLY'
                           ? 'bg-brand-primary text-white border-brand-primary shadow-sm'
                           : 'bg-white dark:bg-darkSurface-elev1 text-surface-text dark:text-darkSurface-text border-surface-border dark:border-darkSurface-border hover:border-brand-primary/50'
                       }`}
                     >
                       Verified Only
                     </button>
-                    <button
-                      type="button"
-                      aria-pressed={includeProvisional}
-                      onClick={() => {
-                        setIncludeProvisional(true);
-                        setErrorMessage(null);
-                      }}
-                      className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold border transition-colors ${
-                        includeProvisional
-                          ? 'bg-amber-600 text-white border-amber-600 shadow-sm'
-                          : 'bg-white dark:bg-darkSurface-elev1 text-surface-text dark:text-darkSurface-text border-surface-border dark:border-darkSurface-border hover:border-amber-500/60'
-                      }`}
-                    >
-                      Include Provisional
-                    </button>
                   </div>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              <div className="flex flex-wrap gap-2">
                 {COMPETITIVE_EXAMS_CATALOG.map((exam) => {
                   const isSelected = selectedExamId === exam.id;
                   return (
@@ -715,43 +868,298 @@ export const TopicPracticeScreen: React.FC<TopicPracticeScreenProps> = ({
                       aria-pressed={isSelected}
                       onClick={() => {
                         setSelectedExamId(exam.id);
+                        setSelectedEcetBranch('all');
                         setSelectedSubjectId('');
                         setSelectedTopicIds([]);
+                        setTopicSearchQuery('');
                         setErrorMessage(null);
                       }}
-                      className={`flex items-center gap-3 p-3.5 rounded-xl text-left border transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 dark:focus-visible:ring-offset-darkSurface-elev1 ${
+                      className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-left border transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 dark:focus-visible:ring-offset-darkSurface-elev1 ${
                         isSelected
-                          ? 'bg-brand-primary/10 dark:bg-brand-primary/15 border-brand-primary ring-1 ring-brand-primary/30 shadow-sm'
-                          : 'bg-surface-elev2/40 dark:bg-darkSurface-elev2/40 border-surface-border dark:border-darkSurface-border hover:border-brand-primary/50 hover:bg-surface-elev2 dark:hover:bg-darkSurface-elev2'
+                          ? 'bg-brand-primary text-white border-brand-primary shadow-sm font-bold'
+                          : 'bg-surface-elev2/40 dark:bg-darkSurface-elev2/40 border-surface-border dark:border-darkSurface-border text-surface-text dark:text-darkSurface-text hover:border-brand-primary/50 hover:bg-surface-elev2 dark:hover:bg-darkSurface-elev2'
                       }`}
                     >
-                      <div
-                        className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 font-extrabold text-[11px] tracking-tight transition-colors ${
-                          isSelected
-                            ? 'bg-brand-primary text-white shadow-sm'
-                            : 'bg-surface-elev2 dark:bg-darkSurface-elev2 text-surface-muted dark:text-darkSurface-muted border border-surface-border/80 dark:border-darkSurface-border'
-                        }`}
-                      >
-                        {(exam.name.split(' ')[0] || exam.id).slice(0, 4).toUpperCase()}
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center justify-between gap-1.5">
-                          <h3 className="text-sm font-bold text-surface-text dark:text-darkSurface-text leading-snug truncate">
-                            {exam.name}
-                          </h3>
-                          {isSelected && (
-                            <Check className="w-4 h-4 text-brand-primary stroke-[3] shrink-0" />
-                          )}
-                        </div>
-                        <p className="text-[11px] text-surface-muted dark:text-darkSurface-muted truncate mt-0.5">
-                          {exam.category}
-                        </p>
-                      </div>
+                      <span className="text-xs sm:text-sm font-bold leading-snug">{exam.name}</span>
+                      {isSelected && <Check className="w-3.5 h-3.5 stroke-[3] shrink-0" />}
                     </button>
                   );
                 })}
               </div>
+
+              {/* GATE 30-Discipline Selector */}
+              {selectedExamId === 'gate' && (
+                <div className="mt-3 pt-3 border-t border-surface-border dark:border-darkSurface-border space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-surface-muted dark:text-darkSurface-muted">
+                      GATE Discipline (All 30 Official Disciplines)
+                    </h3>
+                    <button
+                      type="button"
+                      aria-expanded={showAllDisciplines}
+                      onClick={() => setShowAllDisciplines((prev) => !prev)}
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-brand-primary hover:underline"
+                    >
+                      <span>{showAllDisciplines ? 'Hide full list' : 'Browse all 30'}</span>
+                      <ChevronDown className={`w-3.5 h-3.5 transition-transform ${showAllDisciplines ? 'rotate-180' : ''}`} />
+                    </button>
+                  </div>
+
+                  {/* Fast Switcher Pills */}
+                  <div className="flex flex-wrap gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedGateDiscipline('all');
+                        setSelectedSubjectId('');
+                        setSelectedTopicIds([]);
+                        setErrorMessage(null);
+                      }}
+                      className={`px-2.5 py-1 rounded-lg text-xs font-bold border transition-colors ${
+                        selectedGateDiscipline === 'all'
+                          ? 'bg-brand-primary text-white border-brand-primary shadow-sm'
+                          : 'bg-white dark:bg-darkSurface-elev1 text-surface-text dark:text-darkSurface-text border-surface-border dark:border-darkSurface-border hover:border-brand-primary/50'
+                      }`}
+                    >
+                      All Disciplines (Core View)
+                    </button>
+                    {['da', 'cs', 'ec', 'ee', 'me', 'ce'].map((code) => {
+                      const disc = GATE_DISCIPLINES.find((d) => d.code === code);
+                      const isDisSelected = selectedGateDiscipline === code;
+                      return (
+                        <button
+                          key={code}
+                          type="button"
+                          onClick={() => {
+                            setSelectedGateDiscipline(code);
+                            setSelectedSubjectId('');
+                            setSelectedTopicIds([]);
+                            setErrorMessage(null);
+                          }}
+                          className={`px-2.5 py-1 rounded-lg text-xs font-bold border transition-colors ${
+                            isDisSelected
+                              ? 'bg-brand-primary text-white border-brand-primary shadow-sm'
+                              : 'bg-white dark:bg-darkSurface-elev1 text-surface-text dark:text-darkSurface-text border-surface-border dark:border-darkSurface-border hover:border-brand-primary/50'
+                          }`}
+                        >
+                          {code.toUpperCase()}: {disc?.name.split(' ')[0]}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Expandable Search + All 30 GATE Disciplines Grid */}
+                  {showAllDisciplines && (
+                    <div className="space-y-2 pt-1 animate-in fade-in duration-150">
+                      <div className="relative w-full sm:w-72">
+                        <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-surface-muted dark:text-darkSurface-muted" />
+                        <input
+                          type="text"
+                          value={disciplineSearchQuery}
+                          onChange={(e) => setDisciplineSearchQuery(e.target.value)}
+                          placeholder="Filter 30 disciplines (e.g. DA, CS, ME)..."
+                          className="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg bg-surface-elev2/60 dark:bg-darkSurface-elev2/60 border border-surface-border dark:border-darkSurface-border text-surface-text dark:text-darkSurface-text focus:outline-none focus:ring-1 focus:ring-brand-primary"
+                        />
+                      </div>
+                      <div className="max-h-48 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 p-1.5 bg-surface-elev1/40 dark:bg-darkSurface-elev1/40 rounded-xl border border-surface-border/70 dark:border-darkSurface-border/70">
+                        {GATE_DISCIPLINES.filter(
+                          (d) =>
+                            d.code.toLowerCase().includes(disciplineSearchQuery.toLowerCase()) ||
+                            d.name.toLowerCase().includes(disciplineSearchQuery.toLowerCase())
+                        ).map((disc) => {
+                          const isDisSelected = selectedGateDiscipline === disc.code;
+                          return (
+                            <button
+                              key={disc.code}
+                              type="button"
+                              onClick={() => {
+                                setSelectedGateDiscipline(disc.code);
+                                setSelectedSubjectId('');
+                                setSelectedTopicIds([]);
+                                setDisciplineSearchQuery('');
+                                setShowAllDisciplines(false);
+                                setErrorMessage(null);
+                              }}
+                              className={`p-2.5 rounded-lg text-left border flex items-center justify-between gap-2 transition-all ${
+                                isDisSelected
+                                  ? 'bg-brand-primary/10 dark:bg-brand-primary/15 border-brand-primary text-brand-primary font-bold'
+                                  : 'bg-white dark:bg-darkSurface-elev1 border-surface-border dark:border-darkSurface-border hover:border-brand-primary/50 text-surface-text dark:text-darkSurface-text'
+                              }`}
+                            >
+                              <div className="min-w-0">
+                                <span className="text-[10px] uppercase font-black px-1.5 py-0.5 rounded bg-surface-elev2 dark:bg-darkSurface-elev2 mr-1.5">
+                                  {disc.code.toUpperCase()}
+                                </span>
+                                <span className="text-xs truncate">{disc.name}</span>
+                              </div>
+                              <span className="text-[10px] text-surface-muted dark:text-darkSurface-muted shrink-0">
+                                {disc.paperCount} Papers
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* ECET Engineering Branch Selector */}
+              {(selectedExamId === 'ap-ecet' || selectedExamId === 'tg-ecet') && (
+                <div className="mt-4 pt-4 border-t border-surface-border dark:border-darkSurface-border space-y-2.5">
+                  <div>
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-surface-muted dark:text-darkSurface-muted">
+                      ECET Diploma Engineering Branch
+                    </h3>
+                    <p className="text-xs text-surface-muted dark:text-darkSurface-muted">
+                      Select a branch to filter Mathematics, Physics, Chemistry, and your 100-question Core Engineering stream.
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedEcetBranch('all');
+                        setSelectedSubjectId('');
+                        setSelectedTopicIds([]);
+                        setErrorMessage(null);
+                      }}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors ${
+                        selectedEcetBranch === 'all'
+                          ? 'bg-brand-primary text-white border-brand-primary shadow-sm'
+                          : 'bg-white dark:bg-darkSurface-elev1 text-surface-text dark:text-darkSurface-text border-surface-border dark:border-darkSurface-border hover:border-brand-primary/50'
+                      }`}
+                    >
+                      All Branches
+                    </button>
+                    {ECET_BRANCHES.map((branch) => (
+                      <button
+                        key={branch.code}
+                        type="button"
+                        onClick={() => {
+                          setSelectedEcetBranch(branch.code);
+                          setSelectedSubjectId('');
+                          setSelectedTopicIds([]);
+                          setErrorMessage(null);
+                        }}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors ${
+                          selectedEcetBranch === branch.code
+                            ? 'bg-brand-primary text-white border-brand-primary shadow-sm'
+                            : 'bg-white dark:bg-darkSurface-elev1 text-surface-text dark:text-darkSurface-text border-surface-border dark:border-darkSurface-border hover:border-brand-primary/50'
+                        }`}
+                      >
+                        {branch.label} — {branch.name}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* SSC CHSL Tier Selector */}
+              {selectedExamId === 'ssc-chsl' && (
+                <div className="mt-4 pt-4 border-t border-surface-border dark:border-darkSurface-border space-y-3">
+                  <div>
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-surface-muted dark:text-darkSurface-muted">
+                      SSC CHSL Examination Tier
+                    </h3>
+                    <p className="text-xs text-surface-muted dark:text-darkSurface-muted">
+                      Select Tier 1 for Computer-Based Examination or Tier 2 for Computer Knowledge & Descriptive modules.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedSscTier('all');
+                        setSelectedSubjectId('');
+                        setSelectedTopicIds([]);
+                        setErrorMessage(null);
+                      }}
+                      className={`p-3 rounded-xl text-left border transition-all ${
+                        selectedSscTier === 'all'
+                          ? 'bg-brand-primary/10 dark:bg-brand-primary/15 border-brand-primary ring-1 ring-brand-primary/30 shadow-sm'
+                          : 'bg-surface-elev2/40 dark:bg-darkSurface-elev2/40 border-surface-border dark:border-darkSurface-border hover:border-brand-primary/50'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-1.5">
+                        <h4 className="text-xs font-bold text-surface-text dark:text-darkSurface-text">
+                          All Tiers (Combined)
+                        </h4>
+                        {selectedSscTier === 'all' && (
+                          <Check className="w-3.5 h-3.5 text-brand-primary stroke-[3]" />
+                        )}
+                      </div>
+                      <p className="text-[11px] text-surface-muted dark:text-darkSurface-muted mt-1">
+                        All 206 Papers (Tier 1 + Tier 2 full syllabus)
+                      </p>
+                    </button>
+
+                    {SSC_CHSL_TIERS.map((tier) => {
+                      const isTierSelected =
+                        selectedSscTier === (tier.tierId === 'ssc-chsl-tier1' ? 'tier1' : 'tier2');
+                      return (
+                        <button
+                          key={tier.tierId}
+                          type="button"
+                          onClick={() => {
+                            setSelectedSscTier(tier.tierId === 'ssc-chsl-tier1' ? 'tier1' : 'tier2');
+                            setSelectedSubjectId('');
+                            setSelectedTopicIds([]);
+                            setErrorMessage(null);
+                          }}
+                          className={`p-3 rounded-xl text-left border transition-all ${
+                            isTierSelected
+                              ? 'bg-brand-primary/10 dark:bg-brand-primary/15 border-brand-primary ring-1 ring-brand-primary/30 shadow-sm'
+                              : 'bg-surface-elev2/40 dark:bg-darkSurface-elev2/40 border-surface-border dark:border-darkSurface-border hover:border-brand-primary/50'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-1.5">
+                            <h4 className="text-xs font-bold text-surface-text dark:text-darkSurface-text">
+                              {tier.shortLabel}
+                            </h4>
+                            {isTierSelected && (
+                              <Check className="w-3.5 h-3.5 text-brand-primary stroke-[3]" />
+                            )}
+                          </div>
+                          <p className="text-[11px] text-surface-muted dark:text-darkSurface-muted mt-1 line-clamp-2">
+                            {tier.paperCount} Official Papers • {tier.durationMinutes} Mins
+                          </p>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
             </section>
+
+            {/* ── Official Syllabus Hierarchy Breadcrumb ───────────────────────── */}
+            <div className="rounded-xl bg-surface-elev2/30 dark:bg-darkSurface-elev2/20 border border-surface-border dark:border-darkSurface-border px-4 py-2.5 flex items-center gap-2 text-xs font-semibold text-surface-muted dark:text-darkSurface-muted flex-wrap">
+              <span className="text-[11px] uppercase tracking-wider font-bold text-surface-muted/80 dark:text-darkSurface-muted/80">
+                Syllabus Hierarchy:
+              </span>
+              <span className="text-surface-text dark:text-darkSurface-text font-bold">
+                {selectedExam?.name || selectedExamId.toUpperCase()}
+              </span>
+              <ChevronRight className="w-3.5 h-3.5 text-surface-muted/60 dark:text-darkSurface-muted/60 shrink-0" />
+              <span className="text-brand-primary font-bold">{activeTrackLabel}</span>
+              {currentSubject && (
+                <>
+                  <ChevronRight className="w-3.5 h-3.5 text-surface-muted/60 dark:text-darkSurface-muted/60 shrink-0" />
+                  <span className="text-surface-text dark:text-darkSurface-text font-bold">
+                    {currentSubject.name}
+                  </span>
+                </>
+              )}
+              {selectedTopicIds.length > 0 && (
+                <>
+                  <ChevronRight className="w-3.5 h-3.5 text-surface-muted/60 dark:text-darkSurface-muted/60 shrink-0" />
+                  <span className="text-brand-primary font-bold">
+                    {selectedTopicIds.length} {selectedTopicIds.length === 1 ? 'topic' : 'topics'} selected
+                  </span>
+                </>
+              )}
+            </div>
 
             {/* ── Step 2: Select Subject ────────────────────────────────────── */}
             <section
@@ -775,6 +1183,7 @@ export const TopicPracticeScreen: React.FC<TopicPracticeScreenProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {availableSubjects.map((subj) => {
                   const isSelected = selectedSubjectId === subj.id;
+                  const availability = getSubjectAvailabilityStatus(subj);
                   return (
                     <button
                       key={subj.id}
@@ -809,25 +1218,44 @@ export const TopicPracticeScreen: React.FC<TopicPracticeScreenProps> = ({
                         )}
                       </div>
 
-                      <div className="flex items-center justify-between gap-2 text-xs pt-2 border-t border-surface-border/60 dark:border-darkSurface-border/60 w-full">
+                      <div className="flex items-center justify-between gap-2 text-xs pt-2 border-t border-surface-border/60 dark:border-darkSurface-border/60 w-full flex-wrap">
                         <span className="text-surface-muted dark:text-darkSurface-muted font-medium">
                           {subj.topics.length} {subj.topics.length === 1 ? 'topic' : 'topics'}
                         </span>
-                        <span
-                          className={`font-bold px-2 py-0.5 rounded-md text-[11px] ${
-                            isSelected
-                              ? includeProvisional
-                                ? 'bg-amber-600 text-white'
-                                : 'bg-brand-primary text-white'
-                              : includeProvisional
-                              ? 'bg-amber-500/10 text-amber-700 dark:text-amber-300'
-                              : 'bg-brand-primary/10 text-brand-primary'
-                          }`}
-                        >
-                          {includeProvisional
-                            ? `${subj.totalQuestions + subj.provisionalQuestions} provisional Qs`
-                            : `${subj.totalQuestions} verified Qs`}
-                        </span>
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <span
+                            className={`px-1.5 py-0.5 rounded text-[10px] font-semibold ${
+                              availability === 'Available for practice'
+                                ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20'
+                                : availability === 'Partially available'
+                                ? 'bg-teal-500/10 text-teal-600 dark:text-teal-400 border border-teal-500/20'
+                                : availability === 'Classification in progress'
+                                ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20'
+                                : availability === 'Awaiting staff review'
+                                ? 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20'
+                                : 'bg-surface-elev3 dark:bg-darkSurface-elev3 text-surface-muted dark:text-darkSurface-muted border border-surface-border dark:border-darkSurface-border'
+                            }`}
+                          >
+                            {availability}
+                          </span>
+                          <span
+                            className={`font-bold px-2 py-0.5 rounded-md text-[11px] ${
+                              isSelected
+                                ? sourceMode !== 'VERIFIED_ONLY'
+                                  ? 'bg-amber-600 text-white'
+                                  : 'bg-brand-primary text-white'
+                                : sourceMode !== 'VERIFIED_ONLY'
+                                ? 'bg-amber-500/10 text-amber-700 dark:text-amber-300'
+                                : 'bg-brand-primary/10 text-brand-primary'
+                            }`}
+                          >
+                            {sourceMode === 'VERIFIED_ONLY'
+                              ? `${subj.totalQuestions} verified Qs`
+                              : sourceMode === 'PROVISIONAL_ONLY'
+                              ? `${subj.provisionalQuestions} provisional Qs`
+                              : `${subj.totalQuestions + subj.provisionalQuestions} eligible Qs`}
+                          </span>
+                        </div>
                       </div>
                     </button>
                   );
@@ -884,8 +1312,59 @@ export const TopicPracticeScreen: React.FC<TopicPracticeScreenProps> = ({
                   </div>
                 </div>
 
+                {/* Quick Topic Filter Bar */}
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                  <div className="relative flex-1">
+                    <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-surface-muted dark:text-darkSurface-muted" />
+                    <input
+                      type="text"
+                      value={topicSearchQuery}
+                      onChange={(e) => setTopicSearchQuery(e.target.value)}
+                      placeholder={`Find topic in ${currentSubject.name}...`}
+                      aria-label="Search topics in selected subject"
+                      className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl bg-surface-elev2/50 dark:bg-darkSurface-elev2/40 border border-surface-border dark:border-darkSurface-border text-surface-text dark:text-darkSurface-text focus:outline-none focus:ring-1 focus:ring-brand-primary"
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    aria-pressed={showOnlyAvailableTopics}
+                    onClick={() => setShowOnlyAvailableTopics((prev) => !prev)}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors shrink-0 ${
+                      showOnlyAvailableTopics
+                        ? 'bg-brand-primary/10 border-brand-primary text-brand-primary'
+                        : 'bg-white dark:bg-darkSurface-elev1 border-surface-border dark:border-darkSurface-border text-surface-muted hover:text-surface-text dark:hover:text-darkSurface-text'
+                    }`}
+                  >
+                    {showOnlyAvailableTopics
+                      ? `Showing Available (${selectableTopicCount})`
+                      : `Available Only (${selectableTopicCount})`}
+                  </button>
+                </div>
+
+                {displayedTopics.length === 0 ? (
+                  <div className="rounded-xl border border-dashed border-surface-border dark:border-darkSurface-border p-6 text-center space-y-2">
+                    <p className="text-sm font-semibold text-surface-text dark:text-darkSurface-text">
+                      No matching topics found
+                    </p>
+                    <p className="text-xs text-surface-muted dark:text-darkSurface-muted">
+                      {showOnlyAvailableTopics
+                        ? 'This filter hides empty topics with 0 eligible questions.'
+                        : 'Try a different keyword to find your syllabus topic.'}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setTopicSearchQuery('');
+                        setShowOnlyAvailableTopics(false);
+                      }}
+                      className="px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-primary/10 text-brand-primary hover:bg-brand-primary/20"
+                    >
+                      Reset topic filters
+                    </button>
+                  </div>
+                ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  {currentSubject.topics.map((topic) => {
+                  {displayedTopics.map((topic) => {
                     const isSelected = selectedTopicIds.includes(topic.id);
                     const topicPoolCount = getTopicPoolCount(topic);
                     const hasQuestions = topicPoolCount > 0;
@@ -947,7 +1426,7 @@ export const TopicPracticeScreen: React.FC<TopicPracticeScreenProps> = ({
                               }`}
                             >
                               {topicPoolCount} {topicPoolCount === 1 ? 'Q' : 'Qs'}
-                              {!includeProvisional &&
+                              {sourceMode === 'VERIFIED_ONLY' &&
                                 topic.verifiedQuestionCount === 0 &&
                                 topic.provisionalQuestionCount > 0 && (
                                   <span className="ml-1 opacity-75">
@@ -996,6 +1475,7 @@ export const TopicPracticeScreen: React.FC<TopicPracticeScreenProps> = ({
                     );
                   })}
                 </div>
+                )}
               </section>
             )}
 
@@ -1346,6 +1826,15 @@ export const TopicPracticeScreen: React.FC<TopicPracticeScreenProps> = ({
 
                 <div className="flex items-start justify-between gap-3">
                   <dt className="text-surface-muted dark:text-darkSurface-muted font-semibold shrink-0">
+                    Discipline / Tier
+                  </dt>
+                  <dd className="font-bold text-brand-primary text-right">
+                    {activeTrackLabel}
+                  </dd>
+                </div>
+
+                <div className="flex items-start justify-between gap-3">
+                  <dt className="text-surface-muted dark:text-darkSurface-muted font-semibold shrink-0">
                     Subject
                   </dt>
                   <dd className="font-bold text-surface-text dark:text-darkSurface-text text-right">
@@ -1607,6 +2096,16 @@ export const TopicPracticeScreen: React.FC<TopicPracticeScreenProps> = ({
                         <button
                           type="button"
                           onClick={() => {
+                            const matchedSubj = examCatalog?.subjects.find((s) =>
+                              s.topics.some(
+                                (t) =>
+                                  t.id === stat.topicId ||
+                                  t.subtopics?.some((st) => st.id === stat.topicId)
+                              )
+                            );
+                            if (matchedSubj) {
+                              setSelectedSubjectId(matchedSubj.id);
+                            }
                             setSelectedTopicIds([stat.topicId]);
                             scrollToSection('step-4-configure');
                           }}

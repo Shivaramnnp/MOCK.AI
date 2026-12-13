@@ -182,6 +182,10 @@ export function evaluateLineageHead(
 
     // Normalize referenced heads (deterministic unique set)
     const referencedHeads = [...new Set(event.resolvedConflictHeadVersionIds || [])];
+    const deterministicConflictAt = Math.max(
+      0,
+      ...relevantVersions.map((v) => Date.parse(v.effectiveFrom || '') || 0)
+    );
 
     for (const headId of referencedHeads) {
       const targetVer = relevantVersions.find((v) => v.resolutionVersionId === headId);
@@ -200,7 +204,7 @@ export function evaluateLineageHead(
             resolutionFamilyId,
             conflictingVersionIds: treeHeads.map((h) => h.resolutionVersionId).sort(),
             conflictReason: `Conflict resolution event references non-existent / dangling resolution version '${headId}'; fails closed`,
-            detectedAt: Date.now(),
+            detectedAt: deterministicConflictAt,
             isResolved: false,
           },
         };
@@ -226,7 +230,7 @@ export function evaluateLineageHead(
             resolutionFamilyId,
             conflictingVersionIds: treeHeads.map((h) => h.resolutionVersionId).sort(),
             conflictReason: `Conflict resolution event references unrelated historical version '${headId}' that is not an active competing head; fails closed`,
-            detectedAt: Date.now(),
+            detectedAt: deterministicConflictAt,
             isResolved: false,
           },
         };
@@ -258,6 +262,10 @@ export function evaluateLineageHead(
 
   // More than 1 head exists => LINEAGE_CONFLICT! Fail closed!
   // CRITICAL INVARIANT: Deterministic conflictId derived strictly from state; no Date.now()!
+  const deterministicConflictTs = Math.max(
+    0,
+    ...candidateHeads.map((v) => Date.parse(v.effectiveFrom || '') || 0)
+  );
   const conflictRecord: ResolutionConflictRecord = {
     conflictId: deriveConflictId({
       resolutionFamilyId,
@@ -266,7 +274,7 @@ export function evaluateLineageHead(
     resolutionFamilyId,
     conflictingVersionIds: candidateHeads.map((h) => h.resolutionVersionId).sort(),
     conflictReason: `Multiple competing lineage heads detected (${candidateHeads.length} heads); resolution failed closed`,
-    detectedAt: Date.now(),
+    detectedAt: deterministicConflictTs,
     isResolved: false,
   };
 

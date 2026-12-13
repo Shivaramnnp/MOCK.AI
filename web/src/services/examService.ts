@@ -110,11 +110,11 @@ export class ExamService {
 
   /**
    * Retrieve a specific paper by its unique ID.
-   * For synthetic Topic-wise Practice papers (`practice_*`), strictly requires `userId`
-   * and fails closed if missing — never scans other users' localStorage namespaces.
+   * For synthetic Topic-wise Practice / GATE DA mock papers (`practice_*`, `mock_gate_da_*`),
+   * strictly requires `userId` and fails closed if missing — never scans other users' localStorage namespaces.
    */
   static getPaperById(paperId: string, userId?: string): ExamPaper | undefined {
-    if (paperId.startsWith('practice_')) {
+    if (paperId.startsWith('practice_') || paperId.startsWith('mock_gate_da_')) {
       const effectiveUser = typeof userId === 'string' ? userId.trim() : '';
       if (!effectiveUser) {
         return undefined;
@@ -134,6 +134,9 @@ export class ExamService {
         } catch {
           // Non-fatal fallback
         }
+      }
+      if (paperId.startsWith('mock_gate_da_')) {
+        return getPaperById(paperId);
       }
       return undefined;
     }
@@ -180,8 +183,8 @@ export class ExamService {
    * Falls back to local JSON when Project 2 is unavailable.
    */
   static async getPaperByIdAsync(paperId: string, userId?: string): Promise<ExamPaper | undefined> {
-    // Check synthetic Topic-wise Practice papers strictly within userId scope (fail closed if missing)
-    if (paperId.startsWith('practice_')) {
+    // Check synthetic Topic-wise Practice & GATE DA mock papers strictly within userId scope (fail closed if missing)
+    if (paperId.startsWith('practice_') || paperId.startsWith('mock_gate_da_')) {
       const effectiveUser = typeof userId === 'string' ? userId.trim() : '';
       if (!effectiveUser) return undefined;
 
@@ -245,11 +248,72 @@ export class ExamService {
     ExamSessionService.queueAutosave(session);
   }
 
+  static hasQuestionKey(q: CompetitiveQuestion): boolean {
+    return Boolean(
+      q.isMta ||
+        (q.correctAnswer && String(q.correctAnswer).trim().length > 0) ||
+        (q.correctAnswerSet && q.correctAnswerSet.length > 0) ||
+        (q.correctAnswerSets && q.correctAnswerSets.length > 0) ||
+        (q.correctAnswerIndices && q.correctAnswerIndices.length > 0) ||
+        q.answerRange ||
+        (q.answerRanges && q.answerRanges.length > 0) ||
+        (q.correctAnswerIndex !== undefined && q.correctAnswerIndex >= 0)
+    );
+  }
+
+  /**
+   * Strict numeric evaluation for NAT responses (rejects trailing non-numeric text like "4abc",
+   * supports commas like "1,024", and checks both answerRanges and string correctAnswer fallbacks).
+   */
+  static isNatAnswerCorrect(
+    userNat: string | undefined,
+    q: Pick<CompetitiveQuestion, 'answerRange' | 'answerRanges' | 'correctAnswer'>
+  ): boolean {
+    if (typeof userNat !== 'string') return false;
+    const cleaned = userNat.trim().replace(/,/g, '');
+    if (!cleaned || !/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(cleaned)) {
+      return false;
+    }
+    const numVal = Number(cleaned);
+    if (!Number.isFinite(numVal)) return false;
+
+    const tolerance = 1e-4;
+    if (q.answerRanges && q.answerRanges.length > 0) {
+      return q.answerRanges.some(
+        (r) => numVal >= r.min - tolerance && numVal <= r.max + tolerance
+      );
+    }
+    if (q.answerRange) {
+      return numVal >= q.answerRange.min - tolerance && numVal <= q.answerRange.max + tolerance;
+    }
+    if (q.correctAnswer && typeof q.correctAnswer === 'string') {
+      const ca = q.correctAnswer.trim().replace(/,/g, '');
+      const rangeMatch = ca.match(
+        /^([+-]?(?:\d+\.?\d*|\.\d+))\s*(?:to|-)\s*([+-]?(?:\d+\.?\d*|\.\d+))$/i
+      );
+      if (rangeMatch) {
+        const min = Number(rangeMatch[1]);
+        const max = Number(rangeMatch[2]);
+        if (Number.isFinite(min) && Number.isFinite(max)) {
+          return numVal >= Math.min(min, max) - tolerance && numVal <= Math.max(min, max) + tolerance;
+        }
+      }
+      if (/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(ca)) {
+        const exact = Number(ca);
+        if (Number.isFinite(exact)) {
+          return numVal >= exact - tolerance && numVal <= exact + tolerance;
+        }
+      }
+    }
+    return false;
+  }
+
   /**
    * Retrieve the active exam session if one exists.
    */
-  static getActiveSession(paperId?: string, userId: string = 'guest'): ExamTestSession | null {
-    const sessions = ExamSessionService.getLocalSessions(userId);
+  static getActiveSession(paperId?: string, userId?: string): ExamTestSession | null {
+    const effectiveUid = userId || 'guest';
+    const sessions = ExamSessionService.getLocalSessions(effectiveUid);
     const candidate = sessions.find(
       (s) =>
         (s.status === 'IN_PROGRESS' || s.status === 'PAUSED') &&
@@ -257,7 +321,7 @@ export class ExamService {
     );
     if (candidate) {
       const remaining = ExamSessionService.calculateRemainingSeconds(candidate);
-      if (remaining <= 0) {
+      if (!candidate.isUntimed && candidate.shift !== 'Untimed Practice' && remaining <= 0) {
         candidate.status = 'EXPIRED';
         ExamSessionService.saveSessionLocal(candidate);
         return null;
@@ -266,22 +330,24 @@ export class ExamService {
       return candidate;
     }
 
-    // Check legacy single-session key as fallback
+    // Check legacy single-session key as fallback (enforcing isolation when userId is explicit)
+    if (typeof localStorage === 'undefined') return null;
     try {
       const data = localStorage.getItem(ACTIVE_SESSION_STORAGE_KEY);
       if (!data) return null;
       const session = JSON.parse(data) as ExamTestSession;
+      if (userId && session.userId && session.userId !== userId) return null;
       if (session.status !== 'IN_PROGRESS' && session.status !== 'PAUSED') return null;
       if (paperId && session.paperId !== paperId) return null;
       const remaining = ExamSessionService.calculateRemainingSeconds(session);
-      if (remaining <= 0) {
+      if (!session.isUntimed && session.shift !== 'Untimed Practice' && remaining <= 0) {
         session.status = 'EXPIRED';
         ExamSessionService.saveSessionLocal(session);
         return null;
       }
       session.timeRemainingSeconds = remaining;
       return session;
-    } catch (e) {
+    } catch {
       return null;
     }
   }
@@ -292,7 +358,14 @@ export class ExamService {
   static clearActiveSession(userId: string = 'guest'): void {
     if (typeof localStorage !== 'undefined') {
       try {
-        localStorage.removeItem(ACTIVE_SESSION_STORAGE_KEY);
+        localStorage.removeItem(`${ACTIVE_SESSION_STORAGE_KEY}_${userId || 'guest'}`);
+        const raw = localStorage.getItem(ACTIVE_SESSION_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw) as ExamTestSession;
+          if (!parsed.userId || parsed.userId === userId) {
+            localStorage.removeItem(ACTIVE_SESSION_STORAGE_KEY);
+          }
+        }
       } catch (e) {
         console.error('Failed to clear active exam session', e);
       }
@@ -348,20 +421,28 @@ export class ExamService {
         };
       }
 
+      let descScore = 0;
       questions.forEach((q, index) => {
         const text = (descriptiveAnswers[index] || '').trim();
         const secSummary = sectionResults[q.sectionId];
         const words = text ? text.split(/\s+/).filter(Boolean).length : 0;
+        const qMarks =
+          q.marks !== undefined
+            ? q.marks
+            : paper.totalMarks && questions.length > 0
+            ? paper.totalMarks / questions.length
+            : 50;
         if (words > 0) {
           completedCount += 1;
+          descScore += qMarks;
           if (secSummary) {
-            secSummary.attempted = 1;
-            secSummary.correct = 1;
-            secSummary.score = secSummary.maxMarks;
-            secSummary.accuracy = 100;
+            secSummary.attempted += 1;
+            secSummary.correct += 1;
+            secSummary.score += qMarks;
+            secSummary.accuracy = Math.round((secSummary.correct / secSummary.attempted) * 100);
           }
         } else if (secSummary) {
-          secSummary.skipped = 1;
+          secSummary.skipped += 1;
         }
       });
 
@@ -372,8 +453,11 @@ export class ExamService {
         paperTitle: paper.title,
         totalQuestions: questions.length,
         maxMarks: paper.totalMarks,
-        totalScore: completedCount * 50,
-        percentage: Math.round((completedCount / questions.length) * 100),
+        totalScore: Math.round(descScore * 100) / 100,
+        percentage:
+          paper.totalMarks > 0
+            ? Math.round(((Math.round(descScore * 100) / 100) / paper.totalMarks) * 100)
+            : Math.round((completedCount / Math.max(1, questions.length)) * 100),
         accuracy: completedCount > 0 ? 100 : 0,
         correctCount: completedCount,
         wrongCount: 0,
@@ -505,7 +589,12 @@ export class ExamService {
     questions.forEach((q, index) => {
       const secSummary = sectionResults[q.sectionId];
       const qMarks = q.marks !== undefined ? q.marks : marksPerCorrect;
-      const qNegative = q.negativeMarks !== undefined ? q.negativeMarks : negativeMarks;
+      const qNegative =
+        q.negativeMarks !== undefined
+          ? q.negativeMarks
+          : q.questionType === 'MSQ' || q.questionType === 'NAT'
+          ? 0
+          : negativeMarks;
 
       // Topic attribution
       const meta = getQuestionTopicMetadata(q, paper.examId, q.sectionName);
@@ -529,7 +618,15 @@ export class ExamService {
       topSummary.totalQuestions += 1;
       topSummary.maxMarks += qMarks;
 
-      const diffKey = qMarks >= 2 ? 'HARD' : 'MEDIUM';
+      const explicitDiff = (q as any).difficulty;
+      const diffKey =
+        explicitDiff === 'EASY' || explicitDiff === 'MEDIUM' || explicitDiff === 'HARD'
+          ? explicitDiff
+          : qMarks >= 2
+          ? 'HARD'
+          : qMarks < 2
+          ? 'EASY'
+          : 'MEDIUM';
       const diffSummary = difficultyResults[diffKey];
       diffSummary.totalQuestions += 1;
 
@@ -576,6 +673,12 @@ export class ExamService {
         return;
       }
 
+      if (!this.hasQuestionKey(q)) {
+        // Guard partial answer keys: never deduct negative marks on unkeyed questions
+        recordOutcome(false, false);
+        return;
+      }
+
       if (q.questionType === 'MSQ') {
         const userMsq = session.userMsqAnswers?.[index] || [];
         if (userMsq.length > 0) {
@@ -611,20 +714,7 @@ export class ExamService {
         const userNat = session.userNatAnswers?.[index];
         const hasEntered = userNat !== undefined && userNat !== null && userNat.trim().length > 0;
         if (hasEntered) {
-          const numVal = parseFloat(userNat.trim());
-          let isCorrect = false;
-          if (!isNaN(numVal)) {
-            const tolerance = 1e-4;
-            if (q.answerRanges && q.answerRanges.length > 0) {
-              isCorrect = q.answerRanges.some(
-                (r) => numVal >= r.min - tolerance && numVal <= r.max + tolerance
-              );
-            } else if (q.answerRange) {
-              isCorrect =
-                numVal >= q.answerRange.min - tolerance && numVal <= q.answerRange.max + tolerance;
-            }
-          }
-
+          const isCorrect = this.isNatAnswerCorrect(userNat, q);
           recordOutcome(isCorrect, true);
         } else {
           recordOutcome(false, false);
@@ -742,23 +832,36 @@ export class ExamService {
    */
   static saveAttemptToHistory(session: ExamTestSession): void {
     try {
-      const history = this.getAttemptHistory();
+      const uid = session.userId || 'guest';
+      const scopedKey = `${ATTEMPT_HISTORY_STORAGE_KEY}_${uid}`;
+      const history = this.getAttemptHistory(undefined, uid);
       // Prepend recent attempt
-      const updated = [session, ...history.filter((s) => s.sessionId !== session.sessionId)];
-      localStorage.setItem(ATTEMPT_HISTORY_STORAGE_KEY, JSON.stringify(updated.slice(0, 50)));
+      const updated = [session, ...history.filter((s) => s.sessionId !== session.sessionId)].slice(0, 50);
+      localStorage.setItem(scopedKey, JSON.stringify(updated));
     } catch (e) {
       console.error('Failed to save attempt to history', e);
     }
   }
 
   /**
-   * Retrieve attempt history list.
+   * Retrieve attempt history list scoped by userId.
    */
-  static getAttemptHistory(paperId?: string): ExamTestSession[] {
+  static getAttemptHistory(paperId?: string, userId?: string): ExamTestSession[] {
     try {
-      const raw = localStorage.getItem(ATTEMPT_HISTORY_STORAGE_KEY);
-      if (!raw) return [];
-      const history = JSON.parse(raw) as ExamTestSession[];
+      const uid = userId || 'guest';
+      const scopedRaw = localStorage.getItem(`${ATTEMPT_HISTORY_STORAGE_KEY}_${uid}`);
+      let history: ExamTestSession[] = scopedRaw ? JSON.parse(scopedRaw) : [];
+
+      if (history.length === 0) {
+        const legacyRaw = localStorage.getItem(ATTEMPT_HISTORY_STORAGE_KEY);
+        if (legacyRaw) {
+          const legacyAll = JSON.parse(legacyRaw) as ExamTestSession[];
+          history = userId
+            ? legacyAll.filter((s) => !s.userId || s.userId === userId)
+            : legacyAll;
+        }
+      }
+
       if (paperId) {
         return history.filter((s) => s.paperId === paperId);
       }

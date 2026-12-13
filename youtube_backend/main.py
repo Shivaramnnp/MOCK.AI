@@ -1,4 +1,5 @@
 from flask import Flask, request, jsonify
+from urllib.parse import urlparse, parse_qs
 import re
 import os
 import urllib.request
@@ -9,17 +10,65 @@ import json as jsonlib
 
 app = Flask(__name__)
 
+ALLOWED_YOUTUBE_HOSTS = {
+    'youtube.com',
+    'www.youtube.com',
+    'm.youtube.com',
+    'music.youtube.com',
+    'youtu.be',
+    'www.youtu.be',
+}
+
+ALLOWED_CORS_ORIGINS = {
+    o.strip()
+    for o in os.environ.get(
+        'ALLOWED_CORS_ORIGINS',
+        'http://localhost:3000,http://127.0.0.1:3000,http://localhost:5173,http://127.0.0.1:5173'
+    ).split(',')
+    if o.strip()
+}
+
+
+@app.after_request
+def add_cors_headers(response):
+    origin = request.headers.get('Origin')
+    if origin and origin in ALLOWED_CORS_ORIGINS:
+        response.headers['Access-Control-Allow-Origin'] = origin
+        response.headers['Vary'] = 'Origin'
+        response.headers['Access-Control-Allow-Methods'] = 'GET, OPTIONS'
+        response.headers['Access-Control-Allow-Headers'] = 'Content-Type'
+    return response
+
+
 def extract_video_id(url):
-    patterns = [
-        r'(?:v=|\/)([0-9A-Za-z_-]{11}).*',
-        r'(?:youtu\.be\/)([0-9A-Za-z_-]{11})',
-        r'(?:shorts\/)([0-9A-Za-z_-]{11})',
-    ]
-    for pattern in patterns:
-        match = re.search(pattern, url)
-        if match:
-            return match.group(1)
-    return None
+    if not url or not isinstance(url, str):
+        return None
+    raw = url.strip()
+    if re.fullmatch(r'[0-9A-Za-z_-]{11}', raw):
+        return raw
+    if not re.match(r'^https?://', raw, re.IGNORECASE):
+        raw = f'https://{raw}'
+    try:
+        parsed = urlparse(raw)
+    except Exception:
+        return None
+    host = (parsed.hostname or '').lower()
+    if host not in ALLOWED_YOUTUBE_HOSTS and not host.endswith('.youtube.com'):
+        return None
+    if host in ('youtu.be', 'www.youtu.be'):
+        vid = parsed.path.lstrip('/').split('/')[0]
+        return vid if re.fullmatch(r'[0-9A-Za-z_-]{11}', vid) else None
+    v_vals = parse_qs(parsed.query).get('v')
+    if v_vals and re.fullmatch(r'[0-9A-Za-z_-]{11}', v_vals[0]):
+        return v_vals[0]
+    m = re.match(r'^/(?:shorts|embed|v|live)/([0-9A-Za-z_-]{11})(?:[/?#]|$)', parsed.path)
+    return m.group(1) if m else None
+
+
+def _extract_snippet_text(entry):
+    if isinstance(entry, dict):
+        return str(entry.get('text', '')).strip()
+    return str(getattr(entry, 'text', '')).strip()
 
 def get_title(video_id):
     try:
@@ -47,6 +96,7 @@ def get_transcript():
             "message": "Invalid YouTube URL."
         }), 400
 
+    canonical_video_url = f"https://www.youtube.com/watch?v={video_id}"
     print(f"Fetching transcript for video_id: {video_id}")
 
     # ─── Method 1: Supadata.ai (Primary) ───────────────────────────────────
@@ -55,8 +105,8 @@ def get_transcript():
         try:
             from supadata import Supadata
             client = Supadata(api_key=supadata_key)
-            # Use the full URL as it's more universally supported by Supadata
-            transcript = client.transcript(url=video_url, text=True)
+            # Use canonicalized safe YouTube URL (prevents forwarding arbitrary URLs)
+            transcript = client.transcript(url=canonical_video_url, text=True)
             content = transcript.content if hasattr(transcript, 'content') else None
             if content and isinstance(content, str) and content.strip():
                 print(f"✅ Supadata success: {len(content)} chars")
@@ -75,25 +125,34 @@ def get_transcript():
         
         full_text = None
         lang_used = None
+        ytt_client = YouTubeTranscriptApi()
 
         try:
-            # 1. Try a basic fetch first (most robust)
-            data = YouTubeTranscriptApi.get_transcript(video_id)
-            full_text = " ".join([entry.get('text', '').strip() for entry in data if entry.get('text', '').strip()])
-            lang_used = 'en'
+            # Support youtube-transcript-api v1+ instance .fetch() and v0.x static .get_transcript()
+            if hasattr(ytt_client, 'fetch'):
+                fetched = ytt_client.fetch(video_id)
+                data = fetched.snippets if hasattr(fetched, 'snippets') else fetched
+                lang_used = getattr(fetched, 'language_code', None) or 'en'
+            else:
+                data = YouTubeTranscriptApi.get_transcript(video_id)
+                lang_used = 'en'
+            full_text = " ".join([txt for txt in (_extract_snippet_text(entry) for entry in data) if txt])
             print(f"Standard fetch success: {len(full_text)} chars")
         except Exception as e1:
             print(f"Standard fetch failed: {e1}, trying alternative languages...")
             try:
-                # 2. Try to get ANY available transcript (handles non-English/Auto-generated)
-                # list_transcripts is the correct method name in latest version
-                # If it's missing, we use a different approach
-                if hasattr(YouTubeTranscriptApi, 'list_transcripts'):
+                if hasattr(ytt_client, 'list'):
+                    transcript_list = ytt_client.list(video_id)
+                elif hasattr(YouTubeTranscriptApi, 'list_transcripts'):
                     transcript_list = YouTubeTranscriptApi.list_transcripts(video_id)
+                else:
+                    transcript_list = None
+                if transcript_list is not None:
                     found = next(iter(transcript_list))
                     fetched = found.fetch()
-                    full_text = " ".join([entry.get('text', '').strip() for entry in fetched if entry.get('text', '').strip()])
-                    lang_used = found.language_code
+                    entries = fetched.snippets if hasattr(fetched, 'snippets') else fetched
+                    full_text = " ".join([txt for txt in (_extract_snippet_text(entry) for entry in entries) if txt])
+                    lang_used = getattr(found, 'language_code', None) or 'en'
                     print(f"Alternative fetch success: {len(full_text)} chars, lang={lang_used}")
             except Exception as e2:
                 print(f"Alternative fetch also failed: {e2}")

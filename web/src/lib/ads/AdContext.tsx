@@ -83,16 +83,15 @@ export const AdProvider: React.FC<AdProviderProps> = ({
 export const useAdContext = (): AdContextValue => {
   const context = useContext(AdContext);
   if (!context) {
-    // Provide safe fallback context if rendered outside AdProvider
+    // Fail closed if rendered outside AdProvider
     return {
       config: DEFAULT_AD_CONFIG,
       currentRoute: 'home',
-      isAdFree: false,
-      canShow: (placement?: AdPlacementId) =>
-        canShowAds({
-          route: 'home',
-          placement,
-        }),
+      isAdFree: true,
+      canShow: () => ({
+        allowed: false,
+        reason: 'Missing AdProvider context — failing closed.',
+      }),
     };
   }
   return context;

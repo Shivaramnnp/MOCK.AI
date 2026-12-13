@@ -21,6 +21,7 @@ import { SyllabusModal } from '../components/exam/SyllabusModal';
 
 interface ExamDetailScreenProps {
   examId: string;
+  userId?: string;
   onBack: () => void;
   onStartPaper: (paper: ExamPaper) => void;
   isStaff?: boolean;
@@ -30,6 +31,7 @@ interface ExamDetailScreenProps {
 
 export const ExamDetailScreen: React.FC<ExamDetailScreenProps> = ({
   examId,
+  userId,
   onBack,
   onStartPaper,
   isStaff = false,
@@ -119,11 +121,11 @@ export const ExamDetailScreen: React.FC<ExamDetailScreenProps> = ({
       };
     }
     return {
-      durationMinutes: exam?.defaultPattern.durationMinutes || 60,
-      totalQuestions: exam?.defaultPattern.totalQuestions || 100,
-      totalMarks: exam?.defaultPattern.totalMarks || 200,
-      marksPerCorrect: exam?.defaultPattern.markingScheme.marksPerCorrect || 2.0,
-      negativeMarks: exam?.defaultPattern.markingScheme.negativeMarks || 0.5,
+      durationMinutes: exam?.defaultPattern.durationMinutes ?? 60,
+      totalQuestions: exam?.defaultPattern.totalQuestions ?? 100,
+      totalMarks: exam?.defaultPattern.totalMarks ?? 200,
+      marksPerCorrect: exam?.defaultPattern.markingScheme.marksPerCorrect ?? 2.0,
+      negativeMarks: exam?.defaultPattern.markingScheme.negativeMarks ?? 0.5,
       paperType: 'CBE_OBJECTIVE' as const,
       sections: exam?.defaultPattern.sections || [],
     };
@@ -241,7 +243,7 @@ export const ExamDetailScreen: React.FC<ExamDetailScreenProps> = ({
             <span className="font-bold text-surface-text dark:text-darkSurface-text text-sm">
               {activePattern.paperType === 'DESCRIPTIVE'
                 ? 'Rubric-Based (50m each)'
-                : `+${activePattern.marksPerCorrect} / -${activePattern.negativeMarks} Marks`}
+                : `+${activePattern.marksPerCorrect} / ${activePattern.negativeMarks > 0 ? `-${activePattern.negativeMarks}` : '0'} Marks`}
             </span>
           </div>
         </div>
@@ -270,9 +272,20 @@ export const ExamDetailScreen: React.FC<ExamDetailScreenProps> = ({
                 </>
               ) : (
                 <>
-                  <li>Each question carries <strong>2.0 marks</strong>. For each wrong answer, <strong>0.5 marks</strong> will be deducted.</li>
+                  <li>
+                    Each question carries <strong>{activePattern.marksPerCorrect} {activePattern.marksPerCorrect === 1 ? 'mark' : 'marks'}</strong>.{' '}
+                    {activePattern.negativeMarks > 0 ? (
+                      <>
+                        For each wrong answer, <strong>{activePattern.negativeMarks} {activePattern.negativeMarks === 1 ? 'mark' : 'marks'}</strong> will be deducted.
+                      </>
+                    ) : (
+                      <>There is <strong>no negative marking</strong> for wrong answers.</>
+                    )}
+                  </li>
                   <li>There is no negative marking for unattempted questions.</li>
-                  <li>Questions can be navigated freely between all 4 sections at any time during the 60 minutes.</li>
+                  <li>
+                    Questions can be navigated freely across {activePattern.sections.length || 'all'} sections during the {activePattern.durationMinutes} minutes.
+                  </li>
                   <li>When the timer reaches 00:00, the test will automatically be saved and submitted.</li>
                 </>
               )}
@@ -408,8 +421,8 @@ export const ExamDetailScreen: React.FC<ExamDetailScreenProps> = ({
         {/* Papers Grid */}
         <div className="grid grid-cols-1 gap-4">
           {filteredPapers.map((paper) => {
-            const activeSession = ExamService.getActiveSession(paper.id);
-            const history = ExamService.getAttemptHistory(paper.id);
+            const activeSession = ExamService.getActiveSession(paper.id, userId);
+            const history = ExamService.getAttemptHistory(paper.id, userId);
             const bestAttempt = history.length > 0
               ? history.reduce((prev, curr) =>
                   (curr.result?.totalScore || 0) > (prev.result?.totalScore || 0) ? curr : prev
@@ -551,13 +564,17 @@ export const ExamDetailScreen: React.FC<ExamDetailScreenProps> = ({
           })}
 
           {filteredPapers.length === 0 && (
-            <div className="text-center py-12 rounded-2xl bg-white dark:bg-darkSurface-elev1 border border-surface-border dark:border-darkSurface-border space-y-2">
+            <div className="text-center py-12 rounded-2xl bg-white dark:bg-darkSurface-elev1 border border-surface-border dark:border-darkSurface-border space-y-2 px-4">
               <BookOpen className="w-8 h-8 mx-auto text-surface-muted/40" />
               <p className="text-sm font-semibold text-surface-text dark:text-darkSurface-text">
-                No papers found for the selected shift
+                {papers.length === 0
+                  ? `No papers imported yet for ${exam.name}`
+                  : 'No papers found for the selected shift'}
               </p>
-              <p className="text-xs text-surface-muted dark:text-darkSurface-muted">
-                Try switching the Shift filter to "All".
+              <p className="text-xs text-surface-muted dark:text-darkSurface-muted max-w-xl mx-auto">
+                {papers.length === 0
+                  ? `Place official ${exam.name} PDF/DOCX question papers and answer keys in web/src/data/real_exams/ and run the UADUE ingestor to publish playable mock tests.`
+                  : 'Try switching the Shift filter to "All".'}
               </p>
             </div>
           )}

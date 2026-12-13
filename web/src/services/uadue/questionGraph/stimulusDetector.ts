@@ -98,6 +98,7 @@ export class StimulusDetector {
         stimulusType,
         physicalNodeIds: stimulusNodeIds,
         supportedQuestionCandidateIds: [], // Populated dynamically during question assembly
+        targetQuestionRange: startQ !== undefined && endQ !== undefined ? { startQ, endQ } : undefined,
         observationState,
         verificationStatus,
         confidenceScore: rangeMatch ? 0.95 : 0.80,

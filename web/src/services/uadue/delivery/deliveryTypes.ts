@@ -287,6 +287,12 @@ export interface SubmissionEventRecord {
   responseFingerprint: string;
   receipt: SubmissionReceipt;
   candidateResponse?: Record<string, unknown>;
+  tenantId?: string;
+  packageId?: string;
+  packageIntegritySeal?: string;
+  representationId?: string;
+  eventType?: CandidateSubmissionEventRecord['eventType'];
+  clientTimestamp?: string;
 }
 
 export interface ISubmissionStore {

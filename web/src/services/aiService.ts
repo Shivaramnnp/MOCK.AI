@@ -343,16 +343,18 @@ ${EXTRACTION_SYSTEM_PROMPT}
     // 3. Fallback to repair imperfect questions if provided (e.g. fixQuestions)
     if (defaultQuestions && defaultQuestions.length > 0) {
       return defaultQuestions.map((q) => {
-        let opts = q.options;
-        while (opts.length < 4) {
-          opts.push(`Option ${String.fromCharCode(65 + opts.length)}`);
-        }
+        const opts = Array.isArray(q.options) ? q.options.filter(Boolean) : [];
+        const hasValidKey =
+          typeof q.correctAnswerIndex === 'number' &&
+          q.correctAnswerIndex >= 0 &&
+          q.correctAnswerIndex < opts.length;
         return {
           ...q,
-          options: opts.slice(0, 4),
-          correctAnswerIndex: q.correctAnswerIndex >= 0 && q.correctAnswerIndex < 4 ? q.correctAnswerIndex : 0,
-          explanation: q.explanation || 'Verified through standard curriculum principles.',
-          verificationStatus: 'VERIFIED',
+          options: opts,
+          correctAnswerIndex: hasValidKey ? q.correctAnswerIndex : -1,
+          explanation: q.explanation || '',
+          verificationStatus:
+            opts.length >= 2 && hasValidKey ? (q.verificationStatus || 'PARTIAL') : 'UNVERIFIED',
         };
       });
     }

@@ -21,6 +21,9 @@ export interface TopicDefinition {
   subtopics?: SubtopicDefinition[];
   keywords?: string[];
   patterns?: RegExp[];
+  sno?: number;
+  canonicalConceptId?: string;
+  aliases?: string[];
 }
 
 export interface SubjectTaxonomy {
@@ -78,6 +81,7 @@ export const SSC_CHSL_TAXONOMY: ExamTaxonomy = {
             /\b(correct use of (?:words and )?spellings?|correct spellings?|wrongly spelt word|select the denotation|denotation of|proverb|meaning of the (?:given |underlined )?(?:idiom|phrase|proverb))\b/i,
             /\b((?:most appropriate|correct)\s+spelling(?:\s+version)?\s+(?:that\s+can\s+|from\s+the\s+given\s+options\s+to\s+|to\s+)?(?:substitute|replace)|(?:substitute|replace)\s+.*with\s+(?:its\s+)?correctly\s+spelt(?:\s+version)?)\b/i,
             /\b([fﬁ]ill in the blank(?:s)?\s+with\s+the\s+(?:correctly\s+(?:spelt|spelled)|meaningful\s+and\s+correctly\s+(?:spelt|spelled))\s+word|(?:correctly\s+(?:spelt|spelled)(?:\s+word)?|correct\s+spelling|meaningful\s+and\s+correctly\s+(?:spelt|spelled)\s+word)\s+(?:from\s+the\s+(?:given\s+)?options\s+)?to\s+[fﬁ]ill\s+in\s+the\s+blank)\b/i,
+            /\b(one[- ]word\s+substitution|word\s+that\s+is\s+spelled\s+correctly|spelled\s+correctly)\b/i,
           ],
           subtopics: [
             { id: 'synonyms', name: 'Synonyms', keywords: ['synonym', 'similar in meaning'] },
@@ -118,15 +122,16 @@ export const SSC_CHSL_TAXONOMY: ExamTaxonomy = {
             /^(?!.*\b(?:spelling|spelt|misspelt|spelled)\b).*\b([fﬁ]ill in the blanks?|appropriate option to [fﬁ]ill in the blanks?|complete the following sentence)\b/i,
             /\b(superlative degree|comparative degree)\b/i,
             /^(?!.*\b(?:spelling|spelt|misspelt|spelled)\b).*\b([fﬁ]ill in the blank|most appropriate (?:option|word) to [fﬁ]ill in the blank|positive degree of comparison|degree of comparison|future tense|past tense|present tense)\b/i,
-            /\b(active (?:voice|form)|passive (?:voice|form)|voice of the given sentence)\b/i,
+            /\b(active (?:voice|form)|passive (?:voice|form)|voice of the given sentence|active\s+to\s+passive|passive\s+to\s+active|change\s+(?:the\s+following\s+)?from\s+(?:active|passive)\s+to\s+(?:passive|active))\b/i,
             /\b(direct (?:speech|voice|form)|indirect (?:speech|voice|form)|reported speech|narration)\b/i,
             /\b(choose ‘No error’|if there is no error)\b/i,
+            /^(?!.*\b(?:spelling|spelt|misspelt|spelled|passage|cloze|deleted|blank\s+no|read\s+the\s+following)\b)(?=.*\b(?:select\s+the\s+(?:correct|most\s+appropriate)\s+option)\b)(?=.*\bblanktoken\b).+/i,
           ],
           subtopics: [
             { id: 'error_detection', name: 'Error Detection', keywords: ['grammatical error', 'spot the error'] },
             { id: 'sentence_improvement', name: 'Sentence Improvement', keywords: ['substitute the underlined', 'sentence improvement'] },
-            { id: 'fill_in_the_blanks', name: 'Fill in the Blanks', keywords: ['fill in the blank'] },
-            { id: 'active_passive_voice', name: 'Active / Passive Voice', keywords: ['active voice', 'passive voice'] },
+            { id: 'fill_in_the_blanks', name: 'Fill in the Blanks', keywords: ['fill in the blank'], patterns: [/^(?!.*\b(?:spelling|spelt|misspelt|spelled|passage|cloze|deleted|blank\s+no|read\s+the\s+following)\b).*\bblanktoken\b/i] },
+            { id: 'active_passive_voice', name: 'Active / Passive Voice', keywords: ['active voice', 'passive voice', 'active to passive', 'passive to active'] },
             { id: 'direct_indirect_speech', name: 'Direct / Indirect Speech', keywords: ['direct speech', 'indirect speech'] },
           ],
         },
@@ -188,6 +193,11 @@ export const SSC_CHSL_TAXONOMY: ExamTaxonomy = {
             /\b(is related to [‘'“"].*in the same way as|word-pair in which the two words are related)\b/i,
             /\b(shares? the same relationship as that shared by|share the same relationship|words? in the word-pair shares?|number set shares? the same relationship)\b/i,
             /\b(choose|select) the related (?:word|letter|number) from the given alternatives\b/i,
+            /\b(?:best\s+)?completes?\s+the\s+analogy\b/i,
+            /^(?!.*\b(?:coded|coding)\b).*[A-Za-z0-9]+\s*:\s*[A-Za-z0-9]+\s*::\s*[A-Za-z0-9]+\s*:\s*\?/i,
+            /\b(?:second\s+word\s+is\s+(?:related\s+to|formed\s+by\s+rearranging\s+the\s+letters\s+of)\s+the\s+first\s+word|applied\s+to\s+the\s+first\s+word\s+to\s+get\s+the\s+second)\b/i,
+            /\b(pair\s+of\s+letters\s+is\s+(?:given|related).*product\s+of\s+alphabetical\s+positions|[a-z]+\s+is\s+to\s+[a-z]+\s+as\s+[a-z]+\s+is\s+to)\b/i,
+            /[A-Za-z0-9]+\s*:\s*(?:[A-Za-z0-9]+|\$[^:\n]+\$|\?)\s*::\s*[A-Za-z0-9]+\s*:\s*(?:[A-Za-z0-9]+|\?)/i,
             /(?:उस श[ÍíI]द[- ]यु[¹1]म का चयन|संबं[ȶधt]धत ह|उसी तरह से संबं|उस\s+.*-यु[^\s]+\s+को\s+चुन|तीसरे\s+अ[^\s]+-समूह|संबंिधत)/i,
           ],
         },
@@ -200,14 +210,18 @@ export const SSC_CHSL_TAXONOMY: ExamTaxonomy = {
             /\b(come in place of the question mark \(\?\)|replaces? the question mark|replace the question mark \(\?\))\b/i,
             /\b(which of the following numbers will replace the question mark|which number will replace the question mark)\b/i,
             /\b(select the figure from among the given options that can replace the question mark|complete the (?:given )?series|complete the pattern)\b/i,
+            /\b(what\s+comes\s+next|what\s+will\s+(?:be\s+)?come\s+at\s+(?:the\s+)?place\s+of\s+(?:the\s+)?question\s+mark|find\s+the\s+number\s+that\s+(?:fits|breaks\s+the\s+pattern)|breaks\s+the\s+pattern)\b/i,
+            /(?:\d+\s*,\s*){3,}(?:\d+\s*,\s*)?\?/,
             /\b(series:|\bseries\b|letter series|number series|figural series)\b/i,
             /\b(find the missing number from|missing number from the below options|missing number in the)\b/i,
+            /\b(wrong\s+term|incorrect\s+combination|alternative\s+will\s+fill\s+the\s+blanks?|group\s+in\s+which\s+all\s+numbers\s+belong|which\s+group\s+doesn'?t\s+match)\b/i,
             /(?:ता[ɍr]क[ɢg]क और साथ[µm]क [þp]म|सही क्रम|श्रृंखला)/i,
           ],
         },
         {
           id: 'spatial_visual',
           name: 'Spatial & Visual Reasoning',
+          aliases: ['cube_and_dice'],
           description: 'Mirror images, water images, paper folding, cubes and dice, embedded figures',
           keywords: [
             'mirror image',
@@ -240,7 +254,9 @@ export const SSC_CHSL_TAXONOMY: ExamTaxonomy = {
           patterns: [
             /\b(is coded as|written as in a certain code(?: language)?|coded language)\b/i,
             /\b(in a certain code(?: language)?|in a code language|how (?:will|is) .* (?:be )?written in that code|how (?:will|is) .* (?:be )?coded)\b/i,
-            /\b(code for .* is|how will you\s+code)\b/i,
+            /\b(code for .* is|how will you\s+code|word\s+is\s+coded\s+to\s+form\s+the\s+second\s+word|alphabetic\s+coding\s+pattern|coding\s+logic)\b/i,
+            /\b(rearranging\s+(?:specific\s+positions\s+of\s+)?the\s+letters|rearrange\s+the\s+letters|letter-coding\s+pattern|alphabetic\s+pattern.*transformation|two\s+notations\s+to\s+represent\s+numbers|certain\s+number\s+system.*represent|consonants?\s+between\s+the\s+\d+|(?:3\^?\{?rd\}?|2\^?\{?nd\}?)\s+letter\s+of\s+every)\b/i,
+            /(?:is|are)\s+written\s+as\b.*\b(?:how|what)\s+is\b.*\bwritten\b/i,
           ],
         },
         {
@@ -249,9 +265,9 @@ export const SSC_CHSL_TAXONOMY: ExamTaxonomy = {
           description: 'Odd one out across words, letters, or numbers',
           keywords: ['odd', 'different', 'classification', 'does not belong'],
           patterns: [
-            /\b(three of the following four are alike|odd one out)\b/i,
+            /\b(three of the following four are alike|odd one out|identify\s+the\s+odd\s+one)\b/i,
             /\b(select the odd letter-cluster|select the odd word|select the odd number|four letter-clusters have been given|four words have been given)\b/i,
-            /\b(one is different|does not belong to the group|different from the other three)\b/i,
+            /\b(one is different|does not belong to the group|different from the other three|not\s+like\s+the\s+others|does\s+not\s+follow\s+the\s+same\s+pattern|groups\s+does\s+not\s+follow\s+the\s+same\s+(?:arithmetic\s+)?rule|does\s+not\s+satisfy)\b/i,
             /(?:तीन श[ÍíI]द एक|अलग श[ÍíI]द को|चार श[ÍíI]द|अलग है|भिन्न है)/i,
           ],
         },
@@ -280,7 +296,8 @@ export const SSC_CHSL_TAXONOMY: ExamTaxonomy = {
             /\b(sequence of signs|correctly solve the given equation|replacing the \* signs?)\b/i,
             /\b(correct combination of mathematical signs|signs to replace [‘'“"][a-z0-9][‘'“"] sequentially|interchanges are made in signs and numbers|interchanging the two signs)\b/i,
             /\b(means [‘'“"]?[+\-×÷/*][‘'“"]? and|what will be the value of the following expression)\b/i,
-            /\b(stands for\b.*\bstands for\b|denotes\b.*\bdenotes\b|means ['"‘“]?[+\-×÷/*])\b/i,
+            /\b(stands for\b.*\bstands for\b|denotes\b.*\bdenotes\b)/i,
+            /['"‘“]?[+\-×÷/*−]['"’”]?\s+means\s+['"‘“]?(?:[+\-×÷/*−]|plus|minus|times|multiplied\s+by|divided\s+by)/i,
             /\b(leap year|calendar|day of the week|what was the day|clock)\b/i,
             /\b(arrange the following words|logical and meaningful order|arrangement of the following (?:words|phrases)|order of the given words)\b/i,
             /\b(logical and meaningful sequence|meaningful sequence|arranged in a logical order)\b/i,
@@ -290,6 +307,17 @@ export const SSC_CHSL_TAXONOMY: ExamTaxonomy = {
             /\b(denominations of|share is half of|got thrice as many sums wrong|ratio of the first and the second as also)\b/i,
             /\b(teams? (?:take part|playing) in a tournament|plays? (?:one |every )?match with every other|have different amounts? of rupees|distributed among three friends|number of girls in a class)\b/i,
             /\b(times as old as|years? ago.*after \w+ years|salary is \d+.*ratio|divided among three persons|spent \d+ more than \d+ times|sum of the squares of three numbers|boys in a class of \d+ students)\b/i,
+            /\b(addresses?\s+are\s+identical|identical\s+to\s+the\s+address|identify\s+the\s+(?:similar|identical)\s+address)\b/i,
+            /\b((?:meaningful|four-letter|three-letter)\s+english\s+words?\s+can\s+be\s+formed|cannot\s+be\s+formed\s+using\s+the\s+letters\s+of)\b/i,
+            /\b(identify\s+the\s+assumptions?|assumptions?\s+that\s+must\s+hold)\b|\bassumptions?\s*:/i,
+            /\b(sitting\s+around\s+a\s+circle|facing\s+the\s+cent(?:er|re)|second\s+to\s+the\s+(?:left|right)\s+of|immediate\s+(?:left|right)\s+of)\b/i,
+            /\b(after\s+interchanging\b.*equations?\s+will\s+hold\s+true|equations?\s+will\s+hold\s+true)\b/i,
+            /(?:[+\-×÷*#@$%]\s*=\s*[+\-×÷*−]|if\s+\d+\s*[$@%#&*]\s*\d+\s*=\s*\d+|\\text\{\s*\\?[%$@]\s*\})/i,
+            /\b((?:two\s+numbers\s+are\s+in\s+ratio|ratio\s+of\s+two\s+numbers).*sum\s+is|sum\s+of\s+\d+\s+and\s+\d+\s+is\s+multiplied\s+by|tournament\s+of\s+\d+\s+players|plays?\s+every\s+other\s+player|if\s+\$?x\s*[+\-]\s*\d*y\s*=\s*\d+\$?.*find\s+\$?x\$?)\b/i,
+            /\b(choose\s+the\s+address\s+that\s+is\s+(?:exactly\s+)?the\s+same|come\s+last\s+in\s+a\s+dictionary|last\s+word\s+in\s+the\s+sentence|chronological\s+order\b.*age\/history|relation\s+between\s+statement\s+i\s+and\s+statement\s+ii|i\s+is\s+the\s+cause\s+and\s+ii\s+is\s+the\s+effect|course\s+of\s+action)\b/i,
+            /\b(which\s+(?:of\s+the\s+following\s+)?equations?\s+is\s+correct|interchanging\s+the\s+given\s+two\s+signs|swapped\s+to\s+correct|replace\s+special\s+characters\s+with\s+mathematical\s+signs|means\s*['"‘“]?[+\-×÷/*−])\b/i,
+            /\b(probability\s+of\s+drawing|total\s+cost|two-digit\s+number|planned\s+to\s+split|sugar\s*:\s*water|milk\s*(?:and|:)\s*water|parrots\s+and\s+rabbits|simple\s+interest|average\s+of\s+both|\d+%\s+of\s+a\s+certain\s+number|machines\s+complete\s+a\s+task|train\s+\d+\s*m\s+long|upstream.*downstream|\blcm\b\s+of|present\s+age\s+is|sum\s+of\s+digits\s+is\s+a\s+divisor|geometric\s+progression)\b/i,
+            /evaluate\s+\$\([^)]+\)\s*\\times/i,
             /(?:Õयाम|ȯरया|मोȱहनी|अनुज|कɡ माता|बेटɟ|भाई है|का भाई|का राम)/i,
             /(?:कथन और निष्कर्ष|वेन आरेख|रक्त संबंध)/i,
           ],
@@ -362,6 +390,12 @@ export const SSC_CHSL_TAXONOMY: ExamTaxonomy = {
             /\b(in a constituency|voters? are|price of a (?:commodity|article)|consumption|can do \d+%(?: of a work)?|monthly income|donated? \d+%|discount for paying in cash|success to failure ratio|number is (?:increased|decreased) by \d+%)\b/i,
             /\b(price of an article (?:increases|decreases)|increases? by \d+%.*decreased? by \d+|decreased? by \d+%.*increased? by \d+|what is the net (?:increase|decrease)|relation between x and [yz]|appeared for an examination|secured \d+ marks more than|students?,? [a-z] and [a-z], appeared|can respectively complete a piece of work|complete a piece of work in \d+.*days)\b/i,
             /\b(divided between|proportions?\s+\d+\s*:\s*\d+|ratio between|attendance of|percentage of attendance)\b/i,
+            /\b(started\s+a\s+business|start\s+a\s+business|invests?\s+₹?\s*[\d,]+.*(?:months?|profit)|invested\s+₹?\s*[\d,]+.*(?:months?|profit)|(?:rented|rent)\s+a\s+(?:field|pasture).*portion\s+of\s+the\s+rent)\b/i,
+            /\b(average\s+(?:monthly|weekly|annual|yearly)|annual\s+return\s+on\s+his\s+investment|monthly\s+rent\s+he\s+charges|earning\s+a\s+\d+%\s+commission|total\s+commission\s+earned)\b/i,
+            /\b(complete\s+a\s+task\s+in\s+\d+\s+days|capable\s+of\s+completing\s+a\s+job\s+in|capable\s+of\s+filling\s+a\s+tank|additional\s+time.*fill\s+the\s+tank)\b/i,
+            /\b(price\s+of\s+petrol.*hike|per\s+litre.*mileage.*monthly\s+expenditure|travels\s+[\d.]+\s+km\s+in\s+\d+\s+minute.*how\s+far|\d+\\?%\$?\s+of\s+\$?[a-z]\$?\s*=.*find\s+\$?[a-z]\$?\s*:\s*\$?[a-z])\b/i,
+            /\b(extra\s+discount|interest\s+rate|annual\s+rate\s+of|compounded|find\s+(?:the\s+)?(?:ratio\s+[a-z]\s*:\s*[a-z]|compound\s+ratio\s+[a-z]\s*:\s*[a-z])|compound\s+ratio|percentage\s+of\s+a\s+number|\d+%\s+of\s+a\s+number\s+is\s+[\d.]+\s+(?:more|less)\s+than|remaining\s+numbers\s+may\s+be\s+proportional|more\s+than\s+(?:\d+%|\w+-thirds)\s+of\s+that\s+number|alcohol\s+and\s+water|annual\s+bonus|competitive\s+exam\s+with\s+\d+|field\s+trip\s+for\s+\d+|how\s+many\s+more\s+days|complete\s+(?:the|a)\s+job|complete\s+a\s+certain\s+task|more\s+efficient\s+as\s+a\s+worker|purchases?\s+\d+\s+(?:novels?|shirts?|pens?|items?)|consecutive\s+(?:even|odd|integers)|rent\s+a\s+pasture|monthly\s+average\s+salary)\b/i,
+            /(?:if\s+[A-Za-z]\s*:\s*[A-Za-z]\s*=\s*\d+\s*:\s*\d+|ratio\s+[A-Za-z]\s*:\s*[A-Za-z]|[A-Za-z]\s+is\s+\d+%\s+more\s+than\s+[A-Za-z]|\d+%\s+of\s+\$?[a-z]\$?\s+is\s+equal\s+to\s+\d+%\s+of\s+\$?[a-z]\$?|\d+%\s+of\s+\([A-Z]\s*[+\-]\s*[A-Z]\))/i,
           ],
         },
         {
@@ -386,7 +420,13 @@ export const SSC_CHSL_TAXONOMY: ExamTaxonomy = {
             /\b(hcf and lcm|highest common factor|least common multiple|greatest common divisor|\bhcf\b|\blcm\b)\b/i,
             /\b(unit digit of|unit's digit|number of prime factors|number of factors|prime number|composite number|coprime|co-prime)\b/i,
             /\b(find the value of the expression|simplify the following|simplified value of|recurring decimal|ascending order of the fractions?|largest among the fractions?|value of [—\-]+\s*is)\b/i,
-            /\b(irrational|reciprocal|prime factorisation|co-prime)\b/i,
+            /\b(continued\s+fraction|arrange\s+the\s+fractions?\b.*\bascending\s+order|irrational|reciprocal|prime factorisation|co-prime)\b/i,
+            /\b(simplify|continued\s+fraction)(?=\s*:)/i,
+            /^(?!.*(?:\\sin|\\cos|\\tan|\bsin\b|\bcos\b|\btan\b|polynomial|x\^2|y\^2|a\^3)).*\bevaluate(?=\s*:)/i,
+            /\$?\d+\^[23]\s*[+\-]\s*\d+\^[23]/,
+            /\\sqrt\{[^}]+\}\s*\+\s*\\sqrt\{[^}]+\}.*\bwhich\s+is\s+greater\b/i,
+            /\b(find\s+the\s+product\b|result\s+of\s+\$?\d|square\s+formation|express\s+[\d.]+\s+as\s+a\s+fraction|identify\s+the\s+incorrect\s+relationship|which\s+of\s+the\s+following\s+equals\s+\d+|multiply\s+[\d.]+\s+by\s+[\d.]+)\b/i,
+            /(?:2\.5%\s+of\s+200|0\.1\s*\+\s*0\.01|\\frac\{\(0\.1|\(\s*0\.\d+\^\{?[23]\}?|\$\\sqrt\{\(?(?:18|12|388|6\s*\+)|\\sqrt\{\([^}]*\\sqrt\{|\$\d+\^\{?3\}?\s*\+\s*\d+\^\{?3\}?\s*[+\-]\s*\d+\^\{?3\}?|\$\\left\(\\frac|\$\(\\frac|what\s+will\s+come\s+in\s+place\s+of\s+\?|find\s+the\s+value\s+of\s+\$\\frac|\$\(\\sqrt)/i,
           ],
         },
         {
@@ -395,13 +435,15 @@ export const SSC_CHSL_TAXONOMY: ExamTaxonomy = {
           description: 'Linear equations, algebraic identities, and polynomials',
           keywords: ['algebra', 'polynomial', 'equation', 'identity', 'quadratic', 'linear equation', 'variable', 'expression'],
           patterns: [
-            /(?:if\s*x\b\s*[\+\-\*\/=]|if\s*[a-cxyz]\b\s*[\+\-\*=]|x\s*\+\s*1\/x|x\^2|x\^3|y\^2|y\^3|a\^2|b\^2|c\^2|x\s*\+\s*y\s*[\+\=]|xy\s*=|xyz\s*=|value of\s*\(?[a-cxyz0-9\s\+\-\*\/]*[xyz][a-cxyz0-9\s\+\-\*\/]*\)?|find the value of\s+\(?[a-cxyz]\b\s*[\+\-])/i,
+            /(?:if\s*x\b\s*[\+\-\*\/=]|if\s*[a-cxyz]\b\s*[\+\-\*=]|x\s*\+\s*1\/x|x\s*[\+\-]\s*\\frac\{1\}\{x\}|x\^2|x\^3|y\^2|y\^3|a\^2|b\^2|c\^2|x\s*\+\s*y\s*[\+\=]|xy\s*=|xyz\s*=|value of\s*\(?[a-cxyz0-9\s\+\-\*\/]*[xyz][a-cxyz0-9\s\+\-\*\/]*\)?|find the value of\s+\(?[a-cxyz]\b\s*[\+\-])/i,
             /\b(algebraic expression|linear equations?|quadratic equations?|roots of the equation|polynomial|factor of the polynomial)\b/i,
             /(?:if\s+[0-9a-cxyz√\s\+\-\*\/]*[xyz][0-9a-cxyz√\s\+\-\*\/]*\s*=\s*[0-9a-cxyz√\s\+\-\*\/]+.*then.*value of)/i,
             /(?:x\^2|y\^2|z\^2|a\^2|b\^2|c\^2|x\^3|y\^3|z\^3|a\^3|b\^3|c\^3|x²|y²|z²|a²|b²|c²|x³|y³|z³|a³|b³|c³|x\*|y\*|z\*|a\*|b\*|c\*)/i,
             /(?:if\s*[xyz]\b\s*[\+\-\*\/=]|if\s*[a-c]\b\s*[\+\-\*=]|3ab[c]?|if\s*a\^?[\d\?]*\s*[\+\-\u2013\u2014\*]\s*b\^?[\d\?]*\s*=)/i,
             /(?:if\s+24[v√]3x|if\s*x\^?\d*\s*[\+\-]\s*1\/x|\(x\^?\d*\s*[\+\-]\s*\d*x|\(a\s*[\+\-]\s*b\)\^?\d*\s*[\u2013\u2014\-]\s*3ab)/i,
             /(?:if\s*\([0-9]*[a-cxyz]\s*[\+\-\u2013\u2014]\s*\d+\)\^?[23\?]|then\s+what\s+is\s+the\s+value\s+of\s+[xyz]\b)/i,
+            /\b(solve\s+system\b|cubic\s+equation)\b/i,
+            /(?:\$?[a-z]\s*[+\-]\s*\\frac\{1\}\{[a-z]\}|\$?\\sqrt\{[a-z]\}\s*[+\-]\s*\\frac\{1\}\{\\sqrt\{[a-z]\}\}|\$[a-z]\^\{?\d\}?\s*[+\-]\s*\\frac\{1\}|\$[a-z]\s*[+\-]\s*b\s*=)/i,
           ],
         },
         {
@@ -433,8 +475,10 @@ export const SSC_CHSL_TAXONOMY: ExamTaxonomy = {
             /\b(regular polygon|interior angle|exterior angle|supplementary angle|complementary angle|vertically opposite angle)\b/i,
             /\b(quadrilateral [A-Z]{4} lie on a circle|quadrilateral [A-Z]{4}|circle is inscribed|inscribed in a|touching sides)\b/i,
             /(?:let\s+a?abc\s*~|similar triangles?|triangles?.*~\s*a?[a-z]{3})/i,
-            /\b(chords? [A-Z]{2}.*intersect|tangents? from (?:an? )?(?:external )?point|from (?:an? )?(?:external )?point.*tangents?|tangents? [A-Z]{2}|tangents? (?:PA|PB|PQ|PT)|centres? of (?:a |the |two )?circles?|is a triangle.*where|obtuse|acute|perpendicular on)\b/i,
+            /\b(chords? [A-Z]{2}.*intersect|tangents? from (?:an? )?(?:external|outside) point|from (?:an? )?(?:external|outside) point.*tangents?|tangents? [A-Z]{2}|tangents? (?:PA|PB|PQ|PT)|centres? of (?:a |the |two )?circles?|is a triangle.*where|obtuse|acute|perpendicular on)\b/i,
             /(?:in\s+(?:a\s+)?a?abc|bisectors?\s+of\s+[z\u2220\u2221\u2222\u22232\s]*[a-z]{1,3}|meet\s+at\s+(?:point\s+)?[o0]\s+within\s+the\s+triangle|inside\s+the\s+triangle|polygon\s+of\s+\d+\s+sides|triangles?\s+can\s+be\s+drawn|2boc\s*=|zboc\s*=|2a\s*=|za\s*=)/i,
+            /\b(?:the\s+)?line\b.*\bpasses\s+through\b/i,
+            /\b(right\s+triangle\s+has\s+sides|regular\s+octagon|ten-sided\s+polygon|non-overlapping.*circles|distinct\s+common\s+tangents?|slope\s+of\s+(?:the\s+)?line|y-intercept\s+of|midpoint\s+of\s+(?:segment|line)|diagonals\s+in\s+a\s+hexagon|congruent\s+to\s+[Δ∆]|sides\s+that\s+are\s+twice\s+the\s+length\s+of)\b/i,
           ],
         },
         {
@@ -461,11 +505,14 @@ export const SSC_CHSL_TAXONOMY: ExamTaxonomy = {
           ],
           patterns: [
             /\b(circumference of (?:a |the )?circle|circumference of (?:a |the )?(?:semi-circle|circular|sphere)|radius of a circle is .* (?:find|what is) the (?:circumference|area)|area of (?:a |the )?circle)\b/i,
+            /\b((?:circular|circle|disc|wheel|park|pizza|path|sector|ring)\b.*\b(?:area|circumference)\b|\b(?:area|circumference)\b.*\b(?:circular|circle|disc|wheel|sector)\b)\b/i,
+            /\b((?:cylindrical|hemispherical|spherical|conical|cubical|cuboidal)\b.*\b(?:radius|height|volume|surface area|rises by))\b/i,
             /\b(total surface area|curved surface area|lateral surface area|volume of (?:a|the))\b/i,
             /\b(right circular cone|right circular cylinder|solid sphere|hollow sphere|hemisphere|cuboid|cube|prism|pyramid|frustum)\b/i,
             /\b(melted to form|melted and recast|area of (?:a |the )?(?:triangle|trapezium|rhombus|parallelogram|quadrilateral|circular field)|perimeter of (?:a |the )?(?:triangle|semi-circle|sector)|(?:three )?sides of a triangle are)\b/i,
             /\b(rectangular park|cost of fencing|parallel sides of a trapezium|trapezium)\b/i,
             /\b(each side of (?:a )?rectangle is (?:increased|decreased)|length of a rectangle is (?:decreased|increased)|diagonals of a rhombus are|area \(in cm\?\)|perimeter of (?:a )?rectangle|area of the rectangle)\b/i,
+            /\b(hollow\s+metallic\s+sphere|melted\s+to\s+make|divide\s+a\s+cuboid|signboard\s+has\s+a\s+radius|circular\s+signboard|identical\s+cubical\s+pieces|cubical\s+cake)\b/i,
           ],
         },
         {
@@ -475,7 +522,8 @@ export const SSC_CHSL_TAXONOMY: ExamTaxonomy = {
           keywords: ['sin', 'cos', 'tan', 'cot', 'sec', 'cosec', 'trigonometry', 'height', 'elevation', 'depression'],
           patterns: [
             /\b(\\sin|\\cos|\\tan|\\cot|\\sec|\\csc|cosec|sin\s*\(?|cos\s*\(?|tan\s*\(?|cot\s*\(?|sec\s*\(?|cosec\s*\(?|sin\^2|cos\^2|tan\^2|cot\^2|sec\^2|cosec\^2|sinθ|cosθ|tanθ|cotθ|secθ|cosecθ)\b/i,
-            /\b(angle of elevation|angle of depression|height of a (?:tower|pole|tree|cliff|building)|pole stands vertically|top of a (?:tower|hill|cliff))\b/i,
+            /\b(angle of elevation|angle of depression|height of a (?:tower|pole|tree|cliff|building)|pole stands vertically|top of a (?:tower|hill|cliff)|radians?\s+in\s+degrees?|degrees?\s+in\s+radians?)\b/i,
+            /\b(angle\s+at\s+which\s+the\s+sun\s+is\s+elevated|angles\s+of\s+depression\s+of\s+two\s+cars|rope\s+makes\s+an\s+angle|taut\s+wire.*angle|makes\s+an\s+angle\s+of\s+\d+°)\b/i,
           ],
         },
         {
@@ -485,7 +533,7 @@ export const SSC_CHSL_TAXONOMY: ExamTaxonomy = {
           keywords: ['bar graph', 'pie chart', 'histogram', 'table', 'data interpretation', 'bar chart'],
           patterns: [
             /\b(study the (?:given )?table|study the (?:given )?graph|study the (?:given )?pie chart|study the (?:given )?bar (?:chart|graph)|study the (?:given )?histogram|given table represents|given bar graph shows|given pie-?chart shows|based on the (?:given )?table|based on the data in the table|pie chart represents|bar diagram shows|bar graph represents)\b/i,
-            /\b(the (?:following|given) graph (?:shows|gives|represents)|graph shows the|graph gives the|following bar graph|following table|study the (?:following|given) (?:chart|diagram))\b/i,
+            /\b(the (?:following|given) graph (?:shows|gives|represents)|graph shows the|graph gives the|following bar graph|following table|study the (?:following|given) (?:chart|diagram)|units\s+sold\s+of)\b/i,
           ],
         },
       ],
@@ -538,14 +586,20 @@ export const SSC_CHSL_TAXONOMY: ExamTaxonomy = {
             'swaraj',
           ],
           patterns: [
-            /\b(battle of|dynasty|reign of|founded the|ruler of|emperor|sultan of|mughal emperor|chola(?:s| dynasty| empire)?|maurya(?:n| dynasty| empire)?|gupta (?:dynasty|empire|period|era|ruler|rulers|king|kings|age)|chandra\s*gupta|samudra\s*gupta|kumara\s*gupta|delhi sultanate|harappan?|indus valley|vedic period)\b/i,
+            /\b(battle of|dynasty|reign of|founded the|ruler of|emperor|sultan of|mughal emperor|chola(?:s| dynasty| empire)?|maurya(?:n| dynasty| empire)?|gupta(?:'?s)? (?:dynasty|empire|period|era|ruler|rulers|king|kings|age|administration)|chandra\s*gupta|samudra\s*gupta|kumara\s*gupta|delhi sultanate|harappan?|indus valley|vedic period)\b/i,
             /\b(indian national congress|freedom struggle|governor[ -]general|viceroy|revolt of 1857|quit india|civil disobedience|non-cooperation|swaraj|partition of bengal|treaty of|poona pact|rowlatt act)\b/i,
             /\b(written by.*in ancient|built the.*temple|monument|qutub minar|red fort|taj mahal|ajanta|ellora|caves|stupas?|inscriptions?|edicts? of ashoka)\b/i,
             /\b(mahatma gandhi|mother of|father of|satyagraha|sabarmati|charkha|dandi march|round table conference)\b/i,
             /\b(convention of|war in the year|satya shodhak samaj|jyotirao phule|nawab of|rohilla|british rule in india|last nails to the co(?:f|ff)in|kalidas|pingali venkayya)\b/i,
             /\b(sher shah suri|grand trunk road|mahmud of ghazni|muhammad ghori|firoz shah|tug(?:h)?laq|alamgir|bahadur shah|inscriptions? of|coins? of|ruling dynasty)\b/i,
             /\b(all-world religious conference|parliament of religions|chicago (?:address|conference)|swami vivekananda|ramakrishna mission|arya samaj|brahmo samaj|prarthana samaj|theosophical society|young bengal)\b/i,
+            /\b(author of.*(?:meghdoot|meghaduta|arthashastra|shakuntal|panchatantra|rajatarangini|kadambari|kumarasambhava|malavikagnimitram)|written by.*(?:kalidasa?|kautilya|banabhatta|kalhana|bhasa|sudraka))\b/i,
             /\b(meghdoot|meghaduta|shakuntal[a-z]*|abhijnanasakuntalam|raghuvamsh[a-z]*|kumarasambhava|malavikagnimitram|arthashastra|mudrarakshasa|mric?chakatik[a-z]*|panchatantra|kadambari|harshacharita|rajatarangini|gitagovinda|ashtadhyayi|mahabhashya|brihatsamhita|brihatkathakosa|kalidasa?|bhasa|sudraka|banabhatta|kautilya|vishakhadatta|kalhana|bilhana|bhavabhuti)\b/i,
+            /\b(regulating\s+act\s+of\s+1773|pitt'?s?\s+india\s+act|charter\s+act\s+of\s+\d{4}|company'?s\s+administration)\b/i,
+            /\b(mathura\s+art|margi\s+sangita|mughal\s+(?:architecture|tombs?)|hasht-bihisht|purana\s+qila|gandhara\s+art|bimbisara|kosalan|dehliwal|ring-fencing\s+policy|second\s+afghan\s+empire|educational\s+event|charter\s+act|act\s+of\s+1793|gangaikonda\s+cholapuram|hindu\s+beg|humayun'?s|sarthavaha|sharangadeva|sangeet\s+ratnakara|victorian\s+gothic\s+buildings)\b/i,
+            /\b(gwalior\s+fort|golconda\s+fort|chittorgarh\s+fort|kangra\s+fort|shore\s+temple|meenakshi\s+temple|sun\s+temple\s+at\s+(?:modhera|konark)|jagannath\s+temple|deogarh\s+temple|capuchin\s+church|notre\s+dame\s+des\s+anges|churches\s+of\s+old\s+goa|nagara(?:-|\s+)?style|nagara\s+temple|dravida(?:-|\s+)?style|dravidian\s+architecture|mandapa|gopurams?|shikhara|vimana|nalanda\s+school|mathura\s+school|gandhara\s+images?|gothic\s+revival|colonial\s+indian\s+architecture|french\s+colonial\s+architecture|temple\s+architecture\s+in\s+india|ancient\s+temples\s+in|ashokan\s+pillar|dhauli|sultanganj|kushana-period|ruler.*period\s+of\s+reign)\b/i,
+            /\b(bhakti\s+traditions|saguna\s+and\s+nirguna|mahajanapada|vijayanagara|krishnadevaraya|harihara\s+i|alauddin\s+khilji|zawabit|gupta-era|dasaparadha|kushana\s+rulers|devaputra|babur|akbar'?s\s+policy|sulh-i-kul|mughal\s+provincial\s+capital|khums|kunbis|maratha\s+society|shivaji|baji\s+rao|rashtrakutas|buddhist\s+councils?|metta|disciple\s+of\s+buddha|first\s+tirthankara|rigveda|samaveda|yajurveda|atharvaveda|vedanga|samhita|suktas|mandala\s+of\s+the\s+rigveda|ashtanga\s+sangraha|chanhudaro|mohenjodaro|mesolithic|paleolithic|prehistoric\s+periods|marco\s+polo|ibn\s+battuta)\b/i,
+            /\b(age\s+of\s+consent\s+act|khongjom\s+war|tikendrajit|federal\s+court\s+of\s+india|government\s+of\s+india\s+act|defence\s+of\s+india\s+act|indian\s+councils\s+act|morley-minto|montagu-chelmsford|dyarchy|princely\s+states|sati\s+in\s+british\s+india|william\s+bentinck|baji\s+raut|swadeshi\s+movement|chidambaram\s+pillai|bhikaji\s+cama|wood'?s\s+despatch|potti\s+sriramulu|jayaprakash\s+narayan|total\s+revolution|ilbert\s+bill|chapekar\s+brothers|rani\s+gaidinliu|india\s+council|bagha\s+jatin|binoy,\s*badal|alluri\s+sitarama\s+raju|rampa\s+rebellion|permanent\s+settlement|lord\s+cornwallis|subsidiary\s+alliance|thakkar\s+bapa)\b/i,
           ],
         },
         {
@@ -586,6 +640,12 @@ export const SSC_CHSL_TAXONOMY: ExamTaxonomy = {
             /\b(bridge which connects|setu|dhola[–-]sadiya|connects assam|separates? nepal|separates? .* from|states separates)\b/i,
             /\b(on which river is|on the banks of which|sanctuary|gahirmatha|chamera|shares? (?:(?:its|the|the longest|longest)\s+)?(?:boundary|border)|census 2011|density of population|metamorphic rock|rock successions|largest reserve of|meadows and pastures|bugyal|kolleru lake|power plant located|swami vivekananda airport|popularly known as [‘'“"]?dakshin ganga|solar system|farthest from the sun|closest to the sun)\b/i,
             /\b(port is located|ports? of india|highest point in .* range|peak is the|avalanche|chain of islands|archipelago|lowest number of districts|highest number of districts|wide end of a river|estuary)\b/i,
+            /\b(glacial\s+(?:landforms?|valleys?)|hanging\s+valleys?|water-?sharing\s+treat(?:y|ies)|mahakali\s+river|ganga\s+water\s+treaty|types?\s+of\s+landslides?|rock\s+fall|rockslide)\b/i,
+            /\b(population\s+density|population\s+explosion|national\s+population\s+policy|death\s+rates?\s+decline.*birth\s+rates?|light\s+industr(?:y|ies)|heavy\s+industr(?:y|ies)|cooperative\s+sector\s+industr(?:y|ies)|non-?metallic\s+minerals?|iron\s+and\s+steel\s+is\s+considered)\b/i,
+            /\b(weather\s+element|climate\s+services?|climate\s+change\s+(?:response|adaptation|mitigation)|rising\s+sea\s+levels?|mangrove\s+(?:cell|plantation|forests?)|mishti\s+scheme|chotanagpur\s+plateau)\b/i,
+            /\b(indian\s+desert|spillways|dams?\s+is\/are\s+correct|iron\s+ore\s+reserves|sugar\s+industry|inorganic\s+chemicals|agro-based\s+industries|kudremukh|aluminium\s+smelting|glacial\s+till|meanders?|limestone\s+cave|atmosphere\s+layer|solar\s+storms?|thermosphere|space\s+weather|eco-tourism\s+policy|protected\s+areas|coral\s+reef|demographic\s+statistics|age-specific\s+rates|demography|oxygen\s+concentration|earth'?s\s+atmosphere|land\s+area\s+covers\s+what\s+percentage|mangrove\s+regeneration)\b/i,
+            /\b(atmospheric\s+laye+rs|earth'?s\s+surface\s+atmosphere|two\s+gases\s+dominate\s+earth|major\s+climatic\s+zones|\bbwhw\b|temperature\s+variation\s+in\s+southern\s+india|convectional\s+rainfall|cave\s+feature|stalactite|wind-eroded\s+landforms|active\s+volcanoes|physiographic\s+features|peninsular\s+plateau|chambal\s+ravines|shola\s+ecosystem|aravalli\s+green\s+wall|wetlands?\s+under|permaculture|\baqi\s+value\b|green\s+credit\s+programme|national\s+river\s+conservation|clean\s+ganga|bari\s+doab|singi\s+khamban|kaleshwaram\s+irrigation|groundwater\s+reservoirs|dugong|international\s+big\s+cat\s+alliance|national\s+aquatic\s+ecosystem|pensilungpa\s+glacier)\b/i,
+            /\b(population\s+growth|rate\s+of\s+natural\s+increase|population\s+distribution|demographic\s+transition|components\s+of\s+population\s+change|population\s+stabilization|population\s+pyramid|juvenile\s+population|total\s+population\s+in\s+2011|sex\s+ratio\s+in\s+2011|census\s+of\s+india|density\s+of\s+roads|railways\s+in\s+india|rural-urban\s+linkages|temporary\s+human\s+settlements|mineral\s+deposits|minerals\s+(?:is\s+found|in\s+india)|mineral\s+oil\s+produc\w*|oil\s+fields?|digboi|textile\s+industry|fertilizer\s+industry|kamuthi\s+solar|solar\s+power\s+production|urban\s+infrastructure.*\bamrut\b|detroit\s+of\s+india)\b/i,
           ],
         },
         {
@@ -627,6 +687,9 @@ export const SSC_CHSL_TAXONOMY: ExamTaxonomy = {
             /\b(as per the constitution of india|15th finance commission|union territor|partial statehood|legislative assembly|member of the legislative assembly|minimum age requirement to become|political part(?:y|ies)|defence minister|president of which party)\b/i,
             /\b(parliamentary proceedings?|matters per day as per their priority|electoral literacy|anti-defection law)\b/i,
             /\b(indian\s+constitu(?:ti|t|i)?on|india\s+constitution|constitution\s+of\s+india|original\s+indian\s+constitution|constituti?on\s+day|draft(?:ed)?\s+a\s+constitution\s+for\s+india|articles?\s+of\s+the\s+(?:indian\s+)?constitution|soul\s+of\s+the\s+constitution|procedure\s+established\s+by\s+law.*constitution|bicameralism.*constitution)\b/i,
+            /\b(schedule\s+(?:[ivx]+|\d+)\s+of\s+the\s+constitution|union\s+list|state\s+list|concurrent\s+list|three\s+legislative\s+lists|42nd\s+amendment|proclamation\s+of\s+national\s+emergency|states?\s+reorganisation\s+act|zonal\s+council|bharatiya\s+nagarik\s+suraksha\s+sa[mn]hita|bharatiya\s+sakshya\s+adhiniyam|bharatiya\s+nyaya\s+sa[mn]hita|indian\s+federalism)\b/i,
+            /\b(money\s+bill|financial\s+bill|delegated\s+legislation|removed\s+from\s+the\s+list\s+of\s+fundamental|doctrine\s+of\s+severability|minimum\s+age\s+required\s+to\s+contest|presidential\s+election|sixth\s+schedule|article\s+246a|berubari\s+union|kesavananda\s+bharati|s\.?\s*r\.?\s*bommai|reasonable\s+classification|inter-state\s+council)\b/i,
+            /\b(uniform\s+civil\s+code|goa\s+civil\s+code|\bbsa,?\s*2023\b|\bbnss\b|zero\s+fir|schedule\s+vii|collective\s+responsibility\s+clause|borrowing\s+powers\s+of\s+states|all-india\s+service|solicitor\s+general\s+of\s+india|national\s+commission\s+for\s+minorities|taxes\s+on\s+railway\s+fares|grants-in-aid\s+to\s+states.*article|imposes\s+a\s+new\s+tax)\b/i,
           ],
         },
         {
@@ -667,6 +730,10 @@ export const SSC_CHSL_TAXONOMY: ExamTaxonomy = {
             /\b(full form of swift|swift\b|market structure|oligopoly|monopoly|bad money drives out good|gresham|liquid assets held by financial|bank accounts? does not earn any interest|human development index|public sector company|most profitable public sector|goldman sachs|disinvestment)\b/i,
             /\b(in economics|arbitrage|blue[- ]chip|crude steel production|state financial corporation|non[- ]performing assets?|\bnpa\b)\b/i,
             /\b(foreign exchange reserves?|forex reserves?|external debt|foreign exchange milestone)\b/i,
+            /\b(bilateral\s+investment\s+treaty|one\s+nation\s+one\s+ration\s+card|portability\s+of\s+food\s+grains|udan\s+scheme|viability\s+gap\s+funding|financial\s+services\s+through\s+postmen|\bippb\b)\b/i,
+            /\b(consumer\s+goods\s+industry|ease\s+of\s+doing\s+business|brics\s+startup|production\s+possibility\s+frontier|index\s+of\s+economic\s+freedom|economic\s+liberalisation|world\s+competitiveness\s+index|quantity\s+demanded|mahalanobis\s+model|bop\s+crisis|industrial\s+policy|globalization\s+led\s+to|sectoral\s+focus|economic\s+role\s+of\s+the\s+government|india-australia\s+economic|ecta\b|saarc\b|energy\s+transition\s+index|svamitva\s+scheme|esanjeevani|carbon\s+emissions)\b/i,
+            /\b(agriculture\s+infrastructure\s+fund|india\s+industrial\s+land\s+bank|national\s+single\s+window\s+system|\bnsws\b|india-uzbekistan\s+bit|economic\s+diplomacy|import\s+substitution|five[- ]year\s+plans?|sixth\s+(?:five-year\s+)?plan|plan\s+holiday|planning\s+commission|minimum\s+needs\s+programme|mahalanobis|\bipr\s+1956\b|green\s+revolution|fertilizer\s+subsidies|liberalization|liberalisation|new\s+economic\s+policy|economic\s+policy\s+reforms|economic\s+reforms\s+in\s+india|license\s+raj|lpg\s+reforms|navratnas|land\s+reforms|self-reliance.*early\s+planning\s+era|indian\s+planning\s+demonstrate|1991\s+reforms|industrial\s+licensing)\b/i,
+            /\b(opportunity\s+cost|law\s+of\s+demand|indifference\s+curve|snob\s+effect|scarcity\s+definition\s+of\s+economics|single\s+commodity\s+as\s+representative|capital\s+receipts|revenue\s+deficit|revenue\s+account|revenue\s+expenditure|revenue\s+receipts|autonomous\s+investment|\bcrr\b.*\bslr\b|expansionary\s+fiscal\s+policy|mixed\s+economy|joint\s+sector\s+industries|output\s+markets|modern\s+currency\s+systems|lead\s+bank\s+scheme|operation\s+flood|soil\s+health\s+card|pm-kmy|pm-kusum|primary\s+aim\s+of\s+ties|logistics\s+performance\s+index|world\s+trade\s+organization|\bwto\b|globalization|globalisation|carbon\s+markets?\s+in\s+india|intellectual\s+property\s+rights.*policy|psu\s+ownership|aggregate\s+demand)\b/i,
           ],
         },
         {
@@ -716,7 +783,7 @@ export const SSC_CHSL_TAXONOMY: ExamTaxonomy = {
             'biology',
           ],
           patterns: [
-            /\b(branch of biology|deals with the study of|structure of organisms|deficiency of vitamin|function of (?:the )?(?:liver|kidney|heart|brain|pancreas|mitochondria|ribosome)|produced by which organ|enzyme|hormone|blood group|red blood cells?|white blood cells?|photosynthesis|plant cell|animal cell|chromosome|dna|rna|pathogen|infectious disease|bacterial disease|viral disease)\b/i,
+            /\b(branch of biology|deals with the study of|structure of organisms|deficiency of vitamin|function of (?:the )?(?:liver|kidney|heart|brain|pancreas|mitochondria|ribosome|lysosomes?)|produced by which organ|enzyme|hormone|blood group|red blood cells?|white blood cells?|photosynthesis|plant cell|animal cell|chromosome|dna|rna|pathogen|infectious disease|bacterial disease|viral disease)\b/i,
             /\b(si unit of|law of motion|newton's|gravitational|acceleration due to gravity|speed of light|refraction|reflection|lens|focal length|kinetic energy|potential energy|atmospheric pressure|sound waves?|frequency of|electric current|ohm's law|battery|capacitor|linked capacitors)\b/i,
             /\b(chemical formula of|chemical name of|atomic number|atomic mass|periodic table|ph value|acidic|basic|litmus paper|baking soda|washing soda|bleaching powder|rusting of iron|alloy of|brass is an alloy|bronze|isotope|valency)\b/i,
             /\b(vapourisation|condensation|distillation|evaporation|sublimation|metals? has an ore|ore named|galena|haematite|bauxite|cinnabar)\b/i,
@@ -724,6 +791,10 @@ export const SSC_CHSL_TAXONOMY: ExamTaxonomy = {
             /\b(nutrient.*cause of goiter|water borne disease|flowerless plants|gymnosperm|angiosperm|rhodopsin|visual purple|largest bone in the human body|human body|eardrum|swimmers ﬂoat in water|buoyancy|organic compound|odour of rotten eggs|benjamin franklin|lightning)\b/i,
             /\b(operating system|search engine|\b(?:random access memory|ram and rom|sram|dram|rom and ram|\bram\b\s+(?:memory|cache|chip|size|storage)|\brom\b)\b|eeprom|eprom|cobol|software|cloud computing|paas|saas|iaas|ubuntu|blockchain|artificial intelligence|supercomputer|algorithm|binary system|binary logic|\baix\b|pivot table|information & communication technology|ict\b|microsoft windows.*storing configuration|robotics process automation|edvac|generation computers)\b/i,
             /\b(systolic and diastolic|part of the leaf|petiole|satellite .* was launched|isro|space agency|flower colours?|pigments called|carotenoid|anthocyanin|constellation|ursa major|saptarshi|not an? output device|not an? input device)\b/i,
+            /\b(cellular\s+respiration|\batp\b|lysosomes?|cell\s+organelles?|rigid\s+body|angular\s+velocity|axis\s+of\s+rotation|aerospace\s+systems?\s+engineering|generative\s+design|bharatiya\s+antariksh\s+station)\b/i,
+            /\b(pleiotropy|heavy\s+box.*stop\s+it|aditya-l1|latent\s+heat|burnt\s+by\s+steam|orbital\s+regime|nisar\b|sun-synchronous\s+orbits?|circadian\s+rhythm|least\s+distance\s+of\s+distinct\s+vision|solar\s+wind\s+at\s+l1|plant\s+hormones?|resistance\s+of\s+a\s+conductor|pm2\.5|pm10|transpiration|ideal\s+gases?|human\s+antibodies|lagrangian|satellite\s+type|cross-border\s+transmission\s+line)\b/i,
+            /\b(sslv-d2|\bsslv\b|\bpslv\b|nvs-02|gslv|gaganyaan|hlvm3|\bnglv\b|spadex|bharatiya\s+antariksha?\s+station|space\s+vision\s+2047|mars\s+orbiter\s+mission|insat|spherex|mace\b.*telescope|spark\s+torch\s+igniters|satellite\s+imagery|urban\s+light\s+pollution|conductor\s+of\s+heat|ideal\s+fluid|thermodynamic\s+processes|electric\s+lamp|nichrome|spherical\s+mirror|concave\s+mirror|solar\s+furnaces?|secondary\s+rainbow|thrown\s+vertically\s+upwards|bohr\s+model|nuclear\s+fission|beta-plus|alpha\s+particle)\b/i,
+            /\b(biomolecule|glycogen|type\s+of\s+nutrient|micronutrient|macronutrient|connective\s+tissues|tendons.*ligaments|eukaryotic\s+cells|cytoskeleton|phloem|chlorophyll|stomata|universal\s+immunisation\s+programme)\b/i,
           ],
         },
         {
@@ -773,6 +844,14 @@ export const SSC_CHSL_TAXONOMY: ExamTaxonomy = {
             /\b(mohiniyattam|sanjhi art|chikankari|man booker|pulitzer prize|velodrome|test match|billiards|tennis|uefa champions league|khelo india|international runs|batsman|wicket keeper|author of which of the following books|author of [“"‘'].*[”"'’]|with which of the following sports is|playing it my way|global peace index|environmental performance index|soorya festival|national institute of nutrition)\b/i,
             /\b(special olympics|won a total of .* medals|ramon magsaysay|vyas samman|joan miro prize|folk songs?|traditional music|wrote the book|cultural festival|festival celebrated in)\b/i,
             /\b(brought out the publication|publication [‘'“"].*[’'”"]|published the (?:report|publication)|released the (?:report|index)|report titled)\b/i,
+            /\b(judo|santosh\s+trophy|cross\s+country\s+championships?|long\s+jump|high\s+jump|triple\s+jump|pole\s+vault|paralympic(?:s|\s+gold)|chess\s+championship|national\s+championship|athlete.*take-?off)\b/i,
+            /\b(indian\s+classical\s+music|ragas?|72-mela|kalbelia\s+dance|goncha\s+festival|pongtu\s+festival|celebrated\s+by\s+the\s+[\w\s]+tribe|observed\s+to\s+seek\s+blessings|statements?\s+about\s+the\s+[\w\s]+festival|latina|phamsana|valabhi|shape\s+of\s+its\s+roof)\b/i,
+            /\b(global\s+(?:cities|firepower)[\w\s]*\d{4}|world\s+competitiveness\s+ranking|military\s+strength\s+ranking|cop-\d+|brics\b.*meeting|hosted\s+the\s+meeting|launched\s+on\s+.*day\s+\d{4}|special\s+session\s+in\s+\d{4})\b/i,
+            /\b(freestyle\s+wrestling|vijender\s+singh|national\s+institute\s+of\s+sports|padma\s+awardees?|kol[iy]\s+dance|mim\s+kut|kharchi\s+puja|panthi\s+dance|panthi\s+steps|jhora|poikkal\s+kuthirai|tusu\s+festival|bhagoria|hornbill|tippani|losar|nuakhai|ghoomar|chhau|domkach|svarajati|dangi\s+nritya|paika|kalbelia|basketball|brace["'”]?\s+in\s+football|own\s+goal|handball|subroto\s+cup|taekwon-do|karate\s+championship|asian\s+athletics|javelin\s+throw|amateur\s+athletics\s+federation|dronacharya\s+award|badminton\s+court|high\s+jump|fencer|cadet\s+epee|nomadic\s+elephant|mitra\s+shakti|maitri\s+military|corruption\s+perceptions?\s+index|golden\s+passport|swachh\s+vayu|because\s+words\s+matter|sahela\s+re|arranged\s+marriage|an\s+area\s+of\s+darkness|diamond\s+league|konark\s+sun\s+temple|musical\s+instrument|folk\s+music|ek\s+ped\s+maa|trilateral\s+highway|indian\s+olympic\s+association|kho\s+kho|temple\s+style|core\s+tribe|national\s+green\s+hydrogen\s+mission|karam\s+celebrations?|1900\s+paris\s+games|first\s+olympic\s+medals?|world\s+championship\s+swimming|winter\s+olympics?|shiva\s+keshavan|world\s+athletics\s+championships?|match\s+the\s+dance)\b/i,
+            /\b(heart:\s*a\s+history|edgar\s+award|last\s+man\s+in\s+tower|neeraj\s+chopra\s+story|moor'?s\s+last\s+sigh|indica:\s*a\s+deep|burnt\s+sugar|era\s+of\s+darkness|silk\s+roads|sleeping\s+on\s+jupiter|revolutionary\s+inheritance|heart\s+lamp|negotiating\s+mughal\s+law|the\s+tatas|a\s+fine\s+balance|why\s+nations\s+fail|inheritance\s+of\s+loss|jinnah:\s*his\s+successes|international\s+booker\s+prize|pen\s+pinter\s+prize)\b/i,
+            /\b(hockey|milkha\s+singh|olympic|swimming\s+stadium|cricket\s+dismissals|intercontinental\s+cup|sculling\s+in\s+swimming|en\s+passant|pawn\s+promotion|water\s+polo|kabaddi|national\s+games|long\s+jumpers|lane\s+width.*athletes|relay\s+races?|\bfiba\b|football\s+goal\s+post|indian\s+super\s+league|durand\s+cup|indian\s+football\s+season|grand\s+slam|discus\s+throw|bunch\s+start|boxing|badminton|squash|\bcwg\s+2022\b|kho-kho|\bnada\b.*(?:india|anti-doping)|anti-doping|prohibited\s+substances\s+in\s+sports|vijay\s+kumar|archery\s+championships|sushil\s+kumar|test\s+series\s+against|women'?s\s+league)\b/i,
+            /\b(annamacharya|bhupen\s+hazarika|thang-ta|nyokum|jawa\s+festival|fagli|rauf\b|rouf\s+dance|kashmiri\s+music|bissu\s+mela|kambala\s+festival|pola\s+festival|rhythmic\s+cycle|hojagiri|burrakatha|kharchi\s+festival|hemis|tamasha|dangi\b|ka\s+shad\s+suk\s+mynsiem|bonalu\s+festival|\bteer\b|jhumar|lord\s+dharnath|thoda|urumi|wangala|mopin|garia\s+carnival|dumhal|phuldei|karam\s+tree|gangaur|dhrupad|pandwani|rumtek\s+monastery|panthi\s+dancers)\b/i,
+            /\b(brics\b|quad\b|bimstec|chabahar\s+port|kaladan\s+multimodal|tiger\s+triumph|sampriti|rashtriya\s+vigyan\s+puraskar|global\s+gender\s+gap\s+report|travel\s+and\s+tourism\s+development\s+index|happiness\s+index|global\s+firepower|sustainable\s+development\s+report|climate\s+change\s+performance\s+index|world\s+press\s+freedom\s+index|gyan\s+bharatam\s+mission|bharatpol\s+portal|dak\s+karmayogi|national\s+disaster\s+response\s+force|chairperson\s+of\s+the\s+(?:national\s+statistical|railway\s+board)|air\s+chiefs|republic\s+day\s+celebrations|all-abilities\s+park|green\s+hydrogen\s+(?:hub|mission)|prithvi\s+vigyan|pm\s+evidya|\bumang\b|jal\s+jeevan\s+mission|\bamrut\b|mission\s+amrit\s+sarovar|development\s+partnership\s+with\s+sri\s+lanka|land\s+of\s+the\s+thunder\s+dragon)\b/i,
           ],
         },
       ],
@@ -818,6 +897,7 @@ export const SSC_CHSL_TAXONOMY: ExamTaxonomy = {
           patterns: [
             /\b(central processing unit|\bcpu\b|\bram\b|\brom\b|cache memory|input device|output device|secondary storage|primary memory|motherboard|system bus|arithmetic logic unit|\balu\b|control unit|registers?|magnetic disk|optical disk|solid state drive|\bssd\b|barcode reader|biometric sensor)\b/i,
             /\b(extra bit included with a binary|parity bit|mini-din connector|ps\/2|erasable programmable read-only memory|\beprom\b|diameter of a blu-ray|blu-ray disc|qr code|first mechanical computer|charles babbage|memory chip stores \d+ mb|bytes does it contain|computer port provides high-speed|backup method copies only files changed)\b/i,
+            /\b(hdmi|displayport|daisy\s+chaining|\bmst\b|tmds\s+signaling|hardware\s+handshaking|rts\/cts|copy-on-write|snapshot|enterprise\s+storage|file\s+compression|cloud\s+storage)\b/i,
           ],
         },
         {
@@ -867,6 +947,7 @@ export const SSC_CHSL_TAXONOMY: ExamTaxonomy = {
           patterns: [
             /\b(ms word|ms excel|ms powerpoint|office 365|ms-excel|ms-word|word 365|excel 365|powerpoint 365|spreadsheet|worksheet|formula bar|cell reference|pivot table|slide show|transitions? tab|animations? tab|table of authorities|hidden column|wrap text|conditional formatting|mail merge)\b/i,
             /\b(in ms-exce[!l]|between two columms is an indicator that we have hidden a column|workbook in excel|alignment.*options? in microsoft word)\b/i,
+            /\b(in\s+excel|countif|countblank|sumif|excel\s+tool|freeze\s+panes|remove\s+duplicates|during\s+a\s+presentation|placeholders|slide\s+master|section\s+break|page\s+orientation|margin\s+settings|autocorrect|normal\s+style|direct\s+formatting|format\s+painter|heading\s+font\s+size)\b/i,
           ],
         },
         {
@@ -902,6 +983,7 @@ export const SSC_CHSL_TAXONOMY: ExamTaxonomy = {
             /\b(local area network|\blan\b|wide area network|\bwan\b|\bman\b|tcp\/ip|ip address|ipv4|ipv6|subnet|domain name system|\bdns\b|hypertext transfer protocol|\bhttp\b|\bhttps\b|file transfer protocol|\bftp\b|simple mail transfer protocol|\bsmtp\b|pop3|imap|modem|router|network switch|network topology|star topology|bus topology|ring topology)\b/i,
             /\b(web browser|search engine|web page|uniform resource locator|\burl\b|world wide web|\bwww\b|email header|electronic mail|first search engine)\b/i,
             /\b(net banking is also known as|sending data or a file from your computer on the internet|html markup code|style the html markup|bcc field in email|difference between broadband and dial-up|smiley or emoji.*instant messaging|e-commerce model.*amazon)\b/i,
+            /\b(osi\s+model|network\s+layer|data\s+link\s+layer|transport\s+layer|session\s+layer|routing\s+packets|logical\s+addressing)\b/i,
           ],
         },
         {
@@ -928,6 +1010,7 @@ export const SSC_CHSL_TAXONOMY: ExamTaxonomy = {
           patterns: [
             /\b(computer virus|malicious software|malware|trojan horse|ransomware|spyware|worms?|phishing|firewall operates|types of firewall|denial of service|dos attack|brute force|cyber ?security|unauthorized access|anti-?virus|cryptography|symmetric encryption)\b/i,
             /\b(types of hackers, also known as crackers|hack to gain unauthorised)\b/i,
+            /\b(encryption\s+for\s+data|data\s+in\s+transit|unreadable\s+to\s+attackers|data\s+at\s+rest)\b/i,
           ],
         },
       ],
@@ -970,6 +1053,11 @@ export const SSC_CHSL_TAXONOMY: ExamTaxonomy = {
 };
 
 // ── Built-in GATE Taxonomy ──────────────────────────────────────────────────
+
+import {
+  GATE_23_DISCIPLINE_SUBJECTS,
+  GATE_DISCIPLINE_METADATA,
+} from './gateDisciplineTaxonomies';
 
 export const GATE_TAXONOMY: ExamTaxonomy = {
   examId: 'gate',
@@ -1509,6 +1597,7 @@ export const GATE_TAXONOMY: ExamTaxonomy = {
         {
           id: 'operating_systems',
           name: 'Operating Systems',
+          aliases: ['operating_system'],
           description: 'Processes, threads, CPU scheduling, synchronization, deadlocks, memory management (paging, virtual memory)',
           keywords: [
             'operating system',
@@ -1812,6 +1901,7 @@ export const GATE_TAXONOMY: ExamTaxonomy = {
         {
           id: 'engineering_mechanics_som',
           name: 'Mechanics & Strength of Materials',
+          aliases: ['applied_mechanics_design'],
           description: 'Trusses, stress, strain, Mohr circle, bending moment, shear force, torsion, columns',
           keywords: ['stress', 'strain', 'mohr circle', 'bending moment', 'shear force', 'torsion', 'column', 'deflection'],
           patterns: [
@@ -1830,6 +1920,7 @@ export const GATE_TAXONOMY: ExamTaxonomy = {
         {
           id: 'fluid_mechanics_turbomachinery',
           name: 'Fluid Mechanics & Turbomachinery',
+          aliases: ['fluid_mechanics_thermal'],
           description: 'Fluid statics, Bernoulli equation, viscous flow, laminar/turbulent, boundary layers, pumps, turbines',
           keywords: ['fluid', 'bernoulli', 'viscosity', 'reynolds', 'boundary layer', 'pelton', 'francis', 'centrifugal pump'],
           patterns: [
@@ -1924,6 +2015,20 @@ export const GATE_TAXONOMY: ExamTaxonomy = {
             /\b(power electronics|inverter|converter|rectifier|thyristor|scr|chopper|buck converter|boost converter|duty cycle|mosfet|igbt)\b/i,
           ],
         },
+        {
+          id: 'analog_digital_electronics',
+          name: 'Analog & Digital Electronics',
+          aliases: ['ee_analog_digital_electronics'],
+          description: 'Op-amps, diode/BJT/MOSFET circuits, Boolean algebra, combinational and sequential logic',
+          keywords: ['op-amp', 'diode', 'bjt', 'mosfet', 'flip-flop', 'boolean', 'k-map', 'adc', 'dac'],
+        },
+        {
+          id: 'electromagnetic_fields',
+          name: 'Electromagnetic Fields',
+          aliases: ['ee_electromagnetic_fields'],
+          description: 'Electrostatics, magnetostatics, Maxwell equations, boundary conditions, inductance and capacitance',
+          keywords: ['coulomb', 'gauss law', 'ampere', 'biot-savart', 'maxwell', 'electric field', 'magnetic field'],
+        },
       ],
     },
     {
@@ -1982,6 +2087,12 @@ export const GATE_TAXONOMY: ExamTaxonomy = {
           patterns: [
             /\b(maxwell(?:'s)? equations?|poynting vector|plane wave|characteristic impedance|smith chart|waveguide|antenna radiation|skin depth)\b/i,
           ],
+        },
+        {
+          id: 'networks_signals_systems',
+          name: 'Networks, Signals & Systems',
+          description: 'Network theorems, transient/AC analysis, two-port networks, LTI systems, Fourier, Laplace and z-transforms',
+          keywords: ['thevenin', 'norton', 'two-port', 'lti system', 'fourier', 'laplace', 'z-transform', 'impulse response'],
         },
       ],
     },
@@ -2306,6 +2417,7 @@ export const GATE_TAXONOMY: ExamTaxonomy = {
         },
       ],
     },
+    ...GATE_23_DISCIPLINE_SUBJECTS,
     {
       id: 'machine_learning',
       name: 'Machine Learning',
@@ -2383,12 +2495,662 @@ export const GATE_TAXONOMY: ExamTaxonomy = {
   ],
 };
 
+import examTaxonomiesJson from '../../data/topics/exam-taxonomies.json';
+
+// ── Built-in GATE DA 196-Topic Taxonomy ─────────────────────────────────────
+
+export const GATE_DA_TAXONOMY: ExamTaxonomy = {
+  examId: 'gate-da',
+  examName: 'GATE Data Science and Artificial Intelligence (DA)',
+  subjects: (examTaxonomiesJson.taxonomies['gate-da'] as unknown as ExamTaxonomy).subjects || [],
+};
+
+// Helper to construct discipline-specific GATE taxonomies across all 30 disciplines
+function buildGateDisciplineTaxonomies(): Record<string, ExamTaxonomy> {
+  const result: Record<string, ExamTaxonomy> = {};
+  const gaSubj = GATE_TAXONOMY.subjects.find((s) => s.id === 'general_aptitude');
+  const mathSubj = GATE_TAXONOMY.subjects.find((s) => s.id === 'engineering_mathematics');
+
+  for (const [code, meta] of Object.entries(GATE_DISCIPLINE_METADATA)) {
+    if (code === 'da') {
+      result['gate-da'] = GATE_DA_TAXONOMY;
+      continue;
+    }
+    const coreSubj = GATE_TAXONOMY.subjects.find((s) => s.id === meta.subjectId);
+    const subjs: SubjectTaxonomy[] = [];
+    if (gaSubj) subjs.push(gaSubj);
+    if (mathSubj) subjs.push(mathSubj);
+    if (coreSubj) subjs.push(coreSubj);
+
+    result[`gate-${code}`] = {
+      examId: `gate-${code}`,
+      examName: `GATE ${meta.name} (${code.toUpperCase()})`,
+      subjects: subjs,
+    };
+  }
+  return result;
+}
+
+export const SSC_CHSL_TIER1_TAXONOMY: ExamTaxonomy = {
+  examId: 'ssc-chsl-tier1',
+  examName: 'SSC CHSL (Tier 1)',
+  subjects: SSC_CHSL_TAXONOMY.subjects.filter((s) =>
+    ['english_language', 'general_intelligence_reasoning', 'quantitative_aptitude', 'general_awareness'].includes(s.id)
+  ),
+};
+
+export const SSC_CHSL_TIER2_TAXONOMY: ExamTaxonomy = {
+  examId: 'ssc-chsl-tier2',
+  examName: 'SSC CHSL (Tier 2)',
+  subjects: SSC_CHSL_TAXONOMY.subjects.filter((s) =>
+    ['quantitative_aptitude', 'general_intelligence_reasoning', 'english_language', 'general_awareness', 'computer_knowledge', 'descriptive_writing'].includes(s.id)
+  ),
+};
+
+interface SscTopicPatternAddition {
+  keywords?: string[];
+  patterns: RegExp[];
+}
+
+function extendSscSubjects(
+  baseSubjects: SubjectTaxonomy[],
+  additionsBySubjectAndTopic: Record<string, Record<string, SscTopicPatternAddition>>
+): SubjectTaxonomy[] {
+  return baseSubjects.map((subject) => {
+    const topicExtensions = additionsBySubjectAndTopic[subject.id];
+    if (!topicExtensions) return subject;
+    return {
+      ...subject,
+      topics: subject.topics.map((topic) => {
+        const ext = topicExtensions[topic.id];
+        if (!ext) return topic;
+        return {
+          ...topic,
+          keywords: ext.keywords ? Array.from(new Set([...(topic.keywords || []), ...ext.keywords])) : topic.keywords,
+          patterns: [...(topic.patterns || []), ...ext.patterns],
+        };
+      }),
+    };
+  });
+}
+
+const SSC_CGL_TOPIC_EXTENSIONS: Record<string, Record<string, SscTopicPatternAddition>> = {
+  english_language: {
+    vocabulary: {
+      patterns: [
+        /\b(can\s+be\s+substituted\s+for\s+the\s+given\s+(?:words\/sentence|words|sentence))\b/i,
+        /\b(not\s+merely\s+for\s+its\s+age\s+but\s+also\s+for)\b/i,
+      ],
+    },
+    grammar: {
+      patterns: [
+        /\b(identify\s+the\s+error\s+in\s+the\s+sentence|choose\s+the\s+correct\s+phrasal\s+verb|no\s+sooner\s+had\b.*\bthan\b|not\s+until\b.*\bbecome\s+evident|by\s+the\s+time\s+the)\b/i,
+        // Match complete sentence-level "Select the correct option" items whose single/double underscore was stripped during text normalization
+        /\bselect\s+the\s+correct\s+option\b(?![\s\S]*\b(?:spelt|spelling|synonym|antonym|idiom|opposite|nearest|substitute|meaning\s+of)\b)(?:[^a-z\n]*[a-z]+){5,}/i,
+      ],
+    },
+  },
+  general_intelligence_reasoning: {
+    classification: {
+      patterns: [
+        /\b(which\s+word\s+does\s+not\s+belong\s+to\s+the\s+category|which\s+number\s+set\s+is\s+different|choose\s+the\s+odd\s+one|identify\s+the\s+odd\s+(?:number|crop|city)|which\s+three-letter\s+combination\s+is\s+different|identify\s+the\s+(?:word|number)\s+(?:that|which)\s+is\s+different|identify\s+the\s+different\s+\w+|select\s+the\s+(?:one\s+that\s+is\s+different|different\s+\w+|odd\s+one)|choose\s+the\s+different\s+one|which\s+city\s+is\s+different|does\s+not\s+fit\s+(?:in\s+the\s+group|this\s+rule)|doesn't\s+fit\s+this\s+rule|breaks\s+the\s+rule|does\s+not\s+follow\s+the\s+(?:double-step|ascending)|does\s+not\s+belong\b|not\s+an\s+anagram)\b/i,
+        /\b(choose\s+the\s+option\s+that\s+is\s+similar\s+to\s+the\s+following\s+numbers|similar\s+to\s+the\s+given)\b/i,
+      ],
+    },
+    series: {
+      patterns: [
+        /\b(what\s+comes\s+next\s*:|complete\s+the\s+pattern\s*:|find\s+the\s+(?:missing|next)\s+term|in\s+the\s+sequence\b|letter\s+sequence|which\s+letter\s+(?:is\s+the\s+\d+(?:st|nd|rd|th)|comes\s+\d+(?:st|nd|rd|th))|what\s+is\s+the\s+\d+(?:st|nd|rd|th)\s+term\s+of|fill\s+in\s+the\s+missing\s+letter\s+based\s+on\s+an\s+alphabetical\s+pattern|identify\s+the\s+pattern)\b/i,
+      ],
+    },
+    analogy: {
+      patterns: [
+        /["']?\b[A-Z]{4,}\b["']?\s*(?:is\s+to|::)\s*["']?\b[A-Z]{4,}\b["']?\s+as\s+["']?\b[A-Z]{4,}\b["']?/i,
+      ],
+    },
+    coding_decoding: {
+      patterns: [
+        /\b(how\s+many\s+letters\s+in\s+["']?[A-Z]+["']?\s+are\s+between|equidistant\s+from\s+both\s+ends|alphabetical\s+symmetry|total\s+number\s+of\s+words\s+that\s+begin\s+with|vowel\s+from\s+the\s+right|lies\s+exactly\s+between\s+[A-Z]\s+and\s+[A-Z]|alphabetical\s+index|reverse\s+code|assign\s+even\s+numbers\s+to\s+vowels|prefixes\s+can\s+complete|first\s+in\s+the\s+dictionary|arranged\s+in\s+alphabetical\s+order|letters\s+with\s+a\s+position\s+sum\b)\b/i,
+        /\b(cannot\s+be\s+constructed\s+using\s+the\s+letters|word\s+(?:which\s+|that\s+)?(?:can|cannot)\s+be\s+formed\s+(?:from|using)\s+the\s+letters|formed\s+by\s+changing\s+exactly\s+one\s+letter|uses\s+an\s+extra\s+letter\s+not\s+found|form\s+an\s+appropriate\s*\(?meaningful\)?\s*word|meaningful\s+word\s+(?:can\s+be\s+formed|when\s+the\s+numbers\s+are\s+translated|form\s+a\s+meaningful\s+word)|two\s+matrices\s+are\s+provided|matrix-i.*matrix-ii|roll\s+numbers\s+are\s+likely\s+to\s+be\s+from|number\s+codes\s+for\s+the\s+given\s+letters)\b/i,
+        /["']?\b[A-Z]{3,}\b["']?\s+(?:is\s+written\s+as|=)\s+["']?\b[A-Z]{3,}\b["']?|\b(?:if\s+[A-Z]+\s+becomes\s+[A-Z]+,\s+how\s+is\s+[A-Z]+\s+written|in\s+a\s+code\s+A=\d+|if\s+[A-Z]\s*=\s*\d+,\s*[A-Z]\s*=\s*\d+)\b/i,
+      ],
+    },
+    spatial_visual: {
+      patterns: [
+        /\b(which\s+figure\s+best\s+represents\s+the\s+relation\s+among)\b/i,
+      ],
+    },
+    logical_reasoning: {
+      patterns: [
+        /\b(identical\s+to\s+(?:each\s+other|the\s+address\s+given)|same\s+examination\s+centre|six-storey\s+building|8-storey\s+building|eligibility\s+criteria|receives\s+higher\s+grades\s+than|digital\s+root|palindromes|only\s+prime\s+digits|perfect\s+cube|sub-committee\s+of\s+\d+\s+members)\b/i,
+        /\bstatement[\s\S]*?(?:inferences|conclusions|judgements)|judgements\s+that\s+must\s+hold\b/i,
+        /\b(days\s+(?:after|before)\b|hosted\s+it\s+\w+\s+days\s+later|7th\s+day\s+of\s+a\s+month|seminars?\s+were\s+held\s+in|centre\s+codes\s+and\s+roll\s+numbers)\b/i,
+        /\b(what\s+should\s+(?:you|the\s+doctor)\s+(?:do|prioritize)|what\s+do\s+you\s+do|what\s+will\s+you\s+do|what\s+is\s+your\s+first\s+step|guide\s+your\s+decision|legal\s+principle\s+is\s+violated)\b/i,
+        /\bif\s+['"]?[A-Z]['"]?\s+means\b|\b(means\s+['"]?(?:addition|subtraction|multiplication|division)|interchange\s+(?:two\s+)?signs|two\s+signs\s+to\s+(?:interchange|swap)|signs\s+(?:need\s+)?to\s+(?:be\s+)?(?:interchanged?|swap)|code\s+symbols|sequence\s+of\s+mathematical\s+signs|interchange\s+i\.?e\.?|evaluate:\s*\d+\s*[-+×÷])/i,
+        /\b(then\s+which\s+is\s+valid|where\s+a\s*\$\s*b|if\s+\d+\s*[→#\+\*×−-]\s*\d+\s*=\s*\d+|if\s+\d+\s*→\s*\d+|let\s+a\s*%\s*b|what\s+is\s+\d+\s*&\s*\d+)\b|\bif\s+\d+\s*=\s*\d+[\s\S]*\bthen\s+\d+\s*=/i,
+        // CGL-only Arithmetical Reasoning word problems inside Reasoning (isolated from SSC CHSL screenshot-audit test)
+        /\b(milk-water\s+ratio|salt\s+and\s+water|ratio\s+of\s+acid\s+to\s+water|sum\s+of\s+three\s+consecutive\s+even|smallest\s+number\s+(?:which,?\s+)?when\s+divided\s+by|multiple\s+of\s+3|remainder\s+when\s+\d+|divisible\s+by\s+both|first\s+five\s+natural\s+numbers|sum\s+of\s+first\s+\d+\s+odd|product\s+of\s+all\s+(?:the\s+)?digits|sum\s+of\s+all\s+digits|sum\s+of\s+(?:the\s+)?last\s+five\s+digits|subtracted\s+from\s+the\s+4th\s+digit|average\s+of\s+5\s+consecutive|sum\s+of\s+\d+\s+and\s+\d+|sum\s+of\s+two\s+numbers\s+is\s+\d+|average\s+speed\s+of\s+the\s+person|product\s+of\s+two\s+numbers.*\bhcf\b|\bhcf\b.*\blcm\b|population\s+of\s+a\s+village\s+increased)\b/i,
+        /\b(taps\s+can\s+fill|inlet\s+pipe|train\s+\d+\s+meters\s+long|train\s+takes\s+\d+\s+minutes|train\s+travels\s+a\s+distance|rows\s+\d+\s+km\s+downstream|5\s+machines\s+5\s+minutes|5\s+cats\s+can\s+catch|handshakes|partners\s+in\s+a\s+business|compound\s+interest|profit\s+percent|net\s+change\s+in\s+the\s+number|net\s+percentage\s+change|saves\s+₹?\d+|discount\s+is\s+applied|cost\s+price\s+of\s+\d+\s+articles|sells\s+erasers|buys\s+\d+\s+pens|how\s+many\s+pens\s+can\s+you\s+buy|wants\s+to\s+make\s+a\s+profit|buys\s+1\s+banana|girls\s+failed|share\s+of\s+the\s+total\s+profit|contribute\s+Rs\b|shared\s+among\s+\d+\s+people|25%\s+of\s+\d+|A:B\s*=\s*\d+:\d+|diagonals\s+does\s+a\s+hexagon|volume\s+of\s+the\s+cone|length\s+of\s+its\s+diagonal|if\s+11\s*\/\s*19\s*=\s*A|if\s+[A-Z]\s*\+\s*[A-Z]\s*=\s*2[A-Z]|144.*27)\b/i,
+      ],
+    },
+  },
+  quantitative_aptitude: {
+    arithmetic: {
+      patterns: [
+        /\b(literate\s+males|eligible\s+voters|base\s+cost|markup|trade\s+discount|printed\s+price|market\s+price|discounted\s+price|festive\s+deal|combo\s+offer|effective\s+price|gst\s+on\s+the\s+discounted|cost\s+price\s+of|gains\s+\d+|net\s+gain\s+or\s+loss|reduction\s+of\s+\d+[\s\S]*\bprice\s+of\s+sugar\b|five\s+times\s+its\s+initial\s+value|compounding\s+interest|depreciates\s+\d+|population\s+of\s+a\s+village|rose\s+to\s+\d+\s+from\s+\d+|rate\s+of\s+growth\s+per\s+annum)\b/i,
+        /\b(pure\s+spirit|pure\s+milk|removed\s+and\s+replaced|salt\s+concentration|share\s+a\s+rented\s+field|share\s+profit\s+in|stakeholders|partners\s+[A-Z]\s+and\s+[A-Z]|starts\s+a\s+business|partners\s+invest|build\s+up\s+a\s+wall|do\s+a\s+certain\s+work|boys\s+can\s+build\s+a\s+house|complete\s+the\s+same\s+work|copy\s+\d+\s+pages|filling\s+a\s+tank|taps\s+can\s+fill|pipe\s+can\s+empty|milk\s+bottles\s+in\s+\d+\s+minutes|fills\s+[\d.]+\s+liters|work\s+together,\s+how\s+many\s+days|earn\s+₹?\d+\s+for\s+a\s+job|twice\s+as\s+efficient)\b/i,
+        /\b(mileage\s+in\s+km|liters\s+of\s+(?:petrol|fuel)|time\s+taken\s+to\s+cover|travelled\s+.*walked\s+back|travel\s+the\s+same\s+distance\s+at\s+speeds|average\s+salary|cricketer'?s\s+average|average\s+spending|combined\s+average|average\s+return|overall\s+percentage|recipe\s+requires|percent\s+is\s+the\s+final\s+result|difference\s+between\s+\d+%\s+of\s+a\s+number|attempted\s+\d+%\s+of\s+the\s+questions|blue\s+balls,\s+what\s+is\s+the\s+total|saves\s+Rs|salary\s+on\s+rent|marks\s+in\s+mathematics\s+were|unknown\s+percentage\s+to\s+return)\b|\bof\s+\$?A\b[\s\S]*\bof\s+\$?B\b[\s\S]*\bof\s+\$?C\b/i,
+      ],
+    },
+    number_system: {
+      patterns: [
+        /\b(perfect\s+square|square\s+root\s+of|terminating\s+decimal|rational\s+and\s+a\s+terminating|whole\s+number|whole\s+numbers|real\s+but\s+not\s+rational|neither\s+rational\s+nor\s+integer|natural\s+numbers|exact(?:ly)?\s+\d+\s+divisors|rationalize|cubic\s+meter\s+tank|milliliters\s+of\s+water|liters\s+of\s+water|hourly\s+wage\s+as\s+a\s+fraction|subtract\s+the\s+square\s+of\s+a\s+number)\b/i,
+        /(\\sqrt\{|4\s*\+\s*44\s*\+\s*444|\(0\.4\s*\\times\s*0\.4|3\.45\s*\+\s*6\.78|0\.1667\s*\\times\s*0\.8333|\(34\.12\)\^2|\?.*\\sqrt\{81\})/,
+      ],
+    },
+    algebra: {
+      patterns: [
+        /\b(have\s+no\s+solution|equation\s+of\s+line\s+through|quation\s+of\s+line\s+through|passes\s+through\s+which\s+point|lies\s+on\s+y\b|crosses\s+x-axis|[xy]-intercept|perpendicular|solution\s+to\s+the\s+system|line\s+passing\s+through)\b/i,
+        /(\(a\s*\+\s*1\)\^2|\(x\s*\+\s*1\)\^2|x\^\{?3\}?\s*\+\s*\\frac\{8\}|a\^\{?3\}?\s*\+\s*b\^\{?3\}?|\\sqrt\{5\+x\}|\\sqrt\{7\+x\}|\\sqrt\{a\}\s*\+\s*\\sqrt\{b\}|subtract\s+twice\s+the\s+number,\s+the\s+result\s+is\s+80|y\s*=\s*mx\s*\+\s*1|\(x\+y\):\(x-y\)|x\s*=\s*\\sqrt\{2\}\s*\+\s*1)/,
+      ],
+    },
+    geometry: {
+      patterns: [
+        /\b(exterior\s+angles\s+of\s+any\s+polygon|interior\s+angles\s+of\s+a|parallelogram\s+is\s+a\s+quadrilateral|alternate\s+interior\s+angles|corresponding\s+angles|vertically\s+opposite|chords\s+in\s+a\s+circle|chords?\s+AB\s+and\s+(?:chord\s+)?CD|subtended\s+by\s+arc|subtend\s+angles\s+of|reflex\s+angle|congruent|rule\s+proves|\blmn\b.*\bopq\b|circumcenter|segment\s+joining\s+\(\d+|minimum\s+distance\s+from\s+the\s+origin|vertices\s+at\s+A\(\d+|vertices\s+of\s+a\s+triangle\s+with\s+coordinates|diagonals\s+from\s+one\s+vertex\s+of\s+an\s+octagon|angles\s+are\s+complementary)\b/i,
+      ],
+    },
+    mensuration: {
+      patterns: [
+        /\b(regular\s+hexagon|hexagonal\s+(?:nut|mirror)|rectangular\s+parallelepiped|right\s+trapezoidal\s+field|adjoining\s+trapezoids|triangular\s+(?:plots?|traffic\s+sign|window|field)|l-shaped\s+floor|wooden\s+box|rectangular\s+(?:plot|room|aquarium)|bathroom\s+floor|kitchen\s+wall|floor\s+is\s+\d+\s*m\s+by\s+\d+\s*m|square\s+tile|square\s+field\s+has\s+a\s+diagonal|square\s+plot\s+of\s+area|area\s+equal\s+to\s+the\s+sheet|area\s+of\s+a\s+regular\s+triangle|composite\s+wall|pyramidal\s+turrets|water\s+level|footpath\s+\d+\s*m\s+wide|inradius\s+of\s+\d+\s*cm|diagonal\s+of\s+a\s+rectangle|store\s+sign\s+is\s+a\s+\d+m|square\s+and\s+a\s+rectangle\s+have\s+equal\s+areas|rectangular\s+field\s+has\s+an\s+area)\b/i,
+      ],
+    },
+    trigonometry: {
+      patterns: [
+        /\b(radian\s+measure\s+of|radians\s+to\s+degrees|to\s+radians|shadow\s+cast\s+by\s+the\s+tower|wheelchair\s+ramp.*angle\s+of|ladder\s+reaches\s+a\s+window.*angle|casts\s+a\s+4-foot\s+shadow)\b/i,
+      ],
+    },
+    data_interpretation: {
+      keywords: ['standard deviation', 'median', 'mode', 'class interval', 'frequency'],
+      patterns: [
+        /\b(table\s+[–-]\s+daily\s+wages|average\s+daily\s+fuel\s+usage|standard\s+deviation|mean\s+age\s+of\s+the\s+given|median\s+of\s+the\s+following\s+data|mode\s+of\s+the\s+(?:marks|data\s+set)|class\s+interval)\b/i,
+      ],
+    },
+  },
+};
+
+export const SSC_CGL_TAXONOMY: ExamTaxonomy = {
+  examId: 'ssc-cgl',
+  examName: 'SSC CGL',
+  subjects: extendSscSubjects(SSC_CHSL_TAXONOMY.subjects, SSC_CGL_TOPIC_EXTENSIONS),
+};
+
+export const SSC_CGL_TIER1_TAXONOMY: ExamTaxonomy = {
+  examId: 'ssc-cgl-tier1',
+  examName: 'SSC CGL (Tier 1)',
+  subjects: SSC_CGL_TAXONOMY.subjects.filter((s) =>
+    ['english_language', 'general_intelligence_reasoning', 'quantitative_aptitude', 'general_awareness'].includes(s.id)
+  ),
+};
+
+export const SSC_CGL_TIER2_TAXONOMY: ExamTaxonomy = {
+  examId: 'ssc-cgl-tier2',
+  examName: 'SSC CGL (Tier 2)',
+  subjects: SSC_CGL_TAXONOMY.subjects.filter((s) =>
+    ['quantitative_aptitude', 'general_intelligence_reasoning', 'english_language', 'general_awareness', 'computer_knowledge', 'descriptive_writing'].includes(s.id)
+  ),
+};
+
+// ── ECET & EAPCET (AP / TG) Subject & Branch Taxonomies ─────────────────────
+
+function withAdditionalAliases(subject: SubjectTaxonomy | undefined, extraAliases: string[]): SubjectTaxonomy | undefined {
+  if (!subject) return undefined;
+  const merged = Array.from(new Set([...(subject.sectionAliases || []), ...extraAliases]));
+  return {
+    ...subject,
+    sectionAliases: merged,
+  };
+}
+
+function buildMpcMathematicsSubject(): SubjectTaxonomy {
+  const gateMathTopics = GATE_TAXONOMY.subjects.find((s) => s.id === 'engineering_mathematics')?.topics || [];
+  return {
+    id: 'mathematics',
+    name: 'Mathematics',
+    sectionAliases: [
+      'mathematics',
+      'maths',
+      'math',
+      'mpc mathematics',
+      'engineering mathematics',
+      'part i mathematics',
+      'section i mathematics',
+    ],
+    topics: [
+      ...gateMathTopics,
+      {
+        id: 'algebra_complex_quadratics',
+        name: 'Algebra, Complex Numbers & Matrices',
+        description: 'Complex numbers, De Moivre theorem, quadratic equations, permutations, binomial theorem, partial fractions',
+        keywords: [
+          'complex number',
+          'argand',
+          'de moivre',
+          'quadratic equation',
+          'discriminant',
+          'roots of equation',
+          'binomial theorem',
+          'partial fraction',
+          'permutation',
+          'combination',
+          'logarithm',
+          'progression',
+          'harmonic progression',
+        ],
+        patterns: [
+          /\b(de\s*moivre|argand\s*plane|modulus\s*and\s*amplitude|conjugate\s*of\s*a\s*complex)\b/i,
+          /\b(roots\s*of\s*(?:the\s*)?(?:quadratic\s*)?equation|binomial\s*coefficient|partial\s*fractions?)\b/i,
+        ],
+      },
+      {
+        id: 'trigonometry',
+        name: 'Trigonometry & Inverse Trigonometry',
+        description: 'Compound & multiple angles, trigonometric equations, inverse trigonometric functions, properties of triangles',
+        keywords: [
+          'trigonometry',
+          'trigonometric',
+          'sin',
+          'cos',
+          'tan',
+          'sec',
+          'cosec',
+          'cot',
+          'arcsin',
+          'arccos',
+          'arctan',
+          'compound angle',
+          'heights and distances',
+          'angle of elevation',
+          'circumradius',
+          'inradius',
+        ],
+        patterns: [
+          /\b(sin\^?-?1|cos\^?-?1|tan\^?-?1|sin\s*\d+°|cos\s*\d+°|general\s*solution\s*of\s*sin|properties\s*of\s*triangles)\b/i,
+        ],
+      },
+      {
+        id: 'coordinate_geometry_vectors',
+        name: 'Coordinate Geometry (2D/3D) & Vectors',
+        description: 'Straight lines, circles, conic sections (parabola, ellipse, hyperbola), 3D direction cosines, planes, vector products',
+        keywords: [
+          'straight line',
+          'slope',
+          'intercept',
+          'conic section',
+          'parabola',
+          'ellipse',
+          'hyperbola',
+          'eccentricity',
+          'focus',
+          'directrix',
+          'latus rectum',
+          'direction cosines',
+          'direction ratios',
+          'coplanar vectors',
+          'scalar triple product',
+          'vector product',
+          'tangent to the circle',
+          'locus',
+        ],
+        patterns: [
+          /\b(eccentricity\s*of|latus\s*rectum|focus\s*and\s*directrix|equation\s*of\s*(?:the\s*)?(?:tangent|normal|parabola|ellipse|hyperbola|plane))\b/i,
+          /\b(direction\s*(?:cosines|ratios)|angle\s*between\s*(?:two\s*)?(?:lines|planes|vectors))\b/i,
+        ],
+      },
+    ],
+  };
+}
+
+function buildMpcPhysicsSubject(): SubjectTaxonomy {
+  return {
+    id: 'physics',
+    name: 'Physics',
+    sectionAliases: ['physics', 'phy', 'engineering physics', 'part ii physics', 'section ii physics'],
+    topics: [
+      {
+        id: 'mechanics_units_kinematics',
+        name: 'Units, Dimensions, Kinematics & Laws of Motion',
+        description: 'Dimensional analysis, vectors, projectile & circular motion, Newton laws, friction, work, energy, rotational dynamics',
+        keywords: [
+          'dimensional formula',
+          'si unit',
+          'projectile',
+          'angular velocity',
+          'centripetal',
+          'friction',
+          'momentum',
+          'impulse',
+          'moment of inertia',
+          'torque',
+          'kinetic energy',
+          'potential energy',
+          'gravitation',
+          'escape velocity',
+          'kepler',
+        ],
+        patterns: [
+          /\b(dimensional\s*formula|angle\s*of\s*projection|coefficient\s*of\s*friction|moment\s*of\s*inertia|escape\s*velocity)\b/i,
+        ],
+      },
+      {
+        id: 'matter_heat_thermodynamics',
+        name: 'Properties of Matter, SHM, Waves & Thermodynamics',
+        description: 'Elasticity, Young modulus, surface tension, viscosity, SHM, Doppler effect, thermodynamics, Carnot engine, kinetic theory',
+        keywords: [
+          'youngs modulus',
+          'stress',
+          'strain',
+          'surface tension',
+          'viscosity',
+          'bernoulli',
+          'simple harmonic motion',
+          'pendulum',
+          'doppler effect',
+          'resonance',
+          'beat frequency',
+          'carnot',
+          'isothermal',
+          'adiabatic',
+          'specific heat',
+          'entropy',
+          'stefan',
+        ],
+        patterns: [
+          /\b(simple\s*harmonic\s*motion|doppler\s*effect|carnot\s*engine|adiabatic\s*process|isothermal\s*process|surface\s*tension)\b/i,
+        ],
+      },
+      {
+        id: 'electricity_magnetism',
+        name: 'Electrostatics, Current Electricity & Magnetism',
+        description: 'Coulomb law, electric field & potential, capacitors, Kirchhoff laws, Wheatstone bridge, Lorentz force, Faraday law, AC circuits',
+        keywords: [
+          'coulomb',
+          'electric field',
+          'electric potential',
+          'gauss law',
+          'capacitance',
+          'capacitor',
+          'kirchhoff',
+          'wheatstone bridge',
+          'potentiometer',
+          'magnetic field',
+          'biot-savart',
+          'ampere',
+          'faraday',
+          'self inductance',
+          'mutual inductance',
+          'transformer',
+          'impedance',
+          'reactance',
+        ],
+        patterns: [
+          /\b(wheatstone\s*bridge|kirchhoff|capacitance\s*of|faraday(?:'s)?\s*law|lorentz\s*force|biot[- ]?savart|ac\s*circuit|power\s*factor)\b/i,
+        ],
+      },
+      {
+        id: 'optics_modern_physics',
+        name: 'Ray & Wave Optics, Modern Physics & Semiconductors',
+        description: 'Snell law, lenses, interference, diffraction, polarization, photoelectric effect, Bohr atom, radioactivity, p-n junction, logic gates',
+        keywords: [
+          'refractive index',
+          'total internal reflection',
+          'critical angle',
+          'focal length',
+          'prism',
+          'interference',
+          'diffraction',
+          'polarization',
+          'optical fiber',
+          'photoelectric',
+          'de broglie',
+          'bohr',
+          'half-life',
+          'binding energy',
+          'semiconductor',
+          'p-n junction',
+          'zener diode',
+          'transistor',
+          'logic gate',
+        ],
+        patterns: [
+          /\b(refractive\s*index|total\s*internal\s*reflection|photoelectric\s*effect|de\s*broglie|half[- ]?life|p-?n\s*junction|optical\s*fi(?:bre|ber))\b/i,
+        ],
+      },
+    ],
+  };
+}
+
+function buildMpcChemistrySubject(): SubjectTaxonomy {
+  return {
+    id: 'chemistry',
+    name: 'Chemistry',
+    sectionAliases: ['chemistry', 'chem', 'engineering chemistry', 'part iii chemistry', 'section iii chemistry'],
+    topics: [
+      {
+        id: 'atomic_bonding_periodic',
+        name: 'Atomic Structure, Chemical Bonding & Periodic Table',
+        description: 'Quantum numbers, Hund rule, hybridization, VSEPR, molecular orbital theory, periodic trends',
+        keywords: [
+          'quantum number',
+          'orbital',
+          'aufbau',
+          'pauli',
+          'hund',
+          'hybridization',
+          'vsepr',
+          'bond order',
+          'dipole moment',
+          'hydrogen bond',
+          'ionization enthalpy',
+          'electronegativity',
+          'isoelectronic',
+        ],
+        patterns: [
+          /\b(quantum\s*numbers?|sp[23]d?|bond\s*order|ionization\s*(?:energy|enthalpy)|hybridi[sz]ation)\b/i,
+        ],
+      },
+      {
+        id: 'physical_chemistry_solutions_electro',
+        name: 'Solutions, Equilibrium, Kinetics & Electrochemistry',
+        description: 'Molarity, Raoult law, acids & bases, pH buffer, rate law, Arrhenius equation, Faraday laws, Nernst equation, corrosion',
+        keywords: [
+          'molarity',
+          'molality',
+          'normality',
+          'raoult',
+          'colligative',
+          'osmotic pressure',
+          'ph value',
+          'buffer solution',
+          'solubility product',
+          'equilibrium constant',
+          'rate constant',
+          'half-life',
+          'arrhenius',
+          'faraday',
+          'nernst',
+          'emf',
+          'galvanic',
+          'electrolysis',
+          'corrosion',
+          'rusting',
+        ],
+        patterns: [
+          /\b(nernst\s*equation|faraday(?:'s)?\s*law|rate\s*constant|ph\s*of\s*(?:a|the)?\s*(?:solution|buffer)|galvanic\s*corrosion|hardness\s*of\s*water)\b/i,
+        ],
+      },
+      {
+        id: 'inorganic_water_materials',
+        name: 'Inorganic Chemistry, Water Technology, Polymers & Metallurgy',
+        description: 'Coordination complexes, IUPAC naming, water hardness EDTA, zeolites, alloys, polymers, fuels',
+        keywords: [
+          'coordination',
+          'ligand',
+          'chelate',
+          'hardness of water',
+          'edta',
+          'zeolite',
+          'calgon',
+          'metallurgy',
+          'ore',
+          'blast furnace',
+          'alloy',
+          'brass',
+          'bronze',
+          'polymer',
+          'bakelite',
+          'nylon',
+          'teflon',
+          'pvc',
+          'vulcanization',
+          'octane number',
+          'cetane number',
+        ],
+        patterns: [
+          /\b(temporary\s*hardness|permanent\s*hardness|coordination\s*number|bakelite|nylon|teflon|vulcani[sz]ation|octane\s*number)\b/i,
+        ],
+      },
+      {
+        id: 'organic_chemistry_biomolecules',
+        name: 'Organic Chemistry & Biomolecules',
+        description: 'IUPAC nomenclature, isomerism, SN1/SN2, aldehydes, ketones, carboxylic acids, amines, carbohydrates, amino acids',
+        keywords: [
+          'iupac',
+          'isomer',
+          'enantiomer',
+          'markovnikov',
+          'cannizzaro',
+          'aldol',
+          'esterification',
+          'saponification',
+          'phenol',
+          'aniline',
+          'diazonium',
+          'sn1',
+          'sn2',
+          'carbohydrate',
+          'amino acid',
+          'peptide',
+        ],
+        patterns: [
+          /\b(iupac\s*name|aldol\s*condensation|cannizzaro|markovnikov|sn1|sn2|carboxylic\s*acid)\b/i,
+        ],
+      },
+    ],
+  };
+}
+
+function buildEcetAndEapcetTaxonomies(): Record<string, ExamTaxonomy> {
+  const mathSubj = buildMpcMathematicsSubject();
+  const phySubj = buildMpcPhysicsSubject();
+  const chemSubj = buildMpcChemistrySubject();
+
+  const branchSubjects: Record<'cse' | 'ece' | 'eee' | 'mech' | 'civil', SubjectTaxonomy | undefined> = {
+    cse: withAdditionalAliases(GATE_TAXONOMY.subjects.find((s) => s.id === 'computer_science'), [
+      'cse',
+      'computer science',
+      'computer science and engineering',
+      'computer science & engineering',
+      'core engineering cse',
+    ]),
+    ece: withAdditionalAliases(GATE_TAXONOMY.subjects.find((s) => s.id === 'electronics_communication'), [
+      'ece',
+      'electronics',
+      'electronics and communication',
+      'electronics & communication engineering',
+      'core engineering ece',
+    ]),
+    eee: withAdditionalAliases(GATE_TAXONOMY.subjects.find((s) => s.id === 'electrical_engineering'), [
+      'eee',
+      'electrical',
+      'electrical and electronics',
+      'electrical & electronics engineering',
+      'core engineering eee',
+    ]),
+    mech: withAdditionalAliases(GATE_TAXONOMY.subjects.find((s) => s.id === 'mechanical_engineering'), [
+      'mech',
+      'me',
+      'mechanical',
+      'mechanical engineering',
+      'core engineering mech',
+    ]),
+    civil: withAdditionalAliases(GATE_TAXONOMY.subjects.find((s) => s.id === 'civil_engineering'), [
+      'civil',
+      'ce',
+      'civil engineering',
+      'core engineering civil',
+    ]),
+  };
+
+  const allEcetSubjects: SubjectTaxonomy[] = [
+    mathSubj,
+    phySubj,
+    chemSubj,
+    ...Object.values(branchSubjects).filter((s): s is SubjectTaxonomy => Boolean(s)),
+  ];
+
+  const makeEcet = (examId: string, examName: string): ExamTaxonomy => ({
+    examId,
+    examName,
+    subjects: allEcetSubjects,
+  });
+
+  const result: Record<string, ExamTaxonomy> = {
+    'ap-ecet': makeEcet('ap-ecet', 'AP ECET'),
+    'tg-ecet': makeEcet('tg-ecet', 'TG ECET'),
+    'ts-ecet': makeEcet('tg-ecet', 'TG ECET'),
+    ecet: makeEcet('ecet', 'AP / TG ECET'),
+    'ap-eapcet': { examId: 'ap-eapcet', examName: 'AP EAPCET', subjects: [mathSubj, phySubj, chemSubj] },
+    'ap-eamcet': { examId: 'ap-eapcet', examName: 'AP EAPCET', subjects: [mathSubj, phySubj, chemSubj] },
+    'tg-eapcet': { examId: 'tg-eapcet', examName: 'TG EAPCET', subjects: [mathSubj, phySubj, chemSubj] },
+    'ts-eapcet': { examId: 'tg-eapcet', examName: 'TG EAPCET', subjects: [mathSubj, phySubj, chemSubj] },
+    'tg-eamcet': { examId: 'tg-eapcet', examName: 'TG EAPCET', subjects: [mathSubj, phySubj, chemSubj] },
+    'ts-eamcet': { examId: 'tg-eapcet', examName: 'TG EAPCET', subjects: [mathSubj, phySubj, chemSubj] },
+    eapcet: { examId: 'eapcet', examName: 'AP / TG EAPCET', subjects: [mathSubj, phySubj, chemSubj] },
+    eamcet: { examId: 'eapcet', examName: 'AP / TG EAPCET', subjects: [mathSubj, phySubj, chemSubj] },
+  };
+
+  for (const statePrefix of ['ap-ecet', 'tg-ecet'] as const) {
+    const label = statePrefix === 'ap-ecet' ? 'AP ECET' : 'TG ECET';
+    for (const [branch, subj] of Object.entries(branchSubjects)) {
+      if (!subj) continue;
+      result[`${statePrefix}-${branch}`] = {
+        examId: `${statePrefix}-${branch}`,
+        examName: `${label} (${branch.toUpperCase()})`,
+        subjects: [mathSubj, phySubj, chemSubj, subj],
+      };
+    }
+  }
+
+  return result;
+}
+
 // ── Registry & Query Helpers ────────────────────────────────────────────────
 
 const TAXONOMY_REGISTRY: Record<string, ExamTaxonomy> = {
   'ssc-chsl': SSC_CHSL_TAXONOMY,
-  'ssc-cgl': SSC_CHSL_TAXONOMY, // Shares SSC structure
+  'ssc-chsl-tier1': SSC_CHSL_TIER1_TAXONOMY,
+  'ssc-chsl-tier2': SSC_CHSL_TIER2_TAXONOMY,
+  'ssc-cgl': SSC_CGL_TAXONOMY,
+  'ssc-cgl-tier1': SSC_CGL_TIER1_TAXONOMY,
+  'ssc-cgl-tier2': SSC_CGL_TIER2_TAXONOMY,
+  'ssc-mts': SSC_CHSL_TAXONOMY,
   gate: GATE_TAXONOMY,
+  'gate-da': GATE_DA_TAXONOMY,
+  ...buildGateDisciplineTaxonomies(),
+  ...buildEcetAndEapcetTaxonomies(),
+  'rrb-ntpc': examTaxonomiesJson.taxonomies['rrb-ntpc'] as unknown as ExamTaxonomy,
+  'upsc-cse': examTaxonomiesJson.taxonomies['upsc-cse'] as unknown as ExamTaxonomy,
+  'banking-po': examTaxonomiesJson.taxonomies['banking-po'] as unknown as ExamTaxonomy,
+  cgpdtm: examTaxonomiesJson.taxonomies['cgpdtm'] as unknown as ExamTaxonomy,
 };
 
 /**
@@ -2406,14 +3168,64 @@ export function getExamTaxonomy(examId?: string): ExamTaxonomy | null {
   const normalized = examId.toLowerCase();
   if (TAXONOMY_REGISTRY[normalized]) return TAXONOMY_REGISTRY[normalized];
 
-  // Prefix matching (e.g. 'gate-2024-cs' -> 'gate', 'ssc-chsl-2024' -> 'ssc-chsl')
-  for (const key of Object.keys(TAXONOMY_REGISTRY)) {
+  // Normalize ECET / EAPCET state-branch / year-prefixed paper IDs (e.g. 'ap-ecet-2025-cse', 'ts-ecet-ece')
+  const ecetBranchMatch = normalized.match(/^(ap|tg|ts)-ecet(?:-\d{4})?-(cse|ece|eee|mech|civil)(?:-.*)?$/);
+  if (ecetBranchMatch) {
+    const state = ecetBranchMatch[1] === 'ts' ? 'tg' : ecetBranchMatch[1];
+    const branchKey = `${state}-ecet-${ecetBranchMatch[2]}`;
+    if (TAXONOMY_REGISTRY[branchKey]) {
+      return TAXONOMY_REGISTRY[branchKey];
+    }
+  }
+  if (/^(?:ts|tg)[-_ ]?ecet/i.test(normalized)) return TAXONOMY_REGISTRY['tg-ecet'];
+  if (/^ap[-_ ]?ecet/i.test(normalized)) return TAXONOMY_REGISTRY['ap-ecet'];
+  if (/^(?:ts|tg)[-_ ]?(?:eapcet|eamcet)/i.test(normalized)) return TAXONOMY_REGISTRY['tg-eapcet'];
+  if (/^ap[-_ ]?(?:eapcet|eamcet)/i.test(normalized)) return TAXONOMY_REGISTRY['ap-eapcet'];
+
+  // Specific check for SSC CHSL/CGL Tiers: e.g. 'ssc-chsl-tier1', 'ssc-cgl-tier-1'
+  if (normalized.startsWith('ssc-chsl') && (normalized.includes('tier1') || normalized.includes('tier-1'))) {
+    return TAXONOMY_REGISTRY['ssc-chsl-tier1'] || SSC_CHSL_TAXONOMY;
+  }
+  if (normalized.startsWith('ssc-chsl') && (normalized.includes('tier2') || normalized.includes('tier-2'))) {
+    return TAXONOMY_REGISTRY['ssc-chsl-tier2'] || SSC_CHSL_TAXONOMY;
+  }
+  if (normalized.startsWith('ssc-cgl') && (normalized.includes('tier1') || normalized.includes('tier-1'))) {
+    return TAXONOMY_REGISTRY['ssc-cgl-tier1'] || SSC_CHSL_TAXONOMY;
+  }
+  if (normalized.startsWith('ssc-cgl') && (normalized.includes('tier2') || normalized.includes('tier-2'))) {
+    return TAXONOMY_REGISTRY['ssc-cgl-tier2'] || SSC_CHSL_TAXONOMY;
+  }
+
+  // Specific check for GATE DA: e.g. 'gate-2024-da', 'gate-2025-da'
+  if (normalized.startsWith('gate-') && (normalized.endsWith('-da') || normalized.includes('-da-'))) {
+    return TAXONOMY_REGISTRY['gate-da'] || TAXONOMY_REGISTRY['gate'];
+  }
+
+  // Regex check for any GATE discipline: e.g. 'gate-2024-bt', 'gate-2025-ce-1', 'gate-2023-xe'
+  const gateDisciplineMatch = normalized.match(/^gate(?:-\d{4})?-([a-z]{2})(?:-.*)?$/);
+  if (gateDisciplineMatch) {
+    const discKey = `gate-${gateDisciplineMatch[1]}`;
+    if (TAXONOMY_REGISTRY[discKey]) {
+      return TAXONOMY_REGISTRY[discKey];
+    }
+  }
+
+  // Prefix matching with longest key first (e.g. 'gate-da' before 'gate')
+  const keys = Object.keys(TAXONOMY_REGISTRY).sort((a, b) => b.length - a.length);
+  for (const key of keys) {
     if (normalized.startsWith(key)) {
       return TAXONOMY_REGISTRY[key];
     }
   }
 
   return null;
+}
+
+/**
+ * Retrieve all registered exam taxonomies.
+ */
+export function getAllRegisteredTaxonomies(): ExamTaxonomy[] {
+  return Object.values(TAXONOMY_REGISTRY);
 }
 
 /**

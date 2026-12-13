@@ -1,0 +1,81 @@
+{
+  "examCode": "GATE_GA",
+  "examName": "General Aptitude (Common to all GATE papers)",
+  "version": "2024",
+  "note": "These topics apply to the General Aptitude section of ALL GATE papers (Q1-Q10, 15 marks)",
+  "sections": [
+    {
+      "sectionId": "ga_verbal",
+      "sectionName": "Verbal Aptitude",
+      "topics": [
+        {"id": "ga_verbal_grammar", "name": "Basic English Grammar", "keywords": ["grammar", "grammatically correct", "grammatically incorrect", "sentence", "clause"]},
+        {"id": "ga_verbal_tenses", "name": "Tenses", "keywords": ["tense", "past tense", "present tense", "future tense", "had", "has been", "will have"]},
+        {"id": "ga_verbal_articles", "name": "Articles", "keywords": ["article", "the", "a/an", "definite article", "indefinite article"]},
+        {"id": "ga_verbal_adjectives", "name": "Adjectives", "keywords": ["adjective", "comparative", "superlative", "modifier", "degree of comparison"]},
+        {"id": "ga_verbal_prepositions", "name": "Prepositions", "keywords": ["preposition", "in/on/at", "between", "among", "beside", "through"]},
+        {"id": "ga_verbal_conjunctions", "name": "Conjunctions", "keywords": ["conjunction", "and/but/or", "although", "however", "therefore", "because"]},
+        {"id": "ga_verbal_verb_noun", "name": "Verb-Noun Agreement", "keywords": ["subject-verb agreement", "verb agreement", "singular plural", "noun-verb"]},
+        {"id": "ga_verbal_parts_of_speech", "name": "Parts of Speech", "keywords": ["noun", "pronoun", "adverb", "parts of speech", "word form"]},
+        {"id": "ga_verbal_vocabulary", "name": "Basic Vocabulary", "keywords": ["meaning", "word meaning", "synonym", "antonym", "vocabulary", "definition of"]},
+        {"id": "ga_verbal_idioms", "name": "Words, Idioms and Phrases", "keywords": ["idiom", "phrase", "expression", "means the same as", "analogous", "increasing order of intensity"]},
+        {"id": "ga_verbal_reading_comprehension", "name": "Reading and Comprehension", "keywords": ["passage", "paragraph", "comprehension", "according to the passage", "infer from", "author's view"]},
+        {"id": "ga_verbal_narrative_sequencing", "name": "Narrative Sequencing", "keywords": ["sequence of sentences", "arrange sentences", "logical order", "narrative order", "paragraph order", "sentence rearrangement"]}
+      ]
+    },
+    {
+      "sectionId": "ga_quantitative",
+      "sectionName": "Quantitative Aptitude",
+      "topics": [
+        {"id": "ga_quant_data_interpretation", "name": "Data Interpretation", "keywords": ["data interpretation", "graph", "chart", "table data", "bar graph", "pie chart", "based on figure", "read from graph"]},
+        {"id": "ga_quant_bar_graphs", "name": "Bar Graphs", "keywords": ["bar graph", "bar chart", "histogram", "bar diagram"]},
+        {"id": "ga_quant_pie_charts", "name": "Pie Charts", "keywords": ["pie chart", "pie diagram", "sector", "percentage of pie"]},
+        {"id": "ga_quant_other_graphs", "name": "Other Data Graphs", "keywords": ["line graph", "scatter plot", "data graph", "plot"]},
+        {"id": "ga_quant_2d_plots", "name": "2-Dimensional Plots", "keywords": ["2D plot", "2-dimensional", "coordinate plane", "xy-plane", "cartesian"]},
+        {"id": "ga_quant_3d_plots", "name": "3-Dimensional Plots", "keywords": ["3D plot", "3-dimensional", "xyz", "three-dimensional"]},
+        {"id": "ga_quant_tables", "name": "Tables", "keywords": ["table", "tabulated", "data table", "row column data"]},
+        {"id": "ga_quant_numerical_computation", "name": "Numerical Computation", "keywords": ["compute", "calculate", "numerical", "arithmetic", "evaluate"]},
+        {"id": "ga_quant_estimation", "name": "Estimation", "keywords": ["estimate", "approximately", "nearest", "round off", "approximation"]},
+        {"id": "ga_quant_ratios", "name": "Ratios", "keywords": ["ratio", "proportion", "rate", "in the ratio", "a:b"]},
+        {"id": "ga_quant_percentages", "name": "Percentages", "keywords": ["percentage", "percent", "%", "percent of", "percent change"]},
+        {"id": "ga_quant_powers", "name": "Powers", "keywords": ["power", "exponent", "base raised to", "^", "power of"]},
+        {"id": "ga_quant_exponents", "name": "Exponents", "keywords": ["exponent", "exponential", "2^n", "10^n", "scientific notation"]},
+        {"id": "ga_quant_logarithms", "name": "Logarithms", "keywords": ["logarithm", "log", "ln", "natural log", "log base", "log properties"]},
+        {"id": "ga_quant_permutations_combinations", "name": "Permutations and Combinations", "keywords": ["permutation", "combination", "arrange", "select", "nPr", "nCr", "ways"]},
+        {"id": "ga_quant_series", "name": "Series", "keywords": ["series", "sequence", "arithmetic progression", "geometric progression", "AP", "GP", "sum of series"]},
+        {"id": "ga_quant_mensuration", "name": "Mensuration", "keywords": ["area", "volume", "perimeter", "surface area", "mensuration", "square", "rectangle", "circle", "sphere", "cylinder", "cone"]},
+        {"id": "ga_quant_geometry", "name": "Geometry", "keywords": ["triangle", "angle", "parallel lines", "perpendicular", "circle geometry", "polygon", "similar triangles", "congruent", "pythagoras"]},
+        {"id": "ga_quant_elementary_statistics", "name": "Elementary Statistics", "keywords": ["mean", "median", "mode", "standard deviation", "variance", "range", "average", "statistics"]},
+        {"id": "ga_quant_elementary_probability", "name": "Elementary Probability", "keywords": ["probability", "P(", "chance", "likely", "dice", "coin", "card", "ball"]}
+      ]
+    },
+    {
+      "sectionId": "ga_analytical",
+      "sectionName": "Analytical Aptitude",
+      "topics": [
+        {"id": "ga_analytical_logic", "name": "Logic", "keywords": ["logic", "logical", "conclusion", "premise", "argument", "valid", "invalid"]},
+        {"id": "ga_analytical_deduction", "name": "Deduction", "keywords": ["deduction", "deductive", "necessarily follows", "must be true", "conclusion from statements"]},
+        {"id": "ga_analytical_induction", "name": "Induction", "keywords": ["induction", "inductive", "pattern", "generalize", "next term", "general rule"]},
+        {"id": "ga_analytical_analogy", "name": "Analogy", "keywords": ["analogy", "analogous", "similar relationship", "is to", "::", "related to", "as X is to Y"]},
+        {"id": "ga_analytical_numerical_relations", "name": "Numerical Relations", "keywords": ["numerical relation", "number relationship", "pattern in numbers", "sequence", "between numbers"]},
+        {"id": "ga_analytical_numerical_reasoning", "name": "Numerical Reasoning", "keywords": ["numerical reasoning", "number problem", "puzzle", "find the value", "what number"]}
+      ]
+    },
+    {
+      "sectionId": "ga_spatial",
+      "sectionName": "Spatial Aptitude",
+      "topics": [
+        {"id": "ga_spatial_transformation", "name": "Transformation of Shapes", "keywords": ["transformation", "transform", "shape", "figure"]},
+        {"id": "ga_spatial_translation", "name": "Translation", "keywords": ["translation", "slide", "move", "shift shape"]},
+        {"id": "ga_spatial_rotation", "name": "Rotation", "keywords": ["rotation", "rotate", "clockwise", "anticlockwise", "90 degrees", "180 degrees", "turn"]},
+        {"id": "ga_spatial_scaling", "name": "Scaling", "keywords": ["scaling", "scale", "enlarge", "reduce", "zoom"]},
+        {"id": "ga_spatial_mirroring", "name": "Mirroring", "keywords": ["mirror", "reflection", "mirror image", "flip", "water image", "lateral inversion"]},
+        {"id": "ga_spatial_assembling", "name": "Assembling Shapes", "keywords": ["assemble", "fit together", "put together", "combine shapes", "jigsaw"]},
+        {"id": "ga_spatial_grouping", "name": "Grouping Shapes", "keywords": ["grouping", "odd one out", "classify shapes", "group figures"]},
+        {"id": "ga_spatial_paper_folding", "name": "Paper Folding", "keywords": ["paper fold", "fold paper", "folded sheet", "transparency", "unfold"]},
+        {"id": "ga_spatial_paper_cutting", "name": "Paper Cutting", "keywords": ["paper cut", "cut paper", "punch hole", "unfolded cut", "folded and cut"]},
+        {"id": "ga_spatial_2d_patterns", "name": "Patterns in 2 Dimensions", "keywords": ["2D pattern", "flat pattern", "grid pattern", "tile", "2-dimensional pattern"]},
+        {"id": "ga_spatial_3d_patterns", "name": "Patterns in 3 Dimensions", "keywords": ["3D pattern", "cube face", "3-dimensional pattern", "net of cube", "solid figure"]}
+      ]
+    }
+  ]
+}

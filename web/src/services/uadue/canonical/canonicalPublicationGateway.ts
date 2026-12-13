@@ -40,10 +40,29 @@ export function computePublicationRequestFingerprint(req: PublicationRequestPayl
 }
 
 export class CanonicalPublicationGateway {
+  private readonly serviceSigningSecret: string;
+
   constructor(
     private readonly persistenceAdapter: any,
-    private readonly serviceSigningSecret: string = 'uadue-phase2d7-default-hmac-secret-key-32b'
-  ) {}
+    serviceSigningSecret?: string
+  ) {
+    const resolved =
+      serviceSigningSecret ??
+      (typeof process !== 'undefined' ? process.env.UADUE_SERVICE_SIGNING_SECRET : undefined) ??
+      'uadue-phase2d7-default-hmac-secret-key-32b';
+    if (
+      typeof process !== 'undefined' &&
+      process.env.NODE_ENV === 'production' &&
+      (!serviceSigningSecret ||
+        serviceSigningSecret === 'uadue-phase2d7-default-hmac-secret-key-32b') &&
+      !process.env.UADUE_SERVICE_SIGNING_SECRET
+    ) {
+      throw new Error(
+        'Production CanonicalPublicationGateway requires UADUE_SERVICE_SIGNING_SECRET or an explicit non-default signing secret.'
+      );
+    }
+    this.serviceSigningSecret = resolved;
+  }
 
   /**
    * Publishes an assessment package with strict transactional serialization and idempotency.

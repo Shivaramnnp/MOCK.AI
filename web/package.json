@@ -9,7 +9,9 @@
     "typecheck": "tsc -p tsconfig.app.json --noEmit",
     "typecheck:test": "tsc -p tsconfig.test.json --noEmit",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:local": "vitest run --exclude '**/hostedStagingSecurityVerification.test.ts'",
+    "test:staging": "vitest run src/services/uadue/delivery/hostedStagingSecurityVerification.test.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.116.0",

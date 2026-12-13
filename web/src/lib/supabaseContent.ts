@@ -87,6 +87,7 @@ export function resolveAssetUrl(localPath: string | null | undefined): string | 
     localPath.startsWith('http://') ||
     localPath.startsWith('https://') ||
     localPath.startsWith('data:') ||
+    localPath.startsWith('blob:') ||
     localPath.startsWith('//')
   ) {
     return localPath;

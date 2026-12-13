@@ -51,7 +51,9 @@ export class DiagramDetector {
     }
 
     // 1b. Header or Footer margin visual element (logos, headers, page decorations)
-    if (node.bbox.y1 <= 85.0 || node.bbox.y0 >= pHeight - 75.0) {
+    const topMargin = Math.min(85.0, pHeight * 0.11);
+    const bottomMargin = Math.min(75.0, pHeight * 0.10);
+    if (node.bbox.y1 <= topMargin || node.bbox.y0 >= pHeight - bottomMargin) {
       return 'PAGE_TEMPLATE';
     }
 
@@ -131,7 +133,27 @@ export class DiagramDetector {
       return role === 'IMAGE' || role === 'DIAGRAM_PRIMITIVE';
     });
 
-    // 3. Build Disjoint Connected Components (Zero Duplicate Diagrams)
+    // 3. Build Disjoint Connected Components (Zero Duplicate Diagrams) with O(E) pre-indexed adjacency list
+    const spatialRelSet = new Set(['OVERLAPS', 'TOUCHES', 'NEAR', 'CONTAINS', 'INSIDE']);
+    const edgesByNode = new Map<string, typeof graph.edges>();
+    for (const edge of graph.edges) {
+      if (!spatialRelSet.has(edge.relation)) continue;
+      let sList = edgesByNode.get(edge.sourceNodeId);
+      if (!sList) {
+        sList = [];
+        edgesByNode.set(edge.sourceNodeId, sList);
+      }
+      sList.push(edge);
+      if (edge.targetNodeId !== edge.sourceNodeId) {
+        let tList = edgesByNode.get(edge.targetNodeId);
+        if (!tList) {
+          tList = [];
+          edgesByNode.set(edge.targetNodeId, tList);
+        }
+        tList.push(edge);
+      }
+    }
+
     const visitedNodes = new Set<string>();
     const components: {
       physicalNodeIds: string[];
@@ -164,16 +186,7 @@ export class DiagramDetector {
           maxY = Math.max(maxY, currNode.bbox.y1);
         }
 
-        // Search adjacent edges on the same page
-        const edges = graph.edges.filter(
-          (e) =>
-            (e.sourceNodeId === currId || e.targetNodeId === currId) &&
-            (e.relation === 'OVERLAPS' ||
-              e.relation === 'TOUCHES' ||
-              e.relation === 'NEAR' ||
-              e.relation === 'CONTAINS' ||
-              e.relation === 'INSIDE')
-        );
+        const edges = edgesByNode.get(currId) || [];
 
         for (const edge of edges) {
           const otherId = edge.sourceNodeId === currId ? edge.targetNodeId : edge.sourceNodeId;
@@ -268,8 +281,9 @@ export class DiagramDetector {
 
       const clusterW = maxX - minX;
       const clusterH = maxY - minY;
-      const pWidth = 595.0;
-      const pHeight = 842.0;
+      const firstNode = graph.nodes.get(comp.physicalNodeIds[0]);
+      const pWidth = firstNode?.bbox.pageWidth || 595.0;
+      const pHeight = firstNode?.bbox.pageHeight || 842.0;
 
       // Reject full page or oversized container hulls
       if (clusterW >= pWidth * 0.70 && clusterH >= pHeight * 0.50) continue;
@@ -288,8 +302,9 @@ export class DiagramDetector {
         /(?:figure|fig\.?|diagram|chart|circuit|graph)/i.test(t)
       );
 
+      // Case-sensitive for standalone uppercase node/unit symbols [ΩVμA-Z] so English words ending in lowercase letters don't falsely qualify
       const hasEngineeringOrGeometricAnnotation = labelTexts.some((t) =>
-        /(?:[ΩVμA-Z]\b|cm|mm|m\b|Hz|eV|kN|deg|°|%|\b[A-E]\b|\b[P-S]\b|\bR\d|\bC\d|\bV_)/i.test(t)
+        /(?:[ΩVμA-Z]\b|\b(?:cm|mm|m|Hz|eV|kN|deg|figure|fig|ohm|volt|amp)\b|°|%|\b[A-E]\b|\b[P-S]\b|\bR\d|\bC\d|\bV_)/.test(t)
       );
 
       const hasMetadataLabel = labelTexts.some((t) =>

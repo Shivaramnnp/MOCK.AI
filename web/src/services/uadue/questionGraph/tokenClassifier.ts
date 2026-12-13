@@ -484,20 +484,25 @@ export class TokenClassifier {
       };
     }
 
-    // Case B: Bare number question (e.g. "1.", "2.", "25.", or legacy font digit "s." for 8)
+    // Case B: Bare number question (e.g. "1.", "2.", "25.", or legacy Kruti-Dev isolated digit "s." for 8)
     if (!previousQuestionHasExplicitPrefix && isLeftEdge && !isTopMargin && !isBottomMargin) {
       let candidateText = rawText.trim();
+      const fontName = (node.style as any)?.fontFamily || node.style?.fontId || '';
+      const isLegacyEncodingFont = /(?:kruti|chanakya|devlys|walkman|agra|shree)/i.test(fontName);
       // Map Kruti Dev leading tilde before digit to 1 (e.g. "~7." -> "17.")
       if (/^~[0-9]/.test(candidateText)) {
         candidateText = '1' + candidateText.slice(1);
       }
-      // Strip font decoration artifacts like leading \l, ~, |, etc. and trailing T, ~, etc.
-      const cleaned = candidateText
-        .replace(/^[^0-9sS]+/, '')
-        .replace(/[^0-9sS\.\)]+$/, '');
 
+      // Only map isolated legacy-font glyph 's' -> 8 (never strip letters off English words like "said", "six", "second")
+      let bareNumMatch: RegExpMatchArray | null = null;
+      const legacySMatch = candidateText.match(/^(?:[\\|~]*)([sS])[\.\)]?$/);
+      if (legacySMatch && (isLegacyEncodingFont || candidateText.length <= 3)) {
+        bareNumMatch = legacySMatch;
+      } else {
+        bareNumMatch = candidateText.match(/^(\d{1,4})[\.\)]?(?:\s+.*)?$/);
+      }
 
-      const bareNumMatch = cleaned.match(/^(\d{1,4}|s)[\.\)]?$/i) || rawText.match(/^(\d{1,4}|s)[\.\)](?:\s+.*)?$/i);
       if (bareNumMatch) {
         const rawDigit = bareNumMatch[1].toLowerCase();
         const num = rawDigit === 's' ? 8 : parseInt(rawDigit, 10);

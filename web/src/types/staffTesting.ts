@@ -105,6 +105,7 @@ export interface StaffPaperTestingSummary {
   testedQuestions: number;
   reportedDefects: number;
   unresolvedDefects: number;
+  unclassifiedQuestions?: number;
   status: StaffPaperTestingStatus;
   lastTestedAt?: string;
 }
@@ -120,4 +121,80 @@ export interface ReportDefectParams {
   evidenceReference?: string;
   staffNotes?: string;
   questionSnapshot: any;
+}
+
+// ── Super Admin Control Center & Work Assignment Contracts ─────────────────
+
+export type WorkAssignmentTaskType =
+  | 'PAPER_VERIFICATION'
+  | 'TOPIC_CLASSIFICATION'
+  | 'MODERATION_TICKET'
+  | 'CUSTOM_TASK';
+
+export type WorkAssignmentPriority = 'LOW' | 'MEDIUM' | 'HIGH' | 'URGENT';
+
+export type WorkAssignmentStatus = 'ASSIGNED' | 'IN_PROGRESS' | 'COMPLETED' | 'CANCELLED';
+
+export interface StaffDirectoryMember {
+  userId: string;
+  email: string;
+  fullName: string;
+  role: 'STAFF' | 'MODERATOR' | 'CONTENT_REVIEWER' | 'SUPPORT' | 'ADMIN' | 'SUPER_ADMIN';
+  permissions: string[];
+  grantedBy?: string | null;
+  createdAt: string;
+  updatedAt?: string;
+  lastSignInAt?: string | null;
+  assignedCount: number;
+  inProgressCount: number;
+  completedCount: number;
+}
+
+export interface StaffWorkAssignment {
+  id: string;
+  assigneeUserId: string;
+  assigneeEmail?: string;
+  assigneeName?: string;
+  assigneeRole?: string;
+  assignedBy: string;
+  assignedByName?: string;
+  taskType: WorkAssignmentTaskType;
+  title: string;
+  description?: string | null;
+  targetPaperId?: string | null;
+  targetQuestionId?: string | null;
+  targetExamId?: string | null;
+  priority: WorkAssignmentPriority;
+  status: WorkAssignmentStatus;
+  dueAt?: string | null;
+  staffNotes?: string | null;
+  startedAt?: string | null;
+  completedAt?: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type SuperAdminUserFilter =
+  | 'ALL'
+  | 'STAFF_ONLY'
+  | 'NON_STAFF'
+  | 'RESTRICTED'
+  | 'TEACHER'
+  | 'STUDENT'
+  | 'LEARNER';
+
+export interface PlatformUserDirectoryEntry {
+  userId: string;
+  email: string;
+  fullName: string;
+  phoneNumber?: string;
+  accountType: 'TEACHER' | 'STUDENT' | 'LEARNER' | string;
+  staffRole?: 'STAFF' | 'MODERATOR' | 'CONTENT_REVIEWER' | 'SUPPORT' | 'ADMIN' | 'SUPER_ADMIN' | null;
+  staffPermissions: string[];
+  restrictionStatus: 'ACTIVE' | 'POSTING_RESTRICTED' | 'SUSPENDED' | 'BANNED' | string;
+  restrictionReason?: string | null;
+  emailConfirmed: boolean;
+  createdAt: string;
+  lastSignInAt?: string | null;
+  totalCount?: number;
 }

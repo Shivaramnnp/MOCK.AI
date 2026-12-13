@@ -30,6 +30,7 @@ import {
 import {
   getQuestionTopicMetadata,
   UNCATEGORIZED_TOPIC_ID,
+  GATE_DA_REGISTRY_MAP,
 } from '../taxonomy/topicClassifier';
 import { ExamService } from '../examService';
 import { ExamSessionService } from '../examSessionService';
@@ -62,8 +63,8 @@ export function getClassificationTrustLevel(meta?: {
   if (status === 'UNCLASSIFIED' || status === 'UNCATEGORIZED' || !meta.primaryTopicId || meta.primaryTopicId === UNCATEGORIZED_TOPIC_ID) {
     return 'UNCLASSIFIED';
   }
-  if (status === 'VERIFIED') {
-    if (meta.classificationSource === 'STAFF' || meta.classificationSource === 'OFFICIAL') {
+  if (status === 'VERIFIED' || status === 'PROVISIONAL_RULE' || status === 'STAFF_CLASSIFIED') {
+    if (status === 'VERIFIED' && (meta.classificationSource === 'STAFF' || meta.classificationSource === 'OFFICIAL')) {
       return 'STAFF_VERIFIED';
     }
     return 'RULE_BASED_PROVISIONAL';
@@ -86,6 +87,14 @@ export interface PracticeTestConfig {
    * Defaults strictly to FALSE so provisional questions NEVER silently enter verified pools.
    */
   includeProvisional?: boolean;
+  /**
+   * Explicit mode to select ONLY RULE_BASED_PROVISIONAL questions.
+   */
+  provisionalOnly?: boolean;
+  /**
+   * Automatically clamp questionCount to the available matching pool size if requested count exceeds pool.
+   */
+  autoClamp?: boolean;
 }
 
 export interface TopicCatalogItem {
@@ -373,7 +382,7 @@ export class TopicPracticeService {
     const effectiveUser = typeof userId === 'string' ? userId.trim() : '';
     if (
       typeof localStorage === 'undefined' ||
-      !paperId.startsWith('practice_') ||
+      (!paperId.startsWith('practice_') && !paperId.startsWith('mock_gate_da_')) ||
       !effectiveUser
     ) {
       return undefined;
@@ -391,7 +400,18 @@ export class TopicPracticeService {
   }
 
   private static isQuestionScorable(q: CompetitiveQuestion): boolean {
-    if (q.verificationStatus === 'FAILED' || q.verificationStatus === 'UNVERIFIED') {
+    if (
+      q.verificationStatus === 'FAILED' ||
+      q.verificationStatus === 'UNVERIFIED' ||
+      q.questionType === 'DESCRIPTIVE'
+    ) {
+      return false;
+    }
+    const isNat =
+      q.questionType === 'NAT' ||
+      Boolean(q.answerRange) ||
+      (Array.isArray(q.answerRanges) && q.answerRanges.length > 0);
+    if (!isNat && (!Array.isArray(q.options) || q.options.length < 2)) {
       return false;
     }
     return Boolean(
@@ -496,6 +516,159 @@ export class TopicPracticeService {
   }
 
   /**
+   * Shared hierarchical scope guard enforcing exam, branch/discipline, and tier isolation.
+   */
+  private static matchesExamAndTrackScope(
+    q: CompetitiveQuestion,
+    examId?: string,
+    subj?: SubjectTaxonomy
+  ): boolean {
+    const normExam = examId ? examId.toLowerCase() : '';
+    const qId = (q.id || '').toLowerCase();
+
+    if (normExam.startsWith('gate') && !qId.startsWith('gate-')) return false;
+    if (normExam.startsWith('ssc-chsl') && !qId.startsWith('ssc-chsl-') && !qId.startsWith('chsl-')) {
+      return false;
+    }
+    if (normExam.startsWith('ssc-cgl') && !qId.startsWith('ssc-cgl-') && !qId.startsWith('cgl-')) {
+      return false;
+    }
+    if (normExam.startsWith('ap-ecet') && !qId.startsWith('ap-ecet-')) return false;
+    if (normExam.startsWith('tg-ecet') && !qId.startsWith('tg-ecet-') && !qId.startsWith('ts-ecet-')) {
+      return false;
+    }
+    if (normExam.startsWith('ap-eapcet') && !qId.startsWith('ap-eapcet-') && !qId.startsWith('ap-eamcet-')) {
+      return false;
+    }
+    if (
+      normExam.startsWith('tg-eapcet') &&
+      !qId.startsWith('tg-eapcet-') &&
+      !qId.startsWith('ts-eapcet-') &&
+      !qId.startsWith('tg-eamcet-') &&
+      !qId.startsWith('ts-eamcet-')
+    ) {
+      return false;
+    }
+
+    if (normExam.startsWith('gate-') && normExam !== 'gate') {
+      const disc = normExam.replace('gate-', '');
+      const secName = (q.sectionName || '').toLowerCase().trim();
+      const secId = (q.sectionId || '').toLowerCase().trim();
+      const isQInGa =
+        secName.includes('general aptitude') ||
+        secName === 'ga' ||
+        secId === 'general_aptitude' ||
+        secId === 'ga' ||
+        secId.endsWith('_ga');
+      const isGa = subj ? subj.id === 'general_aptitude' : isQInGa;
+      if (!isGa) {
+        const discMatch = qId.match(/^gate-\d{4}-([a-z]{2})(?:-.*)?$/);
+        if (discMatch && discMatch[1] !== disc) return false;
+      }
+    } else if (normExam === 'ssc-chsl-tier1' || normExam === 'ssc-cgl-tier1') {
+      if (subj && (subj.id === 'computer_knowledge' || subj.id === 'descriptive_writing')) {
+        return false;
+      }
+      if (qId.includes('tier2') || qId.includes('tier-2')) return false;
+    } else if (normExam === 'ssc-chsl-tier2' || normExam === 'ssc-cgl-tier2') {
+      if (!qId.includes('tier2') && !qId.includes('tier-2')) return false;
+    } else {
+      const ecetBranchMatch = normExam.match(/^(?:ap|tg)-ecet-([a-z]+)$/);
+      if (ecetBranchMatch) {
+        const branch = ecetBranchMatch[1];
+        const isCommonMpc = subj ? ['mathematics', 'physics', 'chemistry'].includes(subj.id) : false;
+        if (!isCommonMpc) {
+          const qBranchMatch = qId.match(/^(?:ap|tg|ts)-ecet-\d{4}-([a-z]+)(?:-.*)?$/);
+          if (qBranchMatch && qBranchMatch[1] !== branch) return false;
+        }
+      }
+    }
+
+    return true;
+  }
+
+  private static isPyqQuestion(q: CompetitiveQuestion): boolean {
+    const qId = (q.id || '').toLowerCase();
+    return Boolean(
+      q.year ||
+        q.paperCode ||
+        qId.includes('gate-') ||
+        qId.includes('chsl-') ||
+        qId.includes('cgl-') ||
+        qId.includes('ecet-') ||
+        qId.includes('eapcet-') ||
+        qId.includes('eamcet-')
+    );
+  }
+
+  /**
+   * Evaluates whether a question matches a specific topic definition within a subject and exam,
+   * enforcing strict hierarchical matching order:
+   * Exam Identity -> Discipline/Tier Identity -> Section Identity -> Subject Identity -> Primary Topic ID -> Valid Subtopic Relationship.
+   * Broad or ambiguous topic name matching without ID or hierarchy resolution is strictly eliminated.
+   */
+  static matchesTopicDef(
+    q: CompetitiveQuestion,
+    top: TopicDefinition,
+    subj?: SubjectTaxonomy,
+    examId?: string
+  ): boolean {
+    const meta = q.topicMetadata;
+    if (!meta) return false;
+
+    const normExam = examId ? examId.toLowerCase() : '';
+    if (!TopicPracticeService.matchesExamAndTrackScope(q, examId, subj)) {
+      return false;
+    }
+
+    // 3. Section Identity Guard
+    if (normExam.startsWith('gate') && subj) {
+      const secName = (q.sectionName || '').toLowerCase().trim();
+      const secId = (q.sectionId || '').toLowerCase().trim();
+      const isTopicInGa = subj.id === 'general_aptitude';
+      const isQInGa =
+        secName.includes('general aptitude') ||
+        secName === 'ga' ||
+        secId === 'general_aptitude' ||
+        secId === 'ga' ||
+        secId.endsWith('_ga');
+      if (
+        isTopicInGa &&
+        !isQInGa &&
+        !['verbal_aptitude', 'quantitative_aptitude', 'analytical_spatial'].includes(
+          meta.primaryTopicId?.toLowerCase() || ''
+        )
+      ) {
+        return false;
+      }
+      if (!isTopicInGa && isQInGa) {
+        return false;
+      }
+    }
+
+    // 4. Primary Topic ID and Valid Subtopic Relationship
+    const targetId = top.id.toLowerCase();
+    const pId = meta.primaryTopicId?.toLowerCase();
+    const sId = meta.subtopicId?.toLowerCase();
+
+    if (pId && pId === targetId) return true;
+    if (sId && sId === targetId) return true;
+    if (sId && top.subtopics?.some((s) => s.id.toLowerCase() === sId)) return true;
+    if (pId && top.subtopics?.some((s) => s.id.toLowerCase() === pId)) return true;
+    if (pId && top.aliases?.some((a) => a.toLowerCase() === pId)) return true;
+
+    // Direct registry fallback for GATE DA fine-grained leaf topics
+    if (targetId.startsWith('gate_da_t') && q.id) {
+      const reg = GATE_DA_REGISTRY_MAP.get(q.id.toLowerCase());
+      if (reg && reg.proposedLeafTopicId.toLowerCase() === targetId) {
+        return true;
+      }
+    }
+
+    return false;
+  }
+
+  /**
    * Build complete practice catalog for an exam with truthful 4-bucket trust counts:
    * Verified (STAFF/OFFICIAL) | Provisional (RULE_BASED) | Pending Review | Unclassified | Rejected
    */
@@ -504,8 +677,8 @@ export class TopicPracticeService {
     if (cached) return cached;
 
     const examMeta = COMPETITIVE_EXAMS_CATALOG.find((e) => e.id === examId);
-    const examName = examMeta?.name || examId.toUpperCase();
     const taxonomy = getExamTaxonomy(examId);
+    const examName = examMeta?.name || taxonomy?.examName || examId.toUpperCase();
     const verifiedQuestions = this.getEligibleVerifiedQuestions(examId);
     const provisionalQuestions = this.getProvisionalQuestions(examId);
 
@@ -529,15 +702,6 @@ export class TopicPracticeService {
       }
     }
 
-    const matchesTopicDef = (q: CompetitiveQuestion, top: TopicDefinition): boolean => {
-      const meta = q.topicMetadata;
-      if (!meta) return false;
-      if (meta.primaryTopicId === top.id) return true;
-      if (meta.subtopicId === top.id) return true;
-      if (top.subtopics?.some((s) => s.id === meta.subtopicId)) return true;
-      return false;
-    };
-
     const subjects: SubjectCatalogItem[] = [];
 
     if (taxonomy && taxonomy.subjects) {
@@ -547,15 +711,13 @@ export class TopicPracticeService {
         const topicItems: TopicCatalogItem[] = [];
 
         for (const top of subj.topics) {
-          const matchingVerified = verifiedQuestions.filter((q) => matchesTopicDef(q, top));
-          const matchingProvisional = provisionalQuestions.filter((q) => matchesTopicDef(q, top));
-          const matchingPending = pendingQuestions.filter((q) => matchesTopicDef(q, top));
-          const matchingUnclassified = unclassifiedQuestions.filter((q) => matchesTopicDef(q, top));
-          const matchingRejected = rejectedQuestions.filter((q) => matchesTopicDef(q, top));
+          const matchingVerified = verifiedQuestions.filter((q) => TopicPracticeService.matchesTopicDef(q, top, subj, examId));
+          const matchingProvisional = provisionalQuestions.filter((q) => TopicPracticeService.matchesTopicDef(q, top, subj, examId));
+          const matchingPending = pendingQuestions.filter((q) => TopicPracticeService.matchesTopicDef(q, top, subj, examId));
+          const matchingUnclassified = unclassifiedQuestions.filter((q) => TopicPracticeService.matchesTopicDef(q, top, subj, examId));
+          const matchingRejected = rejectedQuestions.filter((q) => TopicPracticeService.matchesTopicDef(q, top, subj, examId));
 
-          const pyqCount = matchingVerified.filter((q) =>
-            Boolean(q.year || q.paperCode || q.id.includes('gate-') || q.id.includes('chsl-'))
-          ).length;
+          const pyqCount = matchingVerified.filter((q) => TopicPracticeService.isPyqQuestion(q)).length;
           const practiceCount = matchingVerified.length - pyqCount;
 
           topicItems.push({
@@ -616,25 +778,51 @@ export class TopicPracticeService {
       difficulty?: 'easy' | 'medium' | 'hard' | 'mixed';
       source?: 'pyq' | 'practice' | 'both';
       includeProvisional?: boolean;
+      provisionalOnly?: boolean;
     } = {}
   ): CompetitiveQuestion[] {
     if (!topicIds || topicIds.length === 0) return [];
 
     const verifiedOnly = this.getEligibleVerifiedQuestions(examId);
-    const allEligible = options.includeProvisional
-      ? [...verifiedOnly, ...this.getProvisionalQuestions(examId)]
-      : verifiedOnly;
+    let rawEligible: CompetitiveQuestion[];
+    if (options.provisionalOnly) {
+      rawEligible = this.getProvisionalQuestions(examId);
+    } else if (options.includeProvisional) {
+      rawEligible = [...verifiedOnly, ...this.getProvisionalQuestions(examId)];
+    } else {
+      rawEligible = verifiedOnly;
+    }
+
+    // Invariant: Strictly deduplicate by question ID and exclude quarantined questions
+    const seenEligibleIds = new Set<string>();
+    const allEligible: CompetitiveQuestion[] = [];
+    for (const q of rawEligible) {
+      if (!q || !q.id) continue;
+      const qIdLower = q.id.toLowerCase();
+      if (q.isQuarantined || qIdLower === 'gate-2024-da-q16') continue;
+      if (!seenEligibleIds.has(qIdLower)) {
+        seenEligibleIds.add(qIdLower);
+        allEligible.push(q);
+      }
+    }
     const targetTopics = new Set(topicIds.map((t) => t.toLowerCase()));
 
-    // Expand selected parent topics to include their taxonomy subtopic IDs
+    // Expand selected parent topics to include their taxonomy subtopic IDs and aliases
     // so the matching pool aligns 100% with getPracticeCatalog counts.
     const taxonomy = getExamTaxonomy(examId);
     if (taxonomy && taxonomy.subjects) {
       for (const subj of taxonomy.subjects) {
         for (const top of subj.topics) {
-          if (targetTopics.has(top.id.toLowerCase()) && top.subtopics) {
-            for (const sub of top.subtopics) {
-              targetTopics.add(sub.id.toLowerCase());
+          if (targetTopics.has(top.id.toLowerCase())) {
+            if (top.subtopics) {
+              for (const sub of top.subtopics) {
+                targetTopics.add(sub.id.toLowerCase());
+              }
+            }
+            if (top.aliases) {
+              for (const alias of top.aliases) {
+                targetTopics.add(alias.toLowerCase());
+              }
             }
           }
         }
@@ -645,24 +833,31 @@ export class TopicPracticeService {
       const meta = q.topicMetadata;
       if (!meta) return false;
 
+      // 1. Exam & Discipline/Tier Isolation
+      const qId = (q.id || '').toLowerCase();
+      if (!TopicPracticeService.matchesExamAndTrackScope(q, examId)) {
+        return false;
+      }
+
+      // 2. Strict Deterministic Topic ID + Aliases + GATE DA leaf registry matching
       const pId = meta.primaryTopicId?.toLowerCase();
       const sId = meta.subtopicId?.toLowerCase();
 
-      // Check if primary topic or subtopic matches requested topics
-      const matchesTopic =
-        (pId && targetTopics.has(pId)) ||
-        (sId && targetTopics.has(sId)) ||
-        (q.subtopic && targetTopics.has(q.subtopic.toLowerCase()));
+      let matchesTopic = Boolean((pId && targetTopics.has(pId)) || (sId && targetTopics.has(sId)));
+      if (!matchesTopic && qId) {
+        const reg = GATE_DA_REGISTRY_MAP.get(qId);
+        if (reg && targetTopics.has(reg.proposedLeafTopicId.toLowerCase())) {
+          matchesTopic = true;
+        }
+      }
 
       if (!matchesTopic) return false;
 
       // Source filtering
       if (options.source === 'pyq') {
-        const isPyq = Boolean(q.year || q.paperCode || q.id.includes('gate-') || q.id.includes('chsl-'));
-        if (!isPyq) return false;
+        if (!TopicPracticeService.isPyqQuestion(q)) return false;
       } else if (options.source === 'practice') {
-        const isPyq = Boolean(q.year || q.paperCode || q.id.includes('gate-') || q.id.includes('chsl-'));
-        if (isPyq) return false;
+        if (TopicPracticeService.isPyqQuestion(q)) return false;
       }
 
       // Difficulty filtering
@@ -688,12 +883,14 @@ export class TopicPracticeService {
       source?: 'pyq' | 'practice' | 'both';
       count?: number;
       includeProvisional?: boolean;
+      provisionalOnly?: boolean;
     } = {}
   ): CompetitiveQuestion[] {
     const filtered = this.getMatchingQuestionPool(examId, topicIds, {
       difficulty: options.difficulty,
       source: options.source,
       includeProvisional: options.includeProvisional,
+      provisionalOnly: options.provisionalOnly,
     });
 
     // When no count is requested, return the complete uncapped eligible pool
@@ -750,7 +947,25 @@ export class TopicPracticeService {
       );
     }
 
-    const examMeta = COMPETITIVE_EXAMS_CATALOG.find((e) => e.id === examId);
+    const normLower = examId.toLowerCase();
+    const baseExamId = normLower.startsWith('ssc-chsl')
+      ? 'ssc-chsl'
+      : normLower.startsWith('ssc-cgl')
+      ? 'ssc-cgl'
+      : normLower.startsWith('gate')
+      ? 'gate'
+      : normLower.startsWith('ap-ecet')
+      ? 'ap-ecet'
+      : normLower.startsWith('tg-ecet') || normLower.startsWith('ts-ecet')
+      ? 'tg-ecet'
+      : normLower.startsWith('ap-eapcet') || normLower.startsWith('ap-eamcet')
+      ? 'ap-eapcet'
+      : normLower.startsWith('tg-eapcet') || normLower.startsWith('ts-eapcet') || normLower.startsWith('ts-eamcet')
+      ? 'tg-eapcet'
+      : examId;
+    const examMeta =
+      COMPETITIVE_EXAMS_CATALOG.find((e) => e.id === examId) ||
+      COMPETITIVE_EXAMS_CATALOG.find((e) => e.id === baseExamId);
     const examName = examMeta?.name || examId.toUpperCase();
     const taxonomy = getExamTaxonomy(examId);
     const subjectDef = taxonomy?.subjects.find((s) => s.id === subjectId);
@@ -762,6 +977,7 @@ export class TopicPracticeService {
       difficulty,
       source,
       includeProvisional,
+      provisionalOnly: config.provisionalOnly,
     });
 
     if (matchingPool.length === 0) {
@@ -770,23 +986,29 @@ export class TopicPracticeService {
       );
     }
 
+    let effectiveCount = questionCount;
     if (questionCount > matchingPool.length) {
-      throw new Error(
-        `Only ${matchingPool.length} ${poolLabel} ${matchingPool.length === 1 ? 'question is' : 'questions are'} available for your selection, but ${questionCount} were requested. Reduce the question count to ${matchingPool.length} or fewer.`
-      );
+      if (config.autoClamp) {
+        effectiveCount = matchingPool.length;
+      } else {
+        throw new Error(
+          `Only ${matchingPool.length} ${poolLabel} ${matchingPool.length === 1 ? 'question is' : 'questions are'} available for your selection, but ${questionCount} were requested. Reduce the question count to ${matchingPool.length} or fewer.`
+        );
+      }
     }
 
-    // Sample exactly `questionCount` unique questions
+    // Sample exactly `effectiveCount` unique questions
     const selectedQuestions = this.filterQuestions(examId, topicIds, {
       difficulty,
       source,
-      count: questionCount,
+      count: effectiveCount,
       includeProvisional,
+      provisionalOnly: config.provisionalOnly,
     });
 
-    if (selectedQuestions.length !== questionCount) {
+    if (selectedQuestions.length !== effectiveCount) {
       throw new Error(
-        `Unable to assemble ${questionCount} ${poolLabel} questions (found ${selectedQuestions.length}).`
+        `Unable to assemble ${effectiveCount} ${poolLabel} questions (found ${selectedQuestions.length}).`
       );
     }
 
@@ -816,12 +1038,15 @@ export class TopicPracticeService {
 
     const titleTopicSnippet = topicNames.length > 0 ? topicNames.join(', ') : 'Topics';
 
-    // Marking scheme inherits verified exam configuration
-    const defaultScheme = examMeta?.defaultPattern.markingScheme || {
-      marksPerCorrect: 1.0,
-      negativeMarks: 0.33,
-      unansweredMarks: 0.0,
-    };
+    // Marking scheme inherits verified exam / tier configuration
+    const defaultScheme =
+      examId.toLowerCase() === 'ssc-chsl-tier2'
+        ? { marksPerCorrect: 3.0, negativeMarks: 1.0, unansweredMarks: 0.0 }
+        : examMeta?.defaultPattern.markingScheme || {
+            marksPerCorrect: 1.0,
+            negativeMarks: 0.33,
+            unansweredMarks: 0.0,
+          };
 
     // Calculate total marks from question pool
     const totalMarks = selectedQuestions.reduce((sum, q) => sum + (q.marks || defaultScheme.marksPerCorrect), 0);
@@ -831,7 +1056,7 @@ export class TopicPracticeService {
       ? 0
       : durationMinutes > 0
       ? durationMinutes
-      : Math.max(10, Math.ceil(selectedQuestions.length * (examId === 'gate' ? 3 : 1.5)));
+      : Math.max(10, Math.ceil(selectedQuestions.length * (examId.toLowerCase().startsWith('gate') ? 3 : 1.5)));
 
     const paperId = `practice_${examId}_${subjectId}_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`;
 

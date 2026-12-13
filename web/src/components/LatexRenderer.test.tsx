@@ -281,4 +281,54 @@ describe('LatexRenderer', () => {
       expect(container.textContent).toContain('Class-2:');
     });
   });
+
+  describe('Multi-letter Units, Numeric Exponents & Unicode Superscript Normalization', () => {
+    it('renders square and cube units (cm², cm³, 16cm³) as clean KaTeX superscripts instead of literal cm^{2}', () => {
+      for (const sample of ['173.25 cm²', '346.36 cm²', '173.25 cm^{2}', '250 cm³', '16cm³']) {
+        const { container } = render(<LatexRenderer content={sample} />);
+        expect(container.querySelector('.katex')).not.toBeNull();
+        expect(container.querySelector('.katex-error')).toBeNull();
+        expect(container.textContent).not.toContain('^{');
+        expect(container.textContent).not.toContain('_{');
+        expect(container.querySelector('.mord.text')?.textContent).toBe('cm');
+      }
+    });
+
+    it('renders scientific powers, ordinals, trig powers, chemistry subscripts, and variable coefficients cleanly', () => {
+      const expr =
+        'Value is 10^{-3} mol^{-1}, 4^{th} term of 2x^2 + cos^2, CO_{2} and w_{new} for (x-1)^{3}';
+      const { container } = render(<LatexRenderer content={expr} />);
+      expect(container.querySelectorAll('.katex').length).toBeGreaterThanOrEqual(7);
+      expect(container.querySelector('.katex-error')).toBeNull();
+      expect(container.textContent).not.toContain('^{');
+      expect(container.textContent).not.toContain('_{');
+    });
+
+    it('renders Unicode nth roots and mixed Unicode/variable exponents without leaking braces', () => {
+      const roots = render(<LatexRenderer content="Arrange in ascending order: ∛7, √4, ⁴√10" />);
+      expect(roots.container.querySelector('.katex')).not.toBeNull();
+      expect(roots.container.querySelector('.katex-error')).toBeNull();
+      expect(roots.container.textContent).not.toContain('\\sqrt');
+
+      const powers = render(<LatexRenderer content="If (√5)³ × 25² = 5ⁿ × 5√5, find n" />);
+      expect(powers.container.querySelectorAll('.katex').length).toBeGreaterThanOrEqual(3);
+      expect(powers.container.querySelector('.katex-error')).toBeNull();
+      expect(powers.container.textContent).not.toContain('^{');
+    });
+
+    it('does not corrupt snake_case identifiers, fill blanks, or HTML tag attributes', () => {
+      const safeText =
+        'Table <mark data-id="a_1">child_dict</mark> and Oct_2024 with ab_bcab and v2_test ____ cm²';
+      const { container } = render(<LatexRenderer content={safeText} />);
+      const mark = container.querySelector('mark');
+      expect(mark).not.toBeNull();
+      expect(mark?.getAttribute('data-id')).toBe('a_1');
+      expect(container.textContent).toContain('child_dict');
+      expect(container.textContent).toContain('Oct_2024');
+      expect(container.textContent).toContain('ab_bcab');
+      expect(container.textContent).toContain('v2_test');
+      expect(container.textContent).not.toContain('^{');
+      expect(container.querySelector('.katex')).not.toBeNull();
+    });
+  });
 });

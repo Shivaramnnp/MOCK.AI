@@ -288,8 +288,10 @@ function parseViaDOM(rawHtml: string, url: string, contentHash: string): WebDocu
       const headers: string[] = [];
       const rows: string[][] = [];
 
-      // Check for th headers
-      el.querySelectorAll('tr').forEach((tr, rIdx) => {
+      // Check direct rows of this table (avoid flattening nested tables twice)
+      Array.from(el.querySelectorAll('tr'))
+        .filter((tr) => tr.closest('table') === el)
+        .forEach((tr) => {
         const rowCells: string[] = [];
         const ths = tr.querySelectorAll('th');
         const tds = tr.querySelectorAll('td');

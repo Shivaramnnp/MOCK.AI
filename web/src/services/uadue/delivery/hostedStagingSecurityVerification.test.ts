@@ -57,7 +57,8 @@ const STAGING_DB_PASSWORD = stagingEnv['SUPABASE_STAGING_DB_PASSWORD'] || proces
 const TEST_PACKAGE_ID = 'pkg_chsl_2025_hosted_staging';
 const TEST_SEAL = 'seal_sha256_hosted_staging_verified_ok';
 const TEST_TENANT_ID = 'tenant_staging_mockai';
-const DB_HOST = `db.${STAGING_PROJECT_REF}.supabase.co`;
+const DB_HOST = stagingEnv['SUPABASE_STAGING_DB_HOST'] || process.env.SUPABASE_STAGING_DB_HOST || `db.${STAGING_PROJECT_REF}.supabase.co`;
+const DB_PORT = parseInt(stagingEnv['SUPABASE_STAGING_DB_PORT'] || process.env.SUPABASE_STAGING_DB_PORT || '5432', 10);
 
 describe('UADUE Phase 3.6I — Hosted Staging Cloud Security & Real Candidate Execution', { timeout: 60000 }, () => {
   let pool: Pool;
@@ -71,10 +72,17 @@ describe('UADUE Phase 3.6I — Hosted Staging Cloud Security & Real Candidate Ex
     expect(STAGING_PROJECT_REF).not.toBe('oczbznehlsdmgjdzdeax');
     expect(STAGING_PROJECT_REF).not.toBe('nvvscqxsrechenyqcwli');
 
-    // 2. Connect to hosted staging PostgreSQL
+    // 2. Required Staging Credentials Verification Guard
+    if (!STAGING_DB_PASSWORD || !STAGING_ANON_KEY) {
+      throw new Error(
+        'BLOCKED — REQUIRED STAGING CONFIGURATION MISSING: SUPABASE_STAGING_DB_PASSWORD and SUPABASE_STAGING_ANON_KEY must be provided via .env.staging.secrets or environment variables.'
+      );
+    }
+
+    // 3. Connect to hosted staging PostgreSQL
     pool = new Pool({
       host: DB_HOST,
-      port: 5432,
+      port: DB_PORT,
       user: 'postgres',
       password: STAGING_DB_PASSWORD,
       database: 'postgres',
@@ -84,7 +92,7 @@ describe('UADUE Phase 3.6I — Hosted Staging Cloud Security & Real Candidate Ex
 
     const tenantPool = new Pool({
       host: DB_HOST,
-      port: 5432,
+      port: DB_PORT,
       user: 'uadue_app_user',
       password: 'StagingAppUserPassword123!',
       database: 'postgres',
@@ -223,7 +231,7 @@ describe('UADUE Phase 3.6I — Hosted Staging Cloud Security & Real Candidate Ex
     it('strictly denies unprivileged uadue_app_user access to canonical_answer_authority_resolutions', async () => {
       const client = new Client({
         host: DB_HOST,
-        port: 5432,
+        port: DB_PORT,
         user: 'postgres',
         password: STAGING_DB_PASSWORD,
         database: 'postgres',
@@ -250,7 +258,7 @@ describe('UADUE Phase 3.6I — Hosted Staging Cloud Security & Real Candidate Ex
     it('strictly denies unprivileged uadue_app_user access to canonical_assets', async () => {
       const client = new Client({
         host: DB_HOST,
-        port: 5432,
+        port: DB_PORT,
         user: 'postgres',
         password: STAGING_DB_PASSWORD,
         database: 'postgres',
@@ -277,7 +285,7 @@ describe('UADUE Phase 3.6I — Hosted Staging Cloud Security & Real Candidate Ex
     it('enforces RLS tenant isolation: queries for foreign tenant packages return 0 rows', async () => {
       const client = new Client({
         host: DB_HOST,
-        port: 5432,
+        port: DB_PORT,
         user: 'postgres',
         password: STAGING_DB_PASSWORD,
         database: 'postgres',
@@ -303,7 +311,7 @@ describe('UADUE Phase 3.6I — Hosted Staging Cloud Security & Real Candidate Ex
   // ── 3. Hosted Concurrency & Durable Idempotency in Cloud Database ─────────
 
   describe('3. Cloud Persistent Idempotency & Real Concurrency on PostgreSQL', () => {
-    it('survives simultaneous parallel requests against cloud database: exactly 1 event row created', async () => {
+    it('survives simultaneous parallel requests against cloud database: exactly 1 event row created', { timeout: 30000 }, async () => {
       const examSessionId = `sess_hosted_concurrency_${Date.now()}`;
       const clientEventId = `evt_client_race_${Date.now()}`;
 
@@ -450,7 +458,7 @@ describe('UADUE Phase 3.6I — Hosted Staging Cloud Security & Real Candidate Ex
   // ── 4. Real Candidate Journey & Raw-Score Evaluation Contract ─────────────
 
   describe('4. Complete Cloud Candidate Journey & Raw-Score Contract Preservation', () => {
-    it('executes full exam lifecycle: session creation, answer submission, safe retry, and raw-score result', async () => {
+    it('executes full exam lifecycle: session creation, answer submission, safe retry, and raw-score result', { timeout: 30000 }, async () => {
       const examSessionId = `sess_journey_${Date.now()}`;
       const uniqueCandidateId = `cand_journey_${Date.now()}`;
       const client = await pool.connect();
