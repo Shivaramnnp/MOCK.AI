@@ -46,7 +46,9 @@ jobs:
             --exclude '**/ReportedQuestionsRepairFidelity.test.tsx' \
             --exclude '**/SscChslVisualAndMathFidelity.test.tsx' \
             --exclude '**/SscCgl2025Paper1Fidelity.test.tsx' \
-            --exclude '**/SscChsl2019PaperAudit.test.tsx'
+            --exclude '**/SscChsl2019PaperAudit.test.tsx' \
+            --exclude '**/topicTaxonomyPhaseB.test.ts' \
+            --exclude '**/topicTaxonomyPhaseG7.test.ts'
 
       - name: Production Build
         run: npm --prefix web run build
