@@ -19,7 +19,7 @@ import {
 } from '../../types';
 import {
   getExamTaxonomy,
-  findSubjectTaxonomy,
+  resolveCandidateTopicsForSection,
   ExamTaxonomy,
   SubjectTaxonomy,
   TopicDefinition,
@@ -175,16 +175,7 @@ export function classifyUniversalQuestion(
     };
   }
 
-  const subject = findSubjectTaxonomy(examTaxonomy, sectionName);
-  const candidateTopics = subject ? [...subject.topics] : [];
-
-  // If engineering exam subject is not general aptitude, also consider Engineering Mathematics
-  if (examTaxonomy.examId.toLowerCase().startsWith('gate') && subject?.id !== 'general_aptitude') {
-    const mathSubj = examTaxonomy.subjects.find((s) => s.id === 'engineering_mathematics');
-    if (mathSubj && mathSubj.id !== subject?.id) {
-      candidateTopics.push(...mathSubj.topics);
-    }
-  }
+  const { candidateTopics } = resolveCandidateTopicsForSection(examTaxonomy, sectionName);
 
   const searchableText = getQuestionSearchableText(question);
   const normText = normalizeForMatching(searchableText);

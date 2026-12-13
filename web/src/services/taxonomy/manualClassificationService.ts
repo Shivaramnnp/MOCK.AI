@@ -332,6 +332,29 @@ export function normalizeExamAndDiscipline(
     };
   }
 
+  // Handle 'rrb-ntpc' and CBT stage IDs
+  if (normRaw === 'rrb-ntpc' || normRaw.startsWith('rrb-ntpc-') || normRaw.startsWith('ntpc-')) {
+    let stage: string | null = normDisc || null;
+    if (!stage) {
+      if (normRaw.includes('grad-cbt1')) stage = 'grad-cbt1';
+      else if (normRaw.includes('grad-cbt2')) stage = 'grad-cbt2';
+      else if (normRaw.includes('ug-cbt1')) stage = 'ug-cbt1';
+      else if (normRaw.includes('ug-cbt2')) stage = 'ug-cbt2';
+    }
+    if (stage && ['grad-cbt1', 'grad-cbt2', 'ug-cbt1', 'ug-cbt2'].includes(stage)) {
+      return {
+        examId: 'rrb-ntpc',
+        disciplineOrTierId: stage,
+        taxonomyId: `rrb-ntpc-${stage}`,
+      };
+    }
+    return {
+      examId: 'rrb-ntpc',
+      disciplineOrTierId: stage === 'all' ? 'all' : null,
+      taxonomyId: 'rrb-ntpc',
+    };
+  }
+
   return {
     examId: normRaw || 'gate',
     disciplineOrTierId: normDisc || null,

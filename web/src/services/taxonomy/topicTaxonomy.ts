@@ -3135,6 +3135,162 @@ function buildEcetAndEapcetTaxonomies(): Record<string, ExamTaxonomy> {
 
 // ── Registry & Query Helpers ────────────────────────────────────────────────
 
+const RRB_NTPC_TOPIC_EXTENSIONS: Record<string, SscTopicPatternAddition> = {
+  history: {
+    keywords: ['sangam', 'gupta', 'mughal', 'harappa', 'buddhist', 'jain', 'vellore', 'rebellion', 'satyagraha'],
+    patterns: [
+      /\b(sangam|vedic|pathas|post-gupta|gupta|bhukti|princely ruler|princely state|representative assembly|paika rebellion|santhal(?: hool| rebellion)?|hool diwas|chuar rebellion|bhil rebellion|poligars?|rebelled against|singphos|ramoshi|khond uprising|uprising|bisoi|young raja|1857 rebellion|sanyasi|fakir|bhawani pathak|devi choudhurani|devi movement|wahabi movement|faraizi movement|aligarh movement|singh sabha|shakas|parthians?|kushana|bactrian|demetrius|indo-greek|heliodorus|satyagraha|freedom struggle|freedom fighter|pazhassi raja|vijaya(?:nagara)?|bahmani|rashtrakuta|satavahana|chola|pala|pallava|chalukyas?|badami|maitraka|dhruvasena|shiladitya|harsha(?:vardhana)?|ashokan?|khandagiri|gumpha|teerthankar|dholavira|brahmadeya|sabha assemblies|indus valley|harappans?|neolithic|mesolithic|pala?eolithic|acheulian|iron age|archaeological|indus|revolt of 1857|revolts? before 1857|viceroy|governor[- ]general|moderates|extremist phase|extremist ideology|indian nationalism|congress leaders|self-government|drain of wealth|womesh chandra|bonnerjee|vidyasagar|narayana guru|grand old man of india|lala lajpat rai|kundara proclamation|aurobindo|bande mataram|sati regulation|1856|1878|1915 committee|Charter(?:ed)?|Charter renewal|board of control|vernacular press act|arms act|high courts act|municipal corporations?|indian national army|subhas chandra bose|khudai khidmatgar|red shirt movement|alipore bomb|radical rationalist|social reforms?|social reformer|mahalwari|nizam of hyderabad|nanotavi|deoband|paramhansa mandali|birsa munda|inter-caste and inter-religious marriages|ancient india|medieval india|bengali poet|poet(?:ry)?|ultabasi|ulatbansi|gyaneshwar|gitanjali|godaan|midnight's children|tuhfat-ul-muwahhidin|malabari|gatha saptasati|ambai|tamil novel|chandela|kandariya mahadev|adichie|poetry collection|british (?:used|rule|india|social|plantations|education|control)|india['’]s foreign trade|english education|indian universities act|inc session|indianisation|industrial revolution|colonial|east india company|dutch|french in india|pon?dicherry|yanaon|chandernagore|fort st george|cochin|portuguese|dynasty|emperor|delhi sultans?|diwan-i-arz|siraj-ud|mir jafar|mir qasim|awadh|sher shah|shahjahan|mansabdars?|akbar nama|mrga-pasi-sastra|13th century|byzantium|silk production|magadha|voharikas|vasco da gama|periplus|kayastha|one god, one caste|abhidhamma pitaka|pitaka|jataka|buddh(?:a|ist)|enlightenment|nirvana|visuddhimagga|tolkappiyam|tamil grammar|jain(?:ism)?|bhimbetka|hampi|temples?|temple architecture|privy purses|warli|pithora|kathputli|puppet show|puppetry|karakattam|yakshagana|bharatanatyam|odissi dance|lai haraoba|war dance|traditional dance|gateway of india|jahangiri mahal|agra fort|classical theatre|classical indian drama|musicals? instruments?|vadya|gharanas?|thumri|variyams|home rule league|tilak|prince of wales|network of railways|in 1[5-9]\d\d|in 19[0-7]\d)\b|सातवाहन|फ़कीर-सन्या/i,
+    ],
+  },
+  geography: {
+    keywords: ['coastline', 'coastal plain', 'tributary', 'biosphere', 'national park', 'pass', 'monsoon', 'plateau'],
+    patterns: [
+      /\b(coastal plains?|coastline|coromandel|northern circar|kachchh|kathiawar|western coast|eastern coast|geographical feature|total length of|mainland distance|longitudinal extent|latitudinal extent|prime meridian|mahanadi|godavari|krishna river|kaveri|narmada|tapi|brahmaputra|indus|ganga|gangotri|indo-gangetic|himalayan ranges?|himalayan peak|himalayas?|shivalik|satpura|aravalli|nilgiri|western ghats|eastern ghats|northern plains?|older alluvium|alluvium|bhangar|khadar|floodplains|deccan plateau|thar desert|tropic of cancer|soils?|land degradation|land use category|culturable wasteland|pastures and grazing|suitable for agriculture|agroclimatic|monsoons?|rain-shadow|hot weather season|blossom shower|western.*disturbance|cyclonic disturbances?|climate classification|equable climate|climate change|\bnapcc\b|seasons? on the earth|torrid|vertical rays of the sun|coral reef|saline wetland|montane forest|littoral forests?|taiga|mediterranean|national forest policy|wildlife sanctuar(?:y|ies)|wildlife protection act|tiger reserve|tiger safari|biosphere reserve|red data book|census|city with a population|tier i city|kanpur|type of town|distribution of population|sparse population|dispersed settlements|tribal settlements?|tribes?\b|farming\b|crop\b|aus|aman|boro|jhum|agro-forestry|plantation agriculture|waterlogged|natural vegetation|type of vegetation|sal, teak|evergreen dense|deciduous vegetation|rainfall|birch and rhododendrons|taanka|water conservation|soil erosion|wind erosion|desert depression|chemical weathering|weathering process|peeling of rock|disintegration of rocks|river meandering|ox-bow lakes?|sea margins|low and high tide|irrigation|groundwater|cultivable command area|coal|coalfield|oilfield|pipeline|hvj pipeline|bharatmala|golden quadrilateral|expressway|hydro electric|water power station|thermal power plant|wind energy|multipurpose|river valley project|balimela|power projects?|dam\b|bokaro steel|steel city|mineral-based|longest river|originates|drainage pattern|renewable energy|non-renewable|islands?|andaman|minicoy|maldives|lakshadweep|indian ocean|palk strait|gulf of mannar|mcmahon line|date line|landlocked|southern hemisphere|south america|which continent|which mountain|lies to the (?:north|south|east|west) of|to the southeast of india|direction of india|westernmost|easternmost|territorial waters|nautical miles|three countries|international borders?|land border with india|province of pakistan|volcanism|volcanoes|tectonic plates|divergent boundaries|tsunamis|landslides|seismic waves?|earthquakes?|earth['’]s interior|earth completes one rotation|carbon dioxide|atmospheric carbon|spoken in|spoken mainly in|languages?|kumaoni|konkani|lahaulas|pangwala|konyak|bhil tribal|gond community|jerawa|jarawa|bhutan|national highway|national waterways|inland waterways|road transport|mode of transport|metro line|metro rail|international airport|industrial corridor|highest elevation point|highest railway bridge|inuvik port|artificial.*lake|chilika lake|pulicat lake|barapani lake|lake.*shillong|lake.*rajasthan|forest-?dwelling)\b/i,
+    ],
+  },
+  polity: {
+    keywords: ['constitution', 'article', 'fundamental rights', 'amendment', 'panchayat', 'municipality', 'citizenship'],
+    patterns: [
+      /\b(which(?: of the following)? articles?|constitutional amendment|urban local|local (?:self[- ])?government|local bodies|notified area committee|subordinate courts?|lok adalats?|lokpal|lokayukta|chief judicial magistrate|judicial review|judicial activism|juvenile justice|imprisonment term|judicial service|parliamentary committees?|financial committee|ministerial hierarchy|ministerial selection|reward for loyalty|ministers of state|union council of ministers|union public service commission|\bupsc\b|central services|all-india services|mission karmayogi|union and state governments?|jointly controlled|section 498a|indian penal code|ipc\b|\brera\b|real estate.*act|mines act|1909 act|montagu[–-]chelmsford|indian civil service|backward classes commission|election commissioner|legal enforceability|statutory status|tribunals?|service-related matters|right to (?:public services|information)|\brti\b|public information officer|citizen(?:ship)?|obligation of citizens|human rights|co-?operative societ(?:y|ies)|national development council|president of india|lok sabha|rajya sabha|state legislature|supreme court|high court|panchayats?|reserved seats|municipal corporations?|municipalit(?:y|ies)|fundamental (?:rights|duties)|right against exploitation|directive principles?|dpsp|ordinance|writ|(?:fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth) schedule|scheduled areas|governor['’]?s regulations|tribal advisory council|linguistic basis|union territories|union territory|indian union|administrative jurisdiction|bharatiya janata|assembly elections?|supervising all polling|central armed police force|civil aviation|university grants commission|kkgs|khadi)\b/i,
+    ],
+  },
+  economics: {
+    keywords: ['unemployment', 'inflation', 'gdp', 'rbi', 'repo rate', 'niti aayog', 'five year plan', 'poverty', 'fta'],
+    patterns: [
+      /\b(unemployment rate|unemployed|usual status|employment-unemployment|free trade agreement|\bfta\b|foreign investments?|infant mortality rate|total fertility rate|family health survey|gender inequality index|demographic (?:history|profile)|life expectancy|main worker|working population|final good|gross domestic product|\bgdp\b|national income|among the economies|india['’]s economy|(?:at|around) the time of independence|before independence|eve of independence|british economic|export-led|food security|\brbi\b|bank of madras|new development bank|industrial finance corporation|ifci\b|\bpacs\b|credit societies|fiscal policy|monetary policy|repo rate|reverse repo|government deposit|demonetisation|securities transaction tax|poverty|microfinance|balance of payments|human development|gender equality|\bhdi\b|telecom (?:sector|policy)|capital expenditure|\bcapex\b|financial year \d{4}|union budget|pay commission|economic (?:reforms|activities|package)|economic activit(?:y|ies)|1991|covid-19 pandemic|future of jobs report|world economic forum|liberalis(?:ed|ation)|economic survey|inflation|market for|rural development|rural distress|rural education|rural prosperity|community development programme|rlegp|irdp|nrlm|aajeevika|land tenure|national seeds policy|agriculture policy|food grain|\bsfpp\b|privatisation|disinvest(?:ment|ed)?|private sector|private limited|public enterprises?|public sector|which (?:of the following )?sectors?|natural products into manufactured goods|statutory corporation|public-private|\bppp\b|special economic zones?|\bsez\b|sector importance|cluster development|tertiary activit(?:y|ies)|quaternary activit(?:y|ies)|electricity generation|electricity transmission|electricity to all households|biogas plants|vadhavan port|delhi metro|surface transport|air transport|freight movement|transportation systems|peripheral expressway|dfccil|one state, one rrb|aatma nirbhar|national commission on farmers|population by 2036|msme|exported which type|trade structure|make in india|pm gati|pm e-drive|social protection|infrastructure|lakh crore|infosys|vodafone|decathlon)\b/i,
+    ],
+  },
+  general_science: {
+    keywords: ['ms word', 'ms excel', 'ms powerpoint', 'cpu', 'ram', 'rom', 'virtual memory', 'operating system', 'keyboard shortcut', 'phylum', 'valency'],
+    patterns: [
+      /(?:ctrl|alt|shift)\s*\+|oldname\.txt|\b(?:paste copied content|shortcut key|dialog box|focus to the next|desktop computers?|desktop background|wallpaper|double-click|screen resolution|control panel|web browser|http status code|central processing unit|\bcpu\b|virtual memory|cache memory|primary memory|fifo scheduling|scheduling algorithms|convoy effect|process is executed|virtual reality|slide master|ms[- ]?powerpoint|powerpoint|microsoft word|ms[- ]?word|ms[- ]?excel|ms office|wordpad|file explorer|file systems?|file management|windows (?:os|\d+|applications|computer)?|ms windows|when renaming.*in.*windows|renam(?:e|es|ing) a file|filename|subfolders?|organizing files|organise files|files organized|recycle bin|accidentally deleted|cut and paste|delete key|create an empty file|create (?:a )?(?:new )?folder|creating a file or folder|unix-based|linux os|von neumann|harvard architecture|ebcdic|ascii|\bman\b.*networking|optical character recognition|\bocr\b|digital signal|audio output|digital literacy|input and output devices?|input (?:and output )?device|output devices?|storage devices?|full form of cd|binary system|spreadsheet|email attachments|motherboard|hard disk|\bram\b|\brom\b|firewall|network protocol|keyboard|system configuration tool|alt to close|function key)\b|['‘"]?pcb['’"]?\s+stand for/i,
+      /\b(phylum|taxonomic|mitotic|mitosis|meiosis|chemical (?:change|reaction)|osmosis|particles of a substance|heated|sour taste|solubility|p-?block|s-?block|d-?block|actinoid|lanthanoid|representative elements|unknown element|body-centered cubic|lattice|pH|multiple proportions|definite proportions|conservation of mass|dalton['’]s atomic|mendeleev|bohr[–-\s]+bury|electron configurations?|gold foil|disproportionation|limiting reagent|moles? of|phenol|lyophilic|gibbs free energy|spontaneous process|methane with chlorine|alkoxide|alkyl halide|\bsn2\b|lassaigne|synthetic polymer|polymer|calcium sulphate|combustion|gas stove flame|airtight container|flushed with nitrogen|aerosol propellants|freon|montane|montreal protocol|artificially produced elements|neptunium|plutonium|tetrachloromethane|hydrogen\b|neutrons?|meissner effect|state of matter|synapse|neurons?|nerve impulses?|cardiomyocytes|cardiac conduction|pacemaker|renal physiology|nephron|gastrointestinal|alveoli|chronic disease|eating disorder|immunodeficiency syndrome|\baids\b|lung volumes|breathing|muscle fibres|holozoic nutrition|roughage|bile production|insulin granules|penicillin|plant root|trichomes|meristematic|parenchyma|fabaceae|gas exchange|photosynthesis|respiration|respiratory|chlorophyll|chromosomes?|human genome|complete sequencing|genetic variation|trophic levels?|enzyme|hormone|vitamin\s*[a-z0-9]*|carbohydrates?|dietary fibre|lipid|fatty acids?|proteins?|biomolecules?|amino acids?|peptide bonds?|polysaccharide|diazonium|hypochlorite|bleaching|conjugate base|metallurgy|carbonate|balanced equation|ionic bonding|dobereiner|periodic law|periodic table|metallic character|atomic (?:number|radius|theory)|largest atomic|compound\b|colloid|valency|acid(?:ic)?|alkali|haber process|catalyst|oxygen transport|sweetener|malaria|protozoa|plasmodium|heredity|endemic species|angiosperms?|sexual reproduction|plasticity in plants|sclerenchyma|false ribs|facial bones|skeleton|kinetic energy|potential energy|si units?|system of units|base and derived units|dimensional formula|dimension of|unit of the dimension|its dimension|metrology|significant figures|triple point|celsius scale|thermometric|thermometer|voltmeter|electric circuits?|electric field|electronics?|filaments?|electric bulbs?|vary the resistance|resistors?|resistivity|electrical transmission|one curie|one carat|decibel|speed of sound|sound intensit(?:y|ies)|acoustic waves?|faster than the speed of sound|infrasound|huygens|wavefront|sinusoidal wave|crest of a wave|waves in a string|diathermic|thermodynamic|stefan-?boltzmann|self-induction|elementary charge|amp[eè]re|electrodynamic|lenz['’]s law|induced current|magnetic field|critical angle|optical fibre|refraction|concave|convex|ohms?|newtonian mechanics|action and reaction|buoyancy|fluid|friction|frictional force|impulse\b|magnitude and direction|dimension in mass|specific heat|black bodies|internal energy|early atmosphere|greenhouse gases?|galaxy|galaxies|planet formation|planets were formed|water pollutant|biological disasters|nuclear disasters|preventive measure|astronaut|space station|chandrayaan|lvm-3|satellite|\bisro\b|nasa\b|cv raman|national science day|stethoscope|cell wall|digestive|blood pressure|density)\b|CH[₃3]COO/i,
+    ],
+  },
+  current_affairs_static_gk: {
+    keywords: ['railway zone', 'smart cities', 'world cup', 'olympics', 'awards', 'festival', 'dance form'],
+    patterns: [
+      /\b202[3456]\b|\b(railway zone|headquarters of.*railway|golden globe|pulitzer|grammy|nobel|padma\b|booker\b|goya award|swaminathan.*award|honours in|ecowas|wpl\b|ipl\b|us open|ranji trophy|verstappen|formula 1|sea games|sports terms|cricket|smart cities mission|belt and road|para athletics|national games|asian games|commonwealth games|world cup|national record.*weightlifting|ranked .* in the|index (?:202\d|of)|as of (?:january|february|march|april|may|june|july|august|september|october|november|december)\b|by 20(?:25|28|30|36)\b|yojana|rurban mission|nrhm|viksit bharat|nuclear energy mission|nuclear project|satcom market|defence production|mission launched|time earth awards|united nations|unesco|world bank|world health (?:organization|summit)|web summit|drdo|ulpgm|lca mk1a|light combat aircraft|missile|naval exercise|heauv|autonomous underwater|tropex|exercise iniochos|iniochos|national cleanliness|clean air plan|air quality|green hydrogen|hydrogen transportation|compressed bio gas|icar\b|genome-?(?:edited|based) rice|turmeric variety|agricultural robot|plant diseases|fluorescent sensor|alzheimer|magnetic resonance imaging|\bmri\b|ai[-‑ ]?(?:based|powered|driven)|viral vector|bhashini|nproud|ecourts|e-?sehat|prismix|idris|clock tower|eklavya model|chairmanship|foundation stone|operation (?:brahma|shield)|pravasi bharatiya|buddha purnima|world clean energy|world wildlife|army day|kyoto protocol|basel convention|stockholm convention|paris agreement|convention on biological diversity|apec\b|bobp-igo|intergovernmental negotiating|federal chancellor|m23 rebel|2africa|undersea cable|expo|nehru yuva|pope\b|cardinal|indian cinema|mainstream films|documentaries|chief economic adviser|abbreviations? is correctly|intergenerational equity|sustainable development|disaster management|jarawa tribe|tribal art|gond painting|saura painting|phad painting|golden temple|painting.*indian state|festival.*indian state|folk dance|classical dance|popular novel|trilogy\b|malgudi|amazon\.in|modi decade|author wrote|player of the year|one nation, one|one-stop centre|pm svanidhi|pm ji-van|organic fish cluster|mass drug administration|milestone did|which (?:of the following )?countr(?:y|ies) (?:became|will restrict|held)|algeria.*bank)\b|\bcar[-‑]?t\b/i,
+    ],
+  },
+  analogy: {
+    keywords: ['triad', 'number-pairs', 'related in the same way', 'same pattern'],
+    patterns: [
+      /\b(select the (?:triad|pair|set) (?:that|which|in which)|in the following (?:triads?|number-pairs)|follows the same (?:pattern|relationship)|related to each other in the same way|is related to .* in a certain way|in the same way,?\s*.*is related to|to which of the following is .* related)\b/i,
+    ],
+  },
+  classification: {
+    keywords: ['does not belong', 'odd one out'],
+    patterns: [
+      /\b(does not belong to that group|based on the english alphabetical order.*does not belong|select the odd|different from the (?:other three|rest)|four (?:words|letter-clusters|numbers|pairs) have been given)\b/i,
+    ],
+  },
+  series: {
+    keywords: ['symbol series', 'left to right', 'immediately preceded', 'letter-cluster pair', 'letter-number cluster'],
+    patterns: [
+      /\(left\).*(?:\(right\)|numbers|words|symbols)|\b(number and symbol series|words given below|five,?\s*three-?digit numbers|based on the (?:five|following),?\s*(?:three|four)-?digit numbers|(?:added (?:to|for)|subtracted from) each (?:even|odd) digit|each of the digits in the number|each vowel in the word|immediately preceded by a|which of the following letter(?:-?number)? clusters|letter-?clusters?|based on the english alphabetical order)\b/i,
+      /\b(?:what (?:should|will) come in (?:the )?place of (?:the )?(?:\?|question mark)(?!.*equation)|closest approximate value.*question mark)\b/i,
+    ],
+  },
+  coding_decoding: {
+    keywords: ['letter codes', 'number/symbol', 'conditions apply'],
+    patterns: [
+      /\b(group of (?:numbers(?:\/|\s+and\s+)symbols|letters) is coded|what will be the code for|coded as per the (?:codes|table) given below|in a certain code language,\s*['‘"]?[a-z]+['’"]?\s+is (?:written|coded) as)\b/i,
+    ],
+  },
+  logical_reasoning: {
+    keywords: ['interchange', 'statements and conclusions', 'seating arrangement', 'blood relation', 'direction'],
+    patterns: [
+      /(?:signs?\s+['‘"]?[+\-×÷]['’"]?\s+and\s+['‘"]?[+\-×÷]['’"]?|stands for\s+['‘"]?[+\-×÷]|means\s+['‘"]?[+\-×÷]|\b(?:what (?:should|will) come in (?:the )?place of (?:the )?(?:\?|question mark).*equation)\b)|परस्पर बदल दिया जाए/i,
+      /\b(read the given statements? and conclusions?|courses of action|syllogism|kept one over the other|(?:seven|six|eight|five) (?:boxes|people|friends|persons)|each of [a-z],\s*[a-z],\s*[a-z]|scored different marks|have different heights|has an exam on (?:a )?different days?|starting (?:from|on) monday|different floors? of the (?:same )?building|lowermost floor|sitting (?:around|in a (?:circle|row|straight line))|start(?:s|ed)? from point|turn(?:s|ed)? (?:left|right)|walks \d+ (?:m|km) towards|to the (?:north|south|east|west) of (?:town|point|village)|how is .* related to|is the (?:son|daughter|wife|husband|mother|father|brother|sister) of)\b|two statements numbered \(i\) and \(ii\)/i,
+    ],
+  },
+  arithmetic: {
+    keywords: ['upstream', 'downstream', 'simple interest', 'compound interest', 'pipe', 'train', 'average', 'ratio', 'percentage', 'profit', 'loss', 'work'],
+    patterns: [
+      /\d+(?:\.\d+)?\s*%|\b(simple interest|compound interest|compounded (?:annually|half-yearly|quarterly)|against the stream|with the stream|speed of the stream|total distance travelled by boat|train [a-z]? leaves|water tank can be filled|cistern|water is leaking|tap can fill|pipes? of the same capacity|pipe [a-z]? can fill|can do a (?:job|work|piece of work)|works alone for \d+ days|together can (?:do|complete|paint|finish|build)|alone can (?:do|complete|paint|finish)|in how many days|lay railway track|buys?\b.*\bcost of each|cost of \d+ .* together is|cost price|selling price|marked price|profit|loss|discount|which of the following ratios|mean propost?ional|proportion of|distributed (?:the )?(?:\w+\s+){0,2}(?:among|between)|arithmetic mean|average (?:of|runs|age|weight|marks|salary)|first reduced by|salary|is equal in value to|present age|years? ago.*age|times.*age|exceeds.*age|driving at \d+ km|normal speed|minutes late|has to reach .* km away|walks to a viewpoint|cycling for \d+ hour|apples and mangoes|weightage of \d+)\b|(?:withdrew|notes of) ₹|पिता की आयु/i,
+      /\b[a-z]\s*:\s*[a-z]\s*=\s*\d+\s*:\s*\d+|\d+\s*:\s*\d+\s*:\s*\d+|\d+(?:\.\d+)?\s*[×÷]\s*\d+(?:\.\d+)?\b/i,
+    ],
+  },
+  number_system: {
+    keywords: ['hcf', 'lcm', 'prime numbers', 'three-digit numbers', 'even digit', 'odd digit', 'divisible'],
+    patterns: [
+      /\b(h\.?c\.?f\.?|l\.?c\.?m\.?|i\.?c\.?m\.?|identical containers|number of prime numbers|consecutive (?:natural|even|odd) numbers|sum of (?:two|three|five) numbers|sum of the square of two|product of two (?:positive )?numbers|numbers? divides?|greatest number (?:that|which|by which)|largest \w+ digit number which when divided|greatest number that divides|largest number which divides|leaving remainders?|leaves remainders?|ring(?:s|ing)? at intervals of|divided into planks|square tiles required|equivalent fraction|fraction equivalent to|express .* in the form|one-third of a number|find the (?:sum of the digits|value of)|evaluate \d+|simplif[iyts]|simphiy|simpliy|solve\s*:|solve the following|the simplified value|the value [o0]f\b|which of the following statements is correct)\b|\bthe value 0f\d|\d+[⁻⁰-⁹]+\s*[÷×]|\+16-8\)/i,
+    ],
+  },
+  geometry: {
+    keywords: ['supplementary angle', 'complementary angle', 'triangle', 'circle', 'chord', 'tangent', 'cyclic quadrilateral'],
+    patterns: [
+      /△[a-z]{2,3}|∠[a-z]{1,3}|[a-z]\s*~\s*[a-z]|\b(supplementary angles?|complementary angles?|interior angle|exterior angle|bisector|cyclic quadrilateral|quadrilateral|trapezium|rhombus|parallelogram|rectangle|rectangular|heptagon|pentagon|hexagon|octagon|polygon|concentric circles?|similar (?:triangles?|to)|isosceles|equilateral|right[- ]angled triangle|is parallel to|transversal\b|bc\s*\|\|\s*ad|ab\s*\|\|\s*dc|measure of [∠lz]?[a-z]{3}|poles? of height|level ground|distance between (?:their|the) tops?)\b/i,
+    ],
+  },
+  trigonometry: {
+    keywords: ['angle of elevation', 'angle of depression', 'ladder', 'leaning against'],
+    patterns: [
+      /\b(cosec\d*|cot\s*[a-z0θ\d]*|cos\s*[a-z0θp\d]*|sin\s*[a-z0-9θ]*|tan\s*[a-z0θ\d]*|ladder .* leaning against|kite is flying at the height|vertical (?:post|stick).*casts a shadow|casts a shadow|vertical post.*broken|length of a vertical rod and its shadow|angle made by a point on the ground|makes an angle of|angle of elevation|angle of depression)\b/i,
+    ],
+  },
+  mensuration: {
+    keywords: ['hollow spherical shell', 'metallic box', 'internal and external radii'],
+    patterns: [
+      /cm[²³]|m[²³]|weight\s*\(in kg\)|\b(hollow spherical shell|open metallic box|internal and external radii|hemisphere|semicircle|conical vessel|base radius|volume of|surface area|curved surface|total surface area|rectangular\s*fed)\b/i,
+    ],
+  },
+  algebra: {
+    keywords: ['both roots common', 'quadratic equations', 'polynomial'],
+    patterns: [
+      /\b(both roots (?:in )?common|roots of (?:the )?quadratic|roots of x|find (?:the )?roots of|sum and product of the roots|varies directly|unknown number|replace both question marks|quadratic equations?|linear equations?|cost of \d+ pens and \d+ pencils|sum of the ages of ramesh|rate of \S*\(x|in his pocket)\b|\bsimplify:\s*[a-z]\(|a[2²?]\s*\+\s*[b6][2²]|x?['²?]\+3x/i,
+    ],
+  },
+  data_interpretation: {
+    keywords: ['median', 'mode', 'standard deviation', 'mean', 'marks scored'],
+    patterns: [
+      /\b(what is the (?:median|mean|mode|range|variance) of|find the (?:mean|median|mode) (?:for|of)|median of the (?:observations|data)|mean of the (?:observations|data|following distribution)|mean of (?:two|three|four|five|\d+) numbers|mode of the (?:observations|data|following data)|marks (?:scored|obtained) by \d+ students|class\s+frequency|no\.\s*of students)\b/i,
+    ],
+  },
+};
+
+function buildRrbNtpcSubjects(): SubjectTaxonomy[] {
+  const sourceIds = ['general_awareness', 'quantitative_aptitude', 'general_intelligence_reasoning'];
+  return sourceIds
+    .map((srcId) => SSC_CGL_TAXONOMY.subjects.find((s) => s.id === srcId))
+    .filter((s): s is SubjectTaxonomy => Boolean(s))
+    .map((subj) => {
+      const topics = subj.topics.map((topic) => {
+        const ext = RRB_NTPC_TOPIC_EXTENSIONS[topic.id];
+        if (!ext) return topic;
+        return {
+          ...topic,
+          keywords: [...(topic.keywords || []), ...(ext.keywords || [])],
+          patterns: [...(topic.patterns || []), ...ext.patterns],
+        };
+      });
+
+      if (subj.id === 'quantitative_aptitude') {
+        return {
+          ...subj,
+          id: 'mathematics',
+          name: 'Mathematics',
+          sectionAliases: ['mathematics', 'maths', 'math', 'quantitative aptitude', 'quant', 'numerical ability'],
+          topics,
+        };
+      }
+      return { ...subj, topics };
+    });
+}
+
+const RRB_NTPC_SHARED_SUBJECTS = buildRrbNtpcSubjects();
+
+export const RRB_NTPC_TAXONOMY: ExamTaxonomy = {
+  examId: 'rrb-ntpc',
+  examName: 'RRB NTPC',
+  subjects: RRB_NTPC_SHARED_SUBJECTS,
+};
+
+function buildRrbNtpcTaxonomy(examId: string, examName: string): ExamTaxonomy {
+  return { examId, examName, subjects: RRB_NTPC_SHARED_SUBJECTS };
+}
+
 const TAXONOMY_REGISTRY: Record<string, ExamTaxonomy> = {
   'ssc-chsl': SSC_CHSL_TAXONOMY,
   'ssc-chsl-tier1': SSC_CHSL_TIER1_TAXONOMY,
@@ -3147,7 +3303,11 @@ const TAXONOMY_REGISTRY: Record<string, ExamTaxonomy> = {
   'gate-da': GATE_DA_TAXONOMY,
   ...buildGateDisciplineTaxonomies(),
   ...buildEcetAndEapcetTaxonomies(),
-  'rrb-ntpc': examTaxonomiesJson.taxonomies['rrb-ntpc'] as unknown as ExamTaxonomy,
+  'rrb-ntpc': RRB_NTPC_TAXONOMY,
+  'rrb-ntpc-grad-cbt1': buildRrbNtpcTaxonomy('rrb-ntpc-grad-cbt1', 'RRB NTPC (Graduate CBT 1)'),
+  'rrb-ntpc-grad-cbt2': buildRrbNtpcTaxonomy('rrb-ntpc-grad-cbt2', 'RRB NTPC (Graduate CBT 2)'),
+  'rrb-ntpc-ug-cbt1': buildRrbNtpcTaxonomy('rrb-ntpc-ug-cbt1', 'RRB NTPC (Under Graduate CBT 1)'),
+  'rrb-ntpc-ug-cbt2': buildRrbNtpcTaxonomy('rrb-ntpc-ug-cbt2', 'RRB NTPC (Under Graduate CBT 2)'),
   'upsc-cse': examTaxonomiesJson.taxonomies['upsc-cse'] as unknown as ExamTaxonomy,
   'banking-po': examTaxonomiesJson.taxonomies['banking-po'] as unknown as ExamTaxonomy,
   cgpdtm: examTaxonomiesJson.taxonomies['cgpdtm'] as unknown as ExamTaxonomy,
@@ -3194,6 +3354,13 @@ export function getExamTaxonomy(examId?: string): ExamTaxonomy | null {
   }
   if (normalized.startsWith('ssc-cgl') && (normalized.includes('tier2') || normalized.includes('tier-2'))) {
     return TAXONOMY_REGISTRY['ssc-cgl-tier2'] || SSC_CHSL_TAXONOMY;
+  }
+  if (normalized.startsWith('rrb-ntpc') || normalized.startsWith('ntpc-')) {
+    if (normalized.includes('grad') && normalized.includes('cbt1')) return TAXONOMY_REGISTRY['rrb-ntpc-grad-cbt1'];
+    if (normalized.includes('grad') && normalized.includes('cbt2')) return TAXONOMY_REGISTRY['rrb-ntpc-grad-cbt2'];
+    if (normalized.includes('ug') && normalized.includes('cbt1')) return TAXONOMY_REGISTRY['rrb-ntpc-ug-cbt1'];
+    if (normalized.includes('ug') && normalized.includes('cbt2')) return TAXONOMY_REGISTRY['rrb-ntpc-ug-cbt2'];
+    return RRB_NTPC_TAXONOMY;
   }
 
   // Specific check for GATE DA: e.g. 'gate-2024-da', 'gate-2025-da'
@@ -3244,6 +3411,11 @@ export function findSubjectTaxonomy(
 ): SubjectTaxonomy | null {
   if (!sectionIdentifier) return null;
   const targetNorm = normalizeIdentifier(sectionIdentifier);
+
+  // Combined multi-subject banners (e.g. RRB NTPC Graduate CBT-1/2 & UG CBT-2) must never collapse onto one subject
+  if (targetNorm === 'combined' || targetNorm === 'allsections' || /generalawareness.*mathematics/i.test(targetNorm)) {
+    return null;
+  }
 
   // 1. Exact match on subject ID or subject name
   for (const subject of examTaxonomy.subjects) {
@@ -3301,6 +3473,37 @@ export function findSubjectTaxonomy(
   }
 
   return null;
+}
+
+/**
+ * Resolve subject taxonomy and full candidate topic list for a question section,
+ * including Engineering Mathematics cross-pollination for GATE and full multi-subject
+ * lookup for combined sections (such as RRB NTPC Grad CBT-1/2 and UG CBT-2).
+ */
+export function resolveCandidateTopicsForSection(
+  examTaxonomy: ExamTaxonomy,
+  sectionIdentifier: string
+): { subject: SubjectTaxonomy | null; candidateTopics: TopicDefinition[] } {
+  const subject = findSubjectTaxonomy(examTaxonomy, sectionIdentifier);
+  if (subject) {
+    const candidateTopics = [...subject.topics];
+    if (examTaxonomy.examId.toLowerCase().startsWith('gate') && subject.id !== 'general_aptitude') {
+      const mathSubj = examTaxonomy.subjects.find((s) => s.id === 'engineering_mathematics');
+      if (mathSubj && mathSubj.id !== subject.id) {
+        candidateTopics.push(...mathSubj.topics);
+      }
+    }
+    return { subject, candidateTopics };
+  }
+
+  if (examTaxonomy.examId.toLowerCase().startsWith('rrb-ntpc')) {
+    return {
+      subject: null,
+      candidateTopics: examTaxonomy.subjects.flatMap((s) => s.topics),
+    };
+  }
+
+  return { subject: null, candidateTopics: [] };
 }
 
 /**

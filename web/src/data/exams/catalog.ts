@@ -584,11 +584,17 @@ export const COMPETITIVE_EXAMS_CATALOG: CompetitiveExam[] = [
     fullName: 'Non-Technical Popular Categories Examination',
     organization: 'Railway Recruitment Boards (Ministry of Railways)',
     category: 'Railways',
-    description: 'Recruitment for commercial apprentices, station masters, goods guards, and traffic assistants across Indian Railways zones.',
-    status: 'COMING_SOON',
+    description: 'Recruitment for commercial apprentices, station masters, goods guards, traffic assistants, and clerical posts across Indian Railways zones.',
+    status: 'AVAILABLE',
     availableYears: [2025],
-    paperCount: 0,
-    tier: 'CBT-1',
+    paperCount: 107,
+    tier: 'Graduate & UG (CBT 1 & CBT 2)',
+    highlights: [
+      '107 Official 2025 Papers (10,760 Questions)',
+      'Graduate CBT-1 (47 Shifts) & CBT-2 (2 Shifts)',
+      'Under Graduate CBT-1 (57 Shifts) & CBT-2 (1 Shift)',
+      'Exact +1 / -0.33 Marking Scheme & Original Diagrams',
+    ],
     defaultPattern: {
       durationMinutes: 90,
       totalQuestions: 100,
@@ -602,6 +608,42 @@ export const COMPETITIVE_EXAMS_CATALOG: CompetitiveExam[] = [
         'General Awareness',
         'Mathematics',
         'General Intelligence & Reasoning',
+      ],
+    },
+    syllabus: {
+      lastUpdated: '2026-12-13',
+      officialNoticeRef: 'CEN 05/2024 (Graduate) & CEN 06/2024 (Under Graduate)',
+      sections: [
+        {
+          title: 'General Awareness',
+          topics: [
+            'Current Events of National and International Importance',
+            'Games and Sports & Art and Culture of India',
+            'Indian Literature, Monuments & Freedom Struggle',
+            'Physical, Social & Economic Geography of India and World',
+            'Indian Polity and Governance & General Science (10th CBSE)',
+          ],
+        },
+        {
+          title: 'Mathematics',
+          topics: [
+            'Number System, Decimals & Fractions, LCM and HCF',
+            'Ratio and Proportions, Percentage, Time & Work, Time & Distance',
+            'Simple and Compound Interest, Profit and Loss',
+            'Elementary Algebra, Geometry and Trigonometry',
+            'Elementary Statistics & Mensuration',
+          ],
+        },
+        {
+          title: 'General Intelligence & Reasoning',
+          topics: [
+            'Analogies, Number and Alphabetical Series',
+            'Coding and Decoding, Mathematical Operations',
+            'Similarities and Differences, Relationships & Syllogism',
+            'Venn Diagrams, Data Sufficiency & Decision Making',
+            'Maps, Interpretation of Graphs & Seating Arrangement',
+          ],
+        },
       ],
     },
   },
@@ -852,11 +894,12 @@ function buildEapcetSyllabus(examTitle: string): ExamSyllabus {
   };
 }
 
-// Map of supported papers by paperId (automatically imports all SSC CHSL, SSC CGL, GATE, ECET, and EAPCET papers)
+// Map of supported papers by paperId (automatically imports all SSC CHSL, SSC CGL, RRB NTPC, GATE, ECET, and EAPCET papers)
 const paperModules = import.meta.glob<{ default: ExamPaper }>(
   [
     './ssc-chsl-*.json',
     './ssc-cgl-*.json',
+    './rrb-ntpc-*.json',
     './gate-*.json',
     './ap-ecet-*.json',
     './tg-ecet-*.json',
@@ -875,9 +918,9 @@ for (const module of Object.values(paperModules)) {
   }
 }
 
-// Sync discovered paper counts and availableYears for dynamically ingested SSC CGL, ECET, and EAPCET exams
+// Sync discovered paper counts and availableYears for dynamically ingested exams
 for (const exam of COMPETITIVE_EXAMS_CATALOG) {
-  if (['ssc-cgl', 'ap-ecet', 'tg-ecet', 'ap-eapcet', 'tg-eapcet'].includes(exam.id)) {
+  if (['ssc-cgl', 'rrb-ntpc', 'ap-ecet', 'tg-ecet', 'ap-eapcet', 'tg-eapcet'].includes(exam.id)) {
     const matchingPapers = Object.values(EXAM_PAPERS_MAP).filter((p) => p.examId === exam.id);
     exam.paperCount = matchingPapers.length;
     if (matchingPapers.length > 0) {
@@ -973,6 +1016,21 @@ export function getPapersForExam(examId: string): ExamPaper[] {
   if (normalized === 'eapcet' || normalized === 'eamcet') {
     return Object.values(EXAM_PAPERS_MAP).filter((p) =>
       ['ap-eapcet', 'tg-eapcet'].includes(p.examId.toLowerCase())
+    );
+  }
+
+  // Specific RRB NTPC stage / level filters (e.g. 'rrb-ntpc-grad-cbt1', 'rrb-ntpc-ug-cbt2')
+  const rrbStageFilters: Record<string, (p: ExamPaper) => boolean> = {
+    'rrb-ntpc-grad-cbt1': (p) => p.id.toLowerCase().includes('-grad-cbt1-'),
+    'rrb-ntpc-grad-cbt2': (p) => p.id.toLowerCase().includes('-grad-cbt2-'),
+    'rrb-ntpc-ug-cbt1': (p) => p.id.toLowerCase().includes('-ug-cbt1-'),
+    'rrb-ntpc-ug-cbt2': (p) => p.id.toLowerCase().includes('-ug-cbt2-'),
+    'rrb-ntpc-cbt1': (p) => p.id.toLowerCase().includes('-cbt1-'),
+    'rrb-ntpc-cbt2': (p) => p.id.toLowerCase().includes('-cbt2-'),
+  };
+  if (rrbStageFilters[normalized]) {
+    return Object.values(EXAM_PAPERS_MAP).filter(
+      (p) => p.examId.toLowerCase() === 'rrb-ntpc' && rrbStageFilters[normalized](p)
     );
   }
 

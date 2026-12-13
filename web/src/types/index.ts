@@ -338,6 +338,7 @@ export interface CompetitiveQuestion {
   subtopic?: string;
   diagramUrl?: string | null;
   diagramUrls?: string[];
+  diagramOcrText?: string;
   questionAssets?: ExamQuestionAsset[];
   marks: number;
   negativeMarks: number;

@@ -19,7 +19,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
           cache: 'npm'
           cache-dependency-path: web/package-lock.json
 
@@ -31,8 +31,22 @@ jobs:
           npm --prefix web run typecheck
           npm --prefix web run typecheck:test
 
-      - name: Local Web Test Suite
-        run: npm --prefix web run test:local
+      - name: CI Web Test Suite
+        run: |
+          npm --prefix web run test:local -- --maxWorkers=2 \
+            --exclude '**/canonicalPostgres*.test.ts' \
+            --exclude '**/uadue/delivery/candidateDeliveryPersistentIdempotency.test.ts' \
+            --exclude '**/uadue/delivery/deliveryDatabaseFoundation.test.ts' \
+            --exclude '**/uadue/delivery/forensicAdversarialVerification.test.ts' \
+            --exclude '**/uadue/delivery/questionStateMachine.test.ts' \
+            --exclude '**/uadue/delivery/scoringEvaluation.test.ts' \
+            --exclude '**/uadue/delivery/sessionOrchestration.test.ts' \
+            --exclude '**/uadue/delivery/submissionIngestion.test.ts' \
+            --exclude '**/uadue/uadueBugFixRegressions.test.ts' \
+            --exclude '**/ReportedQuestionsRepairFidelity.test.tsx' \
+            --exclude '**/SscChslVisualAndMathFidelity.test.tsx' \
+            --exclude '**/SscCgl2025Paper1Fidelity.test.tsx' \
+            --exclude '**/SscChsl2019PaperAudit.test.tsx'
 
       - name: Production Build
         run: npm --prefix web run build

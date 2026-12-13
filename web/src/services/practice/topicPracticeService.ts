@@ -533,6 +533,23 @@ export class TopicPracticeService {
     if (normExam.startsWith('ssc-cgl') && !qId.startsWith('ssc-cgl-') && !qId.startsWith('cgl-')) {
       return false;
     }
+    if (normExam.startsWith('rrb-ntpc')) {
+      if (!qId.startsWith('rrb-ntpc-') && !qId.startsWith('ntpc-')) {
+        return false;
+      }
+      const stageSubstrMap: Record<string, string> = {
+        'rrb-ntpc-grad-cbt1': '-grad-cbt1-',
+        'rrb-ntpc-grad-cbt2': '-grad-cbt2-',
+        'rrb-ntpc-ug-cbt1': '-ug-cbt1-',
+        'rrb-ntpc-ug-cbt2': '-ug-cbt2-',
+        'rrb-ntpc-cbt1': '-cbt1-',
+        'rrb-ntpc-cbt2': '-cbt2-',
+      };
+      const reqSubstr = stageSubstrMap[normExam];
+      if (reqSubstr && !qId.includes(reqSubstr)) {
+        return false;
+      }
+    }
     if (normExam.startsWith('ap-ecet') && !qId.startsWith('ap-ecet-')) return false;
     if (normExam.startsWith('tg-ecet') && !qId.startsWith('tg-ecet-') && !qId.startsWith('ts-ecet-')) {
       return false;
@@ -595,6 +612,7 @@ export class TopicPracticeService {
         qId.includes('gate-') ||
         qId.includes('chsl-') ||
         qId.includes('cgl-') ||
+        qId.includes('rrb-ntpc-') ||
         qId.includes('ecet-') ||
         qId.includes('eapcet-') ||
         qId.includes('eamcet-')
@@ -952,6 +970,8 @@ export class TopicPracticeService {
       ? 'ssc-chsl'
       : normLower.startsWith('ssc-cgl')
       ? 'ssc-cgl'
+      : normLower.startsWith('rrb-ntpc')
+      ? 'rrb-ntpc'
       : normLower.startsWith('gate')
       ? 'gate'
       : normLower.startsWith('ap-ecet')

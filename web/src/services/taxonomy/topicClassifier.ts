@@ -14,7 +14,7 @@ import {
 } from '../../types';
 import {
   getExamTaxonomy,
-  findSubjectTaxonomy,
+  resolveCandidateTopicsForSection,
   SubjectTaxonomy,
   TopicDefinition,
 } from './topicTaxonomy';
@@ -72,13 +72,17 @@ export type QuestionInput = {
   sectionName?: string;
   topic?: string | QuestionTopicMetadata;
   topicMetadata?: QuestionTopicMetadata;
+  diagramUrl?: string | null;
+  diagramUrls?: string[];
+  diagramOcrText?: string;
   contentBlocks?: any[];
   questionNumber?: number;
   [key: string]: any;
 };
 
 /**
- * Extracts the effective non-empty question stem from questionText, stem, or prompt aliases.
+ * Extracts the effective non-empty question stem from questionText, stem, or prompt aliases
+ * (or authenticated visual-stem OCR text when an official stem diagram is attached).
  * Returns empty string if all stem sources are absent, empty, or whitespace-only.
  */
 export function extractQuestionStem(question: QuestionInput): string {
@@ -90,6 +94,13 @@ export function extractQuestionStem(question: QuestionInput): string {
   }
   if (typeof question.prompt === 'string' && question.prompt.trim().length > 0) {
     return question.prompt.trim();
+  }
+  const hasDiagramAsset = Boolean(
+    (typeof question.diagramUrl === 'string' && question.diagramUrl.trim().length > 0) ||
+      (Array.isArray(question.diagramUrls) && question.diagramUrls.some((u) => typeof u === 'string' && u.trim().length > 0))
+  );
+  if (hasDiagramAsset && typeof question.diagramOcrText === 'string' && question.diagramOcrText.trim().length > 0) {
+    return question.diagramOcrText.trim();
   }
   return '';
 }
@@ -114,6 +125,16 @@ export function getQuestionSearchableText(question: QuestionInput): string {
   }
   if (typeof question.prompt === 'string' && question.prompt.trim().length > 0) {
     parts.push(question.prompt);
+  }
+  if (
+    typeof question.diagramOcrText === 'string' &&
+    question.diagramOcrText.trim().length > 0 &&
+    Boolean(
+      (typeof question.diagramUrl === 'string' && question.diagramUrl.trim().length > 0) ||
+        (Array.isArray(question.diagramUrls) && question.diagramUrls.some((u) => typeof u === 'string' && u.trim().length > 0))
+    )
+  ) {
+    parts.push(question.diagramOcrText);
   }
 
   // Include standard options
@@ -393,19 +414,9 @@ export function getQuestionTopicMetadata(
   const sectionName = sectionIdentifier || question.sectionName || question.sectionId || '';
 
   if (examTaxonomy && sectionName) {
-    const subject = findSubjectTaxonomy(examTaxonomy, sectionName);
-    if (subject) {
-      // For engineering exams (like GATE), core discipline sections also contain Engineering Mathematics questions.
-      // Therefore, if the subject is not General Aptitude, also consider Engineering Mathematics topics.
-      let candidateTopics = [...subject.topics];
-      if (examTaxonomy.examId.toLowerCase() === 'gate' && subject.id !== 'general_aptitude') {
-        const mathSubject = examTaxonomy.subjects.find((s) => s.id === 'engineering_mathematics');
-        if (mathSubject && mathSubject.id !== subject.id) {
-          candidateTopics = [...candidateTopics, ...mathSubject.topics];
-        }
-      }
-
-      const matchResult = matchQuestionToTopics(question, candidateTopics, subject.id);
+    const { subject, candidateTopics } = resolveCandidateTopicsForSection(examTaxonomy, sectionName);
+    if (candidateTopics.length > 0) {
+      const matchResult = matchQuestionToTopics(question, candidateTopics, subject?.id);
       if (matchResult) {
         return matchResult;
       }

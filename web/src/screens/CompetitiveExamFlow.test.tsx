@@ -27,7 +27,7 @@ describe('Competitive Exam Journey (Explore → SSC CHSL → Test → Results)',
     cleanup();
   });
 
-  it('1. ExploreScreen should display SSC CHSL, SSC CGL, and GATE as Available with paper counts', () => {
+  it('1. ExploreScreen should display SSC CHSL, SSC CGL, GATE, and RRB NTPC as Available with paper counts', () => {
     const handleSelectExam = vi.fn();
     render(<ExploreScreen onSelectExam={handleSelectExam} />);
 
@@ -38,10 +38,12 @@ describe('Competitive Exam Journey (Explore → SSC CHSL → Test → Results)',
     expect(screen.getByText(/Available \(46 Papers\)/i)).toBeDefined();
     expect(screen.getByText('GATE')).toBeDefined();
     expect(screen.getByText(/Available \(76 Papers\)/i)).toBeDefined();
+    expect(screen.getByText('RRB NTPC')).toBeDefined();
+    expect(screen.getByText(/Available \(107 Papers\)/i)).toBeDefined();
 
     // Click on SSC CHSL (Full Mock Papers CTA for Whole Mock Test mode)
     const viewButtons = screen.getAllByText('Full Mock Papers');
-    expect(viewButtons.length).toBe(3);
+    expect(viewButtons.length).toBe(4);
     fireEvent.click(viewButtons[0]);
     expect(handleSelectExam).toHaveBeenCalledWith('ssc-chsl');
 
@@ -52,6 +54,10 @@ describe('Competitive Exam Journey (Explore → SSC CHSL → Test → Results)',
     // Click on GATE
     fireEvent.click(viewButtons[2]);
     expect(handleSelectExam).toHaveBeenCalledWith('gate');
+
+    // Click on RRB NTPC
+    fireEvent.click(viewButtons[3]);
+    expect(handleSelectExam).toHaveBeenCalledWith('rrb-ntpc');
   });
 
   it('2. ExamDetailScreen should display 2025 Tier 1 13 Nov S2 paper and support switching across 2019-2025', () => {
