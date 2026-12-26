@@ -1326,11 +1326,11 @@
       "questionNumber": 26,
       "sectionId": "reasoning",
       "sectionName": "General Intelligence & Reasoning",
-      "questionText": "ADEC is related to G]KI in a certain way based on the English alphabetical order. In the same way, HKL] is related to NQRP. To which of the following is MPQO related to, following the same logic?",
+      "questionText": "ADEC is related to GJKI in a certain way based on the English alphabetical order. In the same way, HKLJ is related to NQRP. To which of the following is MPQO related to, following the same logic?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "ADEC is related to G]KI in a certain way based on the English alphabetical order. In the same way, HKL] is related to NQRP. To which of the following is MPQO related to, following the same logic?",
+          "content": "ADEC is related to GJKI in a certain way based on the English alphabetical order. In the same way, HKLJ is related to NQRP. To which of the following is MPQO related to, following the same logic?",
           "confidence": "VERIFIED"
         }
       ],
@@ -1447,16 +1447,16 @@
         "image"
       ],
       "options": [
-        "S",
-        "Se",
-        "Se",
-        "pe"
+        "[Option A figure — see source paper]",
+        "[Option B figure — see source paper]",
+        "[Option C figure — see source paper]",
+        "[Option D figure — see source paper]"
       ],
       "optionImages": null,
       "richOptions": null,
       "correctAnswer": "C",
       "correctAnswerIndex": 2,
-      "explanation": "The official answer key provided by Staff Selection Commission is Option (C).",
+      "explanation": "The official answer key provided by Staff Selection Commission is Option (C). Note: Options are graphical figures in the official source PDF; option images are not yet attached.",
       "diagramUrl": "/exam-assets/ssc/chsl/2023/ssc-chsl-2023-14aug-s1/q28_diag.jpeg",
       "diagramUrls": [
         "/exam-assets/ssc/chsl/2023/ssc-chsl-2023-14aug-s1/q28_diag.jpeg"
@@ -1475,7 +1475,7 @@
       "shift": "Shift 1",
       "tier": "Tier 1",
       "language": "English",
-      "verificationStatus": "VERIFIED",
+      "verificationStatus": "REVIEW_REQUIRED",
       "topic": "Series",
       "topicMetadata": {
         "primaryTopicId": "series",
@@ -2169,11 +2169,11 @@
       "questionNumber": 40,
       "sectionId": "reasoning",
       "sectionName": "General Intelligence & Reasoning",
-      "questionText": "What will come in the place of *?’ in the following equation, if +’ and ‘— are interchanged and ***and ‘+’ are interchanged? $3+4-21 875 14=?",
+      "questionText": "What will come in the place of the question mark (?) in the following equation, if ‘+’ and ‘–’ are interchanged and ‘×’ and ‘÷’ are interchanged?\n53 ÷ 4 – 21 × 7 + 14 = ?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "What will come in the place of *?’ in the following equation, if +’ and ‘— are interchanged and ***and ‘+’ are interchanged? $3+4-21 875 14=?",
+          "content": "What will come in the place of the question mark (?) in the following equation, if ‘+’ and ‘–’ are interchanged and ‘×’ and ‘÷’ are interchanged?\n53 ÷ 4 – 21 × 7 + 14 = ?",
           "confidence": "VERIFIED"
         }
       ],
@@ -2884,11 +2884,11 @@
       "questionNumber": 52,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "If@ be an acute angle and tan@ + cot@ = 2, then the value of 2 tan?6 + cot?6 + tan*@cot*6 is:",
+      "questionText": "If $\\theta$ be an acute angle and $\\tan\\theta + \\cot\\theta = 2$, then the value of $2\\tan^2\\theta + \\cot^2\\theta + \\tan^4\\theta\\cot^4\\theta$ is:",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "If@ be an acute angle and tan@ + cot@ = 2, then the value of 2 tan?6 + cot?6 + tan*@cot*6 is:",
+          "content": "If $\\theta$ be an acute angle and $\\tan\\theta + \\cot\\theta = 2$, then the value of $2\\tan^2\\theta + \\cot^2\\theta + \\tan^4\\theta\\cot^4\\theta$ is:",
           "confidence": "VERIFIED"
         }
       ],
@@ -2988,11 +2988,11 @@
       "questionNumber": 54,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "In right angled triangle ABC, if 2A = 30°, find the value of 3 sin A— 4 sin? A.",
+      "questionText": "In right angled triangle ABC, if $\\angle A = 30^\\circ$, find the value of $3\\sin A - 4\\sin^3 A$.",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "In right angled triangle ABC, if 2A = 30°, find the value of 3 sin A— 4 sin? A.",
+          "content": "In right angled triangle ABC, if $\\angle A = 30^\\circ$, find the value of $3\\sin A - 4\\sin^3 A$.",
           "confidence": "VERIFIED"
         }
       ],
@@ -3001,12 +3001,77 @@
       ],
       "options": [
         "2",
-        "a",
-        "2",
+        "-1",
+        "-2",
         "1"
       ],
       "optionImages": null,
-      "richOptions": null,
+      "richOptions": [
+        {
+          "text": "2",
+          "imageUrl": null,
+          "id": "A",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "2",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        },
+        {
+          "text": "-1",
+          "imageUrl": null,
+          "id": "B",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "-1",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        },
+        {
+          "text": "-2",
+          "imageUrl": null,
+          "id": "C",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "-2",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        },
+        {
+          "text": "1",
+          "imageUrl": null,
+          "id": "D",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "1",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        }
+      ],
       "correctAnswer": "D",
       "correctAnswerIndex": 3,
       "explanation": "The official answer key provided by Staff Selection Commission is Option (D).",
@@ -3474,11 +3539,11 @@
       "questionNumber": 63,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "If x + 3y = 6, what is the value of x° + 27y? + 54 xy?",
+      "questionText": "If $x + 3y = 6$, what is the value of $x^3 + 27y^3 + 54xy$?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "If x + 3y = 6, what is the value of x° + 27y? + 54 xy?",
+          "content": "If $x + 3y = 6$, what is the value of $x^3 + 27y^3 + 54xy$?",
           "confidence": "VERIFIED"
         }
       ],
@@ -3524,11 +3589,11 @@
       "questionNumber": 64,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "Simplify the given expression (381+119)? +(81—119)* a P (391)? +(119)2",
+      "questionText": "Simplify the given expression. $\\frac{(381 + 119)^2 + (381 - 119)^2}{(381)^2 + (119)^2}$",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Simplify the given expression (381+119)? +(81—119)* a P (391)? +(119)2",
+          "content": "Simplify the given expression. $\\frac{(381 + 119)^2 + (381 - 119)^2}{(381)^2 + (119)^2}$",
           "confidence": "VERIFIED"
         }
       ],
@@ -3537,12 +3602,77 @@
       ],
       "options": [
         "-1",
-        "2",
+        "-2",
         "1",
         "2"
       ],
       "optionImages": null,
-      "richOptions": null,
+      "richOptions": [
+        {
+          "text": "-1",
+          "imageUrl": null,
+          "id": "A",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "-1",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        },
+        {
+          "text": "-2",
+          "imageUrl": null,
+          "id": "B",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "-2",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        },
+        {
+          "text": "1",
+          "imageUrl": null,
+          "id": "C",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "1",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        },
+        {
+          "text": "2",
+          "imageUrl": null,
+          "id": "D",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "2",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        }
+      ],
       "correctAnswer": "D",
       "correctAnswerIndex": 3,
       "explanation": "The official answer key provided by Staff Selection Commission is Option (D).",

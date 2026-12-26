@@ -234,9 +234,190 @@ function classroomDevPlugin(): Plugin {
   };
 }
 
+const PAPER_PREFIXES = [
+  'ssc-chsl-',
+  'ssc-cgl-',
+  'rrb-ntpc-',
+  'gate-',
+  'ap-ecet-',
+  'tg-ecet-',
+  'ap-eapcet-',
+  'tg-eapcet-',
+];
+
+function paperDataPlugin(): Plugin {
+  const dir = typeof __dirname !== 'undefined' ? __dirname : (import.meta.dirname || process.cwd());
+  const examsDir = path.resolve(dir, 'src/data/exams');
+  const MANIFEST_ID = 'virtual:paper-manifest';
+  const RESOLVED_MANIFEST_ID = `\0${MANIFEST_ID}`;
+  const SEED_ID = 'virtual:paper-seed';
+  const RESOLVED_SEED_ID = `\0${SEED_ID}`;
+  const isVitest = Boolean(process.env.VITEST || process.env.NODE_ENV === 'test');
+
+  let cachedFiles: string[] | null = null;
+  let cachedManifestCode: string | null = null;
+
+  const listPaperFiles = (): string[] => {
+    if (cachedFiles) return cachedFiles;
+    if (!fs.existsSync(examsDir)) return [];
+    cachedFiles = fs
+      .readdirSync(examsDir)
+      .filter((fn) => fn.endsWith('.json') && PAPER_PREFIXES.some((p) => fn.startsWith(p)))
+      .sort();
+    return cachedFiles;
+  };
+
+  const countUnclassifiedFast = (questions: any[]): number => {
+    let count = 0;
+    for (const q of questions) {
+      if (!q || typeof q !== 'object') continue;
+      const stem =
+        (typeof q.questionText === 'string' && q.questionText.trim()) ||
+        (typeof q.stem === 'string' && q.stem.trim()) ||
+        (typeof q.prompt === 'string' && q.prompt.trim()) ||
+        (typeof q.diagramOcrText === 'string' && (q.diagramUrl || (Array.isArray(q.diagramUrls) && q.diagramUrls.length > 0))
+          ? q.diagramOcrText.trim()
+          : '');
+      if (!stem) {
+        count++;
+        continue;
+      }
+      const tm = q.topicMetadata;
+      if (tm && typeof tm === 'object') {
+        const status = tm.classificationStatus;
+        if (
+          status === 'UNCLASSIFIED' ||
+          status === 'UNCATEGORIZED' ||
+          !tm.primaryTopicId ||
+          tm.primaryTopicId === 'uncategorized'
+        ) {
+          count++;
+        }
+      }
+    }
+    return count;
+  };
+
+  const buildManifestCode = (): string => {
+    if (cachedManifestCode) return cachedManifestCode;
+    const files = listPaperFiles();
+    const manifest: any[] = [];
+    for (const fileName of files) {
+      try {
+        const raw = fs.readFileSync(path.join(examsDir, fileName), 'utf-8');
+        const paper = JSON.parse(raw);
+        if (!paper || !paper.id) continue;
+        const questions = Array.isArray(paper.questions) ? paper.questions : [];
+        manifest.push({
+          id: paper.id,
+          fileName,
+          examId: paper.examId,
+          examName: paper.examName || paper.examId,
+          editionYear: paper.editionYear,
+          title: paper.title || paper.examName || paper.id,
+          subTitle: paper.subTitle || '',
+          date: paper.date || '',
+          shift: paper.shift || '',
+          tier: paper.tier || 'Tier 1',
+          paperType: paper.paperType,
+          paperCode: paper.paperCode,
+          discipline: paper.discipline,
+          language: paper.language || 'English',
+          durationMinutes: paper.durationMinutes ?? 60,
+          totalMarks: paper.totalMarks ?? 0,
+          totalQuestions: questions.length || paper.totalQuestions || 0,
+          isComplete: paper.isComplete,
+          markingScheme: paper.markingScheme || {
+            marksPerCorrect: 1,
+            negativeMarks: 0,
+            unansweredMarks: 0,
+          },
+          sections: Array.isArray(paper.sections) ? paper.sections : [],
+          answerKeyStatus: paper.answerKeyStatus,
+          isScored: paper.isScored,
+          publicationStatus: paper.publicationStatus,
+          testingMode: paper.testingMode,
+          isUntimed: paper.isUntimed,
+          unclassifiedCount: countUnclassifiedFast(questions),
+        });
+      } catch {
+        // Skip unreadable paper files safely
+      }
+    }
+    cachedManifestCode = `export const PAPER_MANIFEST = ${JSON.stringify(manifest)};`;
+    return cachedManifestCode;
+  };
+
+  const isPaperFile = (filePath: string): boolean => {
+    if (!filePath.endsWith('.json')) return false;
+    const resolved = path.resolve(filePath);
+    if (!resolved.startsWith(examsDir + path.sep)) return false;
+    const base = path.basename(resolved);
+    return PAPER_PREFIXES.some((p) => base.startsWith(p));
+  };
+
+  const invalidateManifest = (server?: {
+    moduleGraph: { getModuleById(id: string): any; invalidateModule(mod: any): void };
+    ws: { send(payload: { type: 'full-reload' }): void };
+  }) => {
+    if (!cachedFiles && !cachedManifestCode) return;
+    cachedFiles = null;
+    cachedManifestCode = null;
+    if (!server) return;
+    for (const id of [RESOLVED_MANIFEST_ID, RESOLVED_SEED_ID]) {
+      const mod = server.moduleGraph.getModuleById(id);
+      if (mod) server.moduleGraph.invalidateModule(mod);
+    }
+    server.ws.send({ type: 'full-reload' });
+  };
+
+  return {
+    name: 'mock-ai-paper-data',
+    resolveId(id) {
+      if (id === MANIFEST_ID) return RESOLVED_MANIFEST_ID;
+      if (id === SEED_ID) return RESOLVED_SEED_ID;
+      return null;
+    },
+    load(id) {
+      if (id === RESOLVED_MANIFEST_ID) {
+        return buildManifestCode();
+      }
+      if (id === RESOLVED_SEED_ID) {
+        if (!isVitest) {
+          return 'export const EAGER_TEST_PAPERS = [];';
+        }
+        const files = listPaperFiles();
+        const imports = files
+          .map((fn, i) => `import _p${i} from ${JSON.stringify(path.join(examsDir, fn).replace(/\\/g, '/'))};`)
+          .join('\n');
+        const refs = files.map((_, i) => `_p${i}`).join(', ');
+        return `${imports}\nexport const EAGER_TEST_PAPERS = [${refs}];`;
+      }
+      return null;
+    },
+    configureServer(server) {
+      server.watcher.add(examsDir);
+      const onFileEvent = (filePath: string) => {
+        if (isPaperFile(filePath)) {
+          invalidateManifest(server);
+        }
+      };
+      server.watcher.on('add', onFileEvent);
+      server.watcher.on('unlink', onFileEvent);
+      server.watcher.on('change', onFileEvent);
+    },
+    handleHotUpdate(ctx) {
+      if (isPaperFile(ctx.file)) {
+        invalidateManifest(ctx.server);
+        return [];
+      }
+    },
+  };
+}
+
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react(), classroomDevPlugin()],
+  plugins: [react(), classroomDevPlugin(), paperDataPlugin()],
   test: {
     environment: 'jsdom',
     testTimeout: 20000,
@@ -247,17 +428,22 @@ export default defineConfig({
     host: process.env.VITE_DEV_HOST || '127.0.0.1',
   },
   build: {
-    chunkSizeWarningLimit: 5000,
+    chunkSizeWarningLimit: 600,
     rollupOptions: {
       output: {
         manualChunks(id) {
           if (id.includes('node_modules')) {
             if (id.includes('katex')) return 'katex';
-            return 'vendor';
-          }
-          for (const year of ['2025', '2024', '2023', '2022', '2021', '2020', '2019']) {
-            if (id.includes(`ssc-chsl-${year}`)) return `ssc-chsl-${year}`;
-            if (id.includes(`gate-${year}`)) return `gate-${year}`;
+            if (id.includes('@supabase/')) return 'supabase';
+            if (id.includes('lucide-react')) return 'icons';
+            if (
+              id.includes('/react/') ||
+              id.includes('/react-dom/') ||
+              id.includes('/scheduler/')
+            ) {
+              return 'react-vendor';
+            }
+            return undefined;
           }
         },
       },

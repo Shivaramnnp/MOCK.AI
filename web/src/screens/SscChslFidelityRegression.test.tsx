@@ -3,8 +3,21 @@ import React from 'react';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import { CompetitiveExamPlayerScreen } from './CompetitiveExamPlayerScreen';
-import { ExamPaper, Question } from '../types';
+import { ExamPaper, ExamTestSession, Question } from '../types';
+import { ExamService } from '../services/examService';
 import sscChsl01JulS1 from '../data/exams/ssc-chsl-2024-01jul-s1.json';
+
+const createReasoningSectionSession = (targetPaper: ExamPaper, userId: string): ExamTestSession => {
+  const session = ExamService.createExamSession(targetPaper, userId);
+  session.activeSectionIndex = 1;
+  session.currentSectionId = 'reasoning';
+  session.lockedSectionIds = ['english'];
+  session.currentQuestionIndex = 25;
+  session.sectionExpiresAt = Date.now() + 900_000;
+  session.sectionTimeRemainingSeconds = 900;
+  ExamService.saveActiveSession(session);
+  return session;
+};
 
 describe('SSC CHSL 2024 Stem-Wipe & Fidelity Regression Suite (Phase 12)', () => {
   let paper: ExamPaper;
@@ -231,20 +244,18 @@ describe('SSC CHSL 2024 Stem-Wipe & Fidelity Regression Suite (Phase 12)', () =>
       const handleExit = vi.fn();
       const handleSubmit = vi.fn();
 
+      const reasoningSession = createReasoningSectionSession(paper, 'test_candidate_q26');
       render(
         <CompetitiveExamPlayerScreen
           paper={paper}
+          initialSession={reasoningSession}
           userId="test_candidate_q26"
           onExit={handleExit}
           onSubmit={handleSubmit}
         />
       );
 
-      // Navigate to Reasoning section (Q26)
-      const reasoningTab = screen.getAllByRole('button', { name: /General Intelligence/i })[0];
-      fireEvent.click(reasoningTab);
-
-      // Header verifies Q26
+      // Header verifies Q26 (active Reasoning section)
       expect(screen.getByText(/Question 26 of 100/i)).toBeDefined();
 
       // Verify question prompt is rendered as native text
@@ -298,20 +309,18 @@ describe('SSC CHSL 2024 Stem-Wipe & Fidelity Regression Suite (Phase 12)', () =>
       expect(q27!.richOptions![0].text).toBe('');
       expect(q27!.richOptions![0].contentTypes).toEqual(['image']);
 
+      const reasoningSession = createReasoningSectionSession(paper, 'test_candidate_q27');
       render(
         <CompetitiveExamPlayerScreen
           paper={paper}
+          initialSession={reasoningSession}
           userId="test_candidate_q27"
           onExit={vi.fn()}
           onSubmit={vi.fn()}
         />
       );
 
-      // Navigate to Reasoning section
-      const reasoningTab = screen.getAllByRole('button', { name: /General Intelligence/i })[0];
-      fireEvent.click(reasoningTab);
-
-      // Navigate to Q27
+      // Navigate to Q27 within active Reasoning section
       const q27Btn = screen.getByRole('button', { name: '27' });
       fireEvent.click(q27Btn);
 
@@ -332,18 +341,16 @@ describe('SSC CHSL 2024 Stem-Wipe & Fidelity Regression Suite (Phase 12)', () =>
       expect(q30!.richOptions![3].displayMode).toBe('IMAGE_ONLY');
       expect(q30!.richOptions![3].text).toBe('');
 
+      const reasoningSession = createReasoningSectionSession(paper, 'test_candidate_q30');
       render(
         <CompetitiveExamPlayerScreen
           paper={paper}
+          initialSession={reasoningSession}
           userId="test_candidate_q30"
           onExit={vi.fn()}
           onSubmit={vi.fn()}
         />
       );
-
-      // Navigate to Reasoning section
-      const reasoningTab = screen.getAllByRole('button', { name: /General Intelligence/i })[0];
-      fireEvent.click(reasoningTab);
 
       const q30Btn = screen.getByRole('button', { name: '30' });
       fireEvent.click(q30Btn);
@@ -364,18 +371,16 @@ describe('SSC CHSL 2024 Stem-Wipe & Fidelity Regression Suite (Phase 12)', () =>
       expect(q31!.questionText).toContain('What should come in place of the question mark (?)');
       expect(q31!.diagramUrl).toBeNull();
 
+      const reasoningSession = createReasoningSectionSession(paper, 'test_candidate_q31');
       render(
         <CompetitiveExamPlayerScreen
           paper={paper}
+          initialSession={reasoningSession}
           userId="test_candidate_q31"
           onExit={vi.fn()}
           onSubmit={vi.fn()}
         />
       );
-
-      // Navigate to Reasoning section
-      const reasoningTab = screen.getAllByRole('button', { name: /General Intelligence/i })[0];
-      fireEvent.click(reasoningTab);
 
       const q31Btn = screen.getByRole('button', { name: '31' });
       fireEvent.click(q31Btn);
@@ -397,18 +402,16 @@ describe('SSC CHSL 2024 Stem-Wipe & Fidelity Regression Suite (Phase 12)', () =>
       expect(q34!.optionImages).toHaveLength(4);
       expect(q34!.richOptions![0].displayMode).toBe('IMAGE_ONLY');
 
+      const reasoningSession = createReasoningSectionSession(paper, 'test_candidate_q34');
       render(
         <CompetitiveExamPlayerScreen
           paper={paper}
+          initialSession={reasoningSession}
           userId="test_candidate_q34"
           onExit={vi.fn()}
           onSubmit={vi.fn()}
         />
       );
-
-      // Navigate to Reasoning section
-      const reasoningTab = screen.getAllByRole('button', { name: /General Intelligence/i })[0];
-      fireEvent.click(reasoningTab);
 
       const q34Btn = screen.getByRole('button', { name: '34' });
       fireEvent.click(q34Btn);
@@ -427,18 +430,16 @@ describe('SSC CHSL 2024 Stem-Wipe & Fidelity Regression Suite (Phase 12)', () =>
       expect(q37!.options).toEqual(['TVW: YAB', 'FHI : EGH', 'WYZ: GI', 'PST : KHG']);
       expect(q37!.diagramUrl).toBeNull();
 
+      const reasoningSession = createReasoningSectionSession(paper, 'test_candidate_q37');
       render(
         <CompetitiveExamPlayerScreen
           paper={paper}
+          initialSession={reasoningSession}
           userId="test_candidate_q37"
           onExit={vi.fn()}
           onSubmit={vi.fn()}
         />
       );
-
-      // Navigate to Reasoning section
-      const reasoningTab = screen.getAllByRole('button', { name: /General Intelligence/i })[0];
-      fireEvent.click(reasoningTab);
 
       const q37Btn = screen.getByRole('button', { name: '37' });
       fireEvent.click(q37Btn);
@@ -460,18 +461,16 @@ describe('SSC CHSL 2024 Stem-Wipe & Fidelity Regression Suite (Phase 12)', () =>
       expect(q28!.diagramUrl).toBeNull();
       expect(q28!.questionText).toContain('LBXF is related to SYCM');
 
+      const reasoningSession = createReasoningSectionSession(paper, 'test_candidate_q28');
       render(
         <CompetitiveExamPlayerScreen
           paper={paper}
+          initialSession={reasoningSession}
           userId="test_candidate_q28"
           onExit={vi.fn()}
           onSubmit={vi.fn()}
         />
       );
-
-      // Navigate to Reasoning section
-      const reasoningTab = screen.getAllByRole('button', { name: /General Intelligence/i })[0];
-      fireEvent.click(reasoningTab);
 
       const q28Btn = screen.getByRole('button', { name: '28' });
       fireEvent.click(q28Btn);
@@ -504,17 +503,16 @@ describe('SSC CHSL 2024 Stem-Wipe & Fidelity Regression Suite (Phase 12)', () =>
         }),
       };
 
+      const reasoningSession = createReasoningSectionSession(modifiedPaper, 'test_candidate_rich_opt');
       render(
         <CompetitiveExamPlayerScreen
           paper={modifiedPaper}
+          initialSession={reasoningSession}
           userId="test_candidate_rich_opt"
           onExit={vi.fn()}
           onSubmit={vi.fn()}
         />
       );
-
-      const reasoningTab = screen.getAllByRole('button', { name: /General Intelligence/i })[0];
-      fireEvent.click(reasoningTab);
 
       const q27Btn = screen.getByRole('button', { name: '27' });
       fireEvent.click(q27Btn);

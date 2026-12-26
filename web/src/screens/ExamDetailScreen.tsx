@@ -13,8 +13,14 @@ import {
   FileCheck2,
   ChevronRight,
   Target,
+  Lock,
 } from 'lucide-react';
 import { ExamService } from '../services/examService';
+import {
+  TimerAccommodationMode,
+  getSessionIIInfoForPlan,
+  resolveExamTimerPlan,
+} from '../services/exam/sectionalTimerPolicy';
 import { ExamPaper } from '../types';
 import { AdSlot } from '../components/ads/AdSlot';
 import { SyllabusModal } from '../components/exam/SyllabusModal';
@@ -23,7 +29,7 @@ interface ExamDetailScreenProps {
   examId: string;
   userId?: string;
   onBack: () => void;
-  onStartPaper: (paper: ExamPaper) => void;
+  onStartPaper: (paper: ExamPaper, options?: { timerMode?: TimerAccommodationMode }) => void;
   isStaff?: boolean;
   onStaffTestPaper?: (paperId: string) => void;
   onTopicPractice?: (examId: string) => void;
@@ -39,7 +45,8 @@ export const ExamDetailScreen: React.FC<ExamDetailScreenProps> = ({
   onTopicPractice,
 }) => {
   const exam = ExamService.getExamById(examId);
-  const papers = ExamService.getPapersForExam(examId);
+  const papers = useMemo(() => ExamService.getPaperMetadataForExam(examId), [examId]);
+  const [loadingPaperId, setLoadingPaperId] = useState<string | null>(null);
 
   const availableTiers = useMemo(() => {
     const tiers = Array.from(new Set(papers.map((p) => p.tier || 'Tier 1'))).sort();
@@ -53,6 +60,7 @@ export const ExamDetailScreen: React.FC<ExamDetailScreenProps> = ({
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [showInstructions, setShowInstructions] = useState<boolean>(false);
   const [showSyllabus, setShowSyllabus] = useState<boolean>(false);
+  const [timerMode, setTimerMode] = useState<TimerAccommodationMode>('standard');
 
   React.useEffect(() => {
     if (availableTiers.length > 0 && !availableTiers.includes(selectedTier)) {
@@ -92,6 +100,35 @@ export const ExamDetailScreen: React.FC<ExamDetailScreenProps> = ({
     return ['All', ...shifts];
   }, [tierPapers, selectedYear]);
 
+  const handleStartPaperClick = async (paperId: string) => {
+    if (loadingPaperId) return;
+    const activeSession = ExamService.getActiveSession(paperId, userId);
+    const effectiveMode: TimerAccommodationMode = activeSession?.timerMode || timerMode;
+    const dispatchStart = (loadedPaper: ExamPaper) => {
+      const plan = resolveExamTimerPlan(loadedPaper, effectiveMode);
+      if (plan) {
+        onStartPaper(loadedPaper, { timerMode: effectiveMode });
+      } else {
+        onStartPaper(loadedPaper);
+      }
+    };
+
+    const cached = ExamService.getPaperById(paperId, userId);
+    if (cached) {
+      dispatchStart(cached);
+      return;
+    }
+    setLoadingPaperId(paperId);
+    try {
+      const fullPaper = await ExamService.getPaperByIdAsync(paperId, userId);
+      if (fullPaper) {
+        dispatchStart(fullPaper);
+      }
+    } finally {
+      setLoadingPaperId(null);
+    }
+  };
+
   // Filter papers
   const filteredPapers = tierPapers.filter((paper) => {
     const matchesYear = paper.editionYear === selectedYear;
@@ -107,11 +144,34 @@ export const ExamDetailScreen: React.FC<ExamDetailScreenProps> = ({
     return matchesYear && matchesShift && matchesDate && matchesSearch;
   });
 
+  const samplePaper = filteredPapers[0] || tierPapers[0];
+
+  const examTimerStandardPlan = useMemo(
+    () => resolveExamTimerPlan(samplePaper, 'standard'),
+    [samplePaper]
+  );
+
+  const examTimerPreviewPlan = useMemo(
+    () => resolveExamTimerPlan(samplePaper, timerMode),
+    [samplePaper, timerMode]
+  );
+
+  const examTimerScribePlan = useMemo(
+    () => resolveExamTimerPlan(samplePaper, 'scribe_eligible'),
+    [samplePaper]
+  );
+
+  const sectionalPreviewPlan =
+    examTimerPreviewPlan?.kind === 'sectional_locked' ? examTimerPreviewPlan : null;
+
+  const sessionIIInfo = sectionalPreviewPlan
+    ? getSessionIIInfoForPlan(sectionalPreviewPlan.policyId)
+    : [];
+
   const activePattern = useMemo(() => {
-    const samplePaper = filteredPapers[0] || tierPapers[0];
     if (samplePaper) {
       return {
-        durationMinutes: samplePaper.durationMinutes,
+        durationMinutes: examTimerPreviewPlan?.totalMinutes ?? samplePaper.durationMinutes,
         totalQuestions: samplePaper.totalQuestions,
         totalMarks: samplePaper.totalMarks,
         marksPerCorrect: samplePaper.markingScheme.marksPerCorrect,
@@ -129,7 +189,7 @@ export const ExamDetailScreen: React.FC<ExamDetailScreenProps> = ({
       paperType: 'CBE_OBJECTIVE' as const,
       sections: exam?.defaultPattern.sections || [],
     };
-  }, [filteredPapers, tierPapers, exam]);
+  }, [samplePaper, examTimerPreviewPlan, exam]);
 
   if (!exam) {
     return (
@@ -248,6 +308,129 @@ export const ExamDetailScreen: React.FC<ExamDetailScreenProps> = ({
           </div>
         </div>
 
+        {/* Timer Mode Selector (Locked Sectional or Free-Navigation Compensatory Time) */}
+        {examTimerPreviewPlan && examTimerStandardPlan && examTimerScribePlan && (
+          <div className={`p-4 rounded-2xl border space-y-3 text-xs ${
+            sectionalPreviewPlan
+              ? 'bg-indigo-500/5 dark:bg-indigo-500/10 border-indigo-500/20'
+              : 'bg-sky-500/5 dark:bg-sky-500/10 border-sky-500/20'
+          }`}>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="space-y-0.5">
+                {sectionalPreviewPlan ? (
+                  <>
+                    <div className="flex items-center gap-1.5 font-bold text-indigo-700 dark:text-indigo-300">
+                      <Lock className="w-3.5 h-3.5 shrink-0" />
+                      <span>
+                        Strictly Locked Sectional Timer (
+                        {sectionalPreviewPlan.policyId.includes('tier2')
+                          ? 'Tier 2 Session I'
+                          : 'Tier 1'}{' '}
+                        • 2026 Pattern)
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-surface-muted dark:text-darkSurface-muted">
+                      Each section auto-submits and locks at 00:00. No switching back, manual skipping ahead, or unused-minute carry-over.
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <div className="flex items-center gap-1.5 font-bold text-sky-700 dark:text-sky-300">
+                      <Clock className="w-3.5 h-3.5 shrink-0" />
+                      <span>
+                        Exam Timer Mode (
+                        {examTimerPreviewPlan.kind === 'overall_free'
+                          ? examTimerPreviewPlan.label
+                          : exam.name}{' '}
+                        • Free Navigation)
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-surface-muted dark:text-darkSurface-muted">
+                      No sectional timing — navigate freely across all sections and revisit questions within the overall clock.
+                    </p>
+                  </>
+                )}
+              </div>
+
+              <div
+                className="inline-flex items-center gap-1 p-1 rounded-xl bg-white dark:bg-darkSurface-elev1 border border-surface-border dark:border-darkSurface-border shrink-0"
+                role="group"
+                aria-label="Timer accommodation mode"
+              >
+                <button
+                  type="button"
+                  data-testid="timer-mode-standard"
+                  aria-pressed={timerMode === 'standard'}
+                  onClick={() => setTimerMode('standard')}
+                  className={`px-3 py-1.5 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
+                    timerMode === 'standard'
+                      ? 'bg-brand-primary text-white shadow-xs'
+                      : 'text-surface-muted hover:text-surface-text'
+                  }`}
+                >
+                  Standard ({examTimerStandardPlan.totalMinutes}m)
+                </button>
+                <button
+                  type="button"
+                  data-testid="timer-mode-scribe"
+                  aria-pressed={timerMode === 'scribe_eligible'}
+                  onClick={() => setTimerMode('scribe_eligible')}
+                  className={`px-3 py-1.5 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
+                    timerMode === 'scribe_eligible'
+                      ? 'bg-indigo-600 text-white shadow-xs'
+                      : 'text-surface-muted hover:text-surface-text'
+                  }`}
+                >
+                  Scribe-Eligible ({examTimerScribePlan.totalMinutes}m)
+                </button>
+              </div>
+            </div>
+
+            {sectionalPreviewPlan && (
+              <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-2">
+                {sectionalPreviewPlan.sections.map((secRule) => {
+                  const mins =
+                    timerMode === 'scribe_eligible'
+                      ? secRule.scribeMinutes
+                      : secRule.standardMinutes;
+                  return (
+                    <div
+                      key={secRule.sectionId}
+                      className="px-2.5 py-1.5 rounded-xl bg-white/80 dark:bg-darkSurface-elev1/80 border border-indigo-500/15"
+                    >
+                      <span className="block text-[10px] text-surface-muted truncate">
+                        {secRule.label}
+                      </span>
+                      <span className="font-bold text-surface-text dark:text-darkSurface-text">
+                        {secRule.questionCount}Q • {mins}m locked
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
+            <div className="space-y-1 text-[11px] text-surface-muted dark:text-darkSurface-muted">
+              <p>
+                Compensatory time (+20 min/hr) applies to all candidates eligible for a scribe, even if they choose not to use one.
+              </p>
+              {sessionIIInfo.length > 0 && (
+                <p>
+                  Same-day Session II (not MCQ-simulated here):{' '}
+                  {sessionIIInfo.map((item) =>
+                    `${item.label}: ${
+                      timerMode === 'scribe_eligible'
+                        ? `${item.scribeMinutes}m`
+                        : `${item.standardMinutes}m`
+                    }`
+                  ).join(' • ')}
+                  .
+                </p>
+              )}
+            </div>
+          </div>
+        )}
+
         {/* Instructions Collapsible Box */}
         {showInstructions && (
           <div className="p-5 rounded-2xl bg-brand-primary/5 border border-brand-primary/20 space-y-3 text-xs animate-in fade-in duration-200">
@@ -266,7 +449,39 @@ export const ExamDetailScreen: React.FC<ExamDetailScreenProps> = ({
               ) : selectedTier === 'Tier 2' ? (
                 <>
                   <li>Tier 2 Computer Based Examination carries <strong>3.0 marks</strong> per correct answer, with <strong>1.0 mark</strong> deducted for each wrong answer.</li>
-                  <li>Session I includes 5 modules: Mathematical Abilities (30Q), Reasoning (30Q), English Language (40Q), General Awareness (20Q), and Computer Knowledge (15Q).</li>
+                  <li>
+                    Session I includes 5 independently timed, strictly locked modules:{' '}
+                    {sectionalPreviewPlan
+                      ? sectionalPreviewPlan.sections
+                          .map((r) => {
+                            const mins =
+                              timerMode === 'scribe_eligible' ? r.scribeMinutes : r.standardMinutes;
+                            return `${r.label} (${r.questionCount}Q — ${mins}m)`;
+                          })
+                          .join(', ')
+                      : `Mathematical Abilities (30Q — ${timerMode === 'scribe_eligible' ? '40m' : '30m'}), Reasoning (30Q — ${timerMode === 'scribe_eligible' ? '40m' : '30m'}), English Language, General Awareness, and Computer Knowledge`}
+                    .
+                  </li>
+                  {sectionalPreviewPlan && (
+                    <>
+                      <li>Each module auto-saves, locks, and opens the next module immediately at 00:00 with no switching back, manual skipping ahead, or unused-minute carry-over.</li>
+                      {sessionIIInfo.length > 0 && (
+                        <li>
+                          Session II Skill/Typing tests (not simulated in MCQ mode):{' '}
+                          {sessionIIInfo
+                            .map((item) =>
+                              `${item.label} (${
+                                timerMode === 'scribe_eligible'
+                                  ? `${item.scribeMinutes}m`
+                                  : `${item.standardMinutes}m`
+                              })`
+                            )
+                            .join(' and ')}
+                          .
+                        </li>
+                      )}
+                    </>
+                  )}
                   <li>Computer Knowledge Module is qualifying in nature, while Merit is evaluated across Sections I & II.</li>
                   <li>Visual diagrams and math formulas are high-resolution with click-to-zoom support.</li>
                 </>
@@ -283,10 +498,23 @@ export const ExamDetailScreen: React.FC<ExamDetailScreenProps> = ({
                     )}
                   </li>
                   <li>There is no negative marking for unattempted questions.</li>
-                  <li>
-                    Questions can be navigated freely across {activePattern.sections.length || 'all'} sections during the {activePattern.durationMinutes} minutes.
-                  </li>
-                  <li>When the timer reaches 00:00, the test will automatically be saved and submitted.</li>
+                  {sectionalPreviewPlan ? (
+                    <>
+                      <li>
+                        Each of the {sectionalPreviewPlan.sections.length} sections runs on an independent{' '}
+                        <strong>{timerMode === 'scribe_eligible' ? '20-minute' : '15-minute'}</strong> locked clock ({sectionalPreviewPlan.totalMinutes} minutes total).
+                      </li>
+                      <li>When a section timer hits 00:00, your answers save automatically, that section locks permanently, and the next section opens right away. You cannot switch back, skip ahead, or carry unused minutes forward.</li>
+                      <li>If you finish a section early, review or wait within that same section until the clock hits 00:00.</li>
+                    </>
+                  ) : (
+                    <>
+                      <li>
+                        Questions can be navigated freely across {activePattern.sections.length || 'all'} sections during the {activePattern.durationMinutes} minutes.
+                      </li>
+                      <li>When the timer reaches 00:00, the test will automatically be saved and submitted.</li>
+                    </>
+                  )}
                 </>
               )}
             </ul>
@@ -422,6 +650,18 @@ export const ExamDetailScreen: React.FC<ExamDetailScreenProps> = ({
         <div className="grid grid-cols-1 gap-4">
           {filteredPapers.map((paper) => {
             const activeSession = ExamService.getActiveSession(paper.id, userId);
+            const effectiveMode: TimerAccommodationMode = activeSession?.timerMode || timerMode;
+            const paperTimerPlan = resolveExamTimerPlan(paper, effectiveMode);
+            const paperSectionalPlan =
+              paperTimerPlan?.kind === 'sectional_locked' ? paperTimerPlan : null;
+            const displayDurationMinutes = paperTimerPlan?.totalMinutes ?? paper.durationMinutes;
+            const activeRemainingMinutes = activeSession
+              ? Math.floor(
+                  (activeSession.sectionalTimerEnabled
+                    ? (activeSession.sectionTimeRemainingSeconds ?? activeSession.timeRemainingSeconds)
+                    : activeSession.timeRemainingSeconds) / 60
+                )
+              : 0;
             const history = ExamService.getAttemptHistory(paper.id, userId);
             const bestAttempt = history.length > 0
               ? history.reduce((prev, curr) =>
@@ -448,7 +688,7 @@ export const ExamDetailScreen: React.FC<ExamDetailScreenProps> = ({
                         </span>
                       ) : paper.tier === 'Tier 2' ? (
                         <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
-                          CBE Objective (135 Questions)
+                          CBE Objective ({paper.totalQuestions} Questions)
                         </span>
                       ) : paper.isComplete === false ? (
                         <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 flex items-center gap-1">
@@ -469,7 +709,13 @@ export const ExamDetailScreen: React.FC<ExamDetailScreenProps> = ({
                       {activeSession && (
                         <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 flex items-center gap-1">
                           <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-ping" />
-                          Test In-Progress ({Math.floor(activeSession.timeRemainingSeconds / 60)}m left)
+                          {activeSession.timerMode === 'scribe_eligible'
+                            ? 'Scribe-Eligible • '
+                            : activeSession.sectionalTimerEnabled
+                            ? 'Standard • '
+                            : ''}
+                          Test In-Progress ({activeRemainingMinutes}m{' '}
+                          {activeSession.sectionalTimerEnabled ? 'sec left' : 'left'})
                         </span>
                       )}
                     </div>
@@ -485,7 +731,14 @@ export const ExamDetailScreen: React.FC<ExamDetailScreenProps> = ({
                       </span>
                       <span className="flex items-center gap-1.5">
                         <Clock className="w-3.5 h-3.5 text-brand-primary" />
-                        <span>Duration: {paper.durationMinutes} Mins</span>
+                        <span>
+                          Duration: {displayDurationMinutes} Mins
+                          {paperSectionalPlan
+                            ? ' (Section-locked)'
+                            : paperTimerPlan?.mode === 'scribe_eligible'
+                            ? ' (Scribe-Eligible)'
+                            : ''}
+                        </span>
                       </span>
                       <span className="flex items-center gap-1.5">
                         <Award className="w-3.5 h-3.5 text-brand-primary" />
@@ -522,8 +775,9 @@ export const ExamDetailScreen: React.FC<ExamDetailScreenProps> = ({
                     )}
 
                     <button
-                      onClick={() => onStartPaper(paper)}
-                      className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold transition-all shadow-sm ${
+                      disabled={loadingPaperId === paper.id}
+                      onClick={() => handleStartPaperClick(paper.id)}
+                      className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold transition-all shadow-sm disabled:opacity-70 ${
                         activeSession
                           ? 'bg-amber-500 hover:bg-amber-600 text-white shadow-amber-500/20'
                           : 'bg-brand-primary hover:bg-brand-primary/90 text-white shadow-brand-primary/20'
@@ -531,7 +785,9 @@ export const ExamDetailScreen: React.FC<ExamDetailScreenProps> = ({
                     >
                       <Play className="w-4 h-4 fill-current" />
                       <span>
-                        {activeSession
+                        {loadingPaperId === paper.id
+                          ? 'Loading Paper...'
+                          : activeSession
                           ? 'Resume Exam'
                           : paper.paperType === 'DESCRIPTIVE'
                           ? 'Start Descriptive Practice'
@@ -544,19 +800,28 @@ export const ExamDetailScreen: React.FC<ExamDetailScreenProps> = ({
                 {/* Section Distribution Preview */}
                 <div className="pt-3 border-t border-surface-border/50 dark:border-darkSurface-border/50">
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                    {paper.sections.map((sec) => (
-                      <div
-                        key={sec.id}
-                        className="px-3 py-2 rounded-xl bg-surface-elev1/40 dark:bg-darkSurface-elev2/40 border border-surface-border/40 text-xs"
-                      >
-                        <span className="text-[10px] text-surface-muted block font-medium">
-                          {sec.name}
-                        </span>
-                        <span className="font-bold text-surface-text dark:text-darkSurface-text">
-                          {sec.questionCount} Questions • {sec.maxMarks} Marks
-                        </span>
-                      </div>
-                    ))}
+                    {paper.sections.map((sec) => {
+                      const secRule = paperSectionalPlan?.sections.find((r) => r.sectionId === sec.id);
+                      const secMins = secRule
+                        ? effectiveMode === 'scribe_eligible'
+                          ? secRule.scribeMinutes
+                          : secRule.standardMinutes
+                        : null;
+                      return (
+                        <div
+                          key={sec.id}
+                          className="px-3 py-2 rounded-xl bg-surface-elev1/40 dark:bg-darkSurface-elev2/40 border border-surface-border/40 text-xs"
+                        >
+                          <span className="text-[10px] text-surface-muted block font-medium">
+                            {sec.name}
+                          </span>
+                          <span className="font-bold text-surface-text dark:text-darkSurface-text">
+                            {sec.questionCount} Questions • {sec.maxMarks} Marks
+                            {secMins !== null ? ` • ${secMins}m` : ''}
+                          </span>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
               </div>

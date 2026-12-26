@@ -2416,11 +2416,11 @@
       "questionNumber": 42,
       "sectionId": "reasoning",
       "sectionName": "General Intelligence & Reasoning",
-      "questionText": "What will come in the place of the question mark (?) in the following equation if '+' and '—' are interchanged and",
+      "questionText": "What will come in the place of the question mark (?) in the following equation, if ‘+’ and ‘–’ are interchanged and ‘×’ and ‘÷’ are interchanged?\n11 ÷ 42 × 3 – 41 + 27 = ?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "What will come in the place of the question mark (?) in the following equation if '+' and '—' are interchanged and",
+          "content": "What will come in the place of the question mark (?) in the following equation, if ‘+’ and ‘–’ are interchanged and ‘×’ and ‘÷’ are interchanged?\n11 ÷ 42 × 3 – 41 + 27 = ?",
           "confidence": "VERIFIED"
         },
         {
@@ -3363,11 +3363,11 @@
       "questionNumber": 56,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "Ifa 10-digit number 620x97 6y52 is divisible by 88, then the least value of (x? + y”) will be:",
+      "questionText": "If a 10-digit number $620x976y52$ is divisible by 88, then the least value of $(x^2 + y^2)$ will be:",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Ifa 10-digit number 620x97 6y52 is divisible by 88, then the least value of (x? + y”) will be:",
+          "content": "If a 10-digit number $620x976y52$ is divisible by 88, then the least value of $(x^2 + y^2)$ will be:",
           "confidence": "VERIFIED"
         }
       ],
@@ -4277,8 +4277,12 @@
       "questionNumber": 71,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "",
+      "questionText": "Simplify the given equation. $(1 + \\tan^2 A)(1 + \\cot^2 A) = ?$",
       "contentBlocks": [
+        {
+          "type": "text",
+          "content": "Simplify the given equation. $(1 + \\tan^2 A)(1 + \\cot^2 A) = ?$"
+        },
         {
           "type": "image",
           "assetUrl": "/exam-assets/ssc/chsl/2023/ssc-chsl-2023-14aug-s3/q71_diag.png",
@@ -4289,13 +4293,82 @@
         "image"
       ],
       "options": [
-        "\\frac{1}{cos? A(1 + sin? A)}",
-        "\\frac{1}{sin? A(1 - sin? A)}",
+        "$\\frac{1}{\\cos^2 A(1 + \\sin^2 A)}$",
+        "$\\frac{1}{\\sin^2 A(1 - \\sin^2 A)}$",
         "$\\frac{1}{2}$",
-        "\\frac{1}{sin? A(1 + cos? A)}"
+        "$\\frac{1}{\\sin^2 A(1 + \\cos^2 A)}$"
       ],
       "optionImages": null,
-      "richOptions": null,
+      "richOptions": [
+        {
+          "id": "A",
+          "text": "$\\frac{1}{\\cos^2 A(1 + \\sin^2 A)}$",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "math",
+              "latex": "\\frac{1}{\\cos^2 A(1 + \\sin^2 A)}",
+              "content": "$\\frac{1}{\\cos^2 A(1 + \\sin^2 A)}$",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "math"
+          ]
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{1}{\\sin^2 A(1 - \\sin^2 A)}$",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "math",
+              "latex": "\\frac{1}{\\sin^2 A(1 - \\sin^2 A)}",
+              "content": "$\\frac{1}{\\sin^2 A(1 - \\sin^2 A)}$",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "math"
+          ]
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{1}{2}$",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "math",
+              "latex": "\\frac{1}{2}",
+              "content": "$\\frac{1}{2}$",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "math"
+          ]
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{1}{\\sin^2 A(1 + \\cos^2 A)}$",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "math",
+              "latex": "\\frac{1}{\\sin^2 A(1 + \\cos^2 A)}",
+              "content": "$\\frac{1}{\\sin^2 A(1 + \\cos^2 A)}$",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "math"
+          ]
+        }
+      ],
       "correctAnswer": "B",
       "correctAnswerIndex": 1,
       "explanation": "The official answer key provided by Staff Selection Commission is Option (B).",
@@ -4395,11 +4468,11 @@
       "questionNumber": 73,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "Triangle ABC is similar to APQR and PQ=10 cm. If the area of AABC is 32 cm? and the area of APQR is 50 cm?. then the length of AB (in cm) is equal to:",
+      "questionText": "Triangle ABC is similar to APQR and PQ=10 cm. If the area of AABC is 32 cm² and the area of APQR is 50 cm². then the length of AB (in cm) is equal to:",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Triangle ABC is similar to APQR and PQ=10 cm. If the area of AABC is 32 cm? and the area of APQR is 50 cm?. then the length of AB (in cm) is equal to:",
+          "content": "Triangle ABC is similar to APQR and PQ=10 cm. If the area of AABC is 32 cm² and the area of APQR is 50 cm². then the length of AB (in cm) is equal to:",
           "confidence": "VERIFIED"
         }
       ],

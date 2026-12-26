@@ -561,11 +561,11 @@
       "questionNumber": 5,
       "sectionId": "ga",
       "sectionName": "General Aptitude",
-      "questionText": "_{Which one of the following plots represents}𝑓(𝑥) = - zero real number? Q.5 <u>|𝑥|</u> 𝑥, where 𝑥 is a non-\n\nNote: The figures shown are representative.",
+      "questionText": "Which one of the following plots represents \\(f(x) = -\\frac{|x|}{x}\\), where \\(x\\) is a non-zero real number? Note: The figures shown are representative.",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "_{Which one of the following plots represents}𝑓(𝑥) = - zero real number? Q.5 <u>|𝑥|</u> 𝑥, where 𝑥 is a non-\n\nNote: The figures shown are representative.",
+          "content": "Which one of the following plots represents \\(f(x) = -\\frac{|x|}{x}\\), where \\(x\\) is a non-zero real number? Note: The figures shown are representative.",
           "confidence": "VERIFIED"
         }
       ],
@@ -575,72 +575,76 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "f(x) (0,1) x (0, -1)",
-        "f(x) (0,1) x (0, -1)",
-        "f(x) (1,0) (-1,0) x",
-        "f(x) (0,1) x (0, -1)"
+        "[Option A figure — see source paper]",
+        "[Option B figure — see source paper]",
+        "[Option C figure — see source paper]",
+        "[Option D figure — see source paper]"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "f(x) (0,1) x (0, -1)",
+          "text": "[Option A figure — see source paper]",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "f(x) (0,1) x (0, -1)",
+              "content": "[Option A figure — see source paper]",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "B",
-          "text": "f(x) (0,1) x (0, -1)",
+          "text": "[Option B figure — see source paper]",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "f(x) (0,1) x (0, -1)",
+              "content": "[Option B figure — see source paper]",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "C",
-          "text": "f(x) (1,0) (-1,0) x",
+          "text": "[Option C figure — see source paper]",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "f(x) (1,0) (-1,0) x",
+              "content": "[Option C figure — see source paper]",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "D",
-          "text": "f(x) (0,1) x (0, -1)",
+          "text": "[Option D figure — see source paper]",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "f(x) (0,1) x (0, -1)",
+              "content": "[Option D figure — see source paper]",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         }
       ],
       "correctAnswer": "A",
@@ -651,7 +655,7 @@
       "answerRange": null,
       "answerRanges": null,
       "isMta": false,
-      "explanation": "The official answer key provided by IIT Roorkee is Option (A).",
+      "explanation": "The official answer key provided by IIT Roorkee is Option (A). Note: Options are graphical plots in the official source PDF; option images are not yet attached.",
       "diagramUrl": null,
       "diagramUrls": null,
       "marks": 1.0,
@@ -677,7 +681,8 @@
         "confidence": 0.7,
         "reviewNotes": "Automated classification: GATE General Aptitude syllabus"
       },
-      "topic": "Verbal Aptitude"
+      "topic": "Verbal Aptitude",
+      "verificationStatus": "REVIEW_REQUIRED"
     },
     {
       "id": "gate-2025-ge-q6",
@@ -1362,11 +1367,11 @@
       "questionNumber": 11,
       "sectionId": "ge_a",
       "sectionName": "Part A: Common",
-      "questionText": "For a sample drawn from normally distributed population, the statistic Y = \\(\\frac{()1ns-}{2\\(\\sigma\\)}\\) , where n = sample size, \\(\\sigma\\) = population standard deviation, s = sample standard deviation, has",
+      "questionText": "For a sample drawn from normally distributed population, the statistic \\(Y = \\frac{(n - 1)s^2}{\\sigma^2}\\), where \\(n\\) = sample size, \\(\\sigma\\) = population standard deviation, \\(s\\) = sample standard deviation, has",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "For a sample drawn from normally distributed population, the statistic Y = \\(\\frac{()1ns-}{2\\(\\sigma\\)}\\) , where n = sample size, \\(\\sigma\\) = population standard deviation, s = sample standard deviation, has",
+          "content": "For a sample drawn from normally distributed population, the statistic \\(Y = \\frac{(n - 1)s^2}{\\sigma^2}\\), where \\(n\\) = sample size, \\(\\sigma\\) = population standard deviation, \\(s\\) = sample standard deviation, has",
           "confidence": "VERIFIED"
         }
       ],
@@ -1376,21 +1381,22 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "_{Chi-square distribution with}( n- 1 ) degrees of freedom",
-        "Chi-square distribution with n degrees of freedom",
-        "_{Chi-square distribution with}( n + 1 ) degrees of freedom",
-        "Gaussian distribution with n degrees of freedom"
+        "Chi-square distribution with \\((n - 1)\\) degrees of freedom",
+        "Chi-square distribution with \\(n\\) degrees of freedom",
+        "Chi-square distribution with \\((n + 1)\\) degrees of freedom",
+        "Gaussian distribution with \\(n\\) degrees of freedom"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "_{Chi-square distribution with}( n- 1 ) degrees of freedom",
+          "text": "Chi-square distribution with \\((n - 1)\\) degrees of freedom",
           "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
           "contentBlocks": [
             {
               "type": "text",
-              "content": "_{Chi-square distribution with}( n- 1 ) degrees of freedom",
+              "content": "Chi-square distribution with \\((n - 1)\\) degrees of freedom",
               "confidence": "VERIFIED"
             }
           ],
@@ -1400,12 +1406,13 @@
         },
         {
           "id": "B",
-          "text": "Chi-square distribution with n degrees of freedom",
+          "text": "Chi-square distribution with \\(n\\) degrees of freedom",
           "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
           "contentBlocks": [
             {
               "type": "text",
-              "content": "Chi-square distribution with n degrees of freedom",
+              "content": "Chi-square distribution with \\(n\\) degrees of freedom",
               "confidence": "VERIFIED"
             }
           ],
@@ -1415,12 +1422,13 @@
         },
         {
           "id": "C",
-          "text": "_{Chi-square distribution with}( n + 1 ) degrees of freedom",
+          "text": "Chi-square distribution with \\((n + 1)\\) degrees of freedom",
           "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
           "contentBlocks": [
             {
               "type": "text",
-              "content": "_{Chi-square distribution with}( n + 1 ) degrees of freedom",
+              "content": "Chi-square distribution with \\((n + 1)\\) degrees of freedom",
               "confidence": "VERIFIED"
             }
           ],
@@ -1430,12 +1438,13 @@
         },
         {
           "id": "D",
-          "text": "Gaussian distribution with n degrees of freedom",
+          "text": "Gaussian distribution with \\(n\\) degrees of freedom",
           "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
           "contentBlocks": [
             {
               "type": "text",
-              "content": "Gaussian distribution with n degrees of freedom",
+              "content": "Gaussian distribution with \\(n\\) degrees of freedom",
               "confidence": "VERIFIED"
             }
           ],
@@ -2237,10 +2246,10 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "exactly \\(\\frac{\\(\\lambda\\)}{4}\\)",
-        "slightly more than \\(\\frac{\\(\\lambda\\)}{4}\\) and far less than \\(\\frac{\\(\\lambda\\)}{2}\\)",
-        "exactly \\(\\frac{\\(\\lambda\\)}{2}\\)",
-        "slightly more than \\(\\frac{\\(\\lambda\\)}{2}\\) and far less than 𝜆"
+        "exactly \\(\\frac{\\lambda}{4}\\)",
+        "slightly more than \\(\\frac{\\lambda}{4}\\) and far less than \\(\\frac{\\lambda}{2}\\)",
+        "exactly \\(\\frac{\\lambda}{2}\\)",
+        "slightly more than \\(\\frac{\\lambda}{2}\\) and far less than 𝜆"
       ],
       "optionImages": null,
       "richOptions": [
@@ -3236,11 +3245,11 @@
       "questionNumber": 27,
       "sectionId": "ge_a",
       "sectionName": "Part A: Common",
-      "questionText": "The covariance matrix, \\(\\Sigma\\), for the planar coordinates of a surveyed point is given as:\n\n\\(\\Sigma\\)=    500 mm 25 mm 2 2 500 mm 100 mm 2 2   \n\nThe coefficient of correlation is________ (rounded off to 2 decimal places).",
+      "questionText": "The covariance matrix, \\(\\Sigma\\), for the planar coordinates of a surveyed point is given as:\n\n$$\\Sigma = \\begin{bmatrix} 25\\text{ mm}^2 & 0.500\\text{ mm}^2 \\\\ 0.500\\text{ mm}^2 & 100\\text{ mm}^2 \\end{bmatrix}$$\n\nThe coefficient of correlation is ________ (rounded off to 2 decimal places).",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "The covariance matrix, \\(\\Sigma\\), for the planar coordinates of a surveyed point is given as:\n\n\\(\\Sigma\\)=    500 mm 25 mm 2 2 500 mm 100 mm 2 2   \n\nThe coefficient of correlation is________ (rounded off to 2 decimal places).",
+          "content": "The covariance matrix, \\(\\Sigma\\), for the planar coordinates of a surveyed point is given as:\n\n$$\\Sigma = \\begin{bmatrix} 25\\text{ mm}^2 & 0.500\\text{ mm}^2 \\\\ 0.500\\text{ mm}^2 & 100\\text{ mm}^2 \\end{bmatrix}$$\n\nThe coefficient of correlation is ________ (rounded off to 2 decimal places).",
           "confidence": "VERIFIED"
         }
       ],
@@ -4312,11 +4321,11 @@
       "questionNumber": 36,
       "sectionId": "ge_a",
       "sectionName": "Part A: Common",
-      "questionText": "In a plane triangle, the observed angles 𝑃, 𝑄 and 𝑅, assumed uncorrelated, with given weights are:\n\n𝑃 = 401902″ weight = 1\n\n𝑄 = 703001″ weight = 2\n\n𝑅 = 691100″ weight = 1\n\nThe most probable values of these angles (𝑃̂, 𝑄̂, 𝑅̂) will be given by:",
+      "questionText": "In a plane triangle, the observed angles 𝑃, 𝑄 and 𝑅, assumed uncorrelated, with given weights are:\n\n𝑃 = 40°19′02″ weight = 1\n\n𝑄 = 70°30′01″ weight = 2\n\n𝑅 = 69°11′00″ weight = 1\n\nThe most probable values of these angles (𝑃̂, 𝑄̂, 𝑅̂) will be given by:",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "In a plane triangle, the observed angles 𝑃, 𝑄 and 𝑅, assumed uncorrelated, with given weights are:\n\n𝑃 = 401902″ weight = 1\n\n𝑄 = 703001″ weight = 2\n\n𝑅 = 691100″ weight = 1\n\nThe most probable values of these angles (𝑃̂, 𝑄̂, 𝑅̂) will be given by:",
+          "content": "In a plane triangle, the observed angles 𝑃, 𝑄 and 𝑅, assumed uncorrelated, with given weights are:\n\n𝑃 = 40°19′02″ weight = 1\n\n𝑄 = 70°30′01″ weight = 2\n\n𝑅 = 69°11′00″ weight = 1\n\nThe most probable values of these angles (𝑃̂, 𝑄̂, 𝑅̂) will be given by:",
           "confidence": "VERIFIED"
         }
       ],
@@ -4326,21 +4335,21 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "𝑃̂ = 401900″, 𝑄̂ = 703000″, 𝑅̂ = 691100″",
-        "𝑃̂ = 401901″, 𝑄̂ = 703000″, 𝑅̂ = 691059″",
-        "𝑃̂ = 40190.8″, 𝑄̂ = 70300.4″, 𝑅̂ = 691058.8″",
-        "𝑃̂ = 401858.4″, 𝑄̂ = 70300.4″, 𝑅̂ = 69111.2″"
+        "𝑃̂ = 40°19′00″, 𝑄̂ = 70°30′00″, 𝑅̂ = 69°11′00″",
+        "𝑃̂ = 40°19′01″, 𝑄̂ = 70°30′00″, 𝑅̂ = 69°10′59″",
+        "𝑃̂ = 40°19′0.8″, 𝑄̂ = 70°30′0.4″, 𝑅̂ = 69°10′58.8″",
+        "𝑃̂ = 40°18′58.4″, 𝑄̂ = 70°30′0.4″, 𝑅̂ = 69°11′1.2″"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "𝑃̂ = 401900″, 𝑄̂ = 703000″, 𝑅̂ = 691100″",
+          "text": "𝑃̂ = 40°19′00″, 𝑄̂ = 70°30′00″, 𝑅̂ = 69°11′00″",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "𝑃̂ = 401900″, 𝑄̂ = 703000″, 𝑅̂ = 691100″",
+              "content": "𝑃̂ = 40°19′00″, 𝑄̂ = 70°30′00″, 𝑅̂ = 69°11′00″",
               "confidence": "VERIFIED"
             }
           ],
@@ -4350,12 +4359,12 @@
         },
         {
           "id": "B",
-          "text": "𝑃̂ = 401901″, 𝑄̂ = 703000″, 𝑅̂ = 691059″",
+          "text": "𝑃̂ = 40°19′01″, 𝑄̂ = 70°30′00″, 𝑅̂ = 69°10′59″",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "𝑃̂ = 401901″, 𝑄̂ = 703000″, 𝑅̂ = 691059″",
+              "content": "𝑃̂ = 40°19′01″, 𝑄̂ = 70°30′00″, 𝑅̂ = 69°10′59″",
               "confidence": "VERIFIED"
             }
           ],
@@ -4365,12 +4374,12 @@
         },
         {
           "id": "C",
-          "text": "𝑃̂ = 40190.8″, 𝑄̂ = 70300.4″, 𝑅̂ = 691058.8″",
+          "text": "𝑃̂ = 40°19′0.8″, 𝑄̂ = 70°30′0.4″, 𝑅̂ = 69°10′58.8″",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "𝑃̂ = 40190.8″, 𝑄̂ = 70300.4″, 𝑅̂ = 691058.8″",
+              "content": "𝑃̂ = 40°19′0.8″, 𝑄̂ = 70°30′0.4″, 𝑅̂ = 69°10′58.8″",
               "confidence": "VERIFIED"
             }
           ],
@@ -4380,12 +4389,12 @@
         },
         {
           "id": "D",
-          "text": "𝑃̂ = 401858.4″, 𝑄̂ = 70300.4″, 𝑅̂ = 69111.2″",
+          "text": "𝑃̂ = 40°18′58.4″, 𝑄̂ = 70°30′0.4″, 𝑅̂ = 69°11′1.2″",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "𝑃̂ = 401858.4″, 𝑄̂ = 70300.4″, 𝑅̂ = 69111.2″",
+              "content": "𝑃̂ = 40°18′58.4″, 𝑄̂ = 70°30′0.4″, 𝑅̂ = 69°11′1.2″",
               "confidence": "VERIFIED"
             }
           ],
@@ -4755,11 +4764,11 @@
       "questionNumber": 40,
       "sectionId": "ge_a",
       "sectionName": "Part A: Common",
-      "questionText": "The residual error in a measurement comprises a bias of + 0.08 m and a random component given by the following density function:\n\nf x = exp m - 1 f ( x ) = exp   m - 1 f x = exp m - 1 \\(\\frac{1}{0.15}\\) 1  <u>-</u> <u>x</u> 2  - 1   0072 1  <u>-</u> <u>x</u> 2  - 1 1  <u>-</u> <u>x</u> 2  - 1 2 1  <u>-</u> <u>x</u> 2  - 1   f x = exp m - 1 - 1 - 1\n\nFor this system, the mean square error (MSE) is ________ m. (rounded off to 2 decimal places)",
+      "questionText": "The residual error in a measurement comprises a bias of + 0.08 m and a random component given by the following density function:\n\n$$f(x) = \\frac{1}{0.15} \\exp\\left(\\frac{-x^2}{0.0072}\\right)\\text{ m}^{-1}$$\n\nFor this system, the mean square error (MSE) is ________ m. (rounded off to 2 decimal places)",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "The residual error in a measurement comprises a bias of + 0.08 m and a random component given by the following density function:\n\nf x = exp m - 1 f ( x ) = exp   m - 1 f x = exp m - 1 \\(\\frac{1}{0.15}\\) 1  <u>-</u> <u>x</u> 2  - 1   0072 1  <u>-</u> <u>x</u> 2  - 1 1  <u>-</u> <u>x</u> 2  - 1 2 1  <u>-</u> <u>x</u> 2  - 1   f x = exp m - 1 - 1 - 1\n\nFor this system, the mean square error (MSE) is ________ m. (rounded off to 2 decimal places)",
+          "content": "The residual error in a measurement comprises a bias of + 0.08 m and a random component given by the following density function:\n\n$$f(x) = \\frac{1}{0.15} \\exp\\left(\\frac{-x^2}{0.0072}\\right)\\text{ m}^{-1}$$\n\nFor this system, the mean square error (MSE) is ________ m. (rounded off to 2 decimal places)",
           "confidence": "VERIFIED"
         }
       ],
@@ -4875,11 +4884,11 @@
       "questionNumber": 42,
       "sectionId": "ge_a",
       "sectionName": "Part A: Common",
-      "questionText": "The velocity ( V ) of a satellite moving in a circular orbit at a height of 1000 km above s earth surface is ______ km s (rounded off to 2 decimal places). -1\n\n(G = 67 10  - 11 m kg s 3 -1 -2 , M = e 972 10 kg  24 and _{e}r = 6378 km )",
+      "questionText": "The velocity ( V ) of a satellite moving in a circular orbit at a height of 1000 km above s earth surface is ______ km s (rounded off to 2 decimal places). -1\n\n(G = 67 10 × - 11 m kg s 3 -1 -2 , M = e 972 10 kg × 24 and _{e}r = 6378 km )",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "The velocity ( V ) of a satellite moving in a circular orbit at a height of 1000 km above s earth surface is ______ km s (rounded off to 2 decimal places). -1\n\n(G = 67 10  - 11 m kg s 3 -1 -2 , M = e 972 10 kg  24 and _{e}r = 6378 km )",
+          "content": "The velocity ( V ) of a satellite moving in a circular orbit at a height of 1000 km above s earth surface is ______ km s (rounded off to 2 decimal places). -1\n\n(G = 67 10 × - 11 m kg s 3 -1 -2 , M = e 972 10 kg × 24 and _{e}r = 6378 km )",
           "confidence": "VERIFIED"
         }
       ],
@@ -4995,11 +5004,11 @@
       "questionNumber": 44,
       "sectionId": "ge_a",
       "sectionName": "Part A: Common",
-      "questionText": "Energy carried by a part of short-wave infrared ray at 1000 nm wavelength is ______ eV (rounded off to 2 decimal places).\n\nh = 626 10  - 34 J s , 1 J = 242 10 eV  18 , c= 3 \\times 10^{8} m s -1",
+      "questionText": "Energy carried by a part of short-wave infrared ray at 1000 nm wavelength is ______ eV (rounded off to 2 decimal places).\n\nh = 626 10 × - 34 J s , 1 J = 242 10 eV × 18 , c= 3 \\times 10^{8} m s -1",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Energy carried by a part of short-wave infrared ray at 1000 nm wavelength is ______ eV (rounded off to 2 decimal places).\n\nh = 626 10  - 34 J s , 1 J = 242 10 eV  18 , c= 3 \\times 10^{8} m s -1",
+          "content": "Energy carried by a part of short-wave infrared ray at 1000 nm wavelength is ______ eV (rounded off to 2 decimal places).\n\nh = 626 10 × - 34 J s , 1 J = 242 10 eV × 18 , c= 3 \\times 10^{8} m s -1",
           "confidence": "VERIFIED"
         }
       ],
@@ -5055,11 +5064,11 @@
       "questionNumber": 45,
       "sectionId": "ge_a",
       "sectionName": "Part A: Common",
-      "questionText": "The scattering matrix for a fully polarimetric synthetic aperture radar pixel is given below. The C_{11} element of the covariance matrix computed with a 1 \\times 1 window will be ____? (rounded off to 2 decimal places).\n\nHere, i = -. 1\n\n   1 0.5 1 0.1 + + i i 3 1 0.1 - - 5 i i   ",
+      "questionText": "The scattering matrix for a fully polarimetric synthetic aperture radar pixel is given below. The C_{11} element of the covariance matrix computed with a 1 \\times 1 window will be ____? (rounded off to 2 decimal places).\n\nHere, i = -. 1\n\n$$\\begin{bmatrix} 0.1 + 0.5i & 0.1 - 0.1i \\\\ 0.1 + 0.1i & 0.3 - 0.5i \\end{bmatrix}$$",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "The scattering matrix for a fully polarimetric synthetic aperture radar pixel is given below. The C_{11} element of the covariance matrix computed with a 1 \\times 1 window will be ____? (rounded off to 2 decimal places).\n\nHere, i = -. 1\n\n   1 0.5 1 0.1 + + i i 3 1 0.1 - - 5 i i   ",
+          "content": "The scattering matrix for a fully polarimetric synthetic aperture radar pixel is given below. The C_{11} element of the covariance matrix computed with a 1 \\times 1 window will be ____? (rounded off to 2 decimal places).\n\nHere, i = -. 1\n\n$$\\begin{bmatrix} 0.1 + 0.5i & 0.1 - 0.1i \\\\ 0.1 + 0.1i & 0.3 - 0.5i \\end{bmatrix}$$",
           "confidence": "VERIFIED"
         }
       ],
@@ -5115,11 +5124,11 @@
       "questionNumber": 46,
       "sectionId": "ge_a",
       "sectionName": "Part A: Common",
-      "questionText": "Global Navigation Satellite System can be used for positioning and timing. The average geometric dilution of precision (GDOP) at a location is 1.0 and positional dilution of precision (PDOP) is 0.8. With the precision of the measurements being 300 m, the achieved precision of timing is ____ns (Answer in integer).\n\nConsider the speed of light is 3 10  8 m s -1",
+      "questionText": "Global Navigation Satellite System can be used for positioning and timing. The average geometric dilution of precision (GDOP) at a location is 1.0 and positional dilution of precision (PDOP) is 0.8. With the precision of the measurements being 300 m, the achieved precision of timing is ____ns (Answer in integer).\n\nConsider the speed of light is 3 10 × 8 m s -1",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Global Navigation Satellite System can be used for positioning and timing. The average geometric dilution of precision (GDOP) at a location is 1.0 and positional dilution of precision (PDOP) is 0.8. With the precision of the measurements being 300 m, the achieved precision of timing is ____ns (Answer in integer).\n\nConsider the speed of light is 3 10  8 m s -1",
+          "content": "Global Navigation Satellite System can be used for positioning and timing. The average geometric dilution of precision (GDOP) at a location is 1.0 and positional dilution of precision (PDOP) is 0.8. With the precision of the measurements being 300 m, the achieved precision of timing is ____ns (Answer in integer).\n\nConsider the speed of light is 3 10 × 8 m s -1",
           "confidence": "VERIFIED"
         }
       ],
@@ -5564,21 +5573,21 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "∠𝑅 = Bearing = 32, ∠𝑃 = Deflection Angle = 75, ∠𝑄 = Included Angle = 120",
-        "∠𝑃 = Bearing = 75, ∠𝑄 = Deflection Angle = 120, ∠𝑅 = Included Angle = 32",
-        "∠𝑃 = Bearing = 75, ∠𝑅 = Deflection Angle = 32, ∠𝑄 = Included Angle = 120",
-        "∠𝑅 = Bearing = 32, ∠𝑄 = Deflection Angle = 120, ∠𝑃 = Included Angle = 75"
+        "∠𝑅 = Bearing = 32°, ∠𝑃 = Deflection Angle = 75°, ∠𝑄 = Included Angle = 120°",
+        "∠𝑃 = Bearing = 75°, ∠𝑄 = Deflection Angle = 120°, ∠𝑅 = Included Angle = 32°",
+        "∠𝑃 = Bearing = 75°, ∠𝑅 = Deflection Angle = 32°, ∠𝑄 = Included Angle = 120°",
+        "∠𝑅 = Bearing = 32°, ∠𝑄 = Deflection Angle = 120°, ∠𝑃 = Included Angle = 75°"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "∠𝑅 = Bearing = 32, ∠𝑃 = Deflection Angle = 75, ∠𝑄 = Included Angle = 120",
+          "text": "∠𝑅 = Bearing = 32°, ∠𝑃 = Deflection Angle = 75°, ∠𝑄 = Included Angle = 120°",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "∠𝑅 = Bearing = 32, ∠𝑃 = Deflection Angle = 75, ∠𝑄 = Included Angle = 120",
+              "content": "∠𝑅 = Bearing = 32°, ∠𝑃 = Deflection Angle = 75°, ∠𝑄 = Included Angle = 120°",
               "confidence": "VERIFIED"
             }
           ],
@@ -5588,12 +5597,12 @@
         },
         {
           "id": "B",
-          "text": "∠𝑃 = Bearing = 75, ∠𝑄 = Deflection Angle = 120, ∠𝑅 = Included Angle = 32",
+          "text": "∠𝑃 = Bearing = 75°, ∠𝑄 = Deflection Angle = 120°, ∠𝑅 = Included Angle = 32°",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "∠𝑃 = Bearing = 75, ∠𝑄 = Deflection Angle = 120, ∠𝑅 = Included Angle = 32",
+              "content": "∠𝑃 = Bearing = 75°, ∠𝑄 = Deflection Angle = 120°, ∠𝑅 = Included Angle = 32°",
               "confidence": "VERIFIED"
             }
           ],
@@ -5603,12 +5612,12 @@
         },
         {
           "id": "C",
-          "text": "∠𝑃 = Bearing = 75, ∠𝑅 = Deflection Angle = 32, ∠𝑄 = Included Angle = 120",
+          "text": "∠𝑃 = Bearing = 75°, ∠𝑅 = Deflection Angle = 32°, ∠𝑄 = Included Angle = 120°",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "∠𝑃 = Bearing = 75, ∠𝑅 = Deflection Angle = 32, ∠𝑄 = Included Angle = 120",
+              "content": "∠𝑃 = Bearing = 75°, ∠𝑅 = Deflection Angle = 32°, ∠𝑄 = Included Angle = 120°",
               "confidence": "VERIFIED"
             }
           ],
@@ -5618,12 +5627,12 @@
         },
         {
           "id": "D",
-          "text": "∠𝑅 = Bearing = 32, ∠𝑄 = Deflection Angle = 120, ∠𝑃 = Included Angle = 75",
+          "text": "∠𝑅 = Bearing = 32°, ∠𝑄 = Deflection Angle = 120°, ∠𝑃 = Included Angle = 75°",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "∠𝑅 = Bearing = 32, ∠𝑄 = Deflection Angle = 120, ∠𝑃 = Included Angle = 75",
+              "content": "∠𝑅 = Bearing = 32°, ∠𝑄 = Deflection Angle = 120°, ∠𝑃 = Included Angle = 75°",
               "confidence": "VERIFIED"
             }
           ],
@@ -5675,11 +5684,11 @@
       "questionNumber": 51,
       "sectionId": "ge_b_s1",
       "sectionName": "Part B: Section I (Surveying and Mapping)",
-      "questionText": "When conducting a survey using a total station, a zenith angle is measured as 84 13 56    in the direct mode. What is the equivalent zenith angle in the reverse mode?",
+      "questionText": "When conducting a survey using a total station, a zenith angle is measured as 84°13′56″ in the direct mode. What is the equivalent zenith angle in the reverse mode?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "When conducting a survey using a total station, a zenith angle is measured as 84 13 56    in the direct mode. What is the equivalent zenith angle in the reverse mode?",
+          "content": "When conducting a survey using a total station, a zenith angle is measured as 84°13′56″ in the direct mode. What is the equivalent zenith angle in the reverse mode?",
           "confidence": "VERIFIED"
         }
       ],
@@ -5689,72 +5698,76 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "264 13 56   ",
-        "05",
-        "275",
-        "185"
+        "264°13′56″",
+        "05°46′04″",
+        "275°46′04″",
+        "185°46′04″"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "264 13 56   ",
+          "text": "264°13′56″",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "264 13 56   ",
+              "content": "264°13′56″",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "B",
-          "text": "05",
+          "text": "05°46′04″",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "05",
+              "content": "05°46′04″",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "C",
-          "text": "275",
+          "text": "275°46′04″",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "275",
+              "content": "275°46′04″",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "D",
-          "text": "185",
+          "text": "185°46′04″",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "185",
+              "content": "185°46′04″",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         }
       ],
       "correctAnswer": "C",
@@ -5818,21 +5831,21 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "38200",
-        "36000",
-        "54000",
-        "72352"
+        "382°00′",
+        "360°00′",
+        "540°00′",
+        "723°52′"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "38200",
+          "text": "382°00′",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "38200",
+              "content": "382°00′",
               "confidence": "VERIFIED"
             }
           ],
@@ -5842,12 +5855,12 @@
         },
         {
           "id": "B",
-          "text": "36000",
+          "text": "360°00′",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "36000",
+              "content": "360°00′",
               "confidence": "VERIFIED"
             }
           ],
@@ -5857,12 +5870,12 @@
         },
         {
           "id": "C",
-          "text": "54000",
+          "text": "540°00′",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "54000",
+              "content": "540°00′",
               "confidence": "VERIFIED"
             }
           ],
@@ -5872,12 +5885,12 @@
         },
         {
           "id": "D",
-          "text": "72352",
+          "text": "723°52′",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "72352",
+              "content": "723°52′",
               "confidence": "VERIFIED"
             }
           ],
@@ -6318,72 +6331,80 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "L = ( \\(\\frac{btan1\\(\\alpha\\)}{tan\\(\\alpha\\)-tan\\(\\alpha\\)}\\)",
-        "L = ( \\(\\frac{btan2\\(\\alpha\\)}{tan\\(\\alpha\\)-tan\\(\\alpha\\)}\\)",
-        "L = ( \\(\\frac{btan1\\(\\alpha\\)}{tan\\(\\alpha\\)-tan\\(\\alpha\\)}\\)",
-        "L = ( \\(\\frac{btan2\\(\\alpha\\)}{(tan\\(\\alpha\\)-tan\\(\\alpha\\)}\\)"
+        "\\(L = \\left(\\frac{b \\tan\\alpha_1}{\\tan\\alpha_1 - \\tan\\alpha_2}\\right)\\)",
+        "\\(L = \\left(\\frac{b \\tan\\alpha_2}{\\tan\\alpha_2 - \\tan\\alpha_1}\\right)\\)",
+        "\\(L = \\left(\\frac{b \\tan\\alpha_1}{\\tan\\alpha_2 - \\tan\\alpha_1}\\right)\\)",
+        "\\(L = \\left(\\frac{b \\tan\\alpha_2}{\\tan\\alpha_1 - \\tan\\alpha_2}\\right)\\)"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "L = ( \\(\\frac{btan1\\(\\alpha\\)}{tan\\(\\alpha\\)-tan\\(\\alpha\\)}\\)",
+          "text": "\\(L = \\left(\\frac{b \\tan\\alpha_1}{\\tan\\alpha_1 - \\tan\\alpha_2}\\right)\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "text",
-              "content": "L = ( \\(\\frac{btan1\\(\\alpha\\)}{tan\\(\\alpha\\)-tan\\(\\alpha\\)}\\)",
+              "type": "math",
+              "latex": "L = \\left(\\frac{b \\tan\\alpha_1}{\\tan\\alpha_1 - \\tan\\alpha_2}\\right)",
+              "content": "\\(L = \\left(\\frac{b \\tan\\alpha_1}{\\tan\\alpha_1 - \\tan\\alpha_2}\\right)\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "text"
-          ]
+            "math"
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "B",
-          "text": "L = ( \\(\\frac{btan2\\(\\alpha\\)}{tan\\(\\alpha\\)-tan\\(\\alpha\\)}\\)",
+          "text": "\\(L = \\left(\\frac{b \\tan\\alpha_2}{\\tan\\alpha_2 - \\tan\\alpha_1}\\right)\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "text",
-              "content": "L = ( \\(\\frac{btan2\\(\\alpha\\)}{tan\\(\\alpha\\)-tan\\(\\alpha\\)}\\)",
+              "type": "math",
+              "latex": "L = \\left(\\frac{b \\tan\\alpha_2}{\\tan\\alpha_2 - \\tan\\alpha_1}\\right)",
+              "content": "\\(L = \\left(\\frac{b \\tan\\alpha_2}{\\tan\\alpha_2 - \\tan\\alpha_1}\\right)\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "text"
-          ]
+            "math"
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "C",
-          "text": "L = ( \\(\\frac{btan1\\(\\alpha\\)}{tan\\(\\alpha\\)-tan\\(\\alpha\\)}\\)",
+          "text": "\\(L = \\left(\\frac{b \\tan\\alpha_1}{\\tan\\alpha_2 - \\tan\\alpha_1}\\right)\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "text",
-              "content": "L = ( \\(\\frac{btan1\\(\\alpha\\)}{tan\\(\\alpha\\)-tan\\(\\alpha\\)}\\)",
+              "type": "math",
+              "latex": "L = \\left(\\frac{b \\tan\\alpha_1}{\\tan\\alpha_2 - \\tan\\alpha_1}\\right)",
+              "content": "\\(L = \\left(\\frac{b \\tan\\alpha_1}{\\tan\\alpha_2 - \\tan\\alpha_1}\\right)\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "text"
-          ]
+            "math"
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "D",
-          "text": "L = ( \\(\\frac{btan2\\(\\alpha\\)}{(tan\\(\\alpha\\)-tan\\(\\alpha\\)}\\)",
+          "text": "\\(L = \\left(\\frac{b \\tan\\alpha_2}{\\tan\\alpha_1 - \\tan\\alpha_2}\\right)\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "text",
-              "content": "L = ( \\(\\frac{btan2\\(\\alpha\\)}{(tan\\(\\alpha\\)-tan\\(\\alpha\\)}\\)",
+              "type": "math",
+              "latex": "L = \\left(\\frac{b \\tan\\alpha_2}{\\tan\\alpha_1 - \\tan\\alpha_2}\\right)",
+              "content": "\\(L = \\left(\\frac{b \\tan\\alpha_2}{\\tan\\alpha_1 - \\tan\\alpha_2}\\right)\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "text"
-          ]
+            "math"
+          ],
+          "displayMode": "TEXT_ONLY"
         }
       ],
       "correctAnswer": "C",
@@ -6422,18 +6443,19 @@
         "confidence": 0.9,
         "reviewNotes": "Automated match to Geomatics Engineering official syllabus section"
       },
-      "topic": "Part B: Section I (Surveying and Mapping)"
+      "topic": "Part B: Section I (Surveying and Mapping)",
+      "verificationStatus": "VERIFIED"
     },
     {
       "id": "gate-2025-ge-q57",
       "questionNumber": 57,
       "sectionId": "ge_b_s1",
       "sectionName": "Part B: Section I (Surveying and Mapping)",
-      "questionText": "In a closed traversed with five sides, the closing error found from the fore bearing and back bearing of the last line is +0.5. The correction to the fourth line will be",
+      "questionText": "In a closed traversed with five sides, the closing error found from the fore bearing and back bearing of the last line is +0.5°. The correction to the fourth line will be",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "In a closed traversed with five sides, the closing error found from the fore bearing and back bearing of the last line is +0.5. The correction to the fourth line will be",
+          "content": "In a closed traversed with five sides, the closing error found from the fore bearing and back bearing of the last line is +0.5°. The correction to the fourth line will be",
           "confidence": "VERIFIED"
         }
       ],
@@ -6443,21 +6465,21 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "-012",
-        "018",
-        "-024",
-        "030"
+        "-0°12′",
+        "0°18′",
+        "-0°24′",
+        "0°30′"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "-012",
+          "text": "-0°12′",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "-012",
+              "content": "-0°12′",
               "confidence": "VERIFIED"
             }
           ],
@@ -6467,12 +6489,12 @@
         },
         {
           "id": "B",
-          "text": "018",
+          "text": "0°18′",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "018",
+              "content": "0°18′",
               "confidence": "VERIFIED"
             }
           ],
@@ -6482,12 +6504,12 @@
         },
         {
           "id": "C",
-          "text": "-024",
+          "text": "-0°24′",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "-024",
+              "content": "-0°24′",
               "confidence": "VERIFIED"
             }
           ],
@@ -6497,12 +6519,12 @@
         },
         {
           "id": "D",
-          "text": "030",
+          "text": "0°30′",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "030",
+              "content": "0°30′",
               "confidence": "VERIFIED"
             }
           ],
@@ -6689,21 +6711,21 @@
       "confidence": "VERIFIED",
       "questionType": "MSQ",
       "options": [
-        "For the quadrant S-W, QB = WCB -180",
-        "For the quadrant S-W, WCB = 180 - QB",
-        "For the quadrant N-W, WCB = 180 - QB",
-        "For the quadrant N-W, QB = - WCB 360"
+        "For the quadrant S-W, QB = WCB -180°",
+        "For the quadrant S-W, WCB = 180° - QB",
+        "For the quadrant N-W, WCB = 180° - QB",
+        "For the quadrant N-W, QB = - WCB 360°"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "For the quadrant S-W, QB = WCB -180",
+          "text": "For the quadrant S-W, QB = WCB -180°",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "For the quadrant S-W, QB = WCB -180",
+              "content": "For the quadrant S-W, QB = WCB -180°",
               "confidence": "VERIFIED"
             }
           ],
@@ -6713,12 +6735,12 @@
         },
         {
           "id": "B",
-          "text": "For the quadrant S-W, WCB = 180 - QB",
+          "text": "For the quadrant S-W, WCB = 180° - QB",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "For the quadrant S-W, WCB = 180 - QB",
+              "content": "For the quadrant S-W, WCB = 180° - QB",
               "confidence": "VERIFIED"
             }
           ],
@@ -6728,12 +6750,12 @@
         },
         {
           "id": "C",
-          "text": "For the quadrant N-W, WCB = 180 - QB",
+          "text": "For the quadrant N-W, WCB = 180° - QB",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "For the quadrant N-W, WCB = 180 - QB",
+              "content": "For the quadrant N-W, WCB = 180° - QB",
               "confidence": "VERIFIED"
             }
           ],
@@ -6743,12 +6765,12 @@
         },
         {
           "id": "D",
-          "text": "For the quadrant N-W, QB = - WCB 360",
+          "text": "For the quadrant N-W, QB = - WCB 360°",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "For the quadrant N-W, QB = - WCB 360",
+              "content": "For the quadrant N-W, QB = - WCB 360°",
               "confidence": "VERIFIED"
             }
           ],
@@ -6939,11 +6961,11 @@
       "questionNumber": 61,
       "sectionId": "ge_b_s1",
       "sectionName": "Part B: Section I (Surveying and Mapping)",
-      "questionText": "A point is specified along the Greenwich Meridian at 60 N latitude on an ellipsoid. The parameters of the ellipsoid are semi-major axis a=6378137 m and flattening factor f= \\(\\frac{1}{298.224}\\) . The volume of the ellipsoid is given by \\(\\frac{4ab\\(\\pi\\)}{3}\\) , where b is the semi-minor axis. The latitude of the point on the sphere whose volume is the same as the volume of the ellipsoid of reference is _________ N (rounded off to 2 decimal places).",
+      "questionText": "A point is specified along the Greenwich Meridian at 60° N latitude on an ellipsoid. The parameters of the ellipsoid are semi-major axis a=6378137 m and flattening factor f= \\(\\frac{1}{298.224}\\) . The volume of the ellipsoid is given by \\(\\frac{4ab\\pi}{3}\\) , where b is the semi-minor axis. The latitude of the point on the sphere whose volume is the same as the volume of the ellipsoid of reference is _________° N (rounded off to 2 decimal places).",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "A point is specified along the Greenwich Meridian at 60 N latitude on an ellipsoid. The parameters of the ellipsoid are semi-major axis a=6378137 m and flattening factor f= \\(\\frac{1}{298.224}\\) . The volume of the ellipsoid is given by \\(\\frac{4ab\\(\\pi\\)}{3}\\) , where b is the semi-minor axis. The latitude of the point on the sphere whose volume is the same as the volume of the ellipsoid of reference is _________ N (rounded off to 2 decimal places).",
+          "content": "A point is specified along the Greenwich Meridian at 60° N latitude on an ellipsoid. The parameters of the ellipsoid are semi-major axis a=6378137 m and flattening factor f= \\(\\frac{1}{298.224}\\) . The volume of the ellipsoid is given by \\(\\frac{4ab\\pi}{3}\\) , where b is the semi-minor axis. The latitude of the point on the sphere whose volume is the same as the volume of the ellipsoid of reference is _________° N (rounded off to 2 decimal places).",
           "confidence": "VERIFIED"
         }
       ],
@@ -8258,72 +8280,80 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "1 -exp ( \\(\\frac{𝑣)}{2𝐷02}\\)",
-        "exp ( \\(\\frac{𝑣)}{2𝐷02}\\)",
-        "1 + exp ( \\(\\frac{𝑣)}{2𝐷02}\\)",
-        "1 -exp ( \\(\\frac{𝑣)}{2𝐷02}\\)"
+        "\\(1 - \\exp\\left(\\frac{-D^2(u, v)}{2D_0^2}\\right)\\)",
+        "\\(\\exp\\left(\\frac{-D^2(u, v)}{2D_0^2}\\right)\\)",
+        "\\(1 + \\exp\\left(\\frac{-D^2(u, v)}{2D_0^2}\\right)\\)",
+        "\\(1 - \\exp\\left(\\frac{D^2(u, v)}{2D_0^2}\\right)\\)"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "1 -exp ( \\(\\frac{𝑣)}{2𝐷02}\\)",
+          "text": "\\(1 - \\exp\\left(\\frac{-D^2(u, v)}{2D_0^2}\\right)\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "text",
-              "content": "1 -exp ( \\(\\frac{𝑣)}{2𝐷02}\\)",
+              "type": "math",
+              "latex": "1 - \\exp\\left(\\frac{-D^2(u, v)}{2D_0^2}\\right)",
+              "content": "\\(1 - \\exp\\left(\\frac{-D^2(u, v)}{2D_0^2}\\right)\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "text"
-          ]
+            "math"
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "B",
-          "text": "exp ( \\(\\frac{𝑣)}{2𝐷02}\\)",
+          "text": "\\(\\exp\\left(\\frac{-D^2(u, v)}{2D_0^2}\\right)\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "text",
-              "content": "exp ( \\(\\frac{𝑣)}{2𝐷02}\\)",
+              "type": "math",
+              "latex": "\\exp\\left(\\frac{-D^2(u, v)}{2D_0^2}\\right)",
+              "content": "\\(\\exp\\left(\\frac{-D^2(u, v)}{2D_0^2}\\right)\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "text"
-          ]
+            "math"
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "C",
-          "text": "1 + exp ( \\(\\frac{𝑣)}{2𝐷02}\\)",
+          "text": "\\(1 + \\exp\\left(\\frac{-D^2(u, v)}{2D_0^2}\\right)\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "text",
-              "content": "1 + exp ( \\(\\frac{𝑣)}{2𝐷02}\\)",
+              "type": "math",
+              "latex": "1 + \\exp\\left(\\frac{-D^2(u, v)}{2D_0^2}\\right)",
+              "content": "\\(1 + \\exp\\left(\\frac{-D^2(u, v)}{2D_0^2}\\right)\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "text"
-          ]
+            "math"
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "D",
-          "text": "1 -exp ( \\(\\frac{𝑣)}{2𝐷02}\\)",
+          "text": "\\(1 - \\exp\\left(\\frac{D^2(u, v)}{2D_0^2}\\right)\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "text",
-              "content": "1 -exp ( \\(\\frac{𝑣)}{2𝐷02}\\)",
+              "type": "math",
+              "latex": "1 - \\exp\\left(\\frac{D^2(u, v)}{2D_0^2}\\right)",
+              "content": "\\(1 - \\exp\\left(\\frac{D^2(u, v)}{2D_0^2}\\right)\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "text"
-          ]
+            "math"
+          ],
+          "displayMode": "TEXT_ONLY"
         }
       ],
       "correctAnswer": "A",
@@ -8360,18 +8390,19 @@
         "confidence": 0.9,
         "reviewNotes": "Automated match to Geomatics Engineering official syllabus section"
       },
-      "topic": "Part B: Section II (Image Processing and Analysis)"
+      "topic": "Part B: Section II (Image Processing and Analysis)",
+      "verificationStatus": "VERIFIED"
     },
     {
       "id": "gate-2025-ge-q77",
       "questionNumber": 77,
       "sectionId": "ge_b_s2",
       "sectionName": "Part B: Section II (Image Processing and Analysis)",
-      "questionText": "Consider an imaging system with 128 128  pixels that produces a noiseless, distortion-free digital image. It is used to digitize checkerboard patterns where all squares of the pattern are in the field of view. Using this imaging system, if a checkerboard pattern with 128 128  squares is digitized, each square will be 1 1  pixel in size. What is the size of the checkerboard square in the generated digital image for which spatial aliasing is observed (measured in pixels of the imaging system)?",
+      "questionText": "Consider an imaging system with 128 128 × pixels that produces a noiseless, distortion-free digital image. It is used to digitize checkerboard patterns where all squares of the pattern are in the field of view. Using this imaging system, if a checkerboard pattern with 128 128 × squares is digitized, each square will be 1 1 × pixel in size. What is the size of the checkerboard square in the generated digital image for which spatial aliasing is observed (measured in pixels of the imaging system)?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Consider an imaging system with 128 128  pixels that produces a noiseless, distortion-free digital image. It is used to digitize checkerboard patterns where all squares of the pattern are in the field of view. Using this imaging system, if a checkerboard pattern with 128 128  squares is digitized, each square will be 1 1  pixel in size. What is the size of the checkerboard square in the generated digital image for which spatial aliasing is observed (measured in pixels of the imaging system)?",
+          "content": "Consider an imaging system with 128 128 × pixels that produces a noiseless, distortion-free digital image. It is used to digitize checkerboard patterns where all squares of the pattern are in the field of view. Using this imaging system, if a checkerboard pattern with 128 128 × squares is digitized, each square will be 1 1 × pixel in size. What is the size of the checkerboard square in the generated digital image for which spatial aliasing is observed (measured in pixels of the imaging system)?",
           "confidence": "VERIFIED"
         }
       ],

@@ -1980,12 +1980,77 @@
       ],
       "options": [
         "2",
-        "4",
-        "2",
+        "1",
+        "7",
         "9"
       ],
       "optionImages": null,
-      "richOptions": null,
+      "richOptions": [
+        {
+          "text": "2",
+          "imageUrl": null,
+          "id": "A",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "2",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        },
+        {
+          "text": "1",
+          "imageUrl": null,
+          "id": "B",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "1",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        },
+        {
+          "text": "7",
+          "imageUrl": null,
+          "id": "C",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "7",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        },
+        {
+          "text": "9",
+          "imageUrl": null,
+          "id": "D",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "9",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        }
+      ],
       "correctAnswer": "B",
       "correctAnswerIndex": 1,
       "explanation": "The official answer key provided by Staff Selection Commission is Option (B).",
@@ -2384,7 +2449,7 @@
       ],
       "options": [
         "8",
-        "il",
+        "11",
         "9",
         "10"
       ],
@@ -2655,16 +2720,16 @@
         "image"
       ],
       "options": [
-        "a",
-        "x",
-        "a",
-        "BN"
+        "[Option A figure — see source paper]",
+        "[Option B figure — see source paper]",
+        "[Option C figure — see source paper]",
+        "[Option D figure — see source paper]"
       ],
       "optionImages": null,
       "richOptions": null,
       "correctAnswer": "B",
       "correctAnswerIndex": 1,
-      "explanation": "The official answer key provided by Staff Selection Commission is Option (B).",
+      "explanation": "The official answer key provided by Staff Selection Commission is Option (B). Note: Options are graphical figures in the official source PDF; option images are not yet attached.",
       "diagramUrl": "/exam-assets/ssc/chsl/2023/ssc-chsl-2023-07aug-s1/q49_diag.jpeg",
       "diagramUrls": [
         "/exam-assets/ssc/chsl/2023/ssc-chsl-2023-07aug-s1/q49_diag.jpeg"
@@ -2683,7 +2748,7 @@
       "shift": "Shift 1",
       "tier": "Tier 1",
       "language": "English",
-      "verificationStatus": "VERIFIED",
+      "verificationStatus": "REVIEW_REQUIRED",
       "topic": "Spatial & Visual Reasoning",
       "topicMetadata": {
         "primaryTopicId": "spatial_visual",
@@ -3031,11 +3096,11 @@
       "questionNumber": 56,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "The given expression is equal to: tan*9  1- — sec?",
+      "questionText": "The given expression is equal to: $1 - \\frac{\\tan^2\\theta}{\\sec^2\\theta}$",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "The given expression is equal to: tan*9  1- — sec?",
+          "content": "The given expression is equal to: $1 - \\frac{\\tan^2\\theta}{\\sec^2\\theta}$",
           "confidence": "VERIFIED"
         }
       ],
@@ -3043,13 +3108,82 @@
         "text"
       ],
       "options": [
-        "$Sin^2@cos26$",
-        "$Sin^2@cot^2O$",
-        "$cot^2@cos^2O$",
-        "$tan^2@cos^2@$"
+        "$\\sin^2\\theta \\cos^2\\theta$",
+        "$\\sin^2\\theta \\cot^2\\theta$",
+        "$\\cot^2\\theta \\cos^2\\theta$",
+        "$\\tan^2\\theta \\cos^2\\theta$"
       ],
       "optionImages": null,
-      "richOptions": null,
+      "richOptions": [
+        {
+          "id": "A",
+          "text": "$\\sin^2\\theta \\cos^2\\theta$",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "math",
+              "latex": "\\sin^2\\theta \\cos^2\\theta",
+              "content": "$\\sin^2\\theta \\cos^2\\theta$",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "math"
+          ]
+        },
+        {
+          "id": "B",
+          "text": "$\\sin^2\\theta \\cot^2\\theta$",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "math",
+              "latex": "\\sin^2\\theta \\cot^2\\theta",
+              "content": "$\\sin^2\\theta \\cot^2\\theta$",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "math"
+          ]
+        },
+        {
+          "id": "C",
+          "text": "$\\cot^2\\theta \\cos^2\\theta$",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "math",
+              "latex": "\\cot^2\\theta \\cos^2\\theta",
+              "content": "$\\cot^2\\theta \\cos^2\\theta$",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "math"
+          ]
+        },
+        {
+          "id": "D",
+          "text": "$\\tan^2\\theta \\cos^2\\theta$",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "math",
+              "latex": "\\tan^2\\theta \\cos^2\\theta",
+              "content": "$\\tan^2\\theta \\cos^2\\theta$",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "math"
+          ]
+        }
+      ],
       "correctAnswer": "B",
       "correctAnswerIndex": 1,
       "explanation": "The official answer key provided by Staff Selection Commission is Option (B).",
@@ -3142,11 +3276,11 @@
       "questionNumber": 58,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "lf a sin45°= B cosec30°, then a*/B? is:",
+      "questionText": "If $\\alpha\\sin 45^\\circ = \\beta\\operatorname{cosec} 30^\\circ$, then $\\alpha^4/\\beta^4$ is:",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "lf a sin45°= B cosec30°, then a*/B? is:",
+          "content": "If $\\alpha\\sin 45^\\circ = \\beta\\operatorname{cosec} 30^\\circ$, then $\\alpha^4/\\beta^4$ is:",
           "confidence": "VERIFIED"
         }
       ],
@@ -3295,11 +3429,11 @@
       "questionNumber": 61,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "Ifa+b+c=15 and ab+ bce+ ca = 22, then find the value of a? + b? + c?.",
+      "questionText": "If $a + b + c = 15$ and $ab + bc + ca = 22$, then find the value of $a^2 + b^2 + c^2$.",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Ifa+b+c=15 and ab+ bce+ ca = 22, then find the value of a? + b? + c?.",
+          "content": "If $a + b + c = 15$ and $ab + bc + ca = 22$, then find the value of $a^2 + b^2 + c^2$.",
           "confidence": "VERIFIED"
         }
       ],
@@ -3598,11 +3732,11 @@
       "questionNumber": 67,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "Find the value of cot? B —cosec? B for0=<B< 90°.",
+      "questionText": "Find the value of $\\cot^2 B - \\operatorname{cosec}^2 B$ for $0 < B < 90^\\circ$.",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Find the value of cot? B —cosec? B for0=<B< 90°.",
+          "content": "Find the value of $\\cot^2 B - \\operatorname{cosec}^2 B$ for $0 < B < 90^\\circ$.",
           "confidence": "VERIFIED"
         }
       ],

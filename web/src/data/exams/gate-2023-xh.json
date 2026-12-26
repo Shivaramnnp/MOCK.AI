@@ -823,76 +823,80 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "\\(f ( ) x = x ^{2}2^{x} -\\)",
-        "\\(f ( ) x = x ^{.}2^{x} -\\)",
-        "\\(f ( ) x = x 2^{x} -\\)",
-        "\\(f ( ) x = x ^{.}2^{x} -\\)"
+        "\\(f(x) = x^2 2^{-|x|}\\)",
+        "\\(f(x) = x 2^{-|x|}\\)",
+        "\\(f(x) = |x| 2^{-x}\\)",
+        "\\(f(x) = x 2^{-x}\\)"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "\\(f ( ) x = x ^{2}2^{x} -\\)",
+          "text": "\\(f(x) = x^2 2^{-|x|}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "f ( ) x = x ^{2}2^{x} -",
-              "content": "\\(f ( ) x = x ^{2}2^{x} -\\)",
+              "latex": "f(x) = x^2 2^{-|x|}",
+              "content": "\\(f(x) = x^2 2^{-|x|}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "math"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "B",
-          "text": "\\(f ( ) x = x ^{.}2^{x} -\\)",
+          "text": "\\(f(x) = x 2^{-|x|}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "f ( ) x = x ^{.}2^{x} -",
-              "content": "\\(f ( ) x = x ^{.}2^{x} -\\)",
+              "latex": "f(x) = x 2^{-|x|}",
+              "content": "\\(f(x) = x 2^{-|x|}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "math"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "C",
-          "text": "\\(f ( ) x = x 2^{x} -\\)",
+          "text": "\\(f(x) = |x| 2^{-x}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "f ( ) x = x 2^{x} -",
-              "content": "\\(f ( ) x = x 2^{x} -\\)",
+              "latex": "f(x) = |x| 2^{-x}",
+              "content": "\\(f(x) = |x| 2^{-x}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "math"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "D",
-          "text": "\\(f ( ) x = x ^{.}2^{x} -\\)",
+          "text": "\\(f(x) = x 2^{-x}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "f ( ) x = x ^{.}2^{x} -",
-              "content": "\\(f ( ) x = x ^{.}2^{x} -\\)",
+              "latex": "f(x) = x 2^{-x}",
+              "content": "\\(f(x) = x 2^{-x}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "math"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         }
       ],
       "correctAnswer": "B",
@@ -931,7 +935,8 @@
         "confidence": 0.7,
         "reviewNotes": "Automated classification: GATE General Aptitude syllabus"
       },
-      "topic": "Verbal Aptitude"
+      "topic": "Verbal Aptitude",
+      "verificationStatus": "VERIFIED"
     },
     {
       "id": "gate-2023-xh-q8",
@@ -1061,11 +1066,11 @@
       "questionNumber": 9,
       "sectionId": "ga",
       "sectionName": "General Aptitude",
-      "questionText": "The digit in the unit's place of the product 999 3  7 1000 is _______.",
+      "questionText": "The digit in the unit's place of the product \\(3^{999} \\times 7^{1000}\\) is _______.",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "The digit in the unit's place of the product 999 3  7 1000 is _______.",
+          "content": "The digit in the unit's place of the product \\(3^{999} \\times 7^{1000}\\) is _______.",
           "confidence": "VERIFIED"
         }
       ],
@@ -7079,11 +7084,11 @@
       "questionNumber": 62,
       "sectionId": "xh_c1",
       "sectionName": "Section C1: Economics",
-      "questionText": "Let 𝑋 be a random variable with the probability density function 𝑓(𝑥) such that\n\n\\(\\frac{1}{2\\sqrt{3}\\}) if -\\sqrt{3} < 𝑥< \\sqrt{3} 𝑓(𝑥) = { 0 , otherwise. Then, the variance of 𝑋 is _______ (in integer).",
+      "questionText": "Let 𝑋 be a random variable with the probability density function 𝑓(𝑥) such that\n\n\\(\\frac{1}{2\\sqrt{3}}\\) if -\\sqrt{3} < 𝑥< \\sqrt{3} 𝑓(𝑥) = { 0 , otherwise. Then, the variance of 𝑋 is _______ (in integer).",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Let 𝑋 be a random variable with the probability density function 𝑓(𝑥) such that\n\n\\(\\frac{1}{2\\sqrt{3}\\}) if -\\sqrt{3} < 𝑥< \\sqrt{3} 𝑓(𝑥) = { 0 , otherwise. Then, the variance of 𝑋 is _______ (in integer).",
+          "content": "Let 𝑋 be a random variable with the probability density function 𝑓(𝑥) such that\n\n\\(\\frac{1}{2\\sqrt{3}}\\) if -\\sqrt{3} < 𝑥< \\sqrt{3} 𝑓(𝑥) = { 0 , otherwise. Then, the variance of 𝑋 is _______ (in integer).",
           "confidence": "VERIFIED"
         }
       ],

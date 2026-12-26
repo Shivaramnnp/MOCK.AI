@@ -10,7 +10,7 @@
 
 import { CompetitiveQuestion } from '../types';
 import { getContentClient, isContentBackendAvailable, resolveAssetUrl } from '../lib/supabaseContent';
-import { getPaperById } from '../data/exams/catalog';
+import { ensurePaperLoaded } from '../data/exams/catalog';
 
 interface RemoteQuestionRow {
   id: string;
@@ -151,14 +151,14 @@ export const questionRepository = {
     }
 
     if (!isContentBackendAvailable()) {
-      const local = getPaperById(paperId)?.questions ?? [];
+      const local = (await ensurePaperLoaded(paperId))?.questions ?? [];
       questionsByPaperCache.set(paperId, { data: local, timestamp: now });
       return local;
     }
 
     const client = getContentClient();
     if (!client) {
-      const local = getPaperById(paperId)?.questions ?? [];
+      const local = (await ensurePaperLoaded(paperId))?.questions ?? [];
       questionsByPaperCache.set(paperId, { data: local, timestamp: now });
       return local;
     }
@@ -178,12 +178,12 @@ export const questionRepository = {
 
       if (qError) {
         console.warn('[questionRepository] questions query failed:', qError.message);
-        return getPaperById(paperId)?.questions ?? [];
+        return (await ensurePaperLoaded(paperId))?.questions ?? [];
       }
 
       if (!qData || qData.length === 0) {
         // Paper exists in DB but has no questions — fall back to local
-        return getPaperById(paperId)?.questions ?? [];
+        return (await ensurePaperLoaded(paperId))?.questions ?? [];
       }
 
       const questionIds = (qData as RemoteQuestionRow[]).map((q) => q.id);
@@ -219,7 +219,7 @@ export const questionRepository = {
       return mapped;
     } catch (err) {
       console.warn('[questionRepository] Remote fetch failed, using local:', err);
-      const local = getPaperById(paperId)?.questions ?? [];
+      const local = (await ensurePaperLoaded(paperId))?.questions ?? [];
       questionsByPaperCache.set(paperId, { data: local, timestamp: now });
       return local;
     }

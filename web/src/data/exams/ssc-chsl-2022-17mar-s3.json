@@ -3103,7 +3103,7 @@
       "options": [
         "4",
         "12",
-        "S",
+        "8",
         "17"
       ],
       "optionImages": null,
@@ -3250,11 +3250,11 @@
       "questionNumber": 53,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "If x* + = = 16, then what is the value of x? ++? x x2",
+      "questionText": "If $x^4 + \\frac{1}{x^4} = 16$, then what is the value of $x^2 + \\frac{1}{x^2}$?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "If x* + = = 16, then what is the value of x? ++? x x2",
+          "content": "If $x^4 + \\frac{1}{x^4} = 16$, then what is the value of $x^2 + \\frac{1}{x^2}$?",
           "confidence": "VERIFIED"
         }
       ],
@@ -3262,13 +3262,82 @@
         "text"
       ],
       "options": [
-        "\\frac{4}{2}",
-        "3√2",
-        "22",
-        "52"
+        "$4\\sqrt{2}$",
+        "$3\\sqrt{2}$",
+        "$2\\sqrt{2}$",
+        "$5\\sqrt{2}$"
       ],
       "optionImages": null,
-      "richOptions": null,
+      "richOptions": [
+        {
+          "text": "$4\\sqrt{2}$",
+          "imageUrl": null,
+          "id": "A",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "math",
+              "latex": "4\\sqrt{2}",
+              "content": "$4\\sqrt{2}$",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "math"
+          ]
+        },
+        {
+          "text": "$3\\sqrt{2}$",
+          "imageUrl": null,
+          "id": "B",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "math",
+              "latex": "3\\sqrt{2}",
+              "content": "$3\\sqrt{2}$",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "math"
+          ]
+        },
+        {
+          "text": "$2\\sqrt{2}$",
+          "imageUrl": null,
+          "id": "C",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "math",
+              "latex": "2\\sqrt{2}",
+              "content": "$2\\sqrt{2}$",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "math"
+          ]
+        },
+        {
+          "text": "$5\\sqrt{2}$",
+          "imageUrl": null,
+          "id": "D",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "math",
+              "latex": "5\\sqrt{2}",
+              "content": "$5\\sqrt{2}$",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "math"
+          ]
+        }
+      ],
       "correctAnswer": "B",
       "correctAnswerIndex": 1,
       "explanation": "The official answer key provided by Staff Selection Commission is Option (B).",
@@ -3413,11 +3482,11 @@
       "questionNumber": 56,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "Parallel sides of a trapezium are 21 cm and 4 cm and its area is 875 cm?, What is the distance between parallel sides?",
+      "questionText": "Parallel sides of a trapezium are 21 cm and 4 cm and its area is 875 cm², What is the distance between parallel sides?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Parallel sides of a trapezium are 21 cm and 4 cm and its area is 875 cm?, What is the distance between parallel sides?",
+          "content": "Parallel sides of a trapezium are 21 cm and 4 cm and its area is 875 cm², What is the distance between parallel sides?",
           "confidence": "VERIFIED"
         }
       ],
@@ -3731,11 +3800,11 @@
       "questionNumber": 62,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": ". 5 . 2 9—sin? If sin 8 = —., then what is the value of ee ? 13 2cos 6.sin 8",
+      "questionText": "If $\\sin\\theta = \\frac{5}{13}$, then what is the value of $\\frac{\\cos^2\\theta - \\sin^2\\theta}{2\\cos\\theta \\cdot \\sin\\theta}$?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": ". 5 . 2 9—sin? If sin 8 = —., then what is the value of ee ? 13 2cos 6.sin 8",
+          "content": "If $\\sin\\theta = \\frac{5}{13}$, then what is the value of $\\frac{\\cos^2\\theta - \\sin^2\\theta}{2\\cos\\theta \\cdot \\sin\\theta}$?",
           "confidence": "VERIFIED"
         }
       ],
@@ -4128,11 +4197,11 @@
       "questionNumber": 68,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "If sin @ = 1/2 and sin B = 1/2. then what is the value of cos (a + B)? (0 degree < a, 8 < 90 degree)",
+      "questionText": "If sinθ = 1/2 and sin B = 1/2. then what is the value of cos (a + B)? (0 degree < a, 8 < 90 degree)",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "If sin @ = 1/2 and sin B = 1/2. then what is the value of cos (a + B)? (0 degree < a, 8 < 90 degree)",
+          "content": "If sinθ = 1/2 and sin B = 1/2. then what is the value of cos (a + B)? (0 degree < a, 8 < 90 degree)",
           "confidence": "VERIFIED"
         }
       ],
@@ -4268,11 +4337,11 @@
       "questionNumber": 69,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "Ifa+b+c=1,ab+be+ca=—1 and abc =—1, then what is the value of a? +b? +079",
+      "questionText": "If $a + b + c = 1$, $ab + bc + ca = -1$ and $abc = -1$, then what is the value of $a^3 + b^3 + c^3$?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Ifa+b+c=1,ab+be+ca=—1 and abc =—1, then what is the value of a? +b? +079",
+          "content": "If $a + b + c = 1$, $ab + bc + ca = -1$ and $abc = -1$, then what is the value of $a^3 + b^3 + c^3$?",
           "confidence": "VERIFIED"
         }
       ],

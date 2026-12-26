@@ -3555,21 +3555,21 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "AOB = 300015, BOC = 300000, AOC = 600015",
-        "AOB = 300010, BOC = 300005, AOC = 600015",
-        "AOB = 300005, BOC = 300010, AOC = 600015",
-        "AOB = 300010, BOC = 300010, AOC = 600020"
+        "AOB = 30°00′15′′, BOC = 30°00′00′′, AOC = 60°00′15′′",
+        "AOB = 30°00′10′′, BOC = 30°00′05′′, AOC = 60°00′15′′",
+        "AOB = 30°00′05′′, BOC = 30°00′10′′, AOC = 60°00′15′′",
+        "AOB = 30°00′10′′, BOC = 30°00′10′′, AOC = 60°00′20′′"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "AOB = 300015, BOC = 300000, AOC = 600015",
+          "text": "AOB = 30°00′15′′, BOC = 30°00′00′′, AOC = 60°00′15′′",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "AOB = 300015, BOC = 300000, AOC = 600015",
+              "content": "AOB = 30°00′15′′, BOC = 30°00′00′′, AOC = 60°00′15′′",
               "confidence": "VERIFIED"
             }
           ],
@@ -3579,12 +3579,12 @@
         },
         {
           "id": "B",
-          "text": "AOB = 300010, BOC = 300005, AOC = 600015",
+          "text": "AOB = 30°00′10′′, BOC = 30°00′05′′, AOC = 60°00′15′′",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "AOB = 300010, BOC = 300005, AOC = 600015",
+              "content": "AOB = 30°00′10′′, BOC = 30°00′05′′, AOC = 60°00′15′′",
               "confidence": "VERIFIED"
             }
           ],
@@ -3594,12 +3594,12 @@
         },
         {
           "id": "C",
-          "text": "AOB = 300005, BOC = 300010, AOC = 600015",
+          "text": "AOB = 30°00′05′′, BOC = 30°00′10′′, AOC = 60°00′15′′",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "AOB = 300005, BOC = 300010, AOC = 600015",
+              "content": "AOB = 30°00′05′′, BOC = 30°00′10′′, AOC = 60°00′15′′",
               "confidence": "VERIFIED"
             }
           ],
@@ -3609,12 +3609,12 @@
         },
         {
           "id": "D",
-          "text": "AOB = 300010, BOC = 300010, AOC = 600020",
+          "text": "AOB = 30°00′10′′, BOC = 30°00′10′′, AOC = 60°00′20′′",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "AOB = 300010, BOC = 300010, AOC = 600020",
+              "content": "AOB = 30°00′10′′, BOC = 30°00′10′′, AOC = 60°00′20′′",
               "confidence": "VERIFIED"
             }
           ],
@@ -3666,11 +3666,11 @@
       "questionNumber": 31,
       "sectionId": "ge_a",
       "sectionName": "Part A: Common",
-      "questionText": "To reduce the slope distance (S) to an equivalent horizontal distance (H) as shown in the figure given below, the following independent observations were taken. 𝑆= 29.95 m \\pm 0.01 m; 𝜃= 430′ \\pm 10'\n\nThe required precision of computed horizontal distance is \\pm 0.005 m. Assume a \"balanced accuracy\" where the contribution to precision of the horizontal distance comes equally from the slope distance and angle measurements. The minimum number of angle observations to achieve the desired precision is\n\n(Given 1 radian = 206265 seconds)",
+      "questionText": "To reduce the slope distance (S) to an equivalent horizontal distance (H) as shown in the figure given below, the following independent observations were taken. 𝑆= 29.95 m \\pm 0.01 m; 𝜃= 4°30′ \\pm 10'\n\nThe required precision of computed horizontal distance is \\pm 0.005 m. Assume a \"balanced accuracy\" where the contribution to precision of the horizontal distance comes equally from the slope distance and angle measurements. The minimum number of angle observations to achieve the desired precision is\n\n(Given 1 radian = 206265 seconds)",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "To reduce the slope distance (S) to an equivalent horizontal distance (H) as shown in the figure given below, the following independent observations were taken. 𝑆= 29.95 m \\pm 0.01 m; 𝜃= 430′ \\pm 10'\n\nThe required precision of computed horizontal distance is \\pm 0.005 m. Assume a \"balanced accuracy\" where the contribution to precision of the horizontal distance comes equally from the slope distance and angle measurements. The minimum number of angle observations to achieve the desired precision is\n\n(Given 1 radian = 206265 seconds)",
+          "content": "To reduce the slope distance (S) to an equivalent horizontal distance (H) as shown in the figure given below, the following independent observations were taken. 𝑆= 29.95 m \\pm 0.01 m; 𝜃= 4°30′ \\pm 10'\n\nThe required precision of computed horizontal distance is \\pm 0.005 m. Assume a \"balanced accuracy\" where the contribution to precision of the horizontal distance comes equally from the slope distance and angle measurements. The minimum number of angle observations to achieve the desired precision is\n\n(Given 1 radian = 206265 seconds)",
           "confidence": "VERIFIED"
         },
         {
@@ -7765,11 +7765,11 @@
       "questionNumber": 67,
       "sectionId": "ge_b_s2",
       "sectionName": "Part B: Section II (Image Processing and Analysis)",
-      "questionText": "A one-dimensional normalized kernel \\(\\frac{1}{4}\\) 2 1  is convolved with an image to produce an intermediate result. The intermediate image of this operation is again convolved with the same kernel to produce a final result. The equivalent kernel to achieve the same final result in one step from the original image is given as",
+      "questionText": "A one-dimensional normalized kernel $\\frac{1}{4}[1\\quad 2\\quad 1]$ is convolved with an image to produce an intermediate result. The intermediate image of this operation is again convolved with the same kernel to produce a final result. The equivalent kernel to achieve the same final result in one step from the original image is given as",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "A one-dimensional normalized kernel \\(\\frac{1}{4}\\) 2 1  is convolved with an image to produce an intermediate result. The intermediate image of this operation is again convolved with the same kernel to produce a final result. The equivalent kernel to achieve the same final result in one step from the original image is given as",
+          "content": "A one-dimensional normalized kernel $\\frac{1}{4}[1\\quad 2\\quad 1]$ is convolved with an image to produce an intermediate result. The intermediate image of this operation is again convolved with the same kernel to produce a final result. The equivalent kernel to achieve the same final result in one step from the original image is given as",
           "confidence": "VERIFIED"
         }
       ],
@@ -7779,72 +7779,76 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "\\(\\frac{1}{16}\\) 4 6 4 1 ",
-        "\\(\\frac{1}{16}\\) 2 1 2 1 ",
-        "\\(\\frac{1}{8}\\) 2 4 2 1 ",
-        "\\(\\frac{1}{10}\\) 2 4 2 1 "
+        "$\\frac{1}{16}[1\\quad 4\\quad 6\\quad 4\\quad 1]$",
+        "$\\frac{1}{16}[1\\quad 2\\quad 1\\quad 2\\quad 1]$",
+        "$\\frac{1}{8}[1\\quad 2\\quad 4\\quad 2\\quad 1]$",
+        "$\\frac{1}{10}[1\\quad 2\\quad 4\\quad 2\\quad 1]$"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "\\(\\frac{1}{16}\\) 4 6 4 1 ",
+          "text": "$\\frac{1}{16}[1\\quad 4\\quad 6\\quad 4\\quad 1]$",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "\\(\\frac{1}{16}\\) 4 6 4 1 ",
+              "content": "$\\frac{1}{16}[1\\quad 4\\quad 6\\quad 4\\quad 1]$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "B",
-          "text": "\\(\\frac{1}{16}\\) 2 1 2 1 ",
+          "text": "$\\frac{1}{16}[1\\quad 2\\quad 1\\quad 2\\quad 1]$",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "\\(\\frac{1}{16}\\) 2 1 2 1 ",
+              "content": "$\\frac{1}{16}[1\\quad 2\\quad 1\\quad 2\\quad 1]$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "C",
-          "text": "\\(\\frac{1}{8}\\) 2 4 2 1 ",
+          "text": "$\\frac{1}{8}[1\\quad 2\\quad 4\\quad 2\\quad 1]$",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "\\(\\frac{1}{8}\\) 2 4 2 1 ",
+              "content": "$\\frac{1}{8}[1\\quad 2\\quad 4\\quad 2\\quad 1]$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "D",
-          "text": "\\(\\frac{1}{10}\\) 2 4 2 1 ",
+          "text": "$\\frac{1}{10}[1\\quad 2\\quad 4\\quad 2\\quad 1]$",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "\\(\\frac{1}{10}\\) 2 4 2 1 ",
+              "content": "$\\frac{1}{10}[1\\quad 2\\quad 4\\quad 2\\quad 1]$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         }
       ],
       "correctAnswer": "A",
@@ -8642,11 +8646,11 @@
       "questionNumber": 74,
       "sectionId": "ge_b_s2",
       "sectionName": "Part B: Section II (Image Processing and Analysis)",
-      "questionText": "For the following covariance matrix (_{ \\sum }) of a multispectral image, which of the statements is/are INCORRECT?\n\nb and-1 b and-2 b and-3\n\n\\(\\Sigma\\)= b and-2 b and-3 b and-1      14\n\n68 71 59 83 71\n\n40 59 68     ",
+      "questionText": "For the following covariance matrix (_{ \\sum }) of a multispectral image, which of the statements is/are INCORRECT?\n\nband-1 band-2 band-3\n\n$$\\Sigma = \\begin{bmatrix} 34.14 & 46.71 & 40.68 \\\\ 46.71 & 68.83 & 69.59 \\\\ 40.68 & 69.59 & 248.40 \\end{bmatrix}$$ (rows/columns: band-1, band-2, band-3)",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "For the following covariance matrix (_{ \\sum }) of a multispectral image, which of the statements is/are INCORRECT?\n\nb and-1 b and-2 b and-3\n\n\\(\\Sigma\\)= b and-2 b and-3 b and-1      14\n\n68 71 59 83 71\n\n40 59 68     ",
+          "content": "For the following covariance matrix (_{ \\sum }) of a multispectral image, which of the statements is/are INCORRECT?\n\nband-1 band-2 band-3\n\n$$\\Sigma = \\begin{bmatrix} 34.14 & 46.71 & 40.68 \\\\ 46.71 & 68.83 & 69.59 \\\\ 40.68 & 69.59 & 248.40 \\end{bmatrix}$$ (rows/columns: band-1, band-2, band-3)",
           "confidence": "VERIFIED"
         }
       ],
@@ -8656,72 +8660,76 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "b and-1 and b and-2 have maximum correlation",
-        "b and-2 and b and-3 are least correlated",
-        "b and-3 conveys the maximum information content",
-        "b and-1 conveys the minimum information content"
+        "band-1 and band-2 have maximum correlation",
+        "band-2 and band-3 are least correlated",
+        "band-3 conveys the maximum information content",
+        "band-1 conveys the minimum information content"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "b and-1 and b and-2 have maximum correlation",
+          "text": "band-1 and band-2 have maximum correlation",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "b and-1 and b and-2 have maximum correlation",
+              "content": "band-1 and band-2 have maximum correlation",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "B",
-          "text": "b and-2 and b and-3 are least correlated",
+          "text": "band-2 and band-3 are least correlated",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "b and-2 and b and-3 are least correlated",
+              "content": "band-2 and band-3 are least correlated",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "C",
-          "text": "b and-3 conveys the maximum information content",
+          "text": "band-3 conveys the maximum information content",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "b and-3 conveys the maximum information content",
+              "content": "band-3 conveys the maximum information content",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "D",
-          "text": "b and-1 conveys the minimum information content",
+          "text": "band-1 conveys the minimum information content",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "b and-1 conveys the minimum information content",
+              "content": "band-1 conveys the minimum information content",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         }
       ],
       "correctAnswer": "B",

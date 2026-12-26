@@ -518,4 +518,310 @@ describe('Reported Questions Repair Fidelity Test Suite (21 Reports)', () => {
       });
     });
   });
+
+  // =========================================================================
+  // Open Reports #1–#7, Similar Defects & Corpus-Wide Fidelity Invariants
+  // =========================================================================
+  describe('Open Reports (#1–#7), Sibling Repairs & Corpus Invariants', () => {
+    const examsDir = path.resolve(__dirname, '../data/exams');
+    const loadPaper = (filename: string) =>
+      JSON.parse(fs.readFileSync(path.join(examsDir, filename), 'utf8'));
+    const findQ = (filename: string, questionNumber: number) =>
+      (loadPaper(filename).questions as any[]).find((q) => q.questionNumber === questionNumber);
+
+    it('verifies Report #1 (ssc-chsl-2024-02jul-s4-q53) stem, bonus Option A fix, and KaTeX rendering', () => {
+      const q = findQ('ssc-chsl-2024-02jul-s4.json', 53);
+      expect(q.questionText).toContain('\\frac{3}{2}');
+      expect(q.questionText).toContain('\\frac{25}{44}');
+      expect(q.questionText).toContain('\\frac{33}{15}');
+      expect(q.options).toEqual(['$\\frac{1}{2}$', '$\\frac{6}{5}$', '$\\frac{5}{6}$', '$\\frac{2}{3}$']);
+      expect(q.correctAnswer).toBe('B');
+      const { container } = render(<LatexRenderer content={q.questionText} />);
+      expect(container.querySelectorAll('.katex').length).toBeGreaterThan(0);
+    });
+
+    it('verifies Report #2 (ssc-chsl-2019-03jul-s2-q70) preserves blank-option provenance and KaTeX', () => {
+      const q = findQ('ssc-chsl-2019-03jul-s2.json', 70);
+      expect(q.options[0]).toBe('$\\frac{47}{8}$');
+      expect(q.options[1]).toContain('omitted in official source PDF');
+      expect(q.options[2]).toContain('omitted in official source PDF');
+      expect(q.options[3]).toBe('$\\frac{41}{4}$');
+      expect(q.verificationStatus).toBe('REVIEW_REQUIRED');
+      expect(q.richOptions.every((ro: any) => ro.displayMode === 'TEXT_ONLY' && ro.imageUrl === null && ro.contentBlocks?.length > 0)).toBe(true);
+      const { container } = render(<LatexRenderer content={q.questionText} />);
+      expect(container.querySelectorAll('.katex').length).toBeGreaterThan(0);
+      const { container: optContainer } = render(
+        <OptionContentRenderer
+          blocks={q.richOptions[0].contentBlocks}
+          fallbackText={q.richOptions[0].text}
+          image={q.richOptions[0].imageUrl}
+          displayMode={q.richOptions[0].displayMode}
+        />
+      );
+      expect(optContainer.querySelectorAll('.katex').length).toBeGreaterThan(0);
+    });
+
+    it('verifies Reports #3–#7 are repaired and match official keys', () => {
+      const q3 = findQ('ssc-chsl-2023-04aug-s4.json', 50);
+      expect(q3.questionText).toContain('FCMJ');
+      expect(q3.questionText).toContain('MUAG');
+      expect(q3.questionText).not.toContain('FCM)');
+      expect(q3.questionText).not.toContain('MUTAG');
+
+      const q4 = findQ('ssc-chsl-2024-11jul-s4.json', 32);
+      expect(q4.questionText).toContain('125 ÷ 5 + 19 – 190 × 19 = ?');
+
+      const q5 = findQ('ssc-chsl-2024-11jul-s4.json', 28);
+      expect(q5.options).toEqual(['VIII', 'VI', 'X', 'VII']);
+
+      const q6 = findQ('ssc-chsl-2025-15nov-s3.json', 47);
+      expect(q6.options).toEqual(['G18', 'G21', 'G20', 'H21']);
+      expect(q6.correctAnswer).toBe('B');
+
+      const q7 = findQ('ssc-chsl-2025-15nov-s1.json', 39);
+      expect(q7.explanation).toContain('4²');
+      expect(q7.explanation).toContain('7²');
+      expect(q7.explanation).toContain('9²');
+      expect(q7.explanation).not.toMatch(/\n2\n2\n2\s*$/);
+    });
+
+    it('verifies SSC CHSL 2025 sibling math and option-leak fixes', () => {
+      const q5 = findQ('ssc-chsl-2025-10apr-s1-tier2.json', 5);
+      expect(q5.questionText).toContain('45^2 + 28^2 + 53^2');
+
+      const q7 = findQ('ssc-chsl-2025-10apr-s1-tier2.json', 7);
+      expect(q7.options.join(' ')).toContain('\\sqrt[3]{3}');
+
+      for (const qn of [32, 51, 52, 55]) {
+        const q = findQ('ssc-chsl-2025-10apr-s1-tier2.json', qn);
+        expect(q.options[3]).not.toMatch(/\bAns\.?\s*\(?[A-D1-4]\)?/);
+      }
+
+      const q48 = findQ('ssc-chsl-2025-13nov-s2.json', 48);
+      expect(JSON.stringify(q48)).not.toContain('\ue020');
+
+      const q57 = findQ('ssc-chsl-2025-14nov-s3.json', 57);
+      expect(q57.questionText).toContain('7');
+      expect(q57.questionText).toContain('25');
+
+      const q51 = findQ('ssc-chsl-2025-17nov-s1.json', 51);
+      expect(JSON.stringify(q51.options)).toContain('10388.48');
+
+      const q59 = findQ('ssc-chsl-2025-17nov-s1.json', 59);
+      expect(q59.options).toEqual(['60 km/h', '$65\\frac{2}{3}$ km/h', '$66\\frac{2}{3}$ km/h', '$67\\frac{2}{3}$ km/h']);
+
+      const q71 = findQ('ssc-chsl-2025-21nov-s3.json', 71);
+      expect(q71.questionText).toContain('64');
+    });
+
+    it('verifies Step 3A/3B math, Gujarati-leak, key-skew, and bonus PDF repairs', () => {
+      expect(findQ('ssc-chsl-2019-03jul-s2.json', 55).correctAnswer).toBe('B');
+      expect(findQ('ssc-chsl-2019-03jul-s2.json', 58).options).toEqual(['₹8,500', '₹8,000', '₹7,600', '₹8,400']);
+      expect(findQ('ssc-chsl-2019-03jul-s2.json', 58).correctAnswer).toBe('B');
+      expect(findQ('ssc-chsl-2019-03jul-s2.json', 66).correctAnswer).toBe('D');
+      expect(findQ('ssc-chsl-2019-03jul-s2.json', 72).correctAnswer).toBe('D');
+      expect(findQ('ssc-chsl-2019-03jul-s2.json', 4).correctAnswer).toBe('B');
+      expect(findQ('ssc-chsl-2019-04jul-s3.json', 2).correctAnswer).toBe('D');
+      expect(findQ('ssc-chsl-2019-04jul-s3.json', 67).correctAnswer).toBe('C');
+      expect(findQ('ssc-chsl-2019-04jul-s3.json', 98).correctAnswer).toBe('D');
+      expect(findQ('ssc-chsl-2019-08jul-s1.json', 52).correctAnswer).toBe('D');
+      expect(findQ('ssc-chsl-2019-08jul-s1.json', 75).correctAnswer).toBe('B');
+      expect(findQ('ssc-chsl-2019-09jul-s3.json', 3).correctAnswer).toBe('B');
+      expect(findQ('ssc-chsl-2019-09jul-s3.json', 67).options[1]).toContain('observer on the circle');
+      expect(findQ('ssc-chsl-2019-09jul-s3.json', 99).correctAnswer).toBe('C');
+
+      const q17m = findQ('ssc-chsl-2022-17mar-s3.json', 53);
+      expect(q17m.options).toEqual(['$4\\sqrt{2}$', '$3\\sqrt{2}$', '$2\\sqrt{2}$', '$5\\sqrt{2}$']);
+
+      const q20m = findQ('ssc-chsl-2022-20mar-s4.json', 72);
+      expect(q20m.questionText).toContain('1156 cm²');
+      expect(q20m.options).toEqual(['16 : 7', '19 : 5', '17 : 5', '21 : 19']);
+      expect(q20m.correctAnswer).toBe('C');
+
+      const qGuj = findQ('ssc-chsl-2023-07aug-s3.json', 72);
+      expect(qGuj.questionText).not.toMatch(/[\u0A80-\u0AFF]/);
+      expect(qGuj.options).toEqual(['2', '4', '1', '3']);
+
+      const q08s3 = findQ('ssc-chsl-2023-08aug-s3.json', 53);
+      expect(q08s3.options[3]).toBe('$\\frac{11}{36}$');
+      expect(q08s3.correctAnswer).toBe('D');
+
+      const qt2 = findQ('ssc-chsl-2023-10jan-s1-tier2.json', 25);
+      expect(qt2.options).toEqual(['56', '42', '$\\sqrt[3]{42}$', '$42^3$']);
+      expect(qt2.correctAnswer).toBe('B');
+
+      expect(findQ('ssc-chsl-2024-09jul-s4.json', 52).questionText).toContain('3136\\pi');
+      expect(findQ('ssc-chsl-2024-10jul-s4.json', 66).questionText).toContain('\\frac{8}{12}');
+      expect(findQ('ssc-chsl-2024-11jul-s4.json', 55).questionText).toContain('△ABC');
+      expect(findQ('ssc-chsl-2024-11jul-s4.json', 55).questionText).toContain('△ABL');
+
+      // GATE PUA + DUP_OPT repairs
+      expect(findQ('gate-2023-bm.json', 7).options[0]).toContain('x^2 2^{-|x|}');
+      expect(findQ('gate-2023-ee.json', 7).options[1]).toContain('x 2^{-|x|}');
+      expect(findQ('gate-2025-ec.json', 40).options[0]).toContain('\\begin{bmatrix}');
+      expect(findQ('gate-2025-ec.json', 40).options[3]).toContain('1/3');
+      expect(findQ('gate-2025-ge.json', 56).options[2]).toContain('\\tan\\alpha_2 - \\tan\\alpha_1');
+      expect(findQ('gate-2025-in.json', 29).options[1]).toBe('\\(A + BC\\)');
+      expect(findQ('gate-2025-ce-1.json', 53).questionText).not.toContain('ത');
+
+      // Full-corpus pass: LaTeX, trigq, vpow, starplus, 2019 single-key fixes, and non-English flags
+      expect(findQ('gate-2025-in.json', 27).questionText).toContain('s^3 + 5s^2 + 3s + 22');
+      expect(findQ('gate-2025-ec.json', 5).verificationStatus).toBe('REVIEW_REQUIRED');
+      expect(findQ('gate-2025-da.json', 25).options[0]).toContain('\\mathbb{R}^{n}');
+      expect(findQ('gate-2025-ee.json', 36).options[0]).toContain('\\begin{cases}');
+      expect(findQ('gate-2025-st.json', 43).options[0]).toContain('\\begin{cases}');
+      expect(findQ('gate-2024-cs-1.json', 23).options[0]).toContain('\\overline{L_2}');
+      expect(findQ('gate-2023-ey.json', 13).questionText).toContain('\\bar{X}_1');
+      expect(findQ('gate-2023-st.json', 59).questionText).toContain('\\begin{bmatrix}');
+      expect(findQ('gate-2025-cy.json', 56).questionText).toContain('\\psi_{1,4,1}');
+      expect(findQ('gate-2025-gg-2.json', 61).questionText).toContain('\\frac{L\\sqrt{3}}{2}');
+      expect(findQ('ssc-chsl-2025-21nov-s1.json', 32).questionText).toContain('\\frac{8}{');
+      expect(findQ('ssc-chsl-2025-21nov-s1.json', 50).questionText).toContain('\\frac{4}{');
+
+      expect(findQ('ssc-chsl-2019-05jul-s1.json', 76).correctAnswer).toBe('A');
+      expect(findQ('ssc-chsl-2019-05jul-s1.json', 82).correctAnswer).toBe('A');
+      expect(findQ('ssc-chsl-2019-05jul-s1.json', 99).correctAnswer).toBe('A');
+      expect(findQ('ssc-chsl-2019-10jul-s3.json', 8).correctAnswer).toBe('A');
+      expect(findQ('ssc-chsl-2019-11jul-s2.json', 11).correctAnswer).toBe('A');
+      expect(findQ('ssc-chsl-2019-11jul-s2.json', 79).correctAnswer).toBe('A');
+      expect(findQ('ssc-chsl-2019-11jul-s2.json', 83).correctAnswer).toBe('A');
+      expect(findQ('ssc-chsl-2019-11jul-s2.json', 98).correctAnswer).toBe('A');
+
+      expect(findQ('ssc-chsl-2019-11jul-s2.json', 57).questionText).toContain('\\cos\\alpha_{20}');
+      expect(findQ('ssc-chsl-2020-12oct-s2.json', 31).questionText).toContain('[{(32 × 24)');
+      expect(findQ('ssc-chsl-2020-15oct-s2.json', 32).questionText).toContain('12 * 3 * 6 * 8 * 4');
+      expect(findQ('ssc-chsl-2021-10jun-s1.json', 60).options[0]).toBe('$\\sqrt{2} - 1$');
+      expect(findQ('ssc-chsl-2023-03aug-s1.json', 59).options[1]).toBe('15°');
+      expect(findQ('ssc-chsl-2023-07aug-s1.json', 56).options[3]).toBe('$\\tan^2\\theta \\cos^2\\theta$');
+      expect(findQ('ssc-chsl-2023-14aug-s3.json', 71).options[1]).toBe('$\\frac{1}{\\sin^2 A(1 - \\sin^2 A)}$');
+      expect(findQ('ssc-chsl-2022-02nov-s1-tier2.json', 6).questionText).toContain('\\cos^4 A - 3\\cos^2 A');
+      expect(findQ('ssc-chsl-2023-02nov-s1-tier2.json', 6).questionText).toContain('\\cos^4 A - 3\\cos^2 A');
+      expect(findQ('ssc-chsl-2021-09jun-s1.json', 63).options).toEqual([
+        '$33\\frac{4}{9}$',
+        '$31\\frac{5}{7}$',
+        '$27\\frac{3}{7}$',
+        '$34\\frac{2}{5}$',
+      ]);
+      expect(findQ('ssc-chsl-2024-03jul-s2.json', 51).options[1]).toBe('$\\frac{660}{7}\\text{ cm}^2$');
+      expect(findQ('ssc-chsl-2024-04jul-s3.json', 59).questionText).toContain('2x^3 - 3x^2 + 6x - 4');
+      expect(findQ('ssc-chsl-2023-04aug-s3.json', 66).verificationStatus).toBe('REVIEW_REQUIRED');
+      expect(findQ('ssc-chsl-2023-07aug-s3.json', 26).verificationStatus).toBe('REVIEW_REQUIRED');
+      expect(findQ('ssc-chsl-2019-04jul-s1.json', 50).verificationStatus).toBe('REVIEW_REQUIRED');
+    });
+
+    it('enforces corpus-wide integrity invariants across all exam JSON files', () => {
+      const files = fs.readdirSync(examsDir).filter((f) => f.endsWith('.json')).sort();
+      expect(files.length).toBeGreaterThanOrEqual(400);
+
+      const puaHits: string[] = [];
+      const invisibleOrReplacementHits: string[] = [];
+      const ligatureHits: string[] = [];
+      const ansLeakHits: string[] = [];
+      const gujaratiHits: string[] = [];
+      const v19JunkHits: string[] = [];
+      const dupGateOrChsl23Hits: string[] = [];
+      const skewedNonGatePapers: string[] = [];
+      const richOptSchemaHits: string[] = [];
+      const ctrlCharHits: string[] = [];
+      const trigThetaOcrHits: string[] = [];
+      const explKeyMismatchHits: string[] = [];
+      const latexDelimHits: string[] = [];
+      const pdfBleedHits: string[] = [];
+
+      for (const file of files) {
+        const data = JSON.parse(fs.readFileSync(path.join(examsDir, file), 'utf8'));
+        const qs: any[] = data.questions || [];
+        const isGate = file.startsWith('gate-');
+        const isChsl2019 = file.startsWith('ssc-chsl-2019-');
+        const isChsl2023 = file.startsWith('ssc-chsl-2023-');
+
+        if (!isGate) {
+          const counts: Record<string, number> = { A: 0, B: 0, C: 0, D: 0 };
+          let mcqTotal = 0;
+          for (const q of qs) {
+            if (counts[q.correctAnswer] !== undefined) {
+              counts[q.correctAnswer]++;
+              mcqTotal++;
+            }
+          }
+          if (mcqTotal >= 20) {
+            const maxShare = Math.max(...Object.values(counts)) / mcqTotal;
+            if (maxShare > 0.45) {
+              skewedNonGatePapers.push(`${file}:${maxShare.toFixed(2)}`);
+            }
+          }
+        }
+
+        for (const q of qs) {
+          const opts = (q.options || []).map((o: any) => String(o).trim());
+          const blob = [q.questionText || '', q.explanation || '', ...opts].join(' ');
+          if (/[\uE000-\uF8FF]/.test(blob)) puaHits.push(q.id);
+          if (/\u2061|\uFFFD/.test(blob)) invisibleOrReplacementHits.push(q.id);
+          if (/[\uFB00-\uFB06]/.test(blob)) ligatureHits.push(q.id);
+          if (/[\u0A80-\u0AFF]/.test(blob)) gujaratiHits.push(q.id);
+          if (opts.some((o: string) => /\bAns\.?\s*\(?[A-D1-4]\)?\.?\s*$/.test(o))) {
+            ansLeakHits.push(q.id);
+          }
+          if (isChsl2019 && opts.some((o: string) => ['v', 'x', '✓', '✗'].includes(o))) {
+            v19JunkHits.push(q.id);
+          }
+          if (
+            (isGate || isChsl2023) &&
+            opts.length === 4 &&
+            opts.every((o: string) => o !== '') &&
+            new Set(opts).size < 4
+          ) {
+            dupGateOrChsl23Hits.push(q.id);
+          }
+          for (const ro of (q.richOptions || [])) {
+            if (ro && (ro.type === 'TEXT_ONLY' || ('label' in ro && !ro.id))) {
+              richOptSchemaHits.push(q.id);
+              break;
+            }
+          }
+          // Control characters (excluding \n, \r, \t)
+          // eslint-disable-next-line no-control-regex
+          if (/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f]/.test(blob)) {
+            ctrlCharHits.push(q.id);
+          }
+          const stemAndOpts = [q.questionText || '', ...opts].join(' ');
+          if (/\b(?:sin|cos|tan|cot|sec|cosec|csc)\s*[®@©Ø¢]/i.test(stemAndOpts)) {
+            trigThetaOcrHits.push(q.id);
+          }
+          if (['A', 'B', 'C', 'D'].includes(q.correctAnswer)) {
+            const m = String(q.explanation || '').match(/(?:is|confirms)\s+Option\s*\(?([A-D])\)?(?:\s|\.|,|$|\()/);
+            if (m && m[1] !== q.correctAnswer) {
+              explKeyMismatchHits.push(`${q.id}:${q.correctAnswer}!=${m[1]}`);
+            }
+          }
+          for (const field of [String(q.questionText || ''), ...opts]) {
+            const openCnt = (field.match(/\\\(/g) || []).length;
+            const closeCnt = (field.match(/\\\)/g) || []).length;
+            if (openCnt !== closeCnt || /\\\([^)]*\\\(/.test(field)) {
+              latexDelimHits.push(q.id);
+              break;
+            }
+          }
+          if (/Page\s+\d+\s+of\s+\d+|Carry\s+(?:ONE|TWO)\s+marks?\s+[Ee]ach|Q\.\s*\d+\s*<u>/i.test(stemAndOpts)) {
+            pdfBleedHits.push(q.id);
+          }
+        }
+      }
+
+      expect(puaHits).toEqual([]);
+      expect(invisibleOrReplacementHits).toEqual([]);
+      expect(ligatureHits).toEqual([]);
+      expect(ansLeakHits).toEqual([]);
+      expect(gujaratiHits).toEqual([]);
+      expect(v19JunkHits).toEqual([]);
+      expect(dupGateOrChsl23Hits).toEqual([]);
+      expect(skewedNonGatePapers).toEqual([]);
+      expect(richOptSchemaHits).toEqual([]);
+      expect(ctrlCharHits).toEqual([]);
+      expect(trigThetaOcrHits).toEqual([]);
+      expect(explKeyMismatchHits).toEqual([]);
+      expect(latexDelimHits).toEqual([]);
+      expect(pdfBleedHits).toEqual([]);
+    });
+  });
 });

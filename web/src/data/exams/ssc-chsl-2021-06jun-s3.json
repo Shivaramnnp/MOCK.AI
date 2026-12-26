@@ -3312,11 +3312,11 @@
       "questionNumber": 55,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "Find the value of ¥ 2 + V3 + V¥2- /3.",
+      "questionText": "Find the value of $\\sqrt{2 + \\sqrt{3}} + \\sqrt{2 - \\sqrt{3}}$.",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Find the value of ¥ 2 + V3 + V¥2- /3.",
+          "content": "Find the value of $\\sqrt{2 + \\sqrt{3}} + \\sqrt{2 - \\sqrt{3}}$.",
           "confidence": "VERIFIED"
         }
       ],
@@ -3324,13 +3324,81 @@
         "text"
       ],
       "options": [
-        "√6",
-        "2√3",
-        "2√2",
+        "$\\sqrt{6}$",
+        "$2\\sqrt{3}$",
+        "$2\\sqrt{2}$",
         "6"
       ],
       "optionImages": null,
-      "richOptions": null,
+      "richOptions": [
+        {
+          "text": "$\\sqrt{6}$",
+          "imageUrl": null,
+          "id": "A",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "math",
+              "latex": "\\sqrt{6}",
+              "content": "$\\sqrt{6}$",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "math"
+          ]
+        },
+        {
+          "text": "$2\\sqrt{3}$",
+          "imageUrl": null,
+          "id": "B",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "math",
+              "latex": "2\\sqrt{3}",
+              "content": "$2\\sqrt{3}$",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "math"
+          ]
+        },
+        {
+          "text": "$2\\sqrt{2}$",
+          "imageUrl": null,
+          "id": "C",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "math",
+              "latex": "2\\sqrt{2}",
+              "content": "$2\\sqrt{2}$",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "math"
+          ]
+        },
+        {
+          "text": "6",
+          "imageUrl": null,
+          "id": "D",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "6",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        }
+      ],
       "correctAnswer": "A",
       "correctAnswerIndex": 0,
       "explanation": "The official answer key provided by Staff Selection Commission is Option (A).",

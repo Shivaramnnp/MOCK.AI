@@ -83,6 +83,10 @@ describe('Persistent Test Session & Resume System (Integration Flow)', () => {
     expect(savedSessions).toHaveLength(1);
     const savedSession = savedSessions[0];
     expect(savedSession.status).toBe('PAUSED');
+    expect(savedSession.sectionalTimerEnabled).toBe(true);
+    expect(savedSession.timerMode).toBe('standard');
+    expect(savedSession.activeSectionIndex).toBe(0);
+    expect(savedSession.sectionTimeRemainingSeconds).toBeGreaterThan(0);
     expect(savedSession.currentQuestionIndex).toBe(2); // 0-indexed Q3
     expect(savedSession.userAnswers[0]).toBe(1); // Option B index 1
     expect(savedSession.questionStatuses[0]).toBe('ANSWERED');
@@ -122,7 +126,7 @@ describe('Persistent Test Session & Resume System (Integration Flow)', () => {
     expect(handleResume).toHaveBeenCalledWith(savedSession);
 
     // 8. Re-render PlayerScreen with resumed session (simulating app resume)
-    render(
+    const resumedView = render(
       <CompetitiveExamPlayerScreen
         paper={paper}
         initialSession={savedSession}
@@ -145,8 +149,36 @@ describe('Persistent Test Session & Resume System (Integration Flow)', () => {
     const entomologistOption = screen.getByText('Entomologist').closest('div');
     expect(entomologistOption).toBeDefined();
 
-    // 9. Submit examination
-    const submitExamBtn = screen.getByRole('button', { name: /Submit Examination/i });
+    // Submit is locked during Section 1 for SSC CHSL
+    const lockedSubmitBtn = screen.getByRole('button', { name: /Submit Examination/i }) as HTMLButtonElement;
+    expect(lockedSubmitBtn.disabled).toBe(true);
+
+    // 9. Advance persisted session to the final section (General Awareness) and submit examination
+    resumedView.unmount();
+    const finalSectionSession: ExamTestSession = {
+      ...savedSession,
+      activeSectionIndex: 3,
+      currentSectionId: 'general_awareness',
+      currentQuestionIndex: 75,
+      lockedSectionIds: ['english', 'reasoning', 'quant'],
+      sectionExpiresAt: Date.now() + 900_000,
+      sectionTimeRemainingSeconds: 900,
+      timeRemainingSeconds: 900,
+    };
+    ExamService.saveActiveSession(finalSectionSession);
+
+    render(
+      <CompetitiveExamPlayerScreen
+        paper={paper}
+        initialSession={finalSectionSession}
+        userId={mockProfile.uid}
+        onExit={handleExit}
+        onSubmit={handleSubmit}
+      />
+    );
+
+    const submitExamBtn = screen.getByRole('button', { name: /Submit Examination/i }) as HTMLButtonElement;
+    expect(submitExamBtn.disabled).toBe(false);
     fireEvent.click(submitExamBtn);
 
     // Confirm submission modal
@@ -157,6 +189,7 @@ describe('Persistent Test Session & Resume System (Integration Flow)', () => {
     const finalSession = handleSubmit.mock.calls[0][0] as ExamTestSession;
     expect(finalSession.status).toBe('COMPLETED');
     expect(finalSession.result).toBeDefined();
+    expect(finalSession.result?.correctCount).toBe(1);
 
     // 10. Verify session is no longer active in Continue Test list
     const remainingActive = await ExamSessionService.getActiveSessionsForUser(mockProfile.uid);

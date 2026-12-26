@@ -102,9 +102,14 @@ describe('Stage 1 — Staff Paper Testing Centre & Defect Logging Test Suite', (
       await waitFor(() => {
         expect(screen.getByText(/total papers/i)).toBeDefined();
         expect(screen.getByPlaceholderText(/search papers by name/i)).toBeDefined();
+        expect(screen.getByText(/showing 1–24 of/i)).toBeDefined();
       });
 
-      // SSC CHSL 2019 paper is listed
+      // Paginated to 24 cards per page; filtering surfaces SSC CHSL 2019 paper
+      expect(screen.getAllByRole('button', { name: /start testing|resume testing/i })).toHaveLength(24);
+      fireEvent.change(screen.getByPlaceholderText(/search papers by name/i), {
+        target: { value: '01 Jul 2019' },
+      });
       expect(await screen.findByText(/01 Jul 2019/i)).toBeDefined();
     });
 

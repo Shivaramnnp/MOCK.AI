@@ -815,76 +815,80 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "\\(f ( ) x = x ^{2}2^{x} -\\)",
-        "\\(f ( ) x = x ^{.}2^{x} -\\)",
-        "\\(f ( ) x = x 2^{x} -\\)",
-        "\\(f ( ) x = x ^{.}2^{x} -\\)"
+        "\\(f(x) = x^2 2^{-|x|}\\)",
+        "\\(f(x) = x 2^{-|x|}\\)",
+        "\\(f(x) = |x| 2^{-x}\\)",
+        "\\(f(x) = x 2^{-x}\\)"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "\\(f ( ) x = x ^{2}2^{x} -\\)",
+          "text": "\\(f(x) = x^2 2^{-|x|}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "f ( ) x = x ^{2}2^{x} -",
-              "content": "\\(f ( ) x = x ^{2}2^{x} -\\)",
+              "latex": "f(x) = x^2 2^{-|x|}",
+              "content": "\\(f(x) = x^2 2^{-|x|}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "math"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "B",
-          "text": "\\(f ( ) x = x ^{.}2^{x} -\\)",
+          "text": "\\(f(x) = x 2^{-|x|}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "f ( ) x = x ^{.}2^{x} -",
-              "content": "\\(f ( ) x = x ^{.}2^{x} -\\)",
+              "latex": "f(x) = x 2^{-|x|}",
+              "content": "\\(f(x) = x 2^{-|x|}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "math"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "C",
-          "text": "\\(f ( ) x = x 2^{x} -\\)",
+          "text": "\\(f(x) = |x| 2^{-x}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "f ( ) x = x 2^{x} -",
-              "content": "\\(f ( ) x = x 2^{x} -\\)",
+              "latex": "f(x) = |x| 2^{-x}",
+              "content": "\\(f(x) = |x| 2^{-x}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "math"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "D",
-          "text": "\\(f ( ) x = x ^{.}2^{x} -\\)",
+          "text": "\\(f(x) = x 2^{-x}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "f ( ) x = x ^{.}2^{x} -",
-              "content": "\\(f ( ) x = x ^{.}2^{x} -\\)",
+              "latex": "f(x) = x 2^{-x}",
+              "content": "\\(f(x) = x 2^{-x}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "math"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         }
       ],
       "correctAnswer": "B",
@@ -923,7 +927,8 @@
         "confidence": 0.7,
         "reviewNotes": "Automated classification: GATE General Aptitude syllabus"
       },
-      "topic": "Verbal Aptitude"
+      "topic": "Verbal Aptitude",
+      "verificationStatus": "VERIFIED"
     },
     {
       "id": "gate-2023-ee-q8",
@@ -1053,11 +1058,11 @@
       "questionNumber": 9,
       "sectionId": "ga",
       "sectionName": "General Aptitude",
-      "questionText": "The digit in the unit's place of the product 999 3  7 1000 is _______.",
+      "questionText": "The digit in the unit's place of the product \\(3^{999} \\times 7^{1000}\\) is _______.",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "The digit in the unit's place of the product 999 3  7 1000 is _______.",
+          "content": "The digit in the unit's place of the product \\(3^{999} \\times 7^{1000}\\) is _______.",
           "confidence": "VERIFIED"
         }
       ],
@@ -2695,11 +2700,11 @@
       "questionNumber": 22,
       "sectionId": "ee_core",
       "sectionName": "Electrical Engineering",
-      "questionText": "The four stator conductors (A, A, B and B) of a rotating machine are carrying DC currents of the same value, the directions of which are shown in the figure (i). The rotor coils a-a and b-b are formed by connecting the back ends of conductors 'a' and 'a' and 'b' and 'b', respectively, as shown in figure (ii). The e.m.f. induced in coil a-a and coil b-b are denoted by E_{a-a} and E_{b-b}, respectively. If the rotor is rotated at uniform angular speed \\(\\omega\\) rad/s in the clockwise direction then which of the following correctly describes the E_{a-a} and E_{b-b} ?",
+      "questionText": "The four stator conductors (A, A′, B and B′) of a rotating machine are carrying DC currents of the same value, the directions of which are shown in the figure (i). The rotor coils a-a′ and b-b′ are formed by connecting the back ends of conductors 'a' and 'a′' and 'b' and 'b′', respectively, as shown in figure (ii). The e.m.f. induced in coil a-a′ and coil b-b′ are denoted by E_{a-a′} and E_{b-b′}, respectively. If the rotor is rotated at uniform angular speed \\(\\omega\\) rad/s in the clockwise direction then which of the following correctly describes the E_{a-a′} and E_{b-b′} ?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "The four stator conductors (A, A, B and B) of a rotating machine are carrying DC currents of the same value, the directions of which are shown in the figure (i). The rotor coils a-a and b-b are formed by connecting the back ends of conductors 'a' and 'a' and 'b' and 'b', respectively, as shown in figure (ii). The e.m.f. induced in coil a-a and coil b-b are denoted by E_{a-a} and E_{b-b}, respectively. If the rotor is rotated at uniform angular speed \\(\\omega\\) rad/s in the clockwise direction then which of the following correctly describes the E_{a-a} and E_{b-b} ?",
+          "content": "The four stator conductors (A, A′, B and B′) of a rotating machine are carrying DC currents of the same value, the directions of which are shown in the figure (i). The rotor coils a-a′ and b-b′ are formed by connecting the back ends of conductors 'a' and 'a′' and 'b' and 'b′', respectively, as shown in figure (ii). The e.m.f. induced in coil a-a′ and coil b-b′ are denoted by E_{a-a′} and E_{b-b′}, respectively. If the rotor is rotated at uniform angular speed \\(\\omega\\) rad/s in the clockwise direction then which of the following correctly describes the E_{a-a′} and E_{b-b′} ?",
           "confidence": "VERIFIED"
         },
         {
@@ -2715,21 +2720,21 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "\\(E_{a-a}\\) and \\(E_{b-b}\\) have finite magnitudes and are in the same phase",
-        "Ea-a and Eb-b have finite magnitudes with Eb-b leading Ea-a",
-        "Ea-a and Eb-b have finite magnitudes with Ea-a leading Eb-b",
-        "\\(E_{a-a} = E_{b-b} = 0\\)"
+        "\\(E_{a-a′}\\) and \\(E_{b-b′}\\) have finite magnitudes and are in the same phase",
+        "Ea-a′ and Eb-b′ have finite magnitudes with Eb-b′ leading Ea-a′",
+        "Ea-a′ and Eb-b′ have finite magnitudes with Ea-a′ leading Eb-b′",
+        "\\(E_{a-a′} = E_{b-b′} = 0\\)"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "\\(E_{a-a}\\) and \\(E_{b-b}\\) have finite magnitudes and are in the same phase",
+          "text": "\\(E_{a-a′}\\) and \\(E_{b-b′}\\) have finite magnitudes and are in the same phase",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "\\(E_{a-a}\\) and \\(E_{b-b}\\) have finite magnitudes and are in the same phase",
+              "content": "\\(E_{a-a′}\\) and \\(E_{b-b′}\\) have finite magnitudes and are in the same phase",
               "confidence": "VERIFIED"
             }
           ],
@@ -2739,12 +2744,12 @@
         },
         {
           "id": "B",
-          "text": "Ea-a and Eb-b have finite magnitudes with Eb-b leading Ea-a",
+          "text": "Ea-a′ and Eb-b′ have finite magnitudes with Eb-b′ leading Ea-a′",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "Ea-a and Eb-b have finite magnitudes with Eb-b leading Ea-a",
+              "content": "Ea-a′ and Eb-b′ have finite magnitudes with Eb-b′ leading Ea-a′",
               "confidence": "VERIFIED"
             }
           ],
@@ -2754,12 +2759,12 @@
         },
         {
           "id": "C",
-          "text": "Ea-a and Eb-b have finite magnitudes with Ea-a leading Eb-b",
+          "text": "Ea-a′ and Eb-b′ have finite magnitudes with Ea-a′ leading Eb-b′",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "Ea-a and Eb-b have finite magnitudes with Ea-a leading Eb-b",
+              "content": "Ea-a′ and Eb-b′ have finite magnitudes with Ea-a′ leading Eb-b′",
               "confidence": "VERIFIED"
             }
           ],
@@ -2769,13 +2774,13 @@
         },
         {
           "id": "D",
-          "text": "\\(E_{a-a} = E_{b-b} = 0\\)",
+          "text": "\\(E_{a-a′} = E_{b-b′} = 0\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "E_{a-a} = E_{b-b} = 0",
-              "content": "\\(E_{a-a} = E_{b-b} = 0\\)",
+              "latex": "E_{a-a′} = E_{b-b′} = 0",
+              "content": "\\(E_{a-a′} = E_{b-b′} = 0\\)",
               "confidence": "VERIFIED"
             }
           ],
@@ -3215,72 +3220,76 @@
       "confidence": "VERIFIED",
       "questionType": "MSQ",
       "options": [
-        "P Q",
-        "P Q",
-        "P Q",
-        "P Q"
+        "[Option A figure — see source paper]",
+        "[Option B figure — see source paper]",
+        "[Option C figure — see source paper]",
+        "[Option D figure — see source paper]"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "P Q",
+          "text": "[Option A figure — see source paper]",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "P Q",
+              "content": "[Option A figure — see source paper]",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "B",
-          "text": "P Q",
+          "text": "[Option B figure — see source paper]",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "P Q",
+              "content": "[Option B figure — see source paper]",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "C",
-          "text": "P Q",
+          "text": "[Option C figure — see source paper]",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "P Q",
+              "content": "[Option C figure — see source paper]",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "D",
-          "text": "P Q",
+          "text": "[Option D figure — see source paper]",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "P Q",
+              "content": "[Option D figure — see source paper]",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         }
       ],
       "correctAnswer": "A, D",
@@ -3293,7 +3302,7 @@
       "answerRange": null,
       "answerRanges": null,
       "isMta": false,
-      "explanation": "The official answer key provided by IIT Kanpur for this MSQ is A, D.",
+      "explanation": "The official answer key provided by IIT Kanpur for this MSQ is A, D. Note: Options are graphical figures in the official source PDF; option images are not yet attached.",
       "diagramUrl": null,
       "diagramUrls": null,
       "marks": 1.0,
@@ -3319,7 +3328,8 @@
         "confidence": 0.5,
         "reviewNotes": "Section fallback for Electrical Engineering"
       },
-      "topic": "Engineering Mathematics"
+      "topic": "Engineering Mathematics",
+      "verificationStatus": "REVIEW_REQUIRED"
     },
     {
       "id": "gate-2023-ee-q27",
@@ -4657,11 +4667,11 @@
       "questionNumber": 41,
       "sectionId": "ee_core",
       "sectionName": "Electrical Engineering",
-      "questionText": "The three-bus power system shown in the figure has one alternator connected to bus 2 which supplies 200 MW and 40 MVAr power. Bus 3 is infinite bus having a voltage of magnitude |V_{3}| =1.0 p.u. and angle of -15. A variable current source, |I|\\(\\phi\\) is connected at bus 1 and controlled such that the magnitude of the bus 1\n\n\\(\\phi\\) = \\(\\theta\\)1 <u>𝜋</u> where \\(\\theta\\)1 is the phase angle of the bus 1 voltage. The three buses can be voltage is maintained at 1.05 p.u. and the phase angle of the source current,\n\ncategorized for load flow analysis as <u>𝜋</u> \\(\\phi\\) = \\(\\theta\\)1 <u>𝜋</u> 2, where \\(\\theta\\)1 is the phase angle of the bus 1 voltage. The three buses can be",
+      "questionText": "The three-bus power system shown in the figure has one alternator connected to bus 2 which supplies 200 MW and 40 MVAr power. Bus 3 is infinite bus having a voltage of magnitude |V_{3}| =1.0 p.u. and angle of -15°. A variable current source, $|I|\\angle\\phi$ is connected at bus 1 and controlled such that the magnitude of the bus 1 voltage is maintained at $1.05\\text{ p.u.}$ and the phase angle of the source current, $\\phi = \\theta_1 \\pm \\frac{\\pi}{2}$, where $\\theta_1$ is the phase angle of the bus 1 voltage. The three buses can be categorized for load flow analysis as",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "The three-bus power system shown in the figure has one alternator connected to bus 2 which supplies 200 MW and 40 MVAr power. Bus 3 is infinite bus having a voltage of magnitude |V_{3}| =1.0 p.u. and angle of -15. A variable current source, |I|\\(\\phi\\) is connected at bus 1 and controlled such that the magnitude of the bus 1\n\n\\(\\phi\\) = \\(\\theta\\)1 <u>𝜋</u> where \\(\\theta\\)1 is the phase angle of the bus 1 voltage. The three buses can be voltage is maintained at 1.05 p.u. and the phase angle of the source current,\n\ncategorized for load flow analysis as <u>𝜋</u> \\(\\phi\\) = \\(\\theta\\)1 <u>𝜋</u> 2, where \\(\\theta\\)1 is the phase angle of the bus 1 voltage. The three buses can be",
+          "content": "The three-bus power system shown in the figure has one alternator connected to bus 2 which supplies 200 MW and 40 MVAr power. Bus 3 is infinite bus having a voltage of magnitude |V_{3}| =1.0 p.u. and angle of -15°. A variable current source, $|I|\\angle\\phi$ is connected at bus 1 and controlled such that the magnitude of the bus 1 voltage is maintained at $1.05\\text{ p.u.}$ and the phase angle of the source current, $\\phi = \\theta_1 \\pm \\frac{\\pi}{2}$, where $\\theta_1$ is the phase angle of the bus 1 voltage. The three buses can be categorized for load flow analysis as",
           "confidence": "VERIFIED"
         },
         {
@@ -4677,72 +4687,76 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "𝐵𝑢𝑠 1 𝑆𝑙𝑎𝑐𝑘 𝑏𝑢𝑠 𝐵𝑢𝑠 2 𝑃-|𝑉| 𝑏𝑢𝑠 𝐵𝑢𝑠 3 𝑃-𝑄 𝑏𝑢𝑠",
-        "𝐵𝑢𝑠 1 𝑃-|𝑉| 𝑏𝑢𝑠 𝐵𝑢𝑠 2 𝑃-|𝑉| 𝑏𝑢𝑠 𝐵𝑢𝑠 3 𝑆𝑙𝑎𝑐𝑘 𝑏𝑢𝑠",
-        "𝐵𝑢𝑠 1 𝑃-𝑄 𝑏𝑢𝑠 𝐵𝑢𝑠 2 𝑃-𝑄 𝑏𝑢𝑠 𝐵𝑢𝑠 3 𝑆𝑙𝑎𝑐𝑘 𝑏𝑢𝑠",
-        "𝐵𝑢𝑠 1 𝑃-|𝑉| 𝑏𝑢𝑠 𝐵𝑢𝑠 2 𝑃-𝑄 𝑏𝑢𝑠 𝐵𝑢𝑠 3 𝑆𝑙𝑎𝑐𝑘 𝑏𝑢𝑠"
+        "Bus 1: Slack bus, Bus 2: $P-|V|$ bus, Bus 3: $P-Q$ bus",
+        "Bus 1: $P-|V|$ bus, Bus 2: $P-|V|$ bus, Bus 3: Slack bus",
+        "Bus 1: $P-Q$ bus, Bus 2: $P-Q$ bus, Bus 3: Slack bus",
+        "Bus 1: $P-|V|$ bus, Bus 2: $P-Q$ bus, Bus 3: Slack bus"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "𝐵𝑢𝑠 1 𝑆𝑙𝑎𝑐𝑘 𝑏𝑢𝑠 𝐵𝑢𝑠 2 𝑃-|𝑉| 𝑏𝑢𝑠 𝐵𝑢𝑠 3 𝑃-𝑄 𝑏𝑢𝑠",
+          "text": "Bus 1: Slack bus, Bus 2: $P-|V|$ bus, Bus 3: $P-Q$ bus",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "𝐵𝑢𝑠 1 𝑆𝑙𝑎𝑐𝑘 𝑏𝑢𝑠 𝐵𝑢𝑠 2 𝑃-|𝑉| 𝑏𝑢𝑠 𝐵𝑢𝑠 3 𝑃-𝑄 𝑏𝑢𝑠",
+              "content": "Bus 1: Slack bus, Bus 2: $P-|V|$ bus, Bus 3: $P-Q$ bus",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "B",
-          "text": "𝐵𝑢𝑠 1 𝑃-|𝑉| 𝑏𝑢𝑠 𝐵𝑢𝑠 2 𝑃-|𝑉| 𝑏𝑢𝑠 𝐵𝑢𝑠 3 𝑆𝑙𝑎𝑐𝑘 𝑏𝑢𝑠",
+          "text": "Bus 1: $P-|V|$ bus, Bus 2: $P-|V|$ bus, Bus 3: Slack bus",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "𝐵𝑢𝑠 1 𝑃-|𝑉| 𝑏𝑢𝑠 𝐵𝑢𝑠 2 𝑃-|𝑉| 𝑏𝑢𝑠 𝐵𝑢𝑠 3 𝑆𝑙𝑎𝑐𝑘 𝑏𝑢𝑠",
+              "content": "Bus 1: $P-|V|$ bus, Bus 2: $P-|V|$ bus, Bus 3: Slack bus",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "C",
-          "text": "𝐵𝑢𝑠 1 𝑃-𝑄 𝑏𝑢𝑠 𝐵𝑢𝑠 2 𝑃-𝑄 𝑏𝑢𝑠 𝐵𝑢𝑠 3 𝑆𝑙𝑎𝑐𝑘 𝑏𝑢𝑠",
+          "text": "Bus 1: $P-Q$ bus, Bus 2: $P-Q$ bus, Bus 3: Slack bus",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "𝐵𝑢𝑠 1 𝑃-𝑄 𝑏𝑢𝑠 𝐵𝑢𝑠 2 𝑃-𝑄 𝑏𝑢𝑠 𝐵𝑢𝑠 3 𝑆𝑙𝑎𝑐𝑘 𝑏𝑢𝑠",
+              "content": "Bus 1: $P-Q$ bus, Bus 2: $P-Q$ bus, Bus 3: Slack bus",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "D",
-          "text": "𝐵𝑢𝑠 1 𝑃-|𝑉| 𝑏𝑢𝑠 𝐵𝑢𝑠 2 𝑃-𝑄 𝑏𝑢𝑠 𝐵𝑢𝑠 3 𝑆𝑙𝑎𝑐𝑘 𝑏𝑢𝑠",
+          "text": "Bus 1: $P-|V|$ bus, Bus 2: $P-Q$ bus, Bus 3: Slack bus",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "𝐵𝑢𝑠 1 𝑃-|𝑉| 𝑏𝑢𝑠 𝐵𝑢𝑠 2 𝑃-𝑄 𝑏𝑢𝑠 𝐵𝑢𝑠 3 𝑆𝑙𝑎𝑐𝑘 𝑏𝑢𝑠",
+              "content": "Bus 1: $P-|V|$ bus, Bus 2: $P-Q$ bus, Bus 3: Slack bus",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         }
       ],
       "correctAnswer": "D",

@@ -594,6 +594,15 @@ export interface ExamTestSession {
   timeRemainingSeconds: number;
   elapsedSeconds: number;
   isUntimed?: boolean;
+  /** Sectional timer policy state (SSC CHSL 2026-pattern locked sections) */
+  timerMode?: 'standard' | 'scribe_eligible';
+  sectionalTimerEnabled?: boolean;
+  activeSectionIndex?: number;
+  lockedSectionIds?: string[];
+  sectionStartedAt?: number;
+  sectionExpiresAt?: number;
+  sectionDurationSeconds?: number;
+  sectionTimeRemainingSeconds?: number;
   userAnswers: Record<number, number>; // questionIndex (0-99) -> optionIndex (0-3)
   userMsqAnswers?: Record<number, number[]>; // questionIndex -> list of selected option indices
   userNatAnswers?: Record<number, string>; // questionIndex -> entered numeric string value

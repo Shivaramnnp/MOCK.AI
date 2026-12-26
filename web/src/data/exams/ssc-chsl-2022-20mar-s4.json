@@ -1412,7 +1412,7 @@
         "43",
         "38",
         "48",
-        "Il"
+        "11"
       ],
       "optionImages": null,
       "richOptions": null,
@@ -3340,11 +3340,11 @@
       "questionNumber": 54,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "Find the value of secO * \\(1 —sin26).",
+      "questionText": "Find the value of $\\sec\\theta \\times \\sqrt{(1 - \\sin^2\\theta)}$.",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Find the value of secO * \\(1 —sin26).",
+          "content": "Find the value of $\\sec\\theta \\times \\sqrt{(1 - \\sin^2\\theta)}$.",
           "confidence": "VERIFIED"
         }
       ],
@@ -3687,7 +3687,7 @@
       "options": [
         "10",
         "9",
-        "Il",
+        "11",
         "7"
       ],
       "optionImages": null,
@@ -4636,11 +4636,11 @@
       "questionNumber": 72,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "The area of a square is £156 cm?. What is the respective ratio between the length and the breadth of a rectangle whose length is twice the side of the square and whose breadth is 14 cm less than the side of the square?",
+      "questionText": "The area of a square is 1156 cm². What is the respective ratio between the length and the breadth of a rectangle whose length is twice the side of the square and whose breadth is 14 cm less than the side of the square?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "The area of a square is £156 cm?. What is the respective ratio between the length and the breadth of a rectangle whose length is twice the side of the square and whose breadth is 14 cm less than the side of the square?",
+          "content": "The area of a square is 1156 cm². What is the respective ratio between the length and the breadth of a rectangle whose length is twice the side of the square and whose breadth is 14 cm less than the side of the square?",
           "confidence": "VERIFIED"
         }
       ],
@@ -4648,13 +4648,78 @@
         "text"
       ],
       "options": [
-        "16:7",
-        "19:5",
-        "735",
-        "21:19"
+        "16 : 7",
+        "19 : 5",
+        "17 : 5",
+        "21 : 19"
       ],
       "optionImages": null,
-      "richOptions": null,
+      "richOptions": [
+        {
+          "text": "16 : 7",
+          "imageUrl": null,
+          "id": "A",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "16 : 7",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        },
+        {
+          "text": "19 : 5",
+          "imageUrl": null,
+          "id": "B",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "19 : 5",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        },
+        {
+          "text": "17 : 5",
+          "imageUrl": null,
+          "id": "C",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "17 : 5",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        },
+        {
+          "text": "21 : 19",
+          "imageUrl": null,
+          "id": "D",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "21 : 19",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        }
+      ],
       "correctAnswer": "C",
       "correctAnswerIndex": 2,
       "explanation": "The official answer key provided by Staff Selection Commission is Option (C).",

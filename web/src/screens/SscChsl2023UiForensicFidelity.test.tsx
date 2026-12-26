@@ -3,10 +3,29 @@ import React from 'react';
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { render, screen, cleanup, fireEvent } from '@testing-library/react';
 import { CompetitiveExamPlayerScreen } from './CompetitiveExamPlayerScreen';
-import { ExamPaper } from '../types';
+import { ExamPaper, ExamTestSession } from '../types';
+import { ExamService } from '../services/examService';
 import sscChsl2023Aug02S1 from '../data/exams/ssc-chsl-2023-02aug-s1.json';
 import sscChsl2023Aug02S2 from '../data/exams/ssc-chsl-2023-02aug-s2.json';
 import sscChsl2023Aug14S3 from '../data/exams/ssc-chsl-2023-14aug-s3.json';
+
+function createSectionSession(
+  targetPaper: ExamPaper,
+  sectionIndex: number,
+  sectionId: string,
+  questionIndex: number,
+  lockedSectionIds: string[]
+): ExamTestSession {
+  const session = ExamService.createExamSession(targetPaper, 'test_candidate');
+  session.activeSectionIndex = sectionIndex;
+  session.currentSectionId = sectionId;
+  session.currentQuestionIndex = questionIndex;
+  session.lockedSectionIds = lockedSectionIds;
+  session.sectionExpiresAt = Date.now() + 900_000;
+  session.sectionTimeRemainingSeconds = 900;
+  ExamService.saveActiveSession(session);
+  return session;
+}
 
 describe('SSC CHSL 2023 Browser & UI Forensic Fidelity Suite', () => {
   let paper: ExamPaper;
@@ -219,9 +238,12 @@ describe('SSC CHSL 2023 Browser & UI Forensic Fidelity Suite', () => {
     });
 
     it('renders Q26, Q27, Q28 in CompetitiveExamPlayerScreen without 1-off errors', () => {
+      const reasoningSession = createSectionSession(paperS2, 1, 'reasoning', 25, ['english']);
       const { unmount } = render(
         <CompetitiveExamPlayerScreen
           paper={paperS2}
+          initialSession={reasoningSession}
+          userId="test_candidate"
           onExit={() => {}}
           onSubmit={() => {}}
         />
@@ -229,11 +251,7 @@ describe('SSC CHSL 2023 Browser & UI Forensic Fidelity Suite', () => {
       // Verify Shift 2 title is rendered in player
       expect(screen.getByText(/SSC CHSL Tier 1 — 02 Aug 2023/i)).toBeDefined();
 
-      // Click General Intelligence & Reasoning section tab
-      const reasoningTab = screen.getByRole('button', { name: /General Intelligence & Reasoning/i });
-      fireEvent.click(reasoningTab);
-
-      // Current question is now Q26 (Question 26 of 100)
+      // Current question is now Q26 (Question 26 of 100 in active Reasoning section)
       expect(screen.getByText(/GAMU is related to JDPX/i)).toBeDefined();
       expect(screen.getByText(/EUOT/i)).toBeDefined();
       expect(screen.getByText(/DINS/i)).toBeDefined();
@@ -298,21 +316,24 @@ describe('SSC CHSL 2023 Browser & UI Forensic Fidelity Suite', () => {
     });
 
     it('renders Q61, Q62, Q63 in CompetitiveExamPlayerScreen with native text and LaTeX without option images', () => {
+      const quantSession = createSectionSession(
+        paper14S3,
+        2,
+        'quant',
+        60,
+        ['english', 'reasoning']
+      );
       const { unmount } = render(
         <CompetitiveExamPlayerScreen
           paper={paper14S3}
+          initialSession={quantSession}
+          userId="test_candidate"
           onExit={() => {}}
           onSubmit={() => {}}
         />
       );
 
-      // Switch to Quantitative Aptitude section
-      const quantTab = screen.getAllByRole('button', { name: /Quantitative/i })[0];
-      fireEvent.click(quantTab);
-
-      // Navigate to Q61
-      const q61Button = screen.getByRole('button', { name: '61' });
-      fireEvent.click(q61Button);
+      // Q61 is inside active Quantitative Aptitude section
       expect(screen.getByText(/In a 120 metre race/i)).toBeDefined();
       expect(screen.getAllByText(/S, 2.63/i).length).toBeGreaterThanOrEqual(1);
       expect(screen.getAllByText(/P, 3.63/i).length).toBeGreaterThanOrEqual(1);

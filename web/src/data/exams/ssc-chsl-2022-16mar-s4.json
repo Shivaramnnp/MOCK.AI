@@ -4755,11 +4755,11 @@
       "questionNumber": 74,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "1 Ifx + = = 2K, then what is the value of x* + x ?",
+      "questionText": "If $x + \\frac{1}{x} = 2K$, then what is the value of $x^4 + \\frac{1}{x^4}$?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "1 Ifx + = = 2K, then what is the value of x* + x ?",
+          "content": "If $x + \\frac{1}{x} = 2K$, then what is the value of $x^4 + \\frac{1}{x^4}$?",
           "confidence": "VERIFIED"
         }
       ],
@@ -4767,10 +4767,10 @@
         "text"
       ],
       "options": [
-        "",
-        "",
-        "",
-        ""
+        "$16K^4 - 16K^2 - 1$",
+        "$8K^4 + 4K^2 - 1$",
+        "$16K^4 - 16K^2 + 2$",
+        "$16K^4 - 4K^2 - 1$"
       ],
       "optionImages": [
         "/exam-assets/ssc/chsl/2022/ssc-chsl-2022-16mar-s4/q74_opt_a.jpeg",
@@ -4781,86 +4781,78 @@
       "richOptions": [
         {
           "id": "A",
-          "text": "",
-          "imageUrl": "/exam-assets/ssc/chsl/2022/ssc-chsl-2022-16mar-s4/q74_opt_a.jpeg",
-          "displayMode": "IMAGE_ONLY",
+          "text": "$16K^4 - 16K^2 - 1$",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
           "altText": "Option A figure",
           "ocrText": "16K4 - 16K2-1",
           "contentBlocks": [
             {
-              "type": "image",
-              "assetUrl": "/exam-assets/ssc/chsl/2022/ssc-chsl-2022-16mar-s4/q74_opt_a.jpeg",
-              "displayMode": "IMAGE_ONLY",
-              "altText": "Option A figure",
-              "ocrText": "16K4 - 16K2-1",
+              "type": "math",
+              "latex": "16K^4 - 16K^2 - 1",
+              "content": "$16K^4 - 16K^2 - 1$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "image"
+            "math"
           ]
         },
         {
           "id": "B",
-          "text": "",
-          "imageUrl": "/exam-assets/ssc/chsl/2022/ssc-chsl-2022-16mar-s4/q74_opt_b.jpeg",
-          "displayMode": "IMAGE_ONLY",
+          "text": "$8K^4 + 4K^2 - 1$",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
           "altText": "Option B figure",
           "ocrText": "8K++4K2-1",
           "contentBlocks": [
             {
-              "type": "image",
-              "assetUrl": "/exam-assets/ssc/chsl/2022/ssc-chsl-2022-16mar-s4/q74_opt_b.jpeg",
-              "displayMode": "IMAGE_ONLY",
-              "altText": "Option B figure",
-              "ocrText": "8K++4K2-1",
+              "type": "math",
+              "latex": "8K^4 + 4K^2 - 1",
+              "content": "$8K^4 + 4K^2 - 1$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "image"
+            "math"
           ]
         },
         {
           "id": "C",
-          "text": "",
-          "imageUrl": "/exam-assets/ssc/chsl/2022/ssc-chsl-2022-16mar-s4/q74_opt_c.jpeg",
-          "displayMode": "IMAGE_ONLY",
+          "text": "$16K^4 - 16K^2 + 2$",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
           "altText": "Option C figure",
           "ocrText": "16K4 - 16K2 +2",
           "contentBlocks": [
             {
-              "type": "image",
-              "assetUrl": "/exam-assets/ssc/chsl/2022/ssc-chsl-2022-16mar-s4/q74_opt_c.jpeg",
-              "displayMode": "IMAGE_ONLY",
-              "altText": "Option C figure",
-              "ocrText": "16K4 - 16K2 +2",
+              "type": "math",
+              "latex": "16K^4 - 16K^2 + 2",
+              "content": "$16K^4 - 16K^2 + 2$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "image"
+            "math"
           ]
         },
         {
           "id": "D",
-          "text": "",
-          "imageUrl": "/exam-assets/ssc/chsl/2022/ssc-chsl-2022-16mar-s4/q74_opt_d.jpeg",
-          "displayMode": "IMAGE_ONLY",
+          "text": "$16K^4 - 4K^2 - 1$",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
           "altText": "Option D figure",
           "ocrText": "16K? -4K2-1",
           "contentBlocks": [
             {
-              "type": "image",
-              "assetUrl": "/exam-assets/ssc/chsl/2022/ssc-chsl-2022-16mar-s4/q74_opt_d.jpeg",
-              "displayMode": "IMAGE_ONLY",
-              "altText": "Option D figure",
-              "ocrText": "16K? -4K2-1",
+              "type": "math",
+              "latex": "16K^4 - 4K^2 - 1",
+              "content": "$16K^4 - 4K^2 - 1$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "image"
+            "math"
           ]
         }
       ],
@@ -4895,11 +4887,11 @@
       "questionNumber": 75,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "What is the value of a2 + 4b? + 9c? — 4ab — 12be — 6ca?",
+      "questionText": "What is the value of $a^2 + 4b^2 + 9c^2 - 4ab + 12bc - 6ca$?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "What is the value of a2 + 4b? + 9c? — 4ab — 12be — 6ca?",
+          "content": "What is the value of $a^2 + 4b^2 + 9c^2 - 4ab + 12bc - 6ca$?",
           "confidence": "VERIFIED"
         }
       ],

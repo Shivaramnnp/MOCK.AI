@@ -2412,16 +2412,16 @@
         "image"
       ],
       "options": [
-        "ox",
-        "x",
-        "ox",
-        "ox"
+        "[Option A figure — see source paper]",
+        "[Option B figure — see source paper]",
+        "[Option C figure — see source paper]",
+        "[Option D figure — see source paper]"
       ],
       "optionImages": null,
       "richOptions": null,
       "correctAnswer": "A",
       "correctAnswerIndex": 0,
-      "explanation": "The official answer key provided by Staff Selection Commission is Option (A).",
+      "explanation": "The official answer key provided by Staff Selection Commission is Option (A). Note: Options are graphical figures in the official source PDF; option images are not yet attached.",
       "diagramUrl": "/exam-assets/ssc/chsl/2023/ssc-chsl-2023-03aug-s1/q45_diag.jpeg",
       "diagramUrls": [
         "/exam-assets/ssc/chsl/2023/ssc-chsl-2023-03aug-s1/q45_diag.jpeg"
@@ -2440,7 +2440,7 @@
       "shift": "Shift 1",
       "tier": "Tier 1",
       "language": "English",
-      "verificationStatus": "VERIFIED",
+      "verificationStatus": "REVIEW_REQUIRED",
       "topic": "Logical Reasoning",
       "topicMetadata": {
         "primaryTopicId": "logical_reasoning",
@@ -2680,11 +2680,11 @@
       "questionNumber": 50,
       "sectionId": "reasoning",
       "sectionName": "General Intelligence & Reasoning",
-      "questionText": "What will come in the place of *?’ in the following equation, if ‘~’ and ‘—‘are interchanged and ‘**and ‘+’ are interchanged? 26+6+24*3-6=?",
+      "questionText": "What will come in the place of the question mark (?) in the following equation, if ‘+’ and ‘–’ are interchanged and ‘×’ and ‘÷’ are interchanged?\n26 ÷ 6 + 24 × 3 – 6 = ?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "What will come in the place of *?’ in the following equation, if ‘~’ and ‘—‘are interchanged and ‘**and ‘+’ are interchanged? 26+6+24*3-6=?",
+          "content": "What will come in the place of the question mark (?) in the following equation, if ‘+’ and ‘–’ are interchanged and ‘×’ and ‘÷’ are interchanged?\n26 ÷ 6 + 24 × 3 – 6 = ?",
           "confidence": "VERIFIED"
         }
       ],
@@ -3234,11 +3234,11 @@
       "questionNumber": 59,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "8 Q ’ If ————_ +. —***—_ = 4 and 8 is acute, then the value of 0 is: (1 + sin 8} (1 — sin 8)",
+      "questionText": "If \\(\\frac{\\cos\\theta}{1 + \\sin\\theta} + \\frac{\\cos\\theta}{1 - \\sin\\theta} = 4\\) and \\(\\theta\\) is acute, then the value of \\(\\theta\\) is:",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "8 Q ’ If ————_ +. —***—_ = 4 and 8 is acute, then the value of 0 is: (1 + sin 8} (1 — sin 8)",
+          "content": "If \\(\\frac{\\cos\\theta}{1 + \\sin\\theta} + \\frac{\\cos\\theta}{1 - \\sin\\theta} = 4\\) and \\(\\theta\\) is acute, then the value of \\(\\theta\\) is:",
           "confidence": "VERIFIED"
         }
       ],
@@ -3247,12 +3247,77 @@
       ],
       "options": [
         "60°",
-        "18%",
+        "15°",
         "45°",
         "30°"
       ],
       "optionImages": null,
-      "richOptions": null,
+      "richOptions": [
+        {
+          "id": "A",
+          "text": "60°",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "60°",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        },
+        {
+          "id": "B",
+          "text": "15°",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "15°",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        },
+        {
+          "id": "C",
+          "text": "45°",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "45°",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        },
+        {
+          "id": "D",
+          "text": "30°",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "30°",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        }
+      ],
       "correctAnswer": "A",
       "correctAnswerIndex": 0,
       "explanation": "The official answer key provided by Staff Selection Commission is Option (A).",
@@ -3708,11 +3773,11 @@
       "questionNumber": 68,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "If 2x + 3y = 9, and xy = 3, what is 8x? + 27y*?",
+      "questionText": "If $2x + 3y = 9$, and $xy = 3$, what is $8x^3 + 27y^3$?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "If 2x + 3y = 9, and xy = 3, what is 8x? + 27y*?",
+          "content": "If $2x + 3y = 9$, and $xy = 3$, what is $8x^3 + 27y^3$?",
           "confidence": "VERIFIED"
         }
       ],

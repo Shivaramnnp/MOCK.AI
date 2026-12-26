@@ -58,11 +58,11 @@
       "questionNumber": 1,
       "sectionId": "reasoning",
       "sectionName": "General Intelligence & Reasoning",
-      "questionText": "Select the option that is related to the third number in the same way as the second number is\nrelated to the ﬁrst number.\n54 : 41 :: 32 : ____",
+      "questionText": "Select the option that is related to the third number in the same way as the second number is\nrelated to the first number.\n54 : 41 :: 32 : ____",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Select the option that is related to the third number in the same way as the second number is\nrelated to the ﬁrst number.\n54 : 41 :: 32 : ____",
+          "content": "Select the option that is related to the third number in the same way as the second number is\nrelated to the first number.\n54 : 41 :: 32 : ____",
           "confidence": "VERIFIED"
         }
       ],
@@ -1546,8 +1546,16 @@
           "text": "",
           "imageUrl": null,
           "displayMode": "TEXT_ONLY",
-          "contentBlocks": null,
-          "contentTypes": null
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
         },
         {
           "id": "C",
@@ -1630,11 +1638,11 @@
       "questionNumber": 22,
       "sectionId": "reasoning",
       "sectionName": "General Intelligence & Reasoning",
-      "questionText": "Select the option that is related to the third letter-cluster in the same way as the second\nletter-cluster is related to the ﬁrst letter-cluster.\nMARKET : IEONCV :: THERMO : ________",
+      "questionText": "Select the option that is related to the third letter-cluster in the same way as the second\nletter-cluster is related to the first letter-cluster.\nMARKET : IEONCV :: THERMO : ________",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Select the option that is related to the third letter-cluster in the same way as the second\nletter-cluster is related to the ﬁrst letter-cluster.\nMARKET : IEONCV :: THERMO : ________",
+          "content": "Select the option that is related to the third letter-cluster in the same way as the second\nletter-cluster is related to the first letter-cluster.\nMARKET : IEONCV :: THERMO : ________",
           "confidence": "VERIFIED"
         }
       ],
@@ -1830,11 +1838,11 @@
       "questionNumber": 26,
       "sectionId": "general_awareness",
       "sectionName": "General Awareness",
-      "questionText": "Who among the following was the ﬁrst Sayyid ruler of Delhi?",
+      "questionText": "Who among the following was the first Sayyid ruler of Delhi?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Who among the following was the ﬁrst Sayyid ruler of Delhi?",
+          "content": "Who among the following was the first Sayyid ruler of Delhi?",
           "confidence": "VERIFIED"
         }
       ],
@@ -2180,11 +2188,11 @@
       "questionNumber": 33,
       "sectionId": "general_awareness",
       "sectionName": "General Awareness",
-      "questionText": "Who is the director of the ﬁlm 'PM Narendra Modi'?",
+      "questionText": "Who is the director of the film 'PM Narendra Modi'?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Who is the director of the ﬁlm 'PM Narendra Modi'?",
+          "content": "Who is the director of the film 'PM Narendra Modi'?",
           "confidence": "VERIFIED"
         }
       ],
@@ -2587,11 +2595,11 @@
       "questionNumber": 41,
       "sectionId": "general_awareness",
       "sectionName": "General Awareness",
-      "questionText": "During the passage of the Royal Titles Act 1876, the ofﬁce of the British Prime Minister was\noccupied by:",
+      "questionText": "During the passage of the Royal Titles Act 1876, the office of the British Prime Minister was\noccupied by:",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "During the passage of the Royal Titles Act 1876, the ofﬁce of the British Prime Minister was\noccupied by:",
+          "content": "During the passage of the Royal Titles Act 1876, the office of the British Prime Minister was\noccupied by:",
           "confidence": "VERIFIED"
         }
       ],
@@ -2649,8 +2657,8 @@
         "text"
       ],
       "options": [
-        "Goods and Services Tax Identiﬁcation Note",
-        "Goods and Services Tax Identiﬁcation Number",
+        "Goods and Services Tax Identification Note",
+        "Goods and Services Tax Identification Number",
         "Goods and Services Tax Information Number",
         "Goods and Services Taxation Income Number"
       ],
@@ -3143,8 +3151,16 @@
           "text": "",
           "imageUrl": null,
           "displayMode": "TEXT_ONLY",
-          "contentBlocks": null,
-          "contentTypes": null
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
         },
         {
           "id": "C",
@@ -3225,11 +3241,11 @@
       "questionNumber": 52,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "If a* + 4b? + 49c* + 18 = 2(2b+ 28c — a), then the value of (3a+ 2b+7c) is:",
+      "questionText": "If $a^2 + 4b^2 + 49c^2 + 18 = 2(2b + 28c - a)$, then the value of $(3a + 2b + 7c)$ is:",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "If a* + 4b? + 49c* + 18 = 2(2b+ 28c — a), then the value of (3a+ 2b+7c) is:",
+          "content": "If $a^2 + 4b^2 + 49c^2 + 18 = 2(2b + 28c - a)$, then the value of $(3a + 2b + 7c)$ is:",
           "confidence": "VERIFIED"
         }
       ],
@@ -3237,10 +3253,10 @@
         "text"
       ],
       "options": [
-        "",
-        "",
-        "",
-        ""
+        "[Option A omitted in official source PDF]",
+        "[Option B omitted in official source PDF]",
+        "[Option C omitted in official source PDF]",
+        "3"
       ],
       "optionImages": [
         null,
@@ -3251,53 +3267,74 @@
       "richOptions": [
         {
           "id": "A",
-          "text": "",
+          "text": "[Option A omitted in official source PDF]",
           "imageUrl": null,
           "displayMode": "TEXT_ONLY",
-          "contentBlocks": null,
-          "contentTypes": null
-        },
-        {
-          "id": "B",
-          "text": "",
-          "imageUrl": null,
-          "displayMode": "TEXT_ONLY",
-          "contentBlocks": null,
-          "contentTypes": null
-        },
-        {
-          "id": "C",
-          "text": "",
-          "imageUrl": null,
-          "displayMode": "TEXT_ONLY",
-          "contentBlocks": null,
-          "contentTypes": null
-        },
-        {
-          "id": "D",
-          "text": "",
-          "imageUrl": "/exam-assets/ssc/chsl/2019/ssc-chsl-2019-02jul-s1/q52_opt_d.jpeg",
-          "displayMode": "IMAGE_ONLY",
-          "altText": "Option D figure",
-          "ocrText": "3",
           "contentBlocks": [
             {
-              "type": "image",
-              "assetUrl": "/exam-assets/ssc/chsl/2019/ssc-chsl-2019-02jul-s1/q52_opt_d.jpeg",
-              "displayMode": "IMAGE_ONLY",
-              "altText": "Option D figure",
-              "ocrText": "3",
+              "type": "text",
+              "content": "[Option A omitted in official source PDF]",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "image"
+            "text"
+          ]
+        },
+        {
+          "id": "B",
+          "text": "[Option B omitted in official source PDF]",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "[Option B omitted in official source PDF]",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        },
+        {
+          "id": "C",
+          "text": "[Option C omitted in official source PDF]",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "[Option C omitted in official source PDF]",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        },
+        {
+          "id": "D",
+          "text": "3",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
+          "altText": "Option D figure",
+          "ocrText": "3",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "3",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
           ]
         }
       ],
       "correctAnswer": "B",
       "correctAnswerIndex": 1,
-      "explanation": "The official answer key provided by Staff Selection Commission is Option (B).",
+      "explanation": "The official answer key provided by Staff Selection Commission is Option (B). Note: Options A, B, and C are physically blank in the official source PDF (computed value: 2).",
       "diagramUrl": null,
       "diagramUrls": null,
       "questionAssets": null,
@@ -3339,7 +3376,7 @@
       ],
       "options": [
         "90",
-        "Sl",
+        "81",
         "105",
         "210"
       ],
@@ -3476,11 +3513,11 @@
       "questionNumber": 56,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "(sec@+tan@)(1—sin@) . 16% cosec@(1+cos@)(cosec@—cot@) apequabis:",
+      "questionText": "(secθ+tanθ)(1—sinθ) . 16% cosecθ(1+cosθ)(cosecθ—cotθ) apequabis:",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "(sec@+tan@)(1—sin@) . 16% cosec@(1+cos@)(cosec@—cot@) apequabis:",
+          "content": "(secθ+tanθ)(1—sinθ) . 16% cosecθ(1+cosθ)(cosecθ—cotθ) apequabis:",
           "confidence": "VERIFIED"
         }
       ],
@@ -3505,8 +3542,16 @@
           "text": "",
           "imageUrl": null,
           "displayMode": "TEXT_ONLY",
-          "contentBlocks": null,
-          "contentTypes": null
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
         },
         {
           "id": "B",
@@ -3632,16 +3677,32 @@
           "text": "",
           "imageUrl": null,
           "displayMode": "TEXT_ONLY",
-          "contentBlocks": null,
-          "contentTypes": null
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
         },
         {
           "id": "B",
           "text": "",
           "imageUrl": null,
           "displayMode": "TEXT_ONLY",
-          "contentBlocks": null,
-          "contentTypes": null
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
         },
         {
           "id": "C",
@@ -3788,8 +3849,16 @@
           "text": "",
           "imageUrl": null,
           "displayMode": "TEXT_ONLY",
-          "contentBlocks": null,
-          "contentTypes": null
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
         },
         {
           "id": "D",
@@ -4212,8 +4281,16 @@
           "text": "",
           "imageUrl": null,
           "displayMode": "TEXT_ONLY",
-          "contentBlocks": null,
-          "contentTypes": null
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
         },
         {
           "id": "D",
@@ -4393,16 +4470,32 @@
           "text": "",
           "imageUrl": null,
           "displayMode": "TEXT_ONLY",
-          "contentBlocks": null,
-          "contentTypes": null
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
         },
         {
           "id": "D",
           "text": "",
           "imageUrl": null,
           "displayMode": "TEXT_ONLY",
-          "contentBlocks": null,
-          "contentTypes": null
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
         }
       ],
       "correctAnswer": "B",
@@ -4436,11 +4529,11 @@
       "questionNumber": 66,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "The volume of a right circular cone is 924 cm?, If its height is 18 cm, then the area of its base (in cm?) is:",
+      "questionText": "The volume of a right circular cone is 924 cm³, If its height is 18 cm, then the area of its base (in cm²) is:",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "The volume of a right circular cone is 924 cm?, If its height is 18 cm, then the area of its base (in cm?) is:",
+          "content": "The volume of a right circular cone is 924 cm³, If its height is 18 cm, then the area of its base (in cm²) is:",
           "confidence": "VERIFIED"
         }
       ],
@@ -4507,16 +4600,32 @@
           "text": "",
           "imageUrl": null,
           "displayMode": "TEXT_ONLY",
-          "contentBlocks": null,
-          "contentTypes": null
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
         },
         {
           "id": "D",
           "text": "",
           "imageUrl": null,
           "displayMode": "TEXT_ONLY",
-          "contentBlocks": null,
-          "contentTypes": null
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
         }
       ],
       "correctAnswer": "A",
@@ -4682,8 +4791,16 @@
           "text": "",
           "imageUrl": null,
           "displayMode": "TEXT_ONLY",
-          "contentBlocks": null,
-          "contentTypes": null
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
         },
         {
           "id": "D",
@@ -4742,11 +4859,11 @@
       "questionNumber": 69,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "i 2-sin?6 , If cot@ = Wei then the value of 20526 + (cosec?9 + sec) is:",
+      "questionText": "If $\\cot\\theta = \\frac{1}{\\sqrt{3}}$, then the value of $\\frac{2 - \\sin^2\\theta}{1 - \\cos^2\\theta} + (\\operatorname{cosec}^2\\theta + \\sec\\theta)$ is:",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "i 2-sin?6 , If cot@ = Wei then the value of 20526 + (cosec?9 + sec) is:",
+          "content": "If $\\cot\\theta = \\frac{1}{\\sqrt{3}}$, then the value of $\\frac{2 - \\sin^2\\theta}{1 - \\cos^2\\theta} + (\\operatorname{cosec}^2\\theta + \\sec\\theta)$ is:",
           "confidence": "VERIFIED"
         }
       ],
@@ -4754,10 +4871,10 @@
         "text"
       ],
       "options": [
-        "",
-        "",
-        "",
-        ""
+        "[Option A omitted in official source PDF]",
+        "6",
+        "[Option C omitted in official source PDF]",
+        "[Option D omitted in official source PDF]"
       ],
       "optionImages": [
         null,
@@ -4768,53 +4885,74 @@
       "richOptions": [
         {
           "id": "A",
-          "text": "",
+          "text": "[Option A omitted in official source PDF]",
           "imageUrl": null,
           "displayMode": "TEXT_ONLY",
-          "contentBlocks": null,
-          "contentTypes": null
-        },
-        {
-          "id": "B",
-          "text": "",
-          "imageUrl": "/exam-assets/ssc/chsl/2019/ssc-chsl-2019-02jul-s1/q69_opt_b.jpeg",
-          "displayMode": "IMAGE_ONLY",
-          "altText": "Option B figure",
-          "ocrText": "6",
           "contentBlocks": [
             {
-              "type": "image",
-              "assetUrl": "/exam-assets/ssc/chsl/2019/ssc-chsl-2019-02jul-s1/q69_opt_b.jpeg",
-              "displayMode": "IMAGE_ONLY",
-              "altText": "Option B figure",
-              "ocrText": "6",
+              "type": "text",
+              "content": "[Option A omitted in official source PDF]",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "image"
+            "text"
+          ]
+        },
+        {
+          "id": "B",
+          "text": "6",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
+          "altText": "Option B figure",
+          "ocrText": "6",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "6",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
           ]
         },
         {
           "id": "C",
-          "text": "",
+          "text": "[Option C omitted in official source PDF]",
           "imageUrl": null,
           "displayMode": "TEXT_ONLY",
-          "contentBlocks": null,
-          "contentTypes": null
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "[Option C omitted in official source PDF]",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
         },
         {
           "id": "D",
-          "text": "",
+          "text": "[Option D omitted in official source PDF]",
           "imageUrl": null,
           "displayMode": "TEXT_ONLY",
-          "contentBlocks": null,
-          "contentTypes": null
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "[Option D omitted in official source PDF]",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
         }
       ],
       "correctAnswer": "D",
       "correctAnswerIndex": 3,
-      "explanation": "The official answer key provided by Staff Selection Commission is Option (D).",
+      "explanation": "The official answer key provided by Staff Selection Commission is Option (D). Note: Options A, C, and D are physically blank in the official source PDF (computed value: 5).",
       "diagramUrl": null,
       "diagramUrls": null,
       "questionAssets": null,
@@ -4893,16 +5031,32 @@
           "text": "",
           "imageUrl": null,
           "displayMode": "TEXT_ONLY",
-          "contentBlocks": null,
-          "contentTypes": null
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
         },
         {
           "id": "C",
           "text": "",
           "imageUrl": null,
           "displayMode": "TEXT_ONLY",
-          "contentBlocks": null,
-          "contentTypes": null
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
         },
         {
           "id": "D",
@@ -5049,8 +5203,16 @@
           "text": "",
           "imageUrl": null,
           "displayMode": "TEXT_ONLY",
-          "contentBlocks": null,
-          "contentTypes": null
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
         }
       ],
       "correctAnswer": "B",
@@ -5145,11 +5307,11 @@
       "questionNumber": 73,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "Ifa+b+c=5,a7+ b* +c? = 27, anda? + b? +c? = 125. then the value of 4abc is:",
+      "questionText": "If $a + b + c = 5$, $a^2 + b^2 + c^2 = 27$, and $a^3 + b^3 + c^3 = 125$, then the value of $4abc$ is:",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Ifa+b+c=5,a7+ b* +c? = 27, anda? + b? +c? = 125. then the value of 4abc is:",
+          "content": "If $a + b + c = 5$, $a^2 + b^2 + c^2 = 27$, and $a^3 + b^3 + c^3 = 125$, then the value of $4abc$ is:",
           "confidence": "VERIFIED"
         }
       ],
@@ -5216,8 +5378,16 @@
           "text": "",
           "imageUrl": null,
           "displayMode": "TEXT_ONLY",
-          "contentBlocks": null,
-          "contentTypes": null
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
         },
         {
           "id": "D",
@@ -5272,11 +5442,11 @@
       "questionNumber": 74,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "If 3¥ 3x? — 2V2y? = (V3x— V2y) (Ax? — Bxy + Cy’), then the value of (A? — B? + C?) is:",
+      "questionText": "If $3\\sqrt{3}x^3 - 2\\sqrt{2}y^3 = (\\sqrt{3}x - \\sqrt{2}y)(Ax^2 - Bxy + Cy^2)$, then the value of $(A^2 - B^2 + C^2)$ is:",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "If 3¥ 3x? — 2V2y? = (V3x— V2y) (Ax? — Bxy + Cy’), then the value of (A? — B? + C?) is:",
+          "content": "If $3\\sqrt{3}x^3 - 2\\sqrt{2}y^3 = (\\sqrt{3}x - \\sqrt{2}y)(Ax^2 - Bxy + Cy^2)$, then the value of $(A^2 - B^2 + C^2)$ is:",
           "confidence": "VERIFIED"
         }
       ],
@@ -5284,10 +5454,10 @@
         "text"
       ],
       "options": [
-        "",
-        "",
-        "",
-        ""
+        "10",
+        "17",
+        "[Option C omitted in official source PDF]",
+        "[Option D omitted in official source PDF]"
       ],
       "optionImages": [
         "/exam-assets/ssc/chsl/2019/ssc-chsl-2019-02jul-s1/q74_opt_a.jpeg",
@@ -5298,66 +5468,76 @@
       "richOptions": [
         {
           "id": "A",
-          "text": "",
-          "imageUrl": "/exam-assets/ssc/chsl/2019/ssc-chsl-2019-02jul-s1/q74_opt_a.jpeg",
-          "displayMode": "IMAGE_ONLY",
+          "text": "10",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
           "altText": "Option A figure",
           "ocrText": "10",
           "contentBlocks": [
             {
-              "type": "image",
-              "assetUrl": "/exam-assets/ssc/chsl/2019/ssc-chsl-2019-02jul-s1/q74_opt_a.jpeg",
-              "displayMode": "IMAGE_ONLY",
-              "altText": "Option A figure",
-              "ocrText": "10",
+              "type": "text",
+              "content": "10",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "image"
+            "text"
           ]
         },
         {
           "id": "B",
-          "text": "",
-          "imageUrl": "/exam-assets/ssc/chsl/2019/ssc-chsl-2019-02jul-s1/q74_opt_b.jpeg",
-          "displayMode": "IMAGE_ONLY",
+          "text": "17",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
           "altText": "Option B figure",
           "ocrText": "17",
           "contentBlocks": [
             {
-              "type": "image",
-              "assetUrl": "/exam-assets/ssc/chsl/2019/ssc-chsl-2019-02jul-s1/q74_opt_b.jpeg",
-              "displayMode": "IMAGE_ONLY",
-              "altText": "Option B figure",
-              "ocrText": "17",
+              "type": "text",
+              "content": "17",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "image"
+            "text"
           ]
         },
         {
           "id": "C",
-          "text": "",
+          "text": "[Option C omitted in official source PDF]",
           "imageUrl": null,
           "displayMode": "TEXT_ONLY",
-          "contentBlocks": null,
-          "contentTypes": null
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "[Option C omitted in official source PDF]",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
         },
         {
           "id": "D",
-          "text": "",
+          "text": "[Option D omitted in official source PDF]",
           "imageUrl": null,
           "displayMode": "TEXT_ONLY",
-          "contentBlocks": null,
-          "contentTypes": null
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "[Option D omitted in official source PDF]",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
         }
       ],
       "correctAnswer": "C",
       "correctAnswerIndex": 2,
-      "explanation": "The official answer key provided by Staff Selection Commission is Option (C).",
+      "explanation": "The official answer key provided by Staff Selection Commission is Option (C). Note: Options C and D are physically blank in the official source PDF (computed value: 7).",
       "diagramUrl": null,
       "diagramUrls": null,
       "questionAssets": null,
@@ -5916,11 +6096,11 @@
       "questionNumber": 85,
       "sectionId": "english",
       "sectionName": "English Language",
-      "questionText": "Select the most appropriate word to ﬁll in the blank.\nPeople’s will and determination can help them ______ most of the challenges of life.",
+      "questionText": "Select the most appropriate word to fill in the blank.\nPeople’s will and determination can help them ______ most of the challenges of life.",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Select the most appropriate word to ﬁll in the blank.\nPeople’s will and determination can help them ______ most of the challenges of life.",
+          "content": "Select the most appropriate word to fill in the blank.\nPeople’s will and determination can help them ______ most of the challenges of life.",
           "confidence": "VERIFIED"
         }
       ],
@@ -6231,7 +6411,7 @@
         "to discuss private affairs in public",
         "to hang out clothes in the open",
         "to continue to complain",
-        "to stand up and ﬁght"
+        "to stand up and fight"
       ],
       "optionImages": null,
       "richOptions": null,
@@ -6366,11 +6546,11 @@
       "questionNumber": 94,
       "sectionId": "english",
       "sectionName": "English Language",
-      "questionText": "Select the most appropriate word to ﬁll in the blank.\nIn spite of being born in an ______ family, he chose to ﬁght all odds and emerged as a notable\nstatesman.",
+      "questionText": "Select the most appropriate word to fill in the blank.\nIn spite of being born in an ______ family, he chose to fight all odds and emerged as a notable\nstatesman.",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Select the most appropriate word to ﬁll in the blank.\nIn spite of being born in an ______ family, he chose to ﬁght all odds and emerged as a notable\nstatesman.",
+          "content": "Select the most appropriate word to fill in the blank.\nIn spite of being born in an ______ family, he chose to fight all odds and emerged as a notable\nstatesman.",
           "confidence": "VERIFIED"
         }
       ],
@@ -6430,7 +6610,7 @@
       "options": [
         "near",
         "rear",
-        "ﬁrst",
+        "first",
         "front"
       ],
       "optionImages": null,
@@ -6480,7 +6660,7 @@
       "options": [
         "implication",
         "evidence",
-        "veriﬁcation",
+        "verification",
         "proof"
       ],
       "optionImages": null,

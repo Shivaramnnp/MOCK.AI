@@ -1478,11 +1478,11 @@
       "questionNumber": 29,
       "sectionId": "reasoning",
       "sectionName": "General Intelligence & Reasoning",
-      "questionText": "What will come in place of the question mark (?) in the following equation if ++’ and *+* are interchanged and *—\" and “x\" are interchanged? 25 x6—-4+ 18+9=?",
+      "questionText": "What will come in the place of the question mark (?) in the following equation, if ‘+’ and ‘÷’ are interchanged and ‘–’ and ‘×’ are interchanged?\n25 × 6 – 4 ÷ 18 + 9 = ?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "What will come in place of the question mark (?) in the following equation if ++’ and *+* are interchanged and *—\" and “x\" are interchanged? 25 x6—-4+ 18+9=?",
+          "content": "What will come in the place of the question mark (?) in the following equation, if ‘+’ and ‘÷’ are interchanged and ‘–’ and ‘×’ are interchanged?\n25 × 6 – 4 ÷ 18 + 9 = ?",
           "confidence": "VERIFIED"
         }
       ],
@@ -1957,11 +1957,11 @@
       "questionNumber": 38,
       "sectionId": "reasoning",
       "sectionName": "General Intelligence & Reasoning",
-      "questionText": "Which of the following interchanges in two mathematical operators will balance the equation given below? 63=23:%.932) 1247 =11F",
+      "questionText": "Which of the following interchanges in two mathematical operators will balance the equation given below?\n63 – 23 × 132 ÷ 12 + 7 = 117",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Which of the following interchanges in two mathematical operators will balance the equation given below? 63=23:%.932) 1247 =11F",
+          "content": "Which of the following interchanges in two mathematical operators will balance the equation given below?\n63 – 23 × 132 ÷ 12 + 7 = 117",
           "confidence": "VERIFIED"
         }
       ],
@@ -1969,13 +1969,78 @@
         "text"
       ],
       "options": [
-        "+ and x",
-        "+ and -",
-        "- and +",
-        "+ and x"
+        "÷ and ×",
+        "+ and –",
+        "– and ÷",
+        "+ and ×"
       ],
       "optionImages": null,
-      "richOptions": null,
+      "richOptions": [
+        {
+          "text": "÷ and ×",
+          "imageUrl": null,
+          "id": "A",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "÷ and ×",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        },
+        {
+          "text": "+ and –",
+          "imageUrl": null,
+          "id": "B",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "+ and –",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        },
+        {
+          "text": "– and ÷",
+          "imageUrl": null,
+          "id": "C",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "– and ÷",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        },
+        {
+          "text": "+ and ×",
+          "imageUrl": null,
+          "id": "D",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "+ and ×",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        }
+      ],
       "correctAnswer": "D",
       "correctAnswerIndex": 3,
       "explanation": "The official answer key provided by Staff Selection Commission is Option (D).",
@@ -2179,10 +2244,75 @@
         "2",
         "5",
         "4",
-        "2"
+        "7"
       ],
       "optionImages": null,
-      "richOptions": null,
+      "richOptions": [
+        {
+          "text": "2",
+          "imageUrl": null,
+          "id": "A",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "2",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        },
+        {
+          "text": "5",
+          "imageUrl": null,
+          "id": "B",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "5",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        },
+        {
+          "text": "4",
+          "imageUrl": null,
+          "id": "C",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "4",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        },
+        {
+          "text": "7",
+          "imageUrl": null,
+          "id": "D",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "7",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        }
+      ],
       "correctAnswer": "C",
       "correctAnswerIndex": 2,
       "explanation": "The official answer key provided by Staff Selection Commission is Option (C).",
@@ -3158,11 +3288,11 @@
       "questionNumber": 58,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "If (y— =) =8, find the value of (y? +—). y ¥",
+      "questionText": "If $\\left(y - \\frac{1}{y}\\right) = 8$, find the value of $\\left(y^2 + \\frac{1}{y^2}\\right)$.",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "If (y— =) =8, find the value of (y? +—). y ¥",
+          "content": "If $\\left(y - \\frac{1}{y}\\right) = 8$, find the value of $\\left(y^2 + \\frac{1}{y^2}\\right)$.",
           "confidence": "VERIFIED"
         }
       ],
@@ -3564,11 +3694,11 @@
       "questionNumber": 66,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "If @ isan acute angle and sin 8@cos6 = 2 cos? 6 — = cos 8, then the value of sin@ is:",
+      "questionText": "If $\\theta$ is an acute angle and $\\sin\\theta\\cos\\theta = 2\\cos^3\\theta - \\frac{1}{4}\\cos\\theta$, then the value of $\\sin\\theta$ is:",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "If @ isan acute angle and sin 8@cos6 = 2 cos? 6 — = cos 8, then the value of sin@ is:",
+          "content": "If $\\theta$ is an acute angle and $\\sin\\theta\\cos\\theta = 2\\cos^3\\theta - \\frac{1}{4}\\cos\\theta$, then the value of $\\sin\\theta$ is:",
           "confidence": "VERIFIED"
         }
       ],
@@ -4008,7 +4138,7 @@
       "options": [
         "4",
         "1",
-        "S",
+        "3",
         "2"
       ],
       "optionImages": null,

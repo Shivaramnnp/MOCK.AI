@@ -1,7 +1,7 @@
 /** @vitest-environment jsdom */
 import React from 'react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen, fireEvent, cleanup } from '@testing-library/react';
+import { render, screen, fireEvent, cleanup, act } from '@testing-library/react';
 import { ExploreScreen } from './ExploreScreen';
 import { ExamDetailScreen } from './ExamDetailScreen';
 import { CompetitiveExamPlayerScreen } from './CompetitiveExamPlayerScreen';
@@ -27,7 +27,7 @@ describe('Competitive Exam Journey (Explore → SSC CHSL → Test → Results)',
     cleanup();
   });
 
-  it('1. ExploreScreen should display SSC CHSL, SSC CGL, GATE, and RRB NTPC as Available with paper counts', () => {
+  it('1. ExploreScreen should display SSC CHSL, SSC CGL, GATE, RRB NTPC, AP ECET, and TG ECET as Available with paper counts', () => {
     const handleSelectExam = vi.fn();
     render(<ExploreScreen onSelectExam={handleSelectExam} />);
 
@@ -40,10 +40,14 @@ describe('Competitive Exam Journey (Explore → SSC CHSL → Test → Results)',
     expect(screen.getByText(/Available \(76 Papers\)/i)).toBeDefined();
     expect(screen.getByText('RRB NTPC')).toBeDefined();
     expect(screen.getByText(/Available \(107 Papers\)/i)).toBeDefined();
+    expect(screen.getByText('AP ECET')).toBeDefined();
+    expect(screen.getByText(/Available \(13 Papers\)/i)).toBeDefined();
+    expect(screen.getByText('TG ECET')).toBeDefined();
+    expect(screen.getByText(/Available \(11 Papers\)/i)).toBeDefined();
 
-    // Click on SSC CHSL (Full Mock Papers CTA for Whole Mock Test mode)
+    // Click each available exam CTA ('Full Mock Papers')
     const viewButtons = screen.getAllByText('Full Mock Papers');
-    expect(viewButtons.length).toBe(4);
+    expect(viewButtons.length).toBe(6);
     fireEvent.click(viewButtons[0]);
     expect(handleSelectExam).toHaveBeenCalledWith('ssc-chsl');
 
@@ -58,6 +62,12 @@ describe('Competitive Exam Journey (Explore → SSC CHSL → Test → Results)',
     // Click on RRB NTPC
     fireEvent.click(viewButtons[3]);
     expect(handleSelectExam).toHaveBeenCalledWith('rrb-ntpc');
+
+    // Click on AP ECET & TG ECET
+    fireEvent.click(viewButtons[4]);
+    expect(handleSelectExam).toHaveBeenCalledWith('ap-ecet');
+    fireEvent.click(viewButtons[5]);
+    expect(handleSelectExam).toHaveBeenCalledWith('tg-ecet');
   });
 
   it('2. ExamDetailScreen should display 2025 Tier 1 13 Nov S2 paper and support switching across 2019-2025', () => {
@@ -82,7 +92,7 @@ describe('Competitive Exam Journey (Explore → SSC CHSL → Test → Results)',
     const startButtons = screen.getAllByText('Start Simulation');
     expect(startButtons.length).toBe(10);
     fireEvent.click(startButtons[0]);
-    expect(handleStartPaper).toHaveBeenCalledWith(paper);
+    expect(handleStartPaper).toHaveBeenCalledWith(paper, { timerMode: 'standard' });
 
     // Switch to 2024 (36 papers)
     const btn2024 = screen.getByText('2024');
@@ -121,7 +131,7 @@ describe('Competitive Exam Journey (Explore → SSC CHSL → Test → Results)',
     expect(start2019Buttons.length).toBe(25);
   });
 
-  it('3. CompetitiveExamPlayerScreen should simulate NTA/SSC CBT interface and support answering', () => {
+  it('3. CompetitiveExamPlayerScreen enforces locked sectional timer rules and allows final-section submission', () => {
     const handleExit = vi.fn();
     const handleSubmit = vi.fn();
 
@@ -141,6 +151,7 @@ describe('Competitive Exam Journey (Explore → SSC CHSL → Test → Results)',
     expect(screen.getAllByText(/English Language/i).length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText(/\+2/i)).toBeDefined();
     expect(screen.getByText(/-0.5/i)).toBeDefined();
+    expect(screen.getByTestId('exam-timer-pill').textContent).toContain('Section Left');
 
     // Select Option B (Entomologist) for Q1
     const optB = screen.getByText('B');
@@ -152,14 +163,54 @@ describe('Competitive Exam Journey (Explore → SSC CHSL → Test → Results)',
 
     expect(screen.getByText(/Question 2 of 100/i)).toBeDefined();
 
-    // Open Submit modal
-    const submitBtn = screen.getByText('Submit Examination');
+    // Submit must be locked during Section 1
+    const lockedSubmitBtn = screen.getByText('Submit Examination').closest('button')!;
+    expect(lockedSubmitBtn.disabled).toBe(true);
+    fireEvent.click(lockedSubmitBtn);
+    expect(screen.queryByText('Submit Examination?')).toBeNull();
+
+    // Attempting to skip ahead to General Awareness must be blocked
+    const gaSectionButtons = screen.getAllByRole('button', { name: /General Awareness/i });
+    expect(gaSectionButtons.every((btn) => (btn as HTMLButtonElement).disabled)).toBe(true);
+    fireEvent.click(gaSectionButtons[0]);
+    expect(screen.getByText(/Question 2 of 100/i)).toBeDefined();
+
+    // Finishing early at Q25 clamps within Section 1 and displays wait/review hint
+    fireEvent.click(screen.getByRole('button', { name: '25' }));
+    expect(screen.getByText(/Question 25 of 100/i)).toBeDefined();
+    fireEvent.click(screen.getByText('Save & Next'));
+    expect(screen.getByText(/Question 25 of 100/i)).toBeDefined();
+    expect(screen.getByTestId('end-of-section-hint')).toBeDefined();
+
+    // In the final section (General Awareness), Submit Examination unlocks and scores saved answers
+    cleanup();
+    const finalSectionSession = ExamService.createExamSession(paper);
+    finalSectionSession.userAnswers[0] = 1;
+    finalSectionSession.questionStatuses[0] = 'ANSWERED';
+    finalSectionSession.activeSectionIndex = 3;
+    finalSectionSession.currentSectionId = 'general_awareness';
+    finalSectionSession.currentQuestionIndex = 75;
+    finalSectionSession.lockedSectionIds = ['english', 'reasoning', 'quant'];
+    finalSectionSession.sectionExpiresAt = Date.now() + 900_000;
+    finalSectionSession.sectionTimeRemainingSeconds = 900;
+    ExamService.saveActiveSession(finalSectionSession);
+
+    render(
+      <CompetitiveExamPlayerScreen
+        paper={paper}
+        initialSession={finalSectionSession}
+        onExit={handleExit}
+        onSubmit={handleSubmit}
+      />
+    );
+
+    const submitBtn = screen.getByText('Submit Examination').closest('button')!;
+    expect(submitBtn.disabled).toBe(false);
     fireEvent.click(submitBtn);
 
     expect(screen.getByText('Submit Examination?')).toBeDefined();
     expect(screen.getByText(/Please review your section summary/i)).toBeDefined();
 
-    // Confirm submit
     const confirmBtn = screen.getByText('Confirm & Submit');
     fireEvent.click(confirmBtn);
 
@@ -207,9 +258,14 @@ describe('Competitive Exam Journey (Explore → SSC CHSL → Test → Results)',
     expect(q27.optionImages).toHaveLength(4);
     expect(q27.optionImages?.[0]).toBe('/exam-assets/ssc/chsl/2024/ssc-chsl-2024-01jul-s1/q27_opt_a.png');
 
-    // Create session starting at Q27 (index 26)
+    // Create session positioned inside Reasoning section (English already locked)
     const session = ExamService.createExamSession(chsl2024Paper!);
+    session.activeSectionIndex = 1;
+    session.currentSectionId = 'reasoning';
+    session.lockedSectionIds = ['english'];
     session.currentQuestionIndex = 26;
+    session.sectionExpiresAt = Date.now() + 900_000;
+    session.sectionTimeRemainingSeconds = 900;
     ExamService.saveActiveSession(session);
 
     const handleExit = vi.fn();
@@ -637,6 +693,158 @@ describe('Competitive Exam Journey (Explore → SSC CHSL → Test → Results)',
     const diagImg = screen.getByAltText(/Figure 1 for question 28/i) as HTMLImageElement;
     expect(diagImg).toBeDefined();
     expect(diagImg.src).toContain('/exam-assets/gate/2024/ae/q28_diag.png');
+  });
+
+  it('13. ExamDetailScreen toggles Standard vs Scribe-Eligible locked sectional timers for Tier 1 and Tier 2', () => {
+    const handleStartPaper = vi.fn();
+    render(
+      <ExamDetailScreen
+        examId="ssc-chsl"
+        onBack={vi.fn()}
+        onStartPaper={handleStartPaper}
+      />
+    );
+
+    // Tier 1 default: Standard (60m)
+    expect(screen.getByText(/60 Minutes/i)).toBeDefined();
+    expect(screen.getByTestId('timer-mode-standard').textContent).toContain('60m');
+    expect(screen.getByTestId('timer-mode-scribe').textContent).toContain('80m');
+
+    // Toggle to Scribe-Eligible
+    fireEvent.click(screen.getByTestId('timer-mode-scribe'));
+    expect(screen.getByText(/80 Minutes/i)).toBeDefined();
+    expect(screen.getByText(/even if they choose not to use one/i)).toBeDefined();
+
+    // Start paper passes scribe_eligible mode
+    fireEvent.click(screen.getAllByText('Start Simulation')[0]);
+    expect(handleStartPaper).toHaveBeenCalledWith(paper, { timerMode: 'scribe_eligible' });
+
+    // Switch to Tier 2 tab -> 180m in Scribe-Eligible mode with Session II details
+    fireEvent.click(screen.getByRole('button', { name: /Tier 2/i }));
+    expect(screen.getByText(/180 Minutes/i)).toBeDefined();
+    expect(screen.getByText(/DEO Skill Test.*20m/i)).toBeDefined();
+    expect(screen.getByText(/LDC \/ JSA Typing Test.*15m/i)).toBeDefined();
+
+    // Toggle back to Standard -> 135m
+    fireEvent.click(screen.getByTestId('timer-mode-standard'));
+    expect(screen.getByText(/135 Minutes/i)).toBeDefined();
+    expect(screen.getByText(/DEO Skill Test.*15m/i)).toBeDefined();
+    expect(screen.getByText(/LDC \/ JSA Typing Test.*10m/i)).toBeDefined();
+  });
+
+  it('14. CompetitiveExamPlayerScreen auto-locks expired section and transitions with full independent clock', () => {
+    vi.useFakeTimers();
+    try {
+      const baseTime = new Date('2026-05-10T10:00:00.000Z').getTime();
+      vi.setSystemTime(baseTime);
+
+      const session = ExamService.createExamSession(paper);
+      session.sectionStartedAt = baseTime - 898_000;
+      session.sectionExpiresAt = baseTime + 2_000;
+      session.sectionTimeRemainingSeconds = 2;
+      ExamService.saveActiveSession(session);
+
+      render(
+        <CompetitiveExamPlayerScreen
+          paper={paper}
+          initialSession={session}
+          onExit={vi.fn()}
+          onSubmit={vi.fn()}
+        />
+      );
+
+      expect(screen.getByText(/Question 1 of 100/i)).toBeDefined();
+
+      // Advance exactly to Section 1 expiry (2s remaining) -> Section 2 opens with full 15:00 clock
+      act(() => {
+        vi.advanceTimersByTime(2_000);
+      });
+
+      // Automatically moved to Section 2 (Q26) with lock notice and full 15:00 clock
+      expect(screen.getByText(/Question 26 of 100/i)).toBeDefined();
+      expect(screen.getByTestId('section-transition-banner')).toBeDefined();
+      expect(screen.getByTestId('exam-timer-pill').textContent).toContain('15:00');
+
+      // Advancing 1 more second ticks Section 2 down strictly to 14:59 (no bonus carry-over)
+      act(() => {
+        vi.advanceTimersByTime(1_000);
+      });
+      expect(screen.getByTestId('exam-timer-pill').textContent).toContain('14:59');
+
+      // Previous section (English Language) is permanently locked
+      const englishButtons = screen.getAllByRole('button', { name: /English Language/i });
+      expect(englishButtons.every((btn) => (btn as HTMLButtonElement).disabled)).toBe(true);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('15. Supports SSC CGL locked timers plus free-navigation Scribe-Eligible timers for RRB NTPC and GATE', () => {
+    // SSC CGL: locked sectional Tier 1 (60/80m) & Tier 2 (135/180m + DEST)
+    render(
+      <ExamDetailScreen
+        examId="ssc-cgl"
+        onBack={vi.fn()}
+        onStartPaper={vi.fn()}
+      />
+    );
+    expect(screen.getByText(/Strictly Locked Sectional Timer/i)).toBeDefined();
+    expect(screen.getByTestId('timer-mode-standard').textContent).toContain('60m');
+    expect(screen.getByTestId('timer-mode-scribe').textContent).toContain('80m');
+
+    fireEvent.click(screen.getByRole('button', { name: /Tier 2/i }));
+    expect(screen.getByText(/135 Minutes/i)).toBeDefined();
+    expect(screen.getByText(/DEST \(Data Entry Speed Test\): 15m/i)).toBeDefined();
+    fireEvent.click(screen.getByTestId('timer-mode-scribe'));
+    expect(screen.getByText(/180 Minutes/i)).toBeDefined();
+    expect(screen.getByText(/DEST \(Data Entry Speed Test\): 20m/i)).toBeDefined();
+
+    // RRB NTPC: free navigation 90/120m
+    cleanup();
+    const handleNtpcStart = vi.fn();
+    render(
+      <ExamDetailScreen
+        examId="rrb-ntpc"
+        onBack={vi.fn()}
+        onStartPaper={handleNtpcStart}
+      />
+    );
+    expect(screen.getByText(/Free Navigation/i)).toBeDefined();
+    expect(screen.getByTestId('timer-mode-standard').textContent).toContain('90m');
+    expect(screen.getByTestId('timer-mode-scribe').textContent).toContain('120m');
+    fireEvent.click(screen.getByTestId('timer-mode-scribe'));
+    expect(screen.getByText(/120 Minutes/i)).toBeDefined();
+    fireEvent.click(screen.getAllByText('Start Simulation')[0]);
+    expect(handleNtpcStart).toHaveBeenCalledTimes(1);
+    expect(handleNtpcStart.mock.calls[0][1]).toEqual({ timerMode: 'scribe_eligible' });
+
+    // GATE: free navigation 180/240m & player shows Scribe timer with unlocked sections
+    cleanup();
+    const gatePaper = ExamService.getPaperById('gate-2025-cs-1')!;
+    render(
+      <ExamDetailScreen
+        examId="gate"
+        onBack={vi.fn()}
+        onStartPaper={vi.fn()}
+      />
+    );
+    expect(screen.getByText(/Free Navigation/i)).toBeDefined();
+    expect(screen.getByTestId('timer-mode-standard').textContent).toContain('180m');
+    expect(screen.getByTestId('timer-mode-scribe').textContent).toContain('240m');
+
+    cleanup();
+    render(
+      <CompetitiveExamPlayerScreen
+        paper={gatePaper}
+        timerMode="scribe_eligible"
+        userId="gate_scribe_user"
+        onExit={vi.fn()}
+        onSubmit={vi.fn()}
+      />
+    );
+    expect(screen.getByTestId('exam-timer-pill').textContent).toContain('Scribe • Time Left:');
+    const coreBtn = screen.getByRole('button', { name: /Computer Science & IT/i }) as HTMLButtonElement;
+    expect(coreBtn.disabled).toBe(false);
   });
 });
 

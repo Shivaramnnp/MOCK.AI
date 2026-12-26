@@ -553,11 +553,11 @@
       "questionNumber": 5,
       "sectionId": "ga",
       "sectionName": "General Aptitude",
-      "questionText": "_{Which one of the following plots represents}𝑓(𝑥) = - zero real number? Q.5 <u>|𝑥|</u> 𝑥, where 𝑥 is a non-\n\nNote: The figures shown are representative.",
+      "questionText": "Which one of the following plots represents \\(f(x) = -\\frac{|x|}{x}\\), where \\(x\\) is a non-zero real number? Note: The figures shown are representative.",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "_{Which one of the following plots represents}𝑓(𝑥) = - zero real number? Q.5 <u>|𝑥|</u> 𝑥, where 𝑥 is a non-\n\nNote: The figures shown are representative.",
+          "content": "Which one of the following plots represents \\(f(x) = -\\frac{|x|}{x}\\), where \\(x\\) is a non-zero real number? Note: The figures shown are representative.",
           "confidence": "VERIFIED"
         }
       ],
@@ -567,72 +567,76 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "f(x) (0,1) x (0, -1)",
-        "f(x) (0,1) x (0, -1)",
-        "f(x) (1,0) (-1,0) x",
-        "f(x) (0,1) x (0, -1)"
+        "[Option A figure — see source paper]",
+        "[Option B figure — see source paper]",
+        "[Option C figure — see source paper]",
+        "[Option D figure — see source paper]"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "f(x) (0,1) x (0, -1)",
+          "text": "[Option A figure — see source paper]",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "f(x) (0,1) x (0, -1)",
+              "content": "[Option A figure — see source paper]",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "B",
-          "text": "f(x) (0,1) x (0, -1)",
+          "text": "[Option B figure — see source paper]",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "f(x) (0,1) x (0, -1)",
+              "content": "[Option B figure — see source paper]",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "C",
-          "text": "f(x) (1,0) (-1,0) x",
+          "text": "[Option C figure — see source paper]",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "f(x) (1,0) (-1,0) x",
+              "content": "[Option C figure — see source paper]",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "D",
-          "text": "f(x) (0,1) x (0, -1)",
+          "text": "[Option D figure — see source paper]",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "f(x) (0,1) x (0, -1)",
+              "content": "[Option D figure — see source paper]",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         }
       ],
       "correctAnswer": "A",
@@ -643,7 +647,7 @@
       "answerRange": null,
       "answerRanges": null,
       "isMta": false,
-      "explanation": "The official answer key provided by IIT Roorkee is Option (A).",
+      "explanation": "The official answer key provided by IIT Roorkee is Option (A). Note: Options are graphical plots in the official source PDF; option images are not yet attached.",
       "diagramUrl": null,
       "diagramUrls": null,
       "marks": 1.0,
@@ -669,7 +673,8 @@
         "confidence": 0.7,
         "reviewNotes": "Automated classification: GATE General Aptitude syllabus"
       },
-      "topic": "Verbal Aptitude"
+      "topic": "Verbal Aptitude",
+      "verificationStatus": "REVIEW_REQUIRED"
     },
     {
       "id": "gate-2025-xh-c5-q6",

@@ -2226,76 +2226,76 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "\\(I_{XY} 1 A 0 V_{XY}\\)",
-        "\\(I_{XY} 1 A 0 V_{XY}\\)",
-        "\\(I_{XY} 1 A 0 V_{XY}\\)",
-        "\\(I_{XY} 1 A 0 V_{XY}\\)"
+        "[Option A figure — see source paper]",
+        "[Option B figure — see source paper]",
+        "[Option C figure — see source paper]",
+        "[Option D figure — see source paper]"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "\\(I_{XY} 1 A 0 V_{XY}\\)",
+          "text": "[Option A figure — see source paper]",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "math",
-              "latex": "I_{XY} 1 A 0 V_{XY}",
-              "content": "\\(I_{XY} 1 A 0 V_{XY}\\)",
+              "type": "text",
+              "content": "[Option A figure — see source paper]",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "math"
-          ]
+            "text"
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "B",
-          "text": "\\(I_{XY} 1 A 0 V_{XY}\\)",
+          "text": "[Option B figure — see source paper]",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "math",
-              "latex": "I_{XY} 1 A 0 V_{XY}",
-              "content": "\\(I_{XY} 1 A 0 V_{XY}\\)",
+              "type": "text",
+              "content": "[Option B figure — see source paper]",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "math"
-          ]
+            "text"
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "C",
-          "text": "\\(I_{XY} 1 A 0 V_{XY}\\)",
+          "text": "[Option C figure — see source paper]",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "math",
-              "latex": "I_{XY} 1 A 0 V_{XY}",
-              "content": "\\(I_{XY} 1 A 0 V_{XY}\\)",
+              "type": "text",
+              "content": "[Option C figure — see source paper]",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "math"
-          ]
+            "text"
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "D",
-          "text": "\\(I_{XY} 1 A 0 V_{XY}\\)",
+          "text": "[Option D figure — see source paper]",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "math",
-              "latex": "I_{XY} 1 A 0 V_{XY}",
-              "content": "\\(I_{XY} 1 A 0 V_{XY}\\)",
+              "type": "text",
+              "content": "[Option D figure — see source paper]",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "math"
-          ]
+            "text"
+          ],
+          "displayMode": "TEXT_ONLY"
         }
       ],
       "correctAnswer": "B",
@@ -2306,7 +2306,7 @@
       "answerRange": null,
       "answerRanges": null,
       "isMta": false,
-      "explanation": "The official answer key provided by IIT Roorkee is Option (B).",
+      "explanation": "The official answer key provided by IIT Roorkee is Option (B). Note: Options are graphical figures in the official source PDF; option images are not yet attached.",
       "diagramUrl": null,
       "diagramUrls": null,
       "marks": 1.0,
@@ -2332,7 +2332,8 @@
         "confidence": 0.5,
         "reviewNotes": "Section fallback for Electrical Engineering"
       },
-      "topic": "Engineering Mathematics"
+      "topic": "Engineering Mathematics",
+      "verificationStatus": "REVIEW_REQUIRED"
     },
     {
       "id": "gate-2025-ee-q19",
@@ -4104,11 +4105,11 @@
       "questionNumber": 36,
       "sectionId": "ee_core",
       "sectionName": "Electrical Engineering",
-      "questionText": "Let 𝑋 and 𝑌 be continuous random variables with probability density functions 𝑃_{𝑋}(𝑥) and 𝑃_{𝑌}(𝑦), respectively. Further, let 𝑌= 𝑋^{2} and 𝑃_{𝑋}(𝑥) = {1, 𝑥 \\in (0,1] 0, 𝑜𝑡ℎ𝑒𝑟𝑤𝑖𝑠𝑒. Which one of the following options is correct?",
+      "questionText": "Let \\(X\\) and \\(Y\\) be continuous random variables with probability density functions \\(P_X(x)\\) and \\(P_Y(y)\\), respectively. Further, let \\(Y = X^2\\) and \\(P_X(x) = \\begin{cases} 1, & x \\in (0, 1] \\\\ 0, & \\text{otherwise} \\end{cases}\\). Which one of the following options is correct?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Let 𝑋 and 𝑌 be continuous random variables with probability density functions 𝑃_{𝑋}(𝑥) and 𝑃_{𝑌}(𝑦), respectively. Further, let 𝑌= 𝑋^{2} and 𝑃_{𝑋}(𝑥) = {1, 𝑥 \\in (0,1] 0, 𝑜𝑡ℎ𝑒𝑟𝑤𝑖𝑠𝑒. Which one of the following options is correct?",
+          "content": "Let \\(X\\) and \\(Y\\) be continuous random variables with probability density functions \\(P_X(x)\\) and \\(P_Y(y)\\), respectively. Further, let \\(Y = X^2\\) and \\(P_X(x) = \\begin{cases} 1, & x \\in (0, 1] \\\\ 0, & \\text{otherwise} \\end{cases}\\). Which one of the following options is correct?",
           "confidence": "VERIFIED"
         }
       ],
@@ -4118,22 +4119,23 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "\\(𝑃_{𝑌}(𝑦) = { 2 \\sqrt 𝑦 1, 𝑦 \\in (0,1] 0, 𝑜𝑡ℎ𝑒𝑟𝑤𝑖𝑠𝑒\\)",
-        "\\(𝑃_{𝑌}(𝑦) = {1, 0, 𝑦 \\in (0,1] 𝑜𝑡ℎ𝑒𝑟𝑤𝑖𝑠𝑒\\)",
-        "\\(𝑃_{𝑌}(𝑦) = {1.5 \\sqrt 𝑦, 0, 𝑦 \\in (0,1] 𝑜𝑡ℎ𝑒𝑟𝑤𝑖𝑠𝑒\\)",
-        "\\(𝑃_{𝑌}(𝑦) = {2𝑦, 0, 𝑦 \\in (0,1] 𝑜𝑡ℎ𝑒𝑟𝑤𝑖𝑠𝑒\\)"
+        "\\(P_Y(y) = \\begin{cases} \\frac{1}{2\\sqrt{y}}, & y \\in (0, 1] \\\\ 0, & \\text{otherwise} \\end{cases}\\)",
+        "\\(P_Y(y) = \\begin{cases} 1, & y \\in (0, 1] \\\\ 0, & \\text{otherwise} \\end{cases}\\)",
+        "\\(P_Y(y) = \\begin{cases} 1.5\\sqrt{y}, & y \\in (0, 1] \\\\ 0, & \\text{otherwise} \\end{cases}\\)",
+        "\\(P_Y(y) = \\begin{cases} 2y, & y \\in (0, 1] \\\\ 0, & \\text{otherwise} \\end{cases}\\)"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "\\(𝑃_{𝑌}(𝑦) = { 2 \\sqrt 𝑦 1, 𝑦 \\in (0,1] 0, 𝑜𝑡ℎ𝑒𝑟𝑤𝑖𝑠𝑒\\)",
+          "text": "\\(P_Y(y) = \\begin{cases} \\frac{1}{2\\sqrt{y}}, & y \\in (0, 1] \\\\ 0, & \\text{otherwise} \\end{cases}\\)",
           "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "𝑃_{𝑌}(𝑦) = { 2 \\sqrt 𝑦 1, 𝑦 \\in (0,1] 0, 𝑜𝑡ℎ𝑒𝑟𝑤𝑖𝑠𝑒",
-              "content": "\\(𝑃_{𝑌}(𝑦) = { 2 \\sqrt 𝑦 1, 𝑦 \\in (0,1] 0, 𝑜𝑡ℎ𝑒𝑟𝑤𝑖𝑠𝑒\\)",
+              "latex": "P_Y(y) = \\begin{cases} \\frac{1}{2\\sqrt{y}}, & y \\in (0, 1] \\\\ 0, & \\text{otherwise} \\end{cases}",
+              "content": "\\(P_Y(y) = \\begin{cases} \\frac{1}{2\\sqrt{y}}, & y \\in (0, 1] \\\\ 0, & \\text{otherwise} \\end{cases}\\)",
               "confidence": "VERIFIED"
             }
           ],
@@ -4143,13 +4145,14 @@
         },
         {
           "id": "B",
-          "text": "\\(𝑃_{𝑌}(𝑦) = {1, 0, 𝑦 \\in (0,1] 𝑜𝑡ℎ𝑒𝑟𝑤𝑖𝑠𝑒\\)",
+          "text": "\\(P_Y(y) = \\begin{cases} 1, & y \\in (0, 1] \\\\ 0, & \\text{otherwise} \\end{cases}\\)",
           "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "𝑃_{𝑌}(𝑦) = {1, 0, 𝑦 \\in (0,1] 𝑜𝑡ℎ𝑒𝑟𝑤𝑖𝑠𝑒",
-              "content": "\\(𝑃_{𝑌}(𝑦) = {1, 0, 𝑦 \\in (0,1] 𝑜𝑡ℎ𝑒𝑟𝑤𝑖𝑠𝑒\\)",
+              "latex": "P_Y(y) = \\begin{cases} 1, & y \\in (0, 1] \\\\ 0, & \\text{otherwise} \\end{cases}",
+              "content": "\\(P_Y(y) = \\begin{cases} 1, & y \\in (0, 1] \\\\ 0, & \\text{otherwise} \\end{cases}\\)",
               "confidence": "VERIFIED"
             }
           ],
@@ -4159,13 +4162,14 @@
         },
         {
           "id": "C",
-          "text": "\\(𝑃_{𝑌}(𝑦) = {1.5 \\sqrt 𝑦, 0, 𝑦 \\in (0,1] 𝑜𝑡ℎ𝑒𝑟𝑤𝑖𝑠𝑒\\)",
+          "text": "\\(P_Y(y) = \\begin{cases} 1.5\\sqrt{y}, & y \\in (0, 1] \\\\ 0, & \\text{otherwise} \\end{cases}\\)",
           "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "𝑃_{𝑌}(𝑦) = {1.5 \\sqrt 𝑦, 0, 𝑦 \\in (0,1] 𝑜𝑡ℎ𝑒𝑟𝑤𝑖𝑠𝑒",
-              "content": "\\(𝑃_{𝑌}(𝑦) = {1.5 \\sqrt 𝑦, 0, 𝑦 \\in (0,1] 𝑜𝑡ℎ𝑒𝑟𝑤𝑖𝑠𝑒\\)",
+              "latex": "P_Y(y) = \\begin{cases} 1.5\\sqrt{y}, & y \\in (0, 1] \\\\ 0, & \\text{otherwise} \\end{cases}",
+              "content": "\\(P_Y(y) = \\begin{cases} 1.5\\sqrt{y}, & y \\in (0, 1] \\\\ 0, & \\text{otherwise} \\end{cases}\\)",
               "confidence": "VERIFIED"
             }
           ],
@@ -4175,13 +4179,14 @@
         },
         {
           "id": "D",
-          "text": "\\(𝑃_{𝑌}(𝑦) = {2𝑦, 0, 𝑦 \\in (0,1] 𝑜𝑡ℎ𝑒𝑟𝑤𝑖𝑠𝑒\\)",
+          "text": "\\(P_Y(y) = \\begin{cases} 2y, & y \\in (0, 1] \\\\ 0, & \\text{otherwise} \\end{cases}\\)",
           "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "𝑃_{𝑌}(𝑦) = {2𝑦, 0, 𝑦 \\in (0,1] 𝑜𝑡ℎ𝑒𝑟𝑤𝑖𝑠𝑒",
-              "content": "\\(𝑃_{𝑌}(𝑦) = {2𝑦, 0, 𝑦 \\in (0,1] 𝑜𝑡ℎ𝑒𝑟𝑤𝑖𝑠𝑒\\)",
+              "latex": "P_Y(y) = \\begin{cases} 2y, & y \\in (0, 1] \\\\ 0, & \\text{otherwise} \\end{cases}",
+              "content": "\\(P_Y(y) = \\begin{cases} 2y, & y \\in (0, 1] \\\\ 0, & \\text{otherwise} \\end{cases}\\)",
               "confidence": "VERIFIED"
             }
           ],
@@ -4245,72 +4250,76 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "u f w",
-        "u f w",
-        "v f x",
-        "v f x"
+        "[Option A figure — see source paper]",
+        "[Option B figure — see source paper]",
+        "[Option C figure — see source paper]",
+        "[Option D figure — see source paper]"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "u f w",
+          "text": "[Option A figure — see source paper]",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "u f w",
+              "content": "[Option A figure — see source paper]",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "B",
-          "text": "u f w",
+          "text": "[Option B figure — see source paper]",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "u f w",
+              "content": "[Option B figure — see source paper]",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "C",
-          "text": "v f x",
+          "text": "[Option C figure — see source paper]",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "v f x",
+              "content": "[Option C figure — see source paper]",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "D",
-          "text": "v f x",
+          "text": "[Option D figure — see source paper]",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "v f x",
+              "content": "[Option D figure — see source paper]",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         }
       ],
       "correctAnswer": "A",
@@ -4321,7 +4330,7 @@
       "answerRange": null,
       "answerRanges": null,
       "isMta": false,
-      "explanation": "The official answer key provided by IIT Roorkee is Option (A).",
+      "explanation": "The official answer key provided by IIT Roorkee is Option (A). Note: Options are graphical figures in the official source PDF; option images are not yet attached.",
       "diagramUrl": null,
       "diagramUrls": null,
       "marks": 2.0,
@@ -4347,7 +4356,8 @@
         "confidence": 0.5,
         "reviewNotes": "Section fallback for Electrical Engineering"
       },
-      "topic": "Engineering Mathematics"
+      "topic": "Engineering Mathematics",
+      "verificationStatus": "REVIEW_REQUIRED"
     },
     {
       "id": "gate-2025-ee-q38",
@@ -4507,76 +4517,76 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "\\(V_{out} 1 V t -1 V\\)",
-        "\\(V_{out} 1 V t -1 V\\)",
-        "\\(V_{out} 1 V t -1 V\\)",
-        "\\(V_{out} 1 V t -1 V\\)"
+        "[Option A figure — see source paper]",
+        "[Option B figure — see source paper]",
+        "[Option C figure — see source paper]",
+        "[Option D figure — see source paper]"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "\\(V_{out} 1 V t -1 V\\)",
+          "text": "[Option A figure — see source paper]",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "math",
-              "latex": "V_{out} 1 V t -1 V",
-              "content": "\\(V_{out} 1 V t -1 V\\)",
+              "type": "text",
+              "content": "[Option A figure — see source paper]",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "math"
-          ]
+            "text"
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "B",
-          "text": "\\(V_{out} 1 V t -1 V\\)",
+          "text": "[Option B figure — see source paper]",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "math",
-              "latex": "V_{out} 1 V t -1 V",
-              "content": "\\(V_{out} 1 V t -1 V\\)",
+              "type": "text",
+              "content": "[Option B figure — see source paper]",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "math"
-          ]
+            "text"
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "C",
-          "text": "\\(V_{out} 1 V t -1 V\\)",
+          "text": "[Option C figure — see source paper]",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "math",
-              "latex": "V_{out} 1 V t -1 V",
-              "content": "\\(V_{out} 1 V t -1 V\\)",
+              "type": "text",
+              "content": "[Option C figure — see source paper]",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "math"
-          ]
+            "text"
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "D",
-          "text": "\\(V_{out} 1 V t -1 V\\)",
+          "text": "[Option D figure — see source paper]",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "math",
-              "latex": "V_{out} 1 V t -1 V",
-              "content": "\\(V_{out} 1 V t -1 V\\)",
+              "type": "text",
+              "content": "[Option D figure — see source paper]",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "math"
-          ]
+            "text"
+          ],
+          "displayMode": "TEXT_ONLY"
         }
       ],
       "correctAnswer": "C",
@@ -4587,7 +4597,7 @@
       "answerRange": null,
       "answerRanges": null,
       "isMta": false,
-      "explanation": "The official answer key provided by IIT Roorkee is Option (C).",
+      "explanation": "The official answer key provided by IIT Roorkee is Option (C). Note: Options are graphical figures in the official source PDF; option images are not yet attached.",
       "diagramUrl": "/exam-assets/gate/2025/ee/q39_diag.png",
       "diagramUrls": [
         "/exam-assets/gate/2025/ee/q39_diag.png"
@@ -4615,7 +4625,8 @@
         "confidence": 0.65,
         "reviewNotes": "Tentative match to Electrical Engineering section"
       },
-      "topic": "Electric Circuits"
+      "topic": "Electric Circuits",
+      "verificationStatus": "REVIEW_REQUIRED"
     },
     {
       "id": "gate-2025-ee-q40",

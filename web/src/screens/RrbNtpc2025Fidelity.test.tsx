@@ -136,7 +136,8 @@ describe('RRB NTPC 2025 Complete 107-Paper Ingestion & Fidelity Suite', () => {
 
     expect(assetFailures).toEqual([]);
     expect(encodingFailures).toEqual([]);
-    expect(checkedAssets.size).toBeGreaterThan(2000);
+    // Only genuine visual diagrams (9 stems) and non-LaTeX icon option sets (2 questions x 4 options = 8) remain as images
+    expect(checkedAssets.size).toBe(17);
   });
 
   it('renders reconstructed coding Markdown tables, Unicode/KaTeX superscripts, and diagram/option assets cleanly', () => {
@@ -185,12 +186,47 @@ describe('RRB NTPC 2025 Complete 107-Paper Ingestion & Fidelity Suite', () => {
     const p09SepS3 = ExamService.getPaperById('rrb-ntpc-2025-ug-cbt1-09sep-s3')!;
     expect(p09SepS3.questions[67].questionText).toBe('Find the value of 14⁻²³ × 25⁻²³ × 15⁻²³.');
     const p13OctS2 = ExamService.getPaperById('rrb-ntpc-2025-grad-cbt2-13oct-s2')!;
-    expect(p13OctS2.questions[9].questionText).toBe('');
-    expect(p13OctS2.questions[9].diagramUrl).toBe('/exam-assets/rrb/ntpc/2025/rrb-ntpc-2025-grad-cbt2-13oct-s2/q10_diag.png');
-    expect(p13OctS2.questions[9].diagramOcrText).toBeTruthy();
-    expect(p13OctS2.questions[21].questionText).toBe('');
-    expect(p13OctS2.questions[21].diagramUrl).toBe('/exam-assets/rrb/ntpc/2025/rrb-ntpc-2025-grad-cbt2-13oct-s2/q22_diag.png');
-    expect(p13OctS2.questions[21].diagramOcrText).toBeTruthy();
+    expect(p13OctS2.questions[9].questionText).toBe(
+      'The total surface area of a solid hemisphere is $155\\text{ cm}^2$. Its radius (in cm) is ______. (Take $\\pi = \\frac{22}{7}$)'
+    );
+    expect(p13OctS2.questions[9].diagramUrl).toBeNull();
+    expect(p13OctS2.questions[21].questionText).toBe(
+      'Find the value of the following expression.\n$\\frac{3}{2} + \\left(\\frac{1}{1 + \\frac{3}{7}}\\right) - \\frac{3}{5}$'
+    );
+    expect(p13OctS2.questions[21].diagramUrl).toBeNull();
+
+    // LaTeX conversion regressions for reported questions & xref-aliased option fix
+    const q21Grad1 = pGrad1.questions[20];
+    expect(q21Grad1.questionText).toBe(
+      'Simplify: $\\frac{\\sqrt[3]{5832}}{\\sqrt[4]{10000}} \\times \\frac{5}{24} \\times 78$'
+    );
+    expect(q21Grad1.diagramUrl).toBeNull();
+
+    const q53Grad1 = pGrad1.questions[52];
+    expect(q53Grad1.questionText).toBe(
+      'What is the value of $\\frac{3}{8} + \\frac{1}{8} + \\frac{5}{16} + \\frac{2}{8} - 2$?'
+    );
+    expect(q53Grad1.diagramUrl).toBeNull();
+    expect(q53Grad1.optionImages).toBeNull();
+    expect(q53Grad1.options).toEqual([
+      '$-\\frac{23}{16}$',
+      '$-\\frac{13}{16}$',
+      '$-\\frac{15}{16}$',
+      '$-\\frac{21}{16}$',
+    ]);
+
+    expect(q9.optionImages).toBeNull();
+    expect(q9.options).toEqual(['$\\frac{8}{3}$', '$\\frac{3}{2}$', '$\\frac{5}{3}$', '$\\frac{7}{2}$']);
+
+    // Genuine Venn diagram stays preserved as an image
+    expect(pGrad1.questions[26].diagramUrl).toBe(
+      '/exam-assets/rrb/ntpc/2025/rrb-ntpc-2025-grad-cbt1-05jun-s1/q27_diag.png'
+    );
+
+    // Converted coding table renders as an HTML <table> and preserves literal $ code symbol
+    const p10JunS3 = ExamService.getPaperById('rrb-ntpc-2025-grad-cbt1-10jun-s3')!;
+    const rCoding = render(<StructuredContentRenderer fallbackText={p10JunS3.questions[1].questionText} />);
+    expect(rCoding.container.querySelector('table')).not.toBeNull();
   });
 
   it('wires rrb-ntpc into TopicPracticeService and manual classification without cross-exam leakage', () => {

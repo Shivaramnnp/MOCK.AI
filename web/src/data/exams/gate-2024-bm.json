@@ -2415,72 +2415,76 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "% cumulative release time",
-        "% cumulative release time",
-        "% cumulative release time",
-        "% cumulative release time"
+        "[Option A figure — see source paper]",
+        "[Option B figure — see source paper]",
+        "[Option C figure — see source paper]",
+        "[Option D figure — see source paper]"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "% cumulative release time",
+          "text": "[Option A figure — see source paper]",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "% cumulative release time",
+              "content": "[Option A figure — see source paper]",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "B",
-          "text": "% cumulative release time",
+          "text": "[Option B figure — see source paper]",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "% cumulative release time",
+              "content": "[Option B figure — see source paper]",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "C",
-          "text": "% cumulative release time",
+          "text": "[Option C figure — see source paper]",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "% cumulative release time",
+              "content": "[Option C figure — see source paper]",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "D",
-          "text": "% cumulative release time",
+          "text": "[Option D figure — see source paper]",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "% cumulative release time",
+              "content": "[Option D figure — see source paper]",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         }
       ],
       "correctAnswer": "B",
@@ -2491,7 +2495,7 @@
       "answerRange": null,
       "answerRanges": null,
       "isMta": false,
-      "explanation": "The official answer key provided by IISc Bengaluru is Option (B).",
+      "explanation": "The official answer key provided by IISc Bengaluru is Option (B). Note: Options are graphical figures in the official source PDF; option images are not yet attached.",
       "diagramUrl": null,
       "diagramUrls": null,
       "marks": 1.0,
@@ -2517,7 +2521,8 @@
         "confidence": 0.5,
         "reviewNotes": "Section fallback for Biomedical Engineering"
       },
-      "topic": "Engineering Mathematics"
+      "topic": "Engineering Mathematics",
+      "verificationStatus": "REVIEW_REQUIRED"
     },
     {
       "id": "gate-2024-bm-q21",

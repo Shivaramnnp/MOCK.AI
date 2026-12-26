@@ -1574,21 +1574,21 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "lim ( )\n0\nt\ne t\n→\n=",
-        "1\nlim ( )\n3\nt\ne t\n→\n=",
-        "1\nlim ( )\n4\nt\ne t\n→\n=",
-        "lim ( )\nt\ne t\n→\ndoes not exist, ( )\ne t is oscillatory"
+        "lim ( )\n0\nt\ne t\n→∞\n=",
+        "1\nlim ( )\n3\nt\ne t\n→∞\n=",
+        "1\nlim ( )\n4\nt\ne t\n→∞\n=",
+        "lim ( )\nt\ne t\n→∞\ndoes not exist, ( )\ne t is oscillatory"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "lim ( )\n0\nt\ne t\n→\n=",
+          "text": "lim ( )\n0\nt\ne t\n→∞\n=",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "lim ( )\n0\nt\ne t\n→\n=",
+              "content": "lim ( )\n0\nt\ne t\n→∞\n=",
               "confidence": "VERIFIED"
             }
           ],
@@ -1598,12 +1598,12 @@
         },
         {
           "id": "B",
-          "text": "1\nlim ( )\n3\nt\ne t\n→\n=",
+          "text": "1\nlim ( )\n3\nt\ne t\n→∞\n=",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "1\nlim ( )\n3\nt\ne t\n→\n=",
+              "content": "1\nlim ( )\n3\nt\ne t\n→∞\n=",
               "confidence": "VERIFIED"
             }
           ],
@@ -1613,12 +1613,12 @@
         },
         {
           "id": "C",
-          "text": "1\nlim ( )\n4\nt\ne t\n→\n=",
+          "text": "1\nlim ( )\n4\nt\ne t\n→∞\n=",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "1\nlim ( )\n4\nt\ne t\n→\n=",
+              "content": "1\nlim ( )\n4\nt\ne t\n→∞\n=",
               "confidence": "VERIFIED"
             }
           ],
@@ -1628,12 +1628,12 @@
         },
         {
           "id": "D",
-          "text": "lim ( )\nt\ne t\n→\ndoes not exist, ( )\ne t is oscillatory",
+          "text": "lim ( )\nt\ne t\n→∞\ndoes not exist, ( )\ne t is oscillatory",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "lim ( )\nt\ne t\n→\ndoes not exist, ( )\ne t is oscillatory",
+              "content": "lim ( )\nt\ne t\n→∞\ndoes not exist, ( )\ne t is oscillatory",
               "confidence": "VERIFIED"
             }
           ],
@@ -1685,11 +1685,11 @@
       "questionNumber": 14,
       "sectionId": "ec_core",
       "sectionName": "Electronics & Communication Engineering",
-      "questionText": "A digital communication system transmits through a noiseless bandlimited channel [-𝑊 𝑊]. The received signal ( ) z t at the output of the receiving filter is given by  = - where [ ] b n are the symbols and ( ) x t is the overall system z t ( ) b n x t [ ] ( nT ) n response to a single symbol. The received signal is sampled at 𝑡= 𝑚𝑇. The Fourier transform of ( ) x t is X f . The Nyquist condition that ( ) X f must satisfy for zero ( ) intersymbol interference at the receiver is ______.",
+      "questionText": "A digital communication system transmits through a noiseless bandlimited channel [-𝑊 𝑊]. The received signal ( ) z t at the output of the receiving filter is given by $z(t) = \\sum_n b[n] x(t - nT)$ where $b[n]$ are the symbols and $x(t)$ is the overall system response to a single symbol. The received signal is sampled at 𝑡= 𝑚𝑇. The Fourier transform of ( ) x t is X f . The Nyquist condition that ( ) X f must satisfy for zero ( ) intersymbol interference at the receiver is ______.",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "A digital communication system transmits through a noiseless bandlimited channel [-𝑊 𝑊]. The received signal ( ) z t at the output of the receiving filter is given by  = - where [ ] b n are the symbols and ( ) x t is the overall system z t ( ) b n x t [ ] ( nT ) n response to a single symbol. The received signal is sampled at 𝑡= 𝑚𝑇. The Fourier transform of ( ) x t is X f . The Nyquist condition that ( ) X f must satisfy for zero ( ) intersymbol interference at the receiver is ______.",
+          "content": "A digital communication system transmits through a noiseless bandlimited channel [-𝑊 𝑊]. The received signal ( ) z t at the output of the receiving filter is given by $z(t) = \\sum_n b[n] x(t - nT)$ where $b[n]$ are the symbols and $x(t)$ is the overall system response to a single symbol. The received signal is sampled at 𝑡= 𝑚𝑇. The Fourier transform of ( ) x t is X f . The Nyquist condition that ( ) X f must satisfy for zero ( ) intersymbol interference at the receiver is ______.",
           "confidence": "VERIFIED"
         }
       ],
@@ -1699,74 +1699,76 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "\\(\\frac{m}{T}\\)",
-        "\\(\\frac{m}{T}\\)",
-        "(\n)\nm",
-        "(\n)\n1"
+        "$\\sum_{m=-\\infty}^{\\infty} X\\left(f + \\frac{m}{T}\\right) = T$",
+        "$\\sum_{m=-\\infty}^{\\infty} X\\left(f + \\frac{m}{T}\\right) = \\frac{1}{T}$",
+        "$\\sum_{m=-\\infty}^{\\infty} X(f + mT) = T$",
+        "$\\sum_{m=-\\infty}^{\\infty} X(f + mT) = \\frac{1}{T}$"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "\\(\\frac{m}{T}\\)",
+          "text": "$\\sum_{m=-\\infty}^{\\infty} X\\left(f + \\frac{m}{T}\\right) = T$",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "math",
-              "latex": "\\frac{m}{T}",
-              "content": "\\(\\frac{m}{T}\\)",
+              "type": "text",
+              "content": "$\\sum_{m=-\\infty}^{\\infty} X\\left(f + \\frac{m}{T}\\right) = T$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "math"
-          ]
+            "text"
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "B",
-          "text": "\\(\\frac{m}{T}\\)",
+          "text": "$\\sum_{m=-\\infty}^{\\infty} X\\left(f + \\frac{m}{T}\\right) = \\frac{1}{T}$",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "math",
-              "latex": "\\frac{m}{T}",
-              "content": "\\(\\frac{m}{T}\\)",
+              "type": "text",
+              "content": "$\\sum_{m=-\\infty}^{\\infty} X\\left(f + \\frac{m}{T}\\right) = \\frac{1}{T}$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "math"
-          ]
+            "text"
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "C",
-          "text": "(\n)\nm",
+          "text": "$\\sum_{m=-\\infty}^{\\infty} X(f + mT) = T$",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "(\n)\nm",
+              "content": "$\\sum_{m=-\\infty}^{\\infty} X(f + mT) = T$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "D",
-          "text": "(\n)\n1",
+          "text": "$\\sum_{m=-\\infty}^{\\infty} X(f + mT) = \\frac{1}{T}$",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "(\n)\n1",
+              "content": "$\\sum_{m=-\\infty}^{\\infty} X(f + mT) = \\frac{1}{T}$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         }
       ],
       "correctAnswer": "MTA",
@@ -2056,11 +2058,11 @@
       "questionNumber": 17,
       "sectionId": "ec_core",
       "sectionName": "Electronics & Communication Engineering",
-      "questionText": "In the circuit below, assume that the long channel NMOS transistor is biased in g . Neglect body saturation. The small signal trans-conductance of the transistor is m effect, channel length modulation and intrinsic device capacitances. The small j is _______. Z ( ) signal input impedance in\n\n\n\nC1 j Z ( ) in CL",
+      "questionText": "In the circuit below, assume that the long channel NMOS transistor is biased in g . Neglect body saturation. The small signal trans-conductance of the transistor is m effect, channel length modulation and intrinsic device capacitances. The small signal input impedance $Z_{in}(j\\omega)$ is _______.\n\n\n\nC1 jω Z ( ) in CL",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "In the circuit below, assume that the long channel NMOS transistor is biased in g . Neglect body saturation. The small signal trans-conductance of the transistor is m effect, channel length modulation and intrinsic device capacitances. The small j is _______. Z ( ) signal input impedance in\n\n\n\nC1 j Z ( ) in CL",
+          "content": "In the circuit below, assume that the long channel NMOS transistor is biased in g . Neglect body saturation. The small signal trans-conductance of the transistor is m effect, channel length modulation and intrinsic device capacitances. The small signal input impedance $Z_{in}(j\\omega)$ is _______.\n\n\n\nC1 jω Z ( ) in CL",
           "confidence": "VERIFIED"
         },
         {
@@ -2076,76 +2078,76 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "\\(\\frac{mg-}{21LCC}\\)",
-        "\\(\\frac{mg}{21LCC}\\)",
-        "\\(\\frac{1}{1Cj}\\)",
-        "\\(\\frac{mg-}{21LCC}\\)"
+        "$\\frac{-g_m}{C_1 C_L \\omega^2} + \\frac{1}{j\\omega C_1} + \\frac{1}{j\\omega C_L}$",
+        "$\\frac{g_m}{C_1 C_L \\omega^2} + \\frac{1}{j\\omega C_1} + \\frac{1}{j\\omega C_L}$",
+        "$\\frac{1}{j\\omega C_1} + \\frac{1}{j\\omega C_L}$",
+        "$\\frac{-g_m}{C_1 C_L \\omega^2} + \\frac{1}{j\\omega C_1 + j\\omega C_L}$"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "\\(\\frac{mg-}{21LCC}\\)",
+          "text": "$\\frac{-g_m}{C_1 C_L \\omega^2} + \\frac{1}{j\\omega C_1} + \\frac{1}{j\\omega C_L}$",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "math",
-              "latex": "\\frac{mg-}{21LCC}",
-              "content": "\\(\\frac{mg-}{21LCC}\\)",
+              "type": "text",
+              "content": "$\\frac{-g_m}{C_1 C_L \\omega^2} + \\frac{1}{j\\omega C_1} + \\frac{1}{j\\omega C_L}$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "math"
-          ]
+            "text"
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "B",
-          "text": "\\(\\frac{mg}{21LCC}\\)",
+          "text": "$\\frac{g_m}{C_1 C_L \\omega^2} + \\frac{1}{j\\omega C_1} + \\frac{1}{j\\omega C_L}$",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "math",
-              "latex": "\\frac{mg}{21LCC}",
-              "content": "\\(\\frac{mg}{21LCC}\\)",
+              "type": "text",
+              "content": "$\\frac{g_m}{C_1 C_L \\omega^2} + \\frac{1}{j\\omega C_1} + \\frac{1}{j\\omega C_L}$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "math"
-          ]
+            "text"
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "C",
-          "text": "\\(\\frac{1}{1Cj}\\)",
+          "text": "$\\frac{1}{j\\omega C_1} + \\frac{1}{j\\omega C_L}$",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "math",
-              "latex": "\\frac{1}{1Cj}",
-              "content": "\\(\\frac{1}{1Cj}\\)",
+              "type": "text",
+              "content": "$\\frac{1}{j\\omega C_1} + \\frac{1}{j\\omega C_L}$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "math"
-          ]
+            "text"
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "D",
-          "text": "\\(\\frac{mg-}{21LCC}\\)",
+          "text": "$\\frac{-g_m}{C_1 C_L \\omega^2} + \\frac{1}{j\\omega C_1 + j\\omega C_L}$",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "math",
-              "latex": "\\frac{mg-}{21LCC}",
-              "content": "\\(\\frac{mg-}{21LCC}\\)",
+              "type": "text",
+              "content": "$\\frac{-g_m}{C_1 C_L \\omega^2} + \\frac{1}{j\\omega C_1 + j\\omega C_L}$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "math"
-          ]
+            "text"
+          ],
+          "displayMode": "TEXT_ONLY"
         }
       ],
       "correctAnswer": "A",
@@ -3084,11 +3086,11 @@
       "questionNumber": 25,
       "sectionId": "ec_core",
       "sectionName": "Electronics & Communication Engineering",
-      "questionText": " ( , , , ) x y z t and ( , , , ) u x y z t represent density and velocity, respectively, at a Let \\(\\frac{}{t}\\) point ( , , ) x y z and time 𝑡. Assume is continuous. Let V be an arbitrary volume in space enclosed by the closed surface S and ˆn\\(\\frac{}{t}\\)S +  = ( u ) 0 Which of the following equations is/are equivalent to ?",
+      "questionText": "ρ ( , , , ) x y z t and ( , , , ) u x y z t represent density and velocity, respectively, at a Let \\(\\frac{ρ∂}{t}\\) point ( , , ) x y z and time 𝑡. Assume ∂is continuous. Let V be an arbitrary volume in space enclosed by the closed surface S and ˆn\\(\\frac{ρ∂}{t∂}\\)S +∇· ρ = ( u ) 0 Which of the following equations is/are equivalent to $\\frac{\\partial \\rho}{\\partial t} + \\nabla \\cdot (\\rho u) = 0$?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": " ( , , , ) x y z t and ( , , , ) u x y z t represent density and velocity, respectively, at a Let \\(\\frac{}{t}\\) point ( , , ) x y z and time 𝑡. Assume is continuous. Let V be an arbitrary volume in space enclosed by the closed surface S and ˆn\\(\\frac{}{t}\\)S +  = ( u ) 0 Which of the following equations is/are equivalent to ?",
+          "content": "ρ ( , , , ) x y z t and ( , , , ) u x y z t represent density and velocity, respectively, at a Let \\(\\frac{ρ∂}{t}\\) point ( , , ) x y z and time 𝑡. Assume ∂is continuous. Let V be an arbitrary volume in space enclosed by the closed surface S and ˆn\\(\\frac{ρ∂}{t∂}\\)S +∇· ρ = ( u ) 0 Which of the following equations is/are equivalent to $\\frac{\\partial \\rho}{\\partial t} + \\nabla \\cdot (\\rho u) = 0$?",
           "confidence": "VERIFIED"
         }
       ],
@@ -3098,10 +3100,10 @@
       "confidence": "VERIFIED",
       "questionType": "MSQ",
       "options": [
-        "\\(\\frac{}{Vt}\\)",
-        "\\(\\frac{}{Vt}\\)",
-        "\\(\\frac{}{Vt}\\)",
-        "\\(\\frac{}{Vt}\\)"
+        "$\\int_V \\frac{\\partial \\rho}{\\partial t}\\, dv = -\\iint_S \\rho u \\cdot \\hat{n}\\, ds$",
+        "$\\int_V \\frac{\\partial \\rho}{\\partial t}\\, dv = \\iint_S \\rho u \\cdot \\hat{n}\\, ds$",
+        "$\\int_V \\frac{\\partial \\rho}{\\partial t}\\, dv = -\\int_V \\nabla \\cdot (\\rho u)\\, dv$",
+        "$\\int_V \\frac{\\partial \\rho}{\\partial t}\\, dv = \\int_V \\nabla \\cdot (\\rho u)\\, dv$"
       ],
       "optionImages": [
         "/exam-assets/gate/2024/ec/q25_opt_a.png",
@@ -3112,23 +3114,45 @@
       "richOptions": [
         {
           "id": "A",
-          "text": "\\(\\frac{}{Vt}\\)",
+          "text": "\\(\\frac{ρ∂}{Vt∂}\\)",
           "imageUrl": "/exam-assets/gate/2024/ec/q25_opt_a.png"
         },
         {
           "id": "B",
-          "text": "\\(\\frac{}{Vt}\\)",
+          "text": "\\(\\frac{ρ∂}{Vt∂}\\)",
           "imageUrl": "/exam-assets/gate/2024/ec/q25_opt_b.png"
         },
         {
           "id": "C",
-          "text": "\\(\\frac{}{Vt}\\)",
-          "imageUrl": null
+          "text": "$\\int_V \\frac{\\partial \\rho}{\\partial t}\\, dv = -\\int_V \\nabla \\cdot (\\rho u)\\, dv$",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "$\\int_V \\frac{\\partial \\rho}{\\partial t}\\, dv = -\\int_V \\nabla \\cdot (\\rho u)\\, dv$",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
         },
         {
           "id": "D",
-          "text": "\\(\\frac{}{Vt}\\)",
-          "imageUrl": null
+          "text": "$\\int_V \\frac{\\partial \\rho}{\\partial t}\\, dv = \\int_V \\nabla \\cdot (\\rho u)\\, dv$",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "$\\int_V \\frac{\\partial \\rho}{\\partial t}\\, dv = \\int_V \\nabla \\cdot (\\rho u)\\, dv$",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
         }
       ],
       "correctAnswer": "A;C",
@@ -3377,11 +3401,11 @@
       "questionNumber": 28,
       "sectionId": "ec_core",
       "sectionName": "Electronics & Communication Engineering",
-      "questionText": "An amplitude modulator has output (in Volts) =  +  +  s t ( ) A cos(400 t ) B cos(360 t ) B cos(440 t ) .\n\nThe carrier power normalized to 1 resistance is 50 Watts. The ratio of the total sideband power to the total power is 1/9. The value of 𝐵 (in Volts, rounded off to two decimal places) is _______ .",
+      "questionText": "An amplitude modulator has output (in Volts)\n\n$$s(t) = A\\cos(400\\pi t) + B\\cos(360\\pi t) + B\\cos(440\\pi t).$$\n\nThe carrier power normalized to 1Ω resistance is 50 Watts. The ratio of the total sideband power to the total power is 1/9. The value of 𝐵 (in Volts, rounded off to two decimal places) is _______ .",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "An amplitude modulator has output (in Volts) =  +  +  s t ( ) A cos(400 t ) B cos(360 t ) B cos(440 t ) .\n\nThe carrier power normalized to 1 resistance is 50 Watts. The ratio of the total sideband power to the total power is 1/9. The value of 𝐵 (in Volts, rounded off to two decimal places) is _______ .",
+          "content": "An amplitude modulator has output (in Volts)\n\n$$s(t) = A\\cos(400\\pi t) + B\\cos(360\\pi t) + B\\cos(440\\pi t).$$\n\nThe carrier power normalized to 1Ω resistance is 50 Watts. The ratio of the total sideband power to the total power is 1/9. The value of 𝐵 (in Volts, rounded off to two decimal places) is _______ .",
           "confidence": "VERIFIED"
         }
       ],
@@ -3693,11 +3717,11 @@
       "questionNumber": 33,
       "sectionId": "ec_core",
       "sectionName": "Electronics & Communication Engineering",
-      "questionText": "Suppose X and Y are independent and identically distributed random variables that are distributed uniformly in the interval [0,1] . The probability that X  Y is _______ .",
+      "questionText": "Suppose X and Y are independent and identically distributed random variables that are distributed uniformly in the interval [0,1] . The probability that X ≥ Y is _______ .",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Suppose X and Y are independent and identically distributed random variables that are distributed uniformly in the interval [0,1] . The probability that X  Y is _______ .",
+          "content": "Suppose X and Y are independent and identically distributed random variables that are distributed uniformly in the interval [0,1] . The probability that X ≥ Y is _______ .",
           "confidence": "VERIFIED"
         }
       ],
@@ -3895,74 +3919,76 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "2\n(2\n3) R\n\n-",
-        "2\n( 2\n1)\n2",
-        "\\(\\frac{22R}{3}\\)",
-        "\\(\\frac{2(23)R+}{82}\\)"
+        "$(2 - \\sqrt{3})\\pi R^2$",
+        "$\\frac{(\\sqrt{2} - 1)\\pi R^2}{2}$",
+        "$\\frac{2\\pi R^2}{3}$",
+        "$\\frac{(2 + \\sqrt{3})\\pi R^2}{8\\sqrt{2}}$"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "2\n(2\n3) R\n\n-",
+          "text": "$(2 - \\sqrt{3})\\pi R^2$",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "2\n(2\n3) R\n\n-",
+              "content": "$(2 - \\sqrt{3})\\pi R^2$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "B",
-          "text": "2\n( 2\n1)\n2",
+          "text": "$\\frac{(\\sqrt{2} - 1)\\pi R^2}{2}$",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "2\n( 2\n1)\n2",
+              "content": "$\\frac{(\\sqrt{2} - 1)\\pi R^2}{2}$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "C",
-          "text": "\\(\\frac{22R}{3}\\)",
+          "text": "$\\frac{2\\pi R^2}{3}$",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "math",
-              "latex": "\\frac{22R}{3}",
-              "content": "\\(\\frac{22R}{3}\\)",
+              "type": "text",
+              "content": "$\\frac{2\\pi R^2}{3}$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "math"
-          ]
+            "text"
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "D",
-          "text": "\\(\\frac{2(23)R+}{82}\\)",
+          "text": "$\\frac{(2 + \\sqrt{3})\\pi R^2}{8\\sqrt{2}}$",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "math",
-              "latex": "\\frac{2(23)R+}{82}",
-              "content": "\\(\\frac{2(23)R+}{82}\\)",
+              "type": "text",
+              "content": "$\\frac{(2 + \\sqrt{3})\\pi R^2}{8\\sqrt{2}}$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "math"
-          ]
+            "text"
+          ],
+          "displayMode": "TEXT_ONLY"
         }
       ],
       "correctAnswer": "A",
@@ -4006,11 +4032,11 @@
       "questionNumber": 37,
       "sectionId": "ec_core",
       "sectionName": "Electronics & Communication Engineering",
-      "questionText": "\\(\\frac{K}{(1)(2)(3)sss+++}\\) = G s ( ) as shown.\n\nR s ( ) + <u>Y</u> (<u></u> <u>s</u> <u></u>) + <u>Y</u> (<u></u> <u>s</u> <u></u>) + <u>Y</u> (<u></u> <u>s</u> <u></u>) G s ( ) + -\n\ne- if _______. t The impulse response of the closed-loop system decays faster than",
+      "questionText": "Consider a unity negative feedback control system with forward path gain $G(s) = \\frac{K}{(s+1)(s+2)(s+3)}$ as shown.\n\nThe impulse response of the closed-loop system decays faster than $e^{-t}$ if _______.",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "\\(\\frac{K}{(1)(2)(3)sss+++}\\) = G s ( ) as shown.\n\nR s ( ) + <u>Y</u> (<u></u> <u>s</u> <u></u>) + <u>Y</u> (<u></u> <u>s</u> <u></u>) + <u>Y</u> (<u></u> <u>s</u> <u></u>) G s ( ) + -\n\ne- if _______. t The impulse response of the closed-loop system decays faster than",
+          "content": "Consider a unity negative feedback control system with forward path gain $G(s) = \\frac{K}{(s+1)(s+2)(s+3)}$ as shown.\n\nThe impulse response of the closed-loop system decays faster than $e^{-t}$ if _______.",
           "confidence": "VERIFIED"
         },
         {
@@ -4026,72 +4052,76 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "1\n5\nK\n\n",
-        "7\n21\nK\n\n",
-        "1\n4\nK\n-\n-",
-        "6\n24\nK\n-\n\n-"
+        "$1 \\le K \\le 5$",
+        "$7 \\le K \\le 21$",
+        "$-4 \\le K \\le -1$",
+        "$-24 \\le K \\le -6$"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "1\n5\nK\n\n",
+          "text": "$1 \\le K \\le 5$",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "1\n5\nK\n\n",
+              "content": "$1 \\le K \\le 5$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "B",
-          "text": "7\n21\nK\n\n",
+          "text": "$7 \\le K \\le 21$",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "7\n21\nK\n\n",
+              "content": "$7 \\le K \\le 21$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "C",
-          "text": "1\n4\nK\n-\n-",
+          "text": "$-4 \\le K \\le -1$",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "1\n4\nK\n-\n-",
+              "content": "$-4 \\le K \\le -1$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "D",
-          "text": "6\n24\nK\n-\n\n-",
+          "text": "$-24 \\le K \\le -6$",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "6\n24\nK\n-\n\n-",
+              "content": "$-24 \\le K \\le -6$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         }
       ],
       "correctAnswer": "A",
@@ -4137,11 +4167,11 @@
       "questionNumber": 38,
       "sectionId": "ec_core",
       "sectionName": "Electronics & Communication Engineering",
-      "questionText": "\\(\\frac{1}{2s}\\) \\(\\frac{()Ks+}{4s+}\\) = = G s ( ) C s ( ) function cascaded with a compensator , where 𝐾 and 𝛼 are positive real constants.\n\n<u>R</u> (<u></u> <u>s</u> <u></u>)\n<u>R</u> (<u></u> <u>s</u> <u></u>)\n\n<u>R</u> (<u></u> <u>s</u> <u></u>) + <u>Y</u> (<u></u> <u>s</u> <u></u>) <u>R</u> (<u></u> <u>s</u> <u></u>) <u>Y</u> (<u></u> <u>s</u> <u></u>) <u>R</u> (<u></u> <u>s</u> <u></u>) <u>Y</u> (<u></u> <u>s</u> <u></u>) + G s ( ) C s ( ) -\n\n, the value of  must - In order for the closed-loop system to have poles at 1 j 3 be _______.",
+      "questionText": "A satellite attitude control system, as shown below, has a plant with transfer function $G(s) = \\frac{1}{s^2}$ cascaded with a compensator $C(s) = \\frac{K(s + \\alpha)}{s + 4}$, where $K$ and $\\alpha$ are positive real constants.\n\nIn order for the closed-loop system to have poles at $-1 \\pm j\\sqrt{3}$, the value of $\\alpha$ must be _______.",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "\\(\\frac{1}{2s}\\) \\(\\frac{()Ks+}{4s+}\\) = = G s ( ) C s ( ) function cascaded with a compensator , where 𝐾 and 𝛼 are positive real constants.\n\n<u>R</u> (<u></u> <u>s</u> <u></u>)\n<u>R</u> (<u></u> <u>s</u> <u></u>)\n\n<u>R</u> (<u></u> <u>s</u> <u></u>) + <u>Y</u> (<u></u> <u>s</u> <u></u>) <u>R</u> (<u></u> <u>s</u> <u></u>) <u>Y</u> (<u></u> <u>s</u> <u></u>) <u>R</u> (<u></u> <u>s</u> <u></u>) <u>Y</u> (<u></u> <u>s</u> <u></u>) + G s ( ) C s ( ) -\n\n, the value of  must - In order for the closed-loop system to have poles at 1 j 3 be _______.",
+          "content": "A satellite attitude control system, as shown below, has a plant with transfer function $G(s) = \\frac{1}{s^2}$ cascaded with a compensator $C(s) = \\frac{K(s + \\alpha)}{s + 4}$, where $K$ and $\\alpha$ are positive real constants.\n\nIn order for the closed-loop system to have poles at $-1 \\pm j\\sqrt{3}$, the value of $\\alpha$ must be _______.",
           "confidence": "VERIFIED"
         },
         {
@@ -4268,11 +4298,11 @@
       "questionNumber": 39,
       "sectionId": "ec_core",
       "sectionName": "Electronics & Communication Engineering",
-      "questionText": "= ˆ E x ( ) A a e A uniform plane wave with electric field V/m is travelling in the 3 y y _{r} = = ) in the air (relative permittivity, ò 1 and relative permeability, 1 r +𝑥 direction ( A is a positive constant, ˆ_{y} a is the unit vector along the 𝑦 axis). It is y incident normally on an ideal electric conductor (conductivity, = ) at 𝑥= 0. The position of the first null of the total magnetic field in the air (measured from 𝑥= 0, in metres) is _______.",
+      "questionText": "A uniform plane wave with electric field $\\vec{E}(x) = A_y \\hat{a}_y e^{-j\\frac{2\\pi x}{3}}$ V/m is travelling in the air (relative permittivity, $\\varepsilon_r = 1$ and relative permeability, $\\mu_r = 1$) in the $+x$ direction ($A_y$ is a positive constant, $\\hat{a}_y$ is the unit vector along the $y$ axis). It is incident normally on an ideal electric conductor (conductivity, $\\sigma = \\infty$) at $x = 0$. The position of the first null of the total magnetic field in the air (measured from $x = 0$, in metres) is _______.",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "= ˆ E x ( ) A a e A uniform plane wave with electric field V/m is travelling in the 3 y y _{r} = = ) in the air (relative permittivity, ò 1 and relative permeability, 1 r +𝑥 direction ( A is a positive constant, ˆ_{y} a is the unit vector along the 𝑦 axis). It is y incident normally on an ideal electric conductor (conductivity, = ) at 𝑥= 0. The position of the first null of the total magnetic field in the air (measured from 𝑥= 0, in metres) is _______.",
+          "content": "A uniform plane wave with electric field $\\vec{E}(x) = A_y \\hat{a}_y e^{-j\\frac{2\\pi x}{3}}$ V/m is travelling in the air (relative permittivity, $\\varepsilon_r = 1$ and relative permeability, $\\mu_r = 1$) in the $+x$ direction ($A_y$ is a positive constant, $\\hat{a}_y$ is the unit vector along the $y$ axis). It is incident normally on an ideal electric conductor (conductivity, $\\sigma = \\infty$) at $x = 0$. The position of the first null of the total magnetic field in the air (measured from $x = 0$, in metres) is _______.",
           "confidence": "VERIFIED"
         }
       ],
@@ -4282,72 +4312,76 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "3\n4\n-",
-        "3\n2\n-",
-        "6 -",
-        "3 -"
+        "$-\\frac{3}{4}$",
+        "$-\\frac{3}{2}$",
+        "$-6$",
+        "$-3$"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "3\n4\n-",
+          "text": "$-\\frac{3}{4}$",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "3\n4\n-",
+              "content": "$-\\frac{3}{4}$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "B",
-          "text": "3\n2\n-",
+          "text": "$-\\frac{3}{2}$",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "3\n2\n-",
+              "content": "$-\\frac{3}{2}$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "C",
-          "text": "6 -",
+          "text": "$-6$",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "6 -",
+              "content": "$-6$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "D",
-          "text": "3 -",
+          "text": "$-3$",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "3 -",
+              "content": "$-3$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         }
       ],
       "correctAnswer": "A",
@@ -4776,11 +4810,11 @@
       "questionNumber": 43,
       "sectionId": "ec_core",
       "sectionName": "Electronics & Communication Engineering",
-      "questionText": "\\(\\frac{sin()z}{2(2)zz-}\\) = Let z be a complex variable. If f z ( ) and C is the circle in the complex  z = plane with then f z dz ( ) is _______. 3 C",
+      "questionText": "Let $z$ be a complex variable. If $f(z) = \\frac{\\sin(\\pi z)}{z^2(z - 2)}$ and $C$ is the circle in the complex plane with $|z| = 3$ then $\\oint_C f(z)\\, dz$ is _______.",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "\\(\\frac{sin()z}{2(2)zz-}\\) = Let z be a complex variable. If f z ( ) and C is the circle in the complex  z = plane with then f z dz ( ) is _______. 3 C",
+          "content": "Let $z$ be a complex variable. If $f(z) = \\frac{\\sin(\\pi z)}{z^2(z - 2)}$ and $C$ is the circle in the complex plane with $|z| = 3$ then $\\oint_C f(z)\\, dz$ is _______.",
           "confidence": "VERIFIED"
         }
       ],
@@ -4790,72 +4824,76 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "2 j\n",
-        "1\n2\nj\n\n\n\n-\n\n\n\n",
-        "1\n2\nj\n\n\n\n+\n\n\n\n",
-        "2 j\n\n-"
+        "$\\pi^2 j$",
+        "$j\\pi\\left(\\frac{1}{2} - \\pi\\right)$",
+        "$j\\pi\\left(\\frac{1}{2} + \\pi\\right)$",
+        "$-\\pi^2 j$"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "2 j\n",
+          "text": "$\\pi^2 j$",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "2 j\n",
+              "content": "$\\pi^2 j$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "B",
-          "text": "1\n2\nj\n\n\n\n-\n\n\n\n",
+          "text": "$j\\pi\\left(\\frac{1}{2} - \\pi\\right)$",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "1\n2\nj\n\n\n\n-\n\n\n\n",
+              "content": "$j\\pi\\left(\\frac{1}{2} - \\pi\\right)$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "C",
-          "text": "1\n2\nj\n\n\n\n+\n\n\n\n",
+          "text": "$j\\pi\\left(\\frac{1}{2} + \\pi\\right)$",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "1\n2\nj\n\n\n\n+\n\n\n\n",
+              "content": "$j\\pi\\left(\\frac{1}{2} + \\pi\\right)$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "D",
-          "text": "2 j\n\n-",
+          "text": "$-\\pi^2 j$",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "2 j\n\n-",
+              "content": "$-\\pi^2 j$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         }
       ],
       "correctAnswer": "D",
@@ -5786,11 +5824,11 @@
       "questionNumber": 51,
       "sectionId": "ec_core",
       "sectionName": "Electronics & Communication Engineering",
-      "questionText": "M and M are biased in saturation. In the circuit shown below, the transistors 1 2 Their small signal transconductances are g and g respectively. Neglect body m 1 m 2 effect, channel length modulation and intrinsic device capacitances.\n\nV_{DD}\n\nI_{ref} V_{DD} M_{1} R_{D} RB RB <u>vout</u> R_{S} M_{2} C_{1} v_{in}\n\nC is a short circuit for AC analysis, the exact magnitude Assuming that capacitor 1 𝑣_{𝑜𝑢𝑡} of small signal voltage gain | _{𝑣𝑖𝑛}| is ______.",
+      "questionText": "M and M are biased in saturation. In the circuit shown below, the transistors 1 2 Their small signal transconductances are g and g respectively. Neglect body m 1 m 2 effect, channel length modulation and intrinsic device capacitances.\n\nV_{DD}\n\nI_{ref} V_{DD} M_{1} R_{D} RB RB <u>vout</u> R_{S} M_{2} C_{1} v_{in}\n\nC is a short circuit for AC analysis, the exact magnitude Assuming that capacitor $C_1$ is a short circuit for AC analysis, the exact magnitude of small signal voltage gain $\\left|\\frac{v_{out}}{v_{in}}\\right|$ is _______.",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "M and M are biased in saturation. In the circuit shown below, the transistors 1 2 Their small signal transconductances are g and g respectively. Neglect body m 1 m 2 effect, channel length modulation and intrinsic device capacitances.\n\nV_{DD}\n\nI_{ref} V_{DD} M_{1} R_{D} RB RB <u>vout</u> R_{S} M_{2} C_{1} v_{in}\n\nC is a short circuit for AC analysis, the exact magnitude Assuming that capacitor 1 𝑣_{𝑜𝑢𝑡} of small signal voltage gain | _{𝑣𝑖𝑛}| is ______.",
+          "content": "M and M are biased in saturation. In the circuit shown below, the transistors 1 2 Their small signal transconductances are g and g respectively. Neglect body m 1 m 2 effect, channel length modulation and intrinsic device capacitances.\n\nV_{DD}\n\nI_{ref} V_{DD} M_{1} R_{D} RB RB <u>vout</u> R_{S} M_{2} C_{1} v_{in}\n\nC is a short circuit for AC analysis, the exact magnitude Assuming that capacitor $C_1$ is a short circuit for AC analysis, the exact magnitude of small signal voltage gain $\\left|\\frac{v_{out}}{v_{in}}\\right|$ is _______.",
           "confidence": "VERIFIED"
         },
         {
@@ -5806,75 +5844,76 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "2\nm\nD\ng\nR",
-        "\\(\\frac{1}{1mg}\\)",
-        "\\(\\frac{1}{1mg}\\)",
-        "\\(\\frac{1}{1mg}\\)"
+        "$g_{m2} R_D$",
+        "$\\frac{g_{m2} R_D \\left(R_B + \\frac{1}{g_{m1}}\\right)}{R_B + \\frac{1}{g_{m1}} + R_s}$",
+        "$\\frac{g_{m2} R_D \\left(R_B + \\frac{1}{g_{m1}} + R_s\\right)}{R_B + \\frac{1}{g_{m1}}}$",
+        "$\\frac{g_{m2} R_D \\left(\\frac{1}{g_{m1}}\\right)}{\\frac{1}{g_{m1}} + R_s}$"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "2\nm\nD\ng\nR",
+          "text": "$g_{m2} R_D$",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "2\nm\nD\ng\nR",
+              "content": "$g_{m2} R_D$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "B",
-          "text": "\\(\\frac{1}{1mg}\\)",
+          "text": "$\\frac{g_{m2} R_D \\left(R_B + \\frac{1}{g_{m1}}\\right)}{R_B + \\frac{1}{g_{m1}} + R_s}$",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "math",
-              "latex": "\\frac{1}{1mg}",
-              "content": "\\(\\frac{1}{1mg}\\)",
+              "type": "text",
+              "content": "$\\frac{g_{m2} R_D \\left(R_B + \\frac{1}{g_{m1}}\\right)}{R_B + \\frac{1}{g_{m1}} + R_s}$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "math"
-          ]
+            "text"
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "C",
-          "text": "\\(\\frac{1}{1mg}\\)",
+          "text": "$\\frac{g_{m2} R_D \\left(R_B + \\frac{1}{g_{m1}} + R_s\\right)}{R_B + \\frac{1}{g_{m1}}}$",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "math",
-              "latex": "\\frac{1}{1mg}",
-              "content": "\\(\\frac{1}{1mg}\\)",
+              "type": "text",
+              "content": "$\\frac{g_{m2} R_D \\left(R_B + \\frac{1}{g_{m1}} + R_s\\right)}{R_B + \\frac{1}{g_{m1}}}$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "math"
-          ]
+            "text"
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "D",
-          "text": "\\(\\frac{1}{1mg}\\)",
+          "text": "$\\frac{g_{m2} R_D \\left(\\frac{1}{g_{m1}}\\right)}{\\frac{1}{g_{m1}} + R_s}$",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "math",
-              "latex": "\\frac{1}{1mg}",
-              "content": "\\(\\frac{1}{1mg}\\)",
+              "type": "text",
+              "content": "$\\frac{g_{m2} R_D \\left(\\frac{1}{g_{m1}}\\right)}{\\frac{1}{g_{m1}} + R_s}$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "math"
-          ]
+            "text"
+          ],
+          "displayMode": "TEXT_ONLY"
         }
       ],
       "correctAnswer": "B",
@@ -6051,11 +6090,11 @@
       "questionNumber": 53,
       "sectionId": "ec_core",
       "sectionName": "Electronics & Communication Engineering",
-      "questionText": "Consider a system S represented in state space as\n\n-    0 2 1 \\(\\frac{dx}{dt}\\)   = + x r = - , . y 2 5 x    - 1 3 0   \n\nWhich of the state space representations given below has/have the same transfer function as that of S ?",
+      "questionText": "Consider a system $S$ represented in state space as\n\n$$\\frac{dx}{dt} = \\begin{bmatrix} 0 & -2 \\\\ 1 & -3 \\end{bmatrix} x + \\begin{bmatrix} 1 \\\\ 0 \\end{bmatrix} r, \\quad y = \\begin{bmatrix} 2 & -5 \\end{bmatrix} x.$$\n\nWhich of the state space representations given below has/have the same transfer function as that of $S$?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Consider a system S represented in state space as\n\n-    0 2 1 \\(\\frac{dx}{dt}\\)   = + x r = - , . y 2 5 x    - 1 3 0   \n\nWhich of the state space representations given below has/have the same transfer function as that of S ?",
+          "content": "Consider a system $S$ represented in state space as\n\n$$\\frac{dx}{dt} = \\begin{bmatrix} 0 & -2 \\\\ 1 & -3 \\end{bmatrix} x + \\begin{bmatrix} 1 \\\\ 0 \\end{bmatrix} r, \\quad y = \\begin{bmatrix} 2 & -5 \\end{bmatrix} x.$$\n\nWhich of the state space representations given below has/have the same transfer function as that of $S$?",
           "confidence": "VERIFIED"
         }
       ],
@@ -6065,74 +6104,76 @@
       "confidence": "VERIFIED",
       "questionType": "MSQ",
       "options": [
-        "0\n1\n0",
-        "0\n1\n1",
-        "\\(\\frac{dx}{dt}\\)",
-        "\\(\\frac{dx}{dt}\\)"
+        "$\\frac{dx}{dt} = \\begin{bmatrix} 0 & 1 \\\\ -2 & -3 \\end{bmatrix} x + \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix} r, \\quad y = \\begin{bmatrix} 1 & 2 \\end{bmatrix} x$",
+        "$\\frac{dx}{dt} = \\begin{bmatrix} 0 & 1 \\\\ -2 & -3 \\end{bmatrix} x + \\begin{bmatrix} 1 \\\\ 0 \\end{bmatrix} r, \\quad y = \\begin{bmatrix} 0 & 2 \\end{bmatrix} x$",
+        "$\\frac{dx}{dt} = \\begin{bmatrix} -1 & 0 \\\\ 0 & -2 \\end{bmatrix} x + \\begin{bmatrix} -1 \\\\ 3 \\end{bmatrix} r, \\quad y = \\begin{bmatrix} 1 & 1 \\end{bmatrix} x$",
+        "$\\frac{dx}{dt} = \\begin{bmatrix} -1 & 0 \\\\ 0 & -2 \\end{bmatrix} x + \\begin{bmatrix} 1 \\\\ 1 \\end{bmatrix} r, \\quad y = \\begin{bmatrix} 1 & 2 \\end{bmatrix} x$"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "0\n1\n0",
+          "text": "$\\frac{dx}{dt} = \\begin{bmatrix} 0 & 1 \\\\ -2 & -3 \\end{bmatrix} x + \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix} r, \\quad y = \\begin{bmatrix} 1 & 2 \\end{bmatrix} x$",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "0\n1\n0",
+              "content": "$\\frac{dx}{dt} = \\begin{bmatrix} 0 & 1 \\\\ -2 & -3 \\end{bmatrix} x + \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix} r, \\quad y = \\begin{bmatrix} 1 & 2 \\end{bmatrix} x$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "B",
-          "text": "0\n1\n1",
+          "text": "$\\frac{dx}{dt} = \\begin{bmatrix} 0 & 1 \\\\ -2 & -3 \\end{bmatrix} x + \\begin{bmatrix} 1 \\\\ 0 \\end{bmatrix} r, \\quad y = \\begin{bmatrix} 0 & 2 \\end{bmatrix} x$",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "0\n1\n1",
+              "content": "$\\frac{dx}{dt} = \\begin{bmatrix} 0 & 1 \\\\ -2 & -3 \\end{bmatrix} x + \\begin{bmatrix} 1 \\\\ 0 \\end{bmatrix} r, \\quad y = \\begin{bmatrix} 0 & 2 \\end{bmatrix} x$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "C",
-          "text": "\\(\\frac{dx}{dt}\\)",
+          "text": "$\\frac{dx}{dt} = \\begin{bmatrix} -1 & 0 \\\\ 0 & -2 \\end{bmatrix} x + \\begin{bmatrix} -1 \\\\ 3 \\end{bmatrix} r, \\quad y = \\begin{bmatrix} 1 & 1 \\end{bmatrix} x$",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "math",
-              "latex": "\\frac{dx}{dt}",
-              "content": "\\(\\frac{dx}{dt}\\)",
+              "type": "text",
+              "content": "$\\frac{dx}{dt} = \\begin{bmatrix} -1 & 0 \\\\ 0 & -2 \\end{bmatrix} x + \\begin{bmatrix} -1 \\\\ 3 \\end{bmatrix} r, \\quad y = \\begin{bmatrix} 1 & 1 \\end{bmatrix} x$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "math"
-          ]
+            "text"
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "D",
-          "text": "\\(\\frac{dx}{dt}\\)",
+          "text": "$\\frac{dx}{dt} = \\begin{bmatrix} -1 & 0 \\\\ 0 & -2 \\end{bmatrix} x + \\begin{bmatrix} 1 \\\\ 1 \\end{bmatrix} r, \\quad y = \\begin{bmatrix} 1 & 2 \\end{bmatrix} x$",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "math",
-              "latex": "\\frac{dx}{dt}",
-              "content": "\\(\\frac{dx}{dt}\\)",
+              "type": "text",
+              "content": "$\\frac{dx}{dt} = \\begin{bmatrix} -1 & 0 \\\\ 0 & -2 \\end{bmatrix} x + \\begin{bmatrix} 1 \\\\ 1 \\end{bmatrix} r, \\quad y = \\begin{bmatrix} 1 & 2 \\end{bmatrix} x$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "math"
-          ]
+            "text"
+          ],
+          "displayMode": "TEXT_ONLY"
         }
       ],
       "correctAnswer": "A;C",
@@ -6182,11 +6223,11 @@
       "questionNumber": 54,
       "sectionId": "ec_core",
       "sectionName": "Electronics & Communication Engineering",
-      "questionText": "F be functions of ( , , ) x y z . Suppose that for every given pair of Let F F , , and 1 2 3 ( )  + + points 𝐴 and 𝐵 in space, the line integral evaluates to the _{C} F x d F y d F z d 1 2 3 same value along any path C that starts at 𝐴 and ends at B . Then which of the following is/are true?",
+      "questionText": "Let $F_1, F_2$, and $F_3$ be functions of $(x, y, z)$. Suppose that for every given pair of points $A$ and $B$ in space, the line integral $\\int_C (F_1\\, dx + F_2\\, dy + F_3\\, dz)$ evaluates to the same value along any path $C$ that starts at $A$ and ends at $B$. Then which of the following is/are true?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "F be functions of ( , , ) x y z . Suppose that for every given pair of Let F F , , and 1 2 3 ( )  + + points 𝐴 and 𝐵 in space, the line integral evaluates to the _{C} F x d F y d F z d 1 2 3 same value along any path C that starts at 𝐴 and ends at B . Then which of the following is/are true?",
+          "content": "Let $F_1, F_2$, and $F_3$ be functions of $(x, y, z)$. Suppose that for every given pair of points $A$ and $B$ in space, the line integral $\\int_C (F_1\\, dx + F_2\\, dy + F_3\\, dz)$ evaluates to the same value along any path $C$ that starts at $A$ and ends at $B$. Then which of the following is/are true?",
           "confidence": "VERIFIED"
         }
       ],
@@ -6196,10 +6237,10 @@
       "confidence": "VERIFIED",
       "questionType": "MSQ",
       "options": [
-        "For every closed path , we have\n1\n2\n3\n( d\nd\nd )\n0\nF x\nF y\nF z",
-        "There exists a differentiable scalar function\n( , , )\nf x y z such that",
-        "3\n1\n2\n0\nF\nF\nF\nx\ny\nz\n\n\n\n+\n+\n=\n\n\n\n.",
-        "3\n2\nF\nF\ny\nz\n\n\n=\n\n\n,\n3\n1\nF\nF"
+        "For every closed path $\\Gamma$, we have $\\oint_{\\Gamma} (F_1\\, dx + F_2\\, dy + F_3\\, dz) = 0$.",
+        "There exists a differentiable scalar function $f(x, y, z)$ such that $F_1 = \\frac{\\partial f}{\\partial x}, F_2 = \\frac{\\partial f}{\\partial y}, F_3 = \\frac{\\partial f}{\\partial z}$.",
+        "$\\frac{\\partial F_1}{\\partial x} + \\frac{\\partial F_2}{\\partial y} + \\frac{\\partial F_3}{\\partial z} = 0$.",
+        "$\\frac{\\partial F_3}{\\partial y} = \\frac{\\partial F_2}{\\partial z}, \\frac{\\partial F_1}{\\partial z} = \\frac{\\partial F_3}{\\partial x}, \\frac{\\partial F_2}{\\partial x} = \\frac{\\partial F_1}{\\partial y}$."
       ],
       "optionImages": [
         "/exam-assets/gate/2024/ec/q54_opt_a.png",
@@ -6210,23 +6251,56 @@
       "richOptions": [
         {
           "id": "A",
-          "text": "For every closed path , we have\n1\n2\n3\n( d\nd\nd )\n0\nF x\nF y\nF z",
+          "text": "For every closed path Γ, we have\n1\n2\n3\n( d\nd\nd )\n0\nF x\nF y\nF z",
           "imageUrl": "/exam-assets/gate/2024/ec/q54_opt_a.png"
         },
         {
           "id": "B",
-          "text": "There exists a differentiable scalar function\n( , , )\nf x y z such that",
-          "imageUrl": null
+          "text": "There exists a differentiable scalar function $f(x, y, z)$ such that $F_1 = \\frac{\\partial f}{\\partial x}, F_2 = \\frac{\\partial f}{\\partial y}, F_3 = \\frac{\\partial f}{\\partial z}$.",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "There exists a differentiable scalar function $f(x, y, z)$ such that $F_1 = \\frac{\\partial f}{\\partial x}, F_2 = \\frac{\\partial f}{\\partial y}, F_3 = \\frac{\\partial f}{\\partial z}$.",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
         },
         {
           "id": "C",
-          "text": "3\n1\n2\n0\nF\nF\nF\nx\ny\nz\n\n\n\n+\n+\n=\n\n\n\n.",
-          "imageUrl": null
+          "text": "$\\frac{\\partial F_1}{\\partial x} + \\frac{\\partial F_2}{\\partial y} + \\frac{\\partial F_3}{\\partial z} = 0$.",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "$\\frac{\\partial F_1}{\\partial x} + \\frac{\\partial F_2}{\\partial y} + \\frac{\\partial F_3}{\\partial z} = 0$.",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
         },
         {
           "id": "D",
-          "text": "3\n2\nF\nF\ny\nz\n\n\n=\n\n\n,\n3\n1\nF\nF",
-          "imageUrl": null
+          "text": "$\\frac{\\partial F_3}{\\partial y} = \\frac{\\partial F_2}{\\partial z}, \\frac{\\partial F_1}{\\partial z} = \\frac{\\partial F_3}{\\partial x}, \\frac{\\partial F_2}{\\partial x} = \\frac{\\partial F_1}{\\partial y}$.",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "$\\frac{\\partial F_3}{\\partial y} = \\frac{\\partial F_2}{\\partial z}, \\frac{\\partial F_1}{\\partial z} = \\frac{\\partial F_3}{\\partial x}, \\frac{\\partial F_2}{\\partial x} = \\frac{\\partial F_1}{\\partial y}$.",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
         }
       ],
       "correctAnswer": "A;B;D",
@@ -6278,11 +6352,11 @@
       "questionNumber": 55,
       "sectionId": "ec_core",
       "sectionName": "Electronics & Communication Engineering",
-      "questionText": "  Consider the matrix 1 k , where 𝑘 is a positive real number. Which of the   2 1   following vectors is/are eigenvector(s) of this matrix?",
+      "questionText": "Consider the matrix $\\begin{bmatrix} 1 & k \\\\ 2 & 1 \\end{bmatrix}$, where $k$ is a positive real number. Which of the following vectors is/are eigenvector(s) of this matrix?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "  Consider the matrix 1 k , where 𝑘 is a positive real number. Which of the   2 1   following vectors is/are eigenvector(s) of this matrix?",
+          "content": "Consider the matrix $\\begin{bmatrix} 1 & k \\\\ 2 & 1 \\end{bmatrix}$, where $k$ is a positive real number. Which of the following vectors is/are eigenvector(s) of this matrix?",
           "confidence": "VERIFIED"
         }
       ],
@@ -6292,74 +6366,76 @@
       "confidence": "VERIFIED",
       "questionType": "MSQ",
       "options": [
-        "\\(\\frac{1}{2/k}\\)",
-        "\\(\\frac{1}{2/k}\\)",
-        "2 1 k      ",
-        "2 1 k     -  "
+        "$\\begin{bmatrix} 1 \\\\ -\\sqrt{2/k} \\end{bmatrix}$",
+        "$\\begin{bmatrix} 1 \\\\ \\sqrt{2/k} \\end{bmatrix}$",
+        "$\\begin{bmatrix} \\sqrt{2k} \\\\ 1 \\end{bmatrix}$",
+        "$\\begin{bmatrix} \\sqrt{2k} \\\\ -1 \\end{bmatrix}$"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "\\(\\frac{1}{2/k}\\)",
+          "text": "$\\begin{bmatrix} 1 \\\\ -\\sqrt{2/k} \\end{bmatrix}$",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "math",
-              "latex": "\\frac{1}{2/k}",
-              "content": "\\(\\frac{1}{2/k}\\)",
+              "type": "text",
+              "content": "$\\begin{bmatrix} 1 \\\\ -\\sqrt{2/k} \\end{bmatrix}$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "math"
-          ]
+            "text"
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "B",
-          "text": "\\(\\frac{1}{2/k}\\)",
+          "text": "$\\begin{bmatrix} 1 \\\\ \\sqrt{2/k} \\end{bmatrix}$",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "math",
-              "latex": "\\frac{1}{2/k}",
-              "content": "\\(\\frac{1}{2/k}\\)",
+              "type": "text",
+              "content": "$\\begin{bmatrix} 1 \\\\ \\sqrt{2/k} \\end{bmatrix}$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "math"
-          ]
+            "text"
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "C",
-          "text": "2 1 k      ",
+          "text": "$\\begin{bmatrix} \\sqrt{2k} \\\\ 1 \\end{bmatrix}$",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "2 1 k      ",
+              "content": "$\\begin{bmatrix} \\sqrt{2k} \\\\ 1 \\end{bmatrix}$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "D",
-          "text": "2 1 k     -  ",
+          "text": "$\\begin{bmatrix} \\sqrt{2k} \\\\ -1 \\end{bmatrix}$",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "2 1 k     -  ",
+              "content": "$\\begin{bmatrix} \\sqrt{2k} \\\\ -1 \\end{bmatrix}$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         }
       ],
       "correctAnswer": "A;B",
@@ -6548,11 +6624,11 @@
       "questionNumber": 57,
       "sectionId": "ec_core",
       "sectionName": "Electronics & Communication Engineering",
-      "questionText": "=  +  be a random process, where amplitude A and phase  Let X t ( ) A cos(2 f t ) 0 - are independent of each other, and are uniformly distributed in the intervals [ 2,2] , respectively. and [0,2 ] X t is fed to an 8-bit uniform mid-rise type quantizer. ( ) 2  =   X t is ( ) R ( ) cos(2 f ) Given that the autocorrelation of , the signal to X 0 3 quantization noise ratio (in dB, rounded off to two decimal places) at the output of the quantizer is __________.",
+      "questionText": "Let $X(t) = A\\cos(2\\pi f_0 t + \\theta)$ be a random process, where amplitude $A$ and phase $\\theta$ are independent of each other, and are uniformly distributed in the intervals $[-2, 2]$ and $[0, 2\\pi]$, respectively. $X(t)$ is fed to an 8-bit uniform mid-rise type quantizer. Given that the autocorrelation of $X(t)$ is $R_X(\\tau) = \\frac{2}{3}\\cos(2\\pi f_0\\tau)$, the signal to quantization noise ratio (in dB, rounded off to two decimal places) at the output of the quantizer is __________.",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "=  +  be a random process, where amplitude A and phase  Let X t ( ) A cos(2 f t ) 0 - are independent of each other, and are uniformly distributed in the intervals [ 2,2] , respectively. and [0,2 ] X t is fed to an 8-bit uniform mid-rise type quantizer. ( ) 2  =   X t is ( ) R ( ) cos(2 f ) Given that the autocorrelation of , the signal to X 0 3 quantization noise ratio (in dB, rounded off to two decimal places) at the output of the quantizer is __________.",
+          "content": "Let $X(t) = A\\cos(2\\pi f_0 t + \\theta)$ be a random process, where amplitude $A$ and phase $\\theta$ are independent of each other, and are uniformly distributed in the intervals $[-2, 2]$ and $[0, 2\\pi]$, respectively. $X(t)$ is fed to an 8-bit uniform mid-rise type quantizer. Given that the autocorrelation of $X(t)$ is $R_X(\\tau) = \\frac{2}{3}\\cos(2\\pi f_0\\tau)$, the signal to quantization noise ratio (in dB, rounded off to two decimal places) at the output of the quantizer is __________.",
           "confidence": "VERIFIED"
         }
       ],
@@ -6608,11 +6684,11 @@
       "questionNumber": 58,
       "sectionId": "ec_core",
       "sectionName": "Electronics & Communication Engineering",
-      "questionText": "A lossless transmission line with characteristic impedance Z_{0} = 50 Ω is terminated  = 0.6. with an unknown load. The magnitude of the reflection co-efficient is | | As one moves towards the generator from the load, the maximum value of the input impedance magnitude looking towards the load (in Ω) is _______.",
+      "questionText": "A lossless transmission line with characteristic impedance Z_{0} = 50 Ω is terminated Γ = 0.6. with an unknown load. The magnitude of the reflection co-efficient is | | As one moves towards the generator from the load, the maximum value of the input impedance magnitude looking towards the load (in Ω) is _______.",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "A lossless transmission line with characteristic impedance Z_{0} = 50 Ω is terminated  = 0.6. with an unknown load. The magnitude of the reflection co-efficient is | | As one moves towards the generator from the load, the maximum value of the input impedance magnitude looking towards the load (in Ω) is _______.",
+          "content": "A lossless transmission line with characteristic impedance Z_{0} = 50 Ω is terminated Γ = 0.6. with an unknown load. The magnitude of the reflection co-efficient is | | As one moves towards the generator from the load, the maximum value of the input impedance magnitude looking towards the load (in Ω) is _______.",
           "confidence": "VERIFIED"
         }
       ],

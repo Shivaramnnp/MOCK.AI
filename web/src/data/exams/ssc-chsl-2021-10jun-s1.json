@@ -3568,11 +3568,11 @@
       "questionNumber": 60,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": ": 3 1= } Using the formula tan = =—<*** find the value of tan22.5°. SINnX",
+      "questionText": "Using the formula \\(\\tan\\frac{x}{2} = \\frac{1 - \\cos x}{\\sin x}\\), find the value of \\(\\tan 22.5^\\circ\\).",
       "contentBlocks": [
         {
           "type": "text",
-          "content": ": 3 1= } Using the formula tan = =—<*** find the value of tan22.5°. SINnX",
+          "content": "Using the formula \\(\\tan\\frac{x}{2} = \\frac{1 - \\cos x}{\\sin x}\\), find the value of \\(\\tan 22.5^\\circ\\).",
           "confidence": "VERIFIED"
         }
       ],
@@ -3580,10 +3580,10 @@
         "text"
       ],
       "options": [
-        "",
-        "",
-        "",
-        ""
+        "$\\sqrt{2} - 1$",
+        "$\\sqrt{2} + 1$",
+        "$\\frac{\\sqrt{3} + \\sqrt{2}}{2}$",
+        "$\\frac{\\sqrt{3} - \\sqrt{2}}{2}$"
       ],
       "optionImages": [
         "/exam-assets/ssc/chsl/2021/ssc-chsl-2021-10jun-s1/q60_opt_a.png",
@@ -3594,86 +3594,70 @@
       "richOptions": [
         {
           "id": "A",
-          "text": "",
-          "imageUrl": "/exam-assets/ssc/chsl/2021/ssc-chsl-2021-10jun-s1/q60_opt_a.png",
-          "displayMode": "IMAGE_ONLY",
-          "altText": "Option A figure",
-          "ocrText": "v2-1",
+          "text": "$\\sqrt{2} - 1$",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
           "contentBlocks": [
             {
-              "type": "image",
-              "assetUrl": "/exam-assets/ssc/chsl/2021/ssc-chsl-2021-10jun-s1/q60_opt_a.png",
-              "displayMode": "IMAGE_ONLY",
-              "altText": "Option A figure",
-              "ocrText": "v2-1",
+              "type": "math",
+              "latex": "\\sqrt{2} - 1",
+              "content": "$\\sqrt{2} - 1$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "image"
+            "math"
           ]
         },
         {
           "id": "B",
-          "text": "",
-          "imageUrl": "/exam-assets/ssc/chsl/2021/ssc-chsl-2021-10jun-s1/q60_opt_b.png",
-          "displayMode": "IMAGE_ONLY",
-          "altText": "Option B figure",
-          "ocrText": "Vv24+1",
+          "text": "$\\sqrt{2} + 1$",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
           "contentBlocks": [
             {
-              "type": "image",
-              "assetUrl": "/exam-assets/ssc/chsl/2021/ssc-chsl-2021-10jun-s1/q60_opt_b.png",
-              "displayMode": "IMAGE_ONLY",
-              "altText": "Option B figure",
-              "ocrText": "Vv24+1",
+              "type": "math",
+              "latex": "\\sqrt{2} + 1",
+              "content": "$\\sqrt{2} + 1$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "image"
+            "math"
           ]
         },
         {
           "id": "C",
-          "text": "",
-          "imageUrl": "/exam-assets/ssc/chsl/2021/ssc-chsl-2021-10jun-s1/q60_opt_c.png",
-          "displayMode": "IMAGE_ONLY",
-          "altText": "Option C figure",
-          "ocrText": "$\\frac{√34+√2}{2}$",
+          "text": "$\\frac{\\sqrt{3} + \\sqrt{2}}{2}$",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
           "contentBlocks": [
             {
-              "type": "image",
-              "assetUrl": "/exam-assets/ssc/chsl/2021/ssc-chsl-2021-10jun-s1/q60_opt_c.png",
-              "displayMode": "IMAGE_ONLY",
-              "altText": "Option C figure",
-              "ocrText": "$\\frac{√34+√2}{2}$",
+              "type": "math",
+              "latex": "\\frac{\\sqrt{3} + \\sqrt{2}}{2}",
+              "content": "$\\frac{\\sqrt{3} + \\sqrt{2}}{2}$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "image"
+            "math"
           ]
         },
         {
           "id": "D",
-          "text": "",
-          "imageUrl": "/exam-assets/ssc/chsl/2021/ssc-chsl-2021-10jun-s1/q60_opt_d.png",
-          "displayMode": "IMAGE_ONLY",
-          "altText": "Option D figure",
-          "ocrText": "$\\frac{\\3-√2}{2}$",
+          "text": "$\\frac{\\sqrt{3} - \\sqrt{2}}{2}$",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
           "contentBlocks": [
             {
-              "type": "image",
-              "assetUrl": "/exam-assets/ssc/chsl/2021/ssc-chsl-2021-10jun-s1/q60_opt_d.png",
-              "displayMode": "IMAGE_ONLY",
-              "altText": "Option D figure",
-              "ocrText": "$\\frac{\\3-√2}{2}$",
+              "type": "math",
+              "latex": "\\frac{\\sqrt{3} - \\sqrt{2}}{2}",
+              "content": "$\\frac{\\sqrt{3} - \\sqrt{2}}{2}$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "image"
+            "math"
           ]
         }
       ],
@@ -4080,11 +4064,11 @@
       "questionNumber": 68,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "If sin8 = 2 and @ is an acute angle, find the value of cos38.",
+      "questionText": "If $\\sin\\theta = \\frac{\\sqrt{3}}{2}$, and $\\theta$ is an acute angle, find the value of $\\cos 3\\theta$.",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "If sin8 = 2 and @ is an acute angle, find the value of cos38.",
+          "content": "If $\\sin\\theta = \\frac{\\sqrt{3}}{2}$, and $\\theta$ is an acute angle, find the value of $\\cos 3\\theta$.",
           "confidence": "VERIFIED"
         }
       ],
@@ -4094,7 +4078,7 @@
       "options": [
         "$\\frac{1}{2}$",
         "1",
-        "I",
+        "-1",
         "0"
       ],
       "optionImages": null,

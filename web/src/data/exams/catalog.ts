@@ -894,8 +894,26 @@ function buildEapcetSyllabus(examTitle: string): ExamSyllabus {
   };
 }
 
-// Map of supported papers by paperId (automatically imports all SSC CHSL, SSC CGL, RRB NTPC, GATE, ECET, and EAPCET papers)
-const paperModules = import.meta.glob<{ default: ExamPaper }>(
+import { PAPER_MANIFEST as RAW_PAPER_MANIFEST } from 'virtual:paper-manifest';
+import { EAGER_TEST_PAPERS } from 'virtual:paper-seed';
+
+export interface PaperMetadata extends Omit<ExamPaper, 'questions'> {
+  fileName: string;
+  unclassifiedCount?: number;
+}
+
+// Lightweight manifest of all papers (loaded synchronously in ~15 KB gzip; zero question payloads on startup)
+export const PAPER_MANIFEST: PaperMetadata[] = RAW_PAPER_MANIFEST as PaperMetadata[];
+
+export const PAPER_MANIFEST_MAP: Record<string, PaperMetadata> = {};
+for (const meta of PAPER_MANIFEST) {
+  if (meta && meta.id) {
+    PAPER_MANIFEST_MAP[meta.id] = meta;
+  }
+}
+
+// Lazy per-paper chunk loaders (code-split into individual JSON chunks on build; zero startup download!)
+const paperLoaders = import.meta.glob<{ default: ExamPaper }>(
   [
     './ssc-chsl-*.json',
     './ssc-cgl-*.json',
@@ -905,23 +923,32 @@ const paperModules = import.meta.glob<{ default: ExamPaper }>(
     './tg-ecet-*.json',
     './ap-eapcet-*.json',
     './tg-eapcet-*.json',
-  ],
-  { eager: true }
+  ]
 );
 
+const inFlightPaperLoads = new Map<string, Promise<ExamPaper | undefined>>();
+const inFlightExamLoads = new Map<string, Promise<ExamPaper[]>>();
+
+// Runtime cache of fully loaded papers (populated on demand in browser; pre-seeded only in Vitest)
 export const EXAM_PAPERS_MAP: Record<string, ExamPaper> = {};
 
-for (const module of Object.values(paperModules)) {
-  const paper = (module.default || module) as unknown as ExamPaper;
+for (const paper of EAGER_TEST_PAPERS as ExamPaper[]) {
   if (paper && paper.id) {
     EXAM_PAPERS_MAP[paper.id] = paper;
   }
 }
 
-// Sync discovered paper counts and availableYears for dynamically ingested exams
+// Sync discovered paper counts and availableYears once from the lightweight manifest
+const DYNAMIC_EXAM_IDS = new Set(['ssc-cgl', 'rrb-ntpc', 'ap-ecet', 'tg-ecet', 'ap-eapcet', 'tg-eapcet']);
+const manifestByExamId = new Map<string, PaperMetadata[]>();
+for (const meta of PAPER_MANIFEST) {
+  const list = manifestByExamId.get(meta.examId) || [];
+  list.push(meta);
+  manifestByExamId.set(meta.examId, list);
+}
 for (const exam of COMPETITIVE_EXAMS_CATALOG) {
-  if (['ssc-cgl', 'rrb-ntpc', 'ap-ecet', 'tg-ecet', 'ap-eapcet', 'tg-eapcet'].includes(exam.id)) {
-    const matchingPapers = Object.values(EXAM_PAPERS_MAP).filter((p) => p.examId === exam.id);
+  if (DYNAMIC_EXAM_IDS.has(exam.id)) {
+    const matchingPapers = manifestByExamId.get(exam.id) || [];
     exam.paperCount = matchingPapers.length;
     if (matchingPapers.length > 0) {
       const years = new Set<number>(matchingPapers.map((p) => p.editionYear));
@@ -930,14 +957,21 @@ for (const exam of COMPETITIVE_EXAMS_CATALOG) {
   }
 }
 
-// Return all papers for a specific exam, discipline, branch, or tier
-export function getPapersForExam(examId: string): ExamPaper[] {
+type PaperFilterable = {
+  id: string;
+  examId: string;
+  tier?: string;
+  paperCode?: string;
+  discipline?: string;
+};
+
+function filterPapersByExamId<T extends PaperFilterable>(items: T[], examId: string): T[] {
   const normalized = examId.toLowerCase();
 
   // Specific GATE discipline e.g. 'gate-da', 'gate-cs', 'gate-ec'
   if (normalized.startsWith('gate-') && normalized !== 'gate') {
     const disc = normalized.replace('gate-', '');
-    const discPapers = Object.values(EXAM_PAPERS_MAP).filter((p) => {
+    const discPapers = items.filter((p) => {
       if (p.examId !== 'gate') return false;
       const m = p.id.match(/^gate-\d{4}-([a-z]{2})(?:-.*)?$/);
       return m && m[1] === disc;
@@ -950,7 +984,7 @@ export function getPapersForExam(examId: string): ExamPaper[] {
   if (ecetBranchMatch) {
     const baseId = ecetBranchMatch[1].replace(/^ts-/, 'tg-');
     const branch = ecetBranchMatch[2];
-    const branchPapers = Object.values(EXAM_PAPERS_MAP).filter((p) => {
+    const branchPapers = items.filter((p) => {
       if (p.examId.toLowerCase() !== baseId) return false;
       const pid = p.id.toLowerCase();
       const pcode = (p.paperCode || '').toLowerCase();
@@ -968,14 +1002,14 @@ export function getPapersForExam(examId: string): ExamPaper[] {
 
   // Specific SSC CGL tier e.g. 'ssc-cgl-tier1', 'ssc-cgl-tier2'
   if (normalized === 'ssc-cgl-tier1' || normalized === 'ssc-cgl-tier-1') {
-    const t1Papers = Object.values(EXAM_PAPERS_MAP).filter((p) => {
+    const t1Papers = items.filter((p) => {
       if (p.examId !== 'ssc-cgl') return false;
       return !p.tier || p.tier.includes('1') || !p.tier.includes('2');
     });
     if (t1Papers.length > 0) return t1Papers;
   }
   if (normalized === 'ssc-cgl-tier2' || normalized === 'ssc-cgl-tier-2') {
-    const t2Papers = Object.values(EXAM_PAPERS_MAP).filter((p) => {
+    const t2Papers = items.filter((p) => {
       if (p.examId !== 'ssc-cgl') return false;
       return Boolean(p.tier && p.tier.includes('2'));
     });
@@ -984,14 +1018,14 @@ export function getPapersForExam(examId: string): ExamPaper[] {
 
   // Specific SSC CHSL tier e.g. 'ssc-chsl-tier1', 'ssc-chsl-tier2'
   if (normalized === 'ssc-chsl-tier1' || normalized === 'ssc-chsl-tier-1' || normalized === 'tier1' || normalized === 'tier-1') {
-    const t1Papers = Object.values(EXAM_PAPERS_MAP).filter((p) => {
+    const t1Papers = items.filter((p) => {
       if (p.examId !== 'ssc-chsl') return false;
       return !p.tier || p.tier.includes('1') || !p.tier.includes('2');
     });
     if (t1Papers.length > 0) return t1Papers;
   }
   if (normalized === 'ssc-chsl-tier2' || normalized === 'ssc-chsl-tier-2' || normalized === 'tier2' || normalized === 'tier-2') {
-    const t2Papers = Object.values(EXAM_PAPERS_MAP).filter((p) => {
+    const t2Papers = items.filter((p) => {
       if (p.examId !== 'ssc-chsl') return false;
       return Boolean(p.tier && p.tier.includes('2'));
     });
@@ -1000,27 +1034,27 @@ export function getPapersForExam(examId: string): ExamPaper[] {
 
   // Legacy / alternate exam aliases
   if (normalized === 'ts-ecet') {
-    return Object.values(EXAM_PAPERS_MAP).filter((p) => p.examId.toLowerCase() === 'tg-ecet');
+    return items.filter((p) => p.examId.toLowerCase() === 'tg-ecet');
   }
   if (normalized === 'ecet') {
-    return Object.values(EXAM_PAPERS_MAP).filter((p) =>
+    return items.filter((p) =>
       ['ap-ecet', 'tg-ecet'].includes(p.examId.toLowerCase())
     );
   }
   if (normalized === 'ap-eamcet') {
-    return Object.values(EXAM_PAPERS_MAP).filter((p) => p.examId.toLowerCase() === 'ap-eapcet');
+    return items.filter((p) => p.examId.toLowerCase() === 'ap-eapcet');
   }
   if (normalized === 'ts-eapcet' || normalized === 'ts-eamcet' || normalized === 'tg-eamcet') {
-    return Object.values(EXAM_PAPERS_MAP).filter((p) => p.examId.toLowerCase() === 'tg-eapcet');
+    return items.filter((p) => p.examId.toLowerCase() === 'tg-eapcet');
   }
   if (normalized === 'eapcet' || normalized === 'eamcet') {
-    return Object.values(EXAM_PAPERS_MAP).filter((p) =>
+    return items.filter((p) =>
       ['ap-eapcet', 'tg-eapcet'].includes(p.examId.toLowerCase())
     );
   }
 
   // Specific RRB NTPC stage / level filters (e.g. 'rrb-ntpc-grad-cbt1', 'rrb-ntpc-ug-cbt2')
-  const rrbStageFilters: Record<string, (p: ExamPaper) => boolean> = {
+  const rrbStageFilters: Record<string, (p: PaperFilterable) => boolean> = {
     'rrb-ntpc-grad-cbt1': (p) => p.id.toLowerCase().includes('-grad-cbt1-'),
     'rrb-ntpc-grad-cbt2': (p) => p.id.toLowerCase().includes('-grad-cbt2-'),
     'rrb-ntpc-ug-cbt1': (p) => p.id.toLowerCase().includes('-ug-cbt1-'),
@@ -1029,12 +1063,103 @@ export function getPapersForExam(examId: string): ExamPaper[] {
     'rrb-ntpc-cbt2': (p) => p.id.toLowerCase().includes('-cbt2-'),
   };
   if (rrbStageFilters[normalized]) {
-    return Object.values(EXAM_PAPERS_MAP).filter(
+    return items.filter(
       (p) => p.examId.toLowerCase() === 'rrb-ntpc' && rrbStageFilters[normalized](p)
     );
   }
 
-  return Object.values(EXAM_PAPERS_MAP).filter((p) => p.examId.toLowerCase() === normalized);
+  return items.filter((p) => p.examId.toLowerCase() === normalized);
+}
+
+// Synchronous lightweight metadata queries (instant, zero question JSON download)
+export function getAllPaperMetadata(): PaperMetadata[] {
+  return PAPER_MANIFEST;
+}
+
+export function getPaperMetadata(paperId: string): PaperMetadata | undefined {
+  return PAPER_MANIFEST_MAP[paperId];
+}
+
+export function getPaperMetadataForExam(examId: string): PaperMetadata[] {
+  return filterPapersByExamId(PAPER_MANIFEST, examId);
+}
+
+// On-demand async loader for a single exam paper (deduplicates concurrent loads)
+export async function ensurePaperLoaded(paperId: string): Promise<ExamPaper | undefined> {
+  if (!paperId) return undefined;
+  const cached = EXAM_PAPERS_MAP[paperId];
+  if (cached) return cached;
+
+  const existingPromise = inFlightPaperLoads.get(paperId);
+  if (existingPromise) return existingPromise;
+
+  const meta = PAPER_MANIFEST_MAP[paperId];
+  const loaderKey = meta ? `./${meta.fileName}` : `./${paperId}.json`;
+  const loader = paperLoaders[loaderKey];
+  if (!loader) return undefined;
+
+  const promise = loader()
+    .then((mod) => {
+      const paper = ((mod as any)?.default || mod) as ExamPaper | undefined;
+      if (paper && paper.id) {
+        EXAM_PAPERS_MAP[paper.id] = paper;
+      }
+      return paper;
+    })
+    .catch((err) => {
+      console.warn(`[Catalog] Failed to load paper chunk "${loaderKey}":`, err);
+      return undefined;
+    })
+    .finally(() => {
+      inFlightPaperLoads.delete(paperId);
+    });
+
+  inFlightPaperLoads.set(paperId, promise);
+  return promise;
+}
+
+// On-demand async loader for all papers in a single exam (bounded concurrency)
+export async function ensurePapersForExamLoaded(
+  examId: string,
+  concurrency: number = 8
+): Promise<ExamPaper[]> {
+  const key = examId.toLowerCase();
+  const metas = getPaperMetadataForExam(key);
+  if (metas.length === 0) return getPapersForExam(examId);
+
+  const missing = metas.filter((m) => !EXAM_PAPERS_MAP[m.id]);
+  if (missing.length === 0) return getPapersForExam(examId);
+
+  const existing = inFlightExamLoads.get(key);
+  if (existing) return existing;
+
+  const promise = (async () => {
+    for (let i = 0; i < missing.length; i += concurrency) {
+      const batch = missing.slice(i, i + concurrency);
+      await Promise.all(batch.map((m) => ensurePaperLoaded(m.id)));
+    }
+    return getPapersForExam(examId);
+  })().finally(() => {
+    inFlightExamLoads.delete(key);
+  });
+
+  inFlightExamLoads.set(key, promise);
+  return promise;
+}
+
+// Load every paper on demand (reserved strictly for dev/staff full-corpus auditing)
+export async function ensureAllPapersLoaded(concurrency: number = 10): Promise<ExamPaper[]> {
+  const missing = PAPER_MANIFEST.filter((m) => !EXAM_PAPERS_MAP[m.id]);
+  for (let i = 0; i < missing.length; i += concurrency) {
+    const batch = missing.slice(i, i + concurrency);
+    await Promise.all(batch.map((m) => ensurePaperLoaded(m.id)));
+  }
+  return Object.values(EXAM_PAPERS_MAP);
+}
+
+// Return all currently loaded papers for a specific exam, discipline, branch, or tier
+export function getPapersForExam(examId: string): ExamPaper[] {
+  return filterPapersByExamId(Object.values(EXAM_PAPERS_MAP), examId);
 }
 
 export interface SscChslTierMeta {

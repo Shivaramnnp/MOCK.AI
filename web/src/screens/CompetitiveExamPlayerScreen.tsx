@@ -19,7 +19,17 @@ import {
   LayoutGrid,
   Flag,
   Info,
+  Lock,
 } from 'lucide-react';
+import {
+  SectionalTimerPlan,
+  TimerAccommodationMode,
+  advanceSectionOnExpiry,
+  getActiveSectionIndex,
+  isSectionNavigable,
+  reconcileSectionalTimer,
+  resolveSectionalTimerPlan,
+} from '../services/exam/sectionalTimerPolicy';
 import { getClassificationTrustLevel } from '../services/practice/topicPracticeService';
 import {
   ExamPaper,
@@ -49,9 +59,146 @@ interface CompetitiveExamPlayerScreenProps {
   userId?: string;
   user?: UserProfile | null;
   deliveryApiClient?: CandidateApiClient;
+  timerMode?: TimerAccommodationMode;
   onExit: () => void;
   onSubmit: (completedSession: ExamTestSession) => void;
 }
+
+function formatExamTime(totalSecs: number): string {
+  if (!Number.isFinite(totalSecs) || totalSecs < 0) {
+    return '00:00';
+  }
+  const safeSecs = Math.floor(totalSecs);
+  const hours = Math.floor(safeSecs / 3600);
+  const minutes = Math.floor((safeSecs % 3600) / 60);
+  const seconds = safeSecs % 60;
+  const pad = (n: number) => n.toString().padStart(2, '0');
+  if (hours > 0) {
+    return `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+  }
+  return `${pad(minutes)}:${pad(seconds)}`;
+}
+
+// Isolated timer component so 1-second ticks never re-render the entire 2,400-line exam player
+const ExamTimerPill: React.FC<{
+  sessionRef: React.MutableRefObject<ExamTestSession>;
+  sessionId: string;
+  isUntimed: boolean;
+  isSectionalTimed?: boolean;
+  isScribeEligible?: boolean;
+  activeSectionIndex?: number;
+  activeSectionLabel?: string;
+  initialRemaining: number;
+  initialElapsed: number;
+  timeRemainingRef: React.MutableRefObject<number>;
+  elapsedSecondsRef: React.MutableRefObject<number>;
+  onExpire: () => void;
+}> = React.memo(({
+  sessionRef,
+  sessionId,
+  isUntimed,
+  isSectionalTimed = false,
+  isScribeEligible = false,
+  activeSectionIndex = 0,
+  activeSectionLabel,
+  initialRemaining,
+  initialElapsed,
+  timeRemainingRef,
+  elapsedSecondsRef,
+  onExpire,
+}) => {
+  const [displayRemaining, setDisplayRemaining] = useState(initialRemaining);
+  const [displayElapsed, setDisplayElapsed] = useState(initialElapsed);
+  const hasAutoSubmittedRef = useRef(false);
+
+  useEffect(() => {
+    hasAutoSubmittedRef.current = false;
+    const currentDisplay = isSectionalTimed
+      ? ExamSessionService.calculateSectionRemainingSeconds(sessionRef.current)
+      : timeRemainingRef.current;
+    setDisplayRemaining(currentDisplay);
+    setDisplayElapsed(elapsedSecondsRef.current);
+  }, [sessionId, activeSectionIndex, isSectionalTimed, sessionRef, timeRemainingRef, elapsedSecondsRef]);
+
+  useEffect(() => {
+    if (isUntimed) {
+      const timer = setInterval(() => {
+        const next = elapsedSecondsRef.current + 1;
+        elapsedSecondsRef.current = next;
+        setDisplayElapsed(next);
+      }, 1000);
+      return () => clearInterval(timer);
+    }
+
+    const timer = setInterval(() => {
+      const overallRemaining = ExamSessionService.calculateRemainingSeconds(sessionRef.current);
+      const safeOverall = Number.isFinite(overallRemaining) ? overallRemaining : 0;
+      const sectionRemaining = isSectionalTimed
+        ? ExamSessionService.calculateSectionRemainingSeconds(sessionRef.current)
+        : safeOverall;
+      const safeDisplay = Number.isFinite(sectionRemaining) ? sectionRemaining : 0;
+      const nextElapsed = elapsedSecondsRef.current + 1;
+      timeRemainingRef.current = safeOverall;
+      elapsedSecondsRef.current = nextElapsed;
+      setDisplayRemaining(safeDisplay);
+      setDisplayElapsed(nextElapsed);
+
+      if (safeDisplay <= 0 && !hasAutoSubmittedRef.current) {
+        hasAutoSubmittedRef.current = true;
+        clearInterval(timer);
+        onExpire();
+      }
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, [sessionId, activeSectionIndex, isUntimed, isSectionalTimed, sessionRef, timeRemainingRef, elapsedSecondsRef, onExpire]);
+
+  const criticalThreshold = isSectionalTimed ? 60 : 300;
+  const warningThreshold = isSectionalTimed ? 180 : 600;
+
+  return (
+    <div
+      data-testid="exam-timer-pill"
+      className={`flex items-center gap-1.5 px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl font-mono text-xs sm:text-sm font-extrabold transition-all shrink-0 ${
+        isUntimed
+          ? 'bg-brand-primary/10 text-brand-primary border border-brand-primary/20'
+          : displayRemaining < criticalThreshold
+          ? 'bg-red-500/10 text-red-600 border border-red-500/30 animate-pulse'
+          : displayRemaining < warningThreshold
+          ? 'bg-amber-500/10 text-amber-600 border border-amber-500/30'
+          : 'bg-surface-elev2 dark:bg-darkSurface-elev2 text-surface-text dark:text-darkSurface-text border border-surface-border dark:border-darkSurface-border'
+      }`}
+    >
+      {isSectionalTimed ? (
+        <Lock className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-primary shrink-0" />
+      ) : (
+        <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-primary shrink-0" />
+      )}
+      <span>
+        {isUntimed ? (
+          <>
+            <span className="hidden sm:inline">Elapsed: </span>
+            {formatExamTime(displayElapsed)}
+            <span className="ml-1 text-[10px] font-sans font-bold uppercase tracking-wider text-brand-primary/80 hidden md:inline">
+              (Untimed)
+            </span>
+          </>
+        ) : (
+          <>
+            <span className="hidden sm:inline">
+              {isSectionalTimed
+                ? `${activeSectionLabel ? `${activeSectionLabel} • ` : ''}Section Left: `
+                : isScribeEligible
+                ? 'Scribe • Time Left: '
+                : 'Time Left: '}
+            </span>
+            {formatExamTime(displayRemaining)}
+          </>
+        )}
+      </span>
+    </div>
+  );
+});
 
 export const CompetitiveExamPlayerScreen: React.FC<CompetitiveExamPlayerScreenProps> = ({
   paper,
@@ -59,18 +206,63 @@ export const CompetitiveExamPlayerScreen: React.FC<CompetitiveExamPlayerScreenPr
   userId = 'guest',
   user,
   deliveryApiClient,
+  timerMode = 'standard',
   onExit,
   onSubmit,
 }) => {
-  // Load existing session or create fresh
-  const [session, setSession] = useState<ExamTestSession>(() => {
+  // Load existing session or create fresh (reconciling locked sectional timers on mount)
+  const initialHydration = useMemo(() => {
+    const isAuthPaper = Boolean(
+      deliveryApiClient ||
+      (paper as any).isPresentationOnly ||
+      (paper as any).deliveryMode === 'AUTHORITATIVE' ||
+      initialSession?.deliveryMode === 'AUTHORITATIVE'
+    );
+    let base: ExamTestSession;
     if (initialSession && initialSession.paperId === paper.id) {
-      return initialSession;
+      base = initialSession;
+    } else {
+      const existing = ExamSessionService.getActiveSession(paper.id, userId);
+      base = existing || ExamSessionService.createSession(paper, userId, { timerMode });
     }
-    const existing = ExamSessionService.getActiveSession(paper.id, userId);
-    if (existing) return existing;
-    return ExamSessionService.createSession(paper, userId);
+    const resolvedMode: TimerAccommodationMode = base.timerMode || timerMode || 'standard';
+    const plan = isAuthPaper ? null : resolveSectionalTimerPlan(paper, resolvedMode);
+    if (plan) {
+      const rec = reconcileSectionalTimer(base, plan, Date.now());
+      ExamSessionService.saveSessionLocal(rec.session);
+      return {
+        session: rec.session,
+        plan,
+        sectionRemaining: rec.sectionRemainingSeconds,
+        overallRemaining: rec.overallRemainingSeconds,
+        autoAdvancedCount: rec.autoAdvancedCount,
+        didFinishOnMount: rec.didFinishExam,
+      };
+    }
+    return {
+      session: base,
+      plan: null,
+      sectionRemaining: ExamSessionService.calculateRemainingSeconds(base),
+      overallRemaining: ExamSessionService.calculateRemainingSeconds(base),
+      autoAdvancedCount: 0,
+      didFinishOnMount: false,
+    };
+    // Only compute hydration once per paper/session mount
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [paper.id, initialSession?.sessionId, userId]);
+
+  const sectionalPlan: SectionalTimerPlan | null = initialHydration.plan;
+  const [session, setSession] = useState<ExamTestSession>(() => initialHydration.session);
+  const [sectionNotice, setSectionNotice] = useState<string | null>(() => {
+    if (initialHydration.autoAdvancedCount > 0 && initialHydration.plan) {
+      const curName =
+        initialHydration.plan.sections[getActiveSectionIndex(initialHydration.session, initialHydration.plan)]
+          ?.label || 'current section';
+      return `${initialHydration.autoAdvancedCount} previous section${initialHydration.autoAdvancedCount > 1 ? 's' : ''} expired and locked while away. Now in ${curName}.`;
+    }
+    return null;
   });
+  const [endOfSectionHint, setEndOfSectionHint] = useState<boolean>(false);
 
   const [currentIndex, setCurrentIndex] = useState<number>(session.currentQuestionIndex || 0);
   const [userAnswers, setUserAnswers] = useState<Record<number, number>>(() => {
@@ -128,11 +320,16 @@ export const CompetitiveExamPlayerScreen: React.FC<CompetitiveExamPlayerScreenPr
     }
     return st;
   });
-  const [timeRemaining, setTimeRemaining] = useState<number>(() => {
-    const remaining = ExamSessionService.calculateRemainingSeconds(session);
-    return Number.isFinite(remaining) ? remaining : (session.durationSeconds || 3600);
-  });
-  const [elapsedSeconds, setElapsedSeconds] = useState<number>(session.elapsedSeconds);
+  const initialRemaining = ExamSessionService.calculateRemainingSeconds(session);
+  const timeRemainingRef = useRef<number>(
+    Number.isFinite(initialRemaining) ? initialRemaining : (session.durationSeconds || 3600)
+  );
+  const sectionTimeRemainingRef = useRef<number>(
+    sectionalPlan ? initialHydration.sectionRemaining : timeRemainingRef.current
+  );
+  const elapsedSecondsRef = useRef<number>(session.elapsedSeconds);
+  const sessionRef = useRef<ExamTestSession>(session);
+  sessionRef.current = session;
   const [showSubmitModal, setShowSubmitModal] = useState<boolean>(false);
   const [showExitConfirm, setShowExitConfirm] = useState<boolean>(false);
   const [isSavingExit, setIsSavingExit] = useState<boolean>(false);
@@ -246,19 +443,41 @@ export const CompetitiveExamPlayerScreen: React.FC<CompetitiveExamPlayerScreenPr
     userNatAnswers,
     descriptiveAnswers,
     statuses,
-    timeRemaining,
-    elapsedSeconds,
     session,
   });
 
-  // Current section determination
+  // Current section determination (locked to activeSectionIndex when sectional timing is enabled)
+  const activeSectionIndex = useMemo(() => {
+    if (sectionalPlan) {
+      return getActiveSectionIndex(session, sectionalPlan);
+    }
+    const found = paper.sections.findIndex(
+      (sec) => currentIndex >= sec.startIndex && currentIndex <= sec.endIndex
+    );
+    return found >= 0 ? found : 0;
+  }, [sectionalPlan, session, paper.sections, currentIndex]);
+
+  const activeSectionRule = sectionalPlan ? sectionalPlan.sections[activeSectionIndex] : null;
+  const isFinalSection = sectionalPlan ? activeSectionIndex >= sectionalPlan.sections.length - 1 : true;
+  const lockedSectionIdsSet = useMemo(
+    () => new Set<string>(session.lockedSectionIds || []),
+    [session.lockedSectionIds]
+  );
+
   const currentSection = useMemo(() => {
+    if (activeSectionRule) {
+      return (
+        paper.sections.find((sec) => sec.id === activeSectionRule.sectionId) ||
+        paper.sections[activeSectionIndex] ||
+        paper.sections[0]
+      );
+    }
     return (
       paper.sections.find(
         (sec) => currentIndex >= sec.startIndex && currentIndex <= sec.endIndex
       ) || paper.sections[0]
     );
-  }, [paper.sections, currentIndex]);
+  }, [activeSectionRule, activeSectionIndex, paper.sections, currentIndex]);
 
   // ── Topic Navigation State (NAV-001) ──────────────────────────────────────
   const [selectedTopicId, setSelectedTopicId] = useState<string | null>(null);
@@ -340,8 +559,6 @@ export const CompetitiveExamPlayerScreen: React.FC<CompetitiveExamPlayerScreenPr
       userNatAnswers,
       descriptiveAnswers,
       statuses,
-      timeRemaining,
-      elapsedSeconds,
       session,
     };
   });
@@ -382,8 +599,16 @@ export const CompetitiveExamPlayerScreen: React.FC<CompetitiveExamPlayerScreenPr
         questionStatuses: cur.statuses,
         canonicalAnswers,
         canonicalQuestionStatuses: canonicalStatuses,
-        timeRemainingSeconds: cur.timeRemaining,
-        elapsedSeconds: cur.elapsedSeconds,
+        timeRemainingSeconds: timeRemainingRef.current,
+        ...(sectionalPlan
+          ? {
+              sectionalTimerEnabled: true,
+              timerMode: sectionalPlan.mode,
+              activeSectionIndex: getActiveSectionIndex(cur.session, sectionalPlan),
+              sectionTimeRemainingSeconds: ExamSessionService.calculateSectionRemainingSeconds(cur.session),
+            }
+          : {}),
+        elapsedSeconds: elapsedSecondsRef.current,
         deliveryMode: isAuthoritativeMode ? 'AUTHORITATIVE' : (cur.session.deliveryMode || 'CLIENT'),
         ...overrides,
       };
@@ -413,30 +638,54 @@ export const CompetitiveExamPlayerScreen: React.FC<CompetitiveExamPlayerScreenPr
     return () => window.removeEventListener('beforeunload', handleBeforeUnload);
   }, [getCurrentSessionSnapshot]);
 
-  // Timer countdown with authoritative wall-clock calculation (or untimed practice elapsed timer)
-  useEffect(() => {
-    if ((paper as any).isUntimed) {
-      const timer = setInterval(() => {
-        setElapsedSeconds((prev) => prev + 1);
-      }, 1000);
-      return () => clearInterval(timer);
+  // Stable callback fired once by ExamTimerPill when section or exam countdown reaches zero
+  const handleTimerExpire = useCallback(() => {
+    if (sectionalPlan && !isAuthoritativeMode) {
+      const snapshot = getCurrentSessionSnapshot();
+      const { nextSession, didFinishExam, lockedSectionName, nextSectionName } =
+        advanceSectionOnExpiry(snapshot, sectionalPlan, Date.now());
+
+      if (didFinishExam) {
+        if (!hasAutoSubmittedRef.current) {
+          hasAutoSubmittedRef.current = true;
+          sessionRef.current = nextSession;
+          setSession(nextSession);
+          timeRemainingRef.current = 0;
+          sectionTimeRemainingRef.current = 0;
+          handleFinalSubmitRef.current();
+        }
+        return;
+      }
+
+      sessionRef.current = nextSession;
+      timeRemainingRef.current = nextSession.timeRemainingSeconds;
+      sectionTimeRemainingRef.current = nextSession.sectionTimeRemainingSeconds || 0;
+      setSession(nextSession);
+      setStatuses(nextSession.questionStatuses);
+      setCurrentIndex(nextSession.currentQuestionIndex);
+      setSelectedTopicId(null);
+      setEndOfSectionHint(false);
+      setSectionNotice(
+        `Time's up for ${lockedSectionName} — answers saved and locked. Now in ${nextSectionName || 'next section'}.`
+      );
+      ExamSessionService.saveSessionLocal(nextSession);
+      ExamSessionService.triggerRemoteCheckpoint(nextSession, 'section');
+      return;
     }
 
-    const timer = setInterval(() => {
-      const remaining = ExamSessionService.calculateRemainingSeconds(stateRef.current.session);
-      const safeRemaining = Number.isFinite(remaining) ? remaining : 0;
-      setTimeRemaining(safeRemaining);
-      setElapsedSeconds((prev) => prev + 1);
+    if (!hasAutoSubmittedRef.current) {
+      hasAutoSubmittedRef.current = true;
+      handleFinalSubmitRef.current();
+    }
+  }, [sectionalPlan, isAuthoritativeMode, getCurrentSessionSnapshot]);
 
-      if (safeRemaining <= 0 && !hasAutoSubmittedRef.current) {
-        hasAutoSubmittedRef.current = true;
-        clearInterval(timer);
-        handleFinalSubmitRef.current();
-      }
-    }, 1000);
-
-    return () => clearInterval(timer);
-  }, [session.sessionId, (paper as any).isUntimed]);
+  // Auto-submit immediately if all locked sections already expired before reopening
+  useEffect(() => {
+    if (initialHydration.didFinishOnMount && !hasAutoSubmittedRef.current) {
+      hasAutoSubmittedRef.current = true;
+      handleFinalSubmitRef.current();
+    }
+  }, [initialHydration.didFinishOnMount]);
 
   // Scalable adaptive heartbeat: 60 seconds with ±10s randomized jitter (ONLY fires if isDirty === true)
   useEffect(() => {
@@ -446,21 +695,8 @@ export const CompetitiveExamPlayerScreen: React.FC<CompetitiveExamPlayerScreenPr
     return stopHeartbeat;
   }, [getCurrentSessionSnapshot]);
 
-  // Format timer HH:MM:SS
-  const formatTime = (totalSecs: number) => {
-    if (!Number.isFinite(totalSecs) || totalSecs < 0) {
-      return '00:00';
-    }
-    const safeSecs = Math.floor(totalSecs);
-    const hours = Math.floor(safeSecs / 3600);
-    const minutes = Math.floor((safeSecs % 3600) / 60);
-    const seconds = safeSecs % 60;
-    const pad = (n: number) => n.toString().padStart(2, '0');
-    if (hours > 0) {
-      return `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
-    }
-    return `${pad(minutes)}:${pad(seconds)}`;
-  };
+  // Format timer HH:MM:SS (shared helper avoids recreation per render)
+  const formatTime = formatExamTime;
 
   // Fullscreen toggle
   const toggleFullscreen = () => {
@@ -530,7 +766,14 @@ export const CompetitiveExamPlayerScreen: React.FC<CompetitiveExamPlayerScreenPr
   // Question navigation handler
   const jumpToQuestion = (targetIndex: number, currentStatusesMap?: Record<number, QuestionAttemptStatus>) => {
     if (targetIndex < 0 || targetIndex >= questions.length) return;
+    if (
+      activeSectionRule &&
+      (targetIndex < activeSectionRule.startIndex || targetIndex > activeSectionRule.endIndex)
+    ) {
+      return;
+    }
     void flushPendingNatDispatch();
+    setEndOfSectionHint(false);
 
     const baseStatuses = currentStatusesMap || statuses;
     let nextStatuses = baseStatuses;
@@ -809,9 +1052,13 @@ export const CompetitiveExamPlayerScreen: React.FC<CompetitiveExamPlayerScreenPr
 
     setStatuses(nextStatuses);
 
-    if (currentIndex < questions.length - 1) {
+    const maxIndex = activeSectionRule ? activeSectionRule.endIndex : questions.length - 1;
+    if (currentIndex < maxIndex) {
       jumpToQuestion(currentIndex + 1, nextStatuses);
     } else {
+      if (activeSectionRule && !isFinalSection) {
+        setEndOfSectionHint(true);
+      }
       const snapshot = getCurrentSessionSnapshot({ questionStatuses: nextStatuses });
       ExamSessionService.saveSessionLocal(snapshot);
     }
@@ -830,9 +1077,13 @@ export const CompetitiveExamPlayerScreen: React.FC<CompetitiveExamPlayerScreenPr
 
     setStatuses(nextStatuses);
 
-    if (currentIndex < questions.length - 1) {
+    const maxIndex = activeSectionRule ? activeSectionRule.endIndex : questions.length - 1;
+    if (currentIndex < maxIndex) {
       jumpToQuestion(currentIndex + 1, nextStatuses);
     } else {
+      if (activeSectionRule && !isFinalSection) {
+        setEndOfSectionHint(true);
+      }
       const snapshot = getCurrentSessionSnapshot({ questionStatuses: nextStatuses });
       ExamSessionService.saveSessionLocal(snapshot);
     }
@@ -918,8 +1169,11 @@ export const CompetitiveExamPlayerScreen: React.FC<CompetitiveExamPlayerScreenPr
     paper.paperType,
   ]);
 
-  // Section switcher
+  // Section switcher (strictly locked when sectional timing is active)
   const handleSelectSection = (sectionId: string) => {
+    if (sectionalPlan && !isSectionNavigable(sectionalPlan, activeSectionIndex, sectionId)) {
+      return;
+    }
     const targetSection = paper.sections.find((s) => s.id === sectionId);
     if (targetSection) {
       jumpToQuestion(targetSection.startIndex);
@@ -1175,36 +1429,21 @@ export const CompetitiveExamPlayerScreen: React.FC<CompetitiveExamPlayerScreenPr
               )}
             </div>
 
-            {/* Countdown / Elapsed Timer */}
-            <div
-              className={`flex items-center gap-1.5 px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl font-mono text-xs sm:text-sm font-extrabold transition-all shrink-0 ${
-                (paper as any).isUntimed
-                  ? 'bg-brand-primary/10 text-brand-primary border border-brand-primary/20'
-                  : timeRemaining < 300
-                  ? 'bg-red-500/10 text-red-600 border border-red-500/30 animate-pulse'
-                  : timeRemaining < 600
-                  ? 'bg-amber-500/10 text-amber-600 border border-amber-500/30'
-                  : 'bg-surface-elev2 dark:bg-darkSurface-elev2 text-surface-text dark:text-darkSurface-text border border-surface-border dark:border-darkSurface-border'
-              }`}
-            >
-              <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-primary shrink-0" />
-              <span>
-                {(paper as any).isUntimed ? (
-                  <>
-                    <span className="hidden sm:inline">Elapsed: </span>
-                    {formatTime(elapsedSeconds)}
-                    <span className="ml-1 text-[10px] font-sans font-bold uppercase tracking-wider text-brand-primary/80 hidden md:inline">
-                      (Untimed)
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    <span className="hidden sm:inline">Time Left: </span>
-                    {formatTime(timeRemaining)}
-                  </>
-                )}
-              </span>
-            </div>
+            {/* Countdown / Elapsed Timer (isolated component prevents 1s full-screen re-renders) */}
+            <ExamTimerPill
+              sessionRef={sessionRef}
+              sessionId={session.sessionId}
+              isUntimed={Boolean((paper as any).isUntimed)}
+              isSectionalTimed={Boolean(sectionalPlan)}
+              isScribeEligible={session.timerMode === 'scribe_eligible'}
+              activeSectionIndex={activeSectionIndex}
+              activeSectionLabel={activeSectionRule?.label}
+              initialRemaining={sectionalPlan ? sectionTimeRemainingRef.current : timeRemainingRef.current}
+              initialElapsed={elapsedSecondsRef.current}
+              timeRemainingRef={timeRemainingRef}
+              elapsedSecondsRef={elapsedSecondsRef}
+              onExpire={handleTimerExpire}
+            />
 
             <button
               onClick={toggleFullscreen}
@@ -1237,25 +1476,86 @@ export const CompetitiveExamPlayerScreen: React.FC<CompetitiveExamPlayerScreenPr
       {/* ── Section Navigation Bar ───────────────────────────────────── */}
       <div className="bg-white dark:bg-darkSurface-elev1 border-b border-surface-border dark:border-darkSurface-border px-4 py-2">
         <div className="max-w-7xl mx-auto flex items-center gap-2 overflow-x-auto scrollbar-none">
-          <span className="text-xs font-bold text-surface-muted mr-2 shrink-0">Sections:</span>
-          {paper.sections.map((sec) => {
+          <span className="text-xs font-bold text-surface-muted mr-2 shrink-0 flex items-center gap-1">
+            {sectionalPlan && <Lock className="w-3 h-3 text-brand-primary" />}
+            <span>Sections:</span>
+          </span>
+          {paper.sections.map((sec, secIdx) => {
             const isActive = currentSection.id === sec.id;
+            const isLocked = Boolean(
+              sectionalPlan && !isSectionNavigable(sectionalPlan, activeSectionIndex, sec.id)
+            );
+            const isCompleted = Boolean(
+              sectionalPlan && (lockedSectionIdsSet.has(sec.id) || secIdx < activeSectionIndex)
+            );
+            const rule = sectionalPlan?.sections[secIdx];
+            const secMinutes = rule
+              ? sectionalPlan?.mode === 'scribe_eligible'
+                ? rule.scribeMinutes
+                : rule.standardMinutes
+              : null;
             return (
               <button
                 key={sec.id}
+                type="button"
+                disabled={isLocked}
+                aria-disabled={isLocked}
                 onClick={() => handleSelectSection(sec.id)}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 transition-all ${
+                title={
+                  isCompleted
+                    ? 'Section completed and locked'
+                    : isLocked
+                    ? 'Opens automatically when the current section timer reaches 00:00'
+                    : undefined
+                }
+                className={`px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 transition-all inline-flex items-center gap-1.5 ${
                   isActive
                     ? 'bg-brand-primary text-white shadow-sm'
+                    : isCompleted
+                    ? 'bg-surface-elev2/60 dark:bg-darkSurface-elev2/40 text-surface-muted/70 border border-surface-border/60 dark:border-darkSurface-border/60 cursor-not-allowed line-through'
+                    : isLocked
+                    ? 'bg-surface-elev1 dark:bg-darkSurface-elev2 text-surface-muted/60 border border-surface-border/60 dark:border-darkSurface-border/60 cursor-not-allowed'
                     : 'bg-surface-elev1 dark:bg-darkSurface-elev2 text-surface-muted hover:text-surface-text border border-surface-border dark:border-darkSurface-border'
                 }`}
               >
-                {sec.name} ({sec.questionCount})
+                {isLocked && <Lock className="w-3 h-3 shrink-0" />}
+                <span>
+                  {sec.name} ({sec.questionCount}
+                  {secMinutes ? ` • ${secMinutes}m` : ''})
+                </span>
               </button>
             );
           })}
+          {sectionalPlan && (
+            <span className="ml-auto text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-brand-primary/10 text-brand-primary border border-brand-primary/20 shrink-0">
+              {sectionalPlan.mode === 'scribe_eligible' ? 'Scribe-Eligible' : 'Locked Timer'}
+            </span>
+          )}
         </div>
       </div>
+
+      {/* ── Sectional Timer Auto-Transition Banner ───────────────────── */}
+      {sectionNotice && (
+        <div
+          data-testid="section-transition-banner"
+          className="bg-brand-primary/10 border-b border-brand-primary/25 px-4 py-2 text-xs text-surface-text dark:text-darkSurface-text"
+        >
+          <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 font-semibold">
+              <Lock className="w-3.5 h-3.5 text-brand-primary shrink-0" />
+              <span>{sectionNotice}</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setSectionNotice(null)}
+              className="text-surface-muted hover:text-surface-text p-0.5"
+              aria-label="Dismiss section notice"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* ── Provisional Practice Notice Banner ── */}
       {((paper as any).isProvisionalPractice || paper.questions.some((q) => getClassificationTrustLevel(q.topicMetadata) === 'RULE_BASED_PROVISIONAL')) && (
@@ -1726,7 +2026,7 @@ export const CompetitiveExamPlayerScreen: React.FC<CompetitiveExamPlayerScreenPr
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => jumpToQuestion(currentIndex - 1)}
-                    disabled={currentIndex === 0}
+                    disabled={currentIndex <= (activeSectionRule ? activeSectionRule.startIndex : 0)}
                     className="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-surface-border dark:border-darkSurface-border text-surface-muted hover:text-surface-text disabled:opacity-40 text-xs font-semibold transition-colors"
                   >
                     <ChevronLeft className="w-4 h-4" />
@@ -1742,6 +2042,18 @@ export const CompetitiveExamPlayerScreen: React.FC<CompetitiveExamPlayerScreenPr
                   </button>
                 </div>
               </div>
+
+              {endOfSectionHint && activeSectionRule && !isFinalSection && (
+                <div
+                  data-testid="end-of-section-hint"
+                  className="mt-3 px-3 py-2 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-700 dark:text-amber-300 text-xs flex items-center gap-2"
+                >
+                  <Clock className="w-3.5 h-3.5 shrink-0" />
+                  <span>
+                    End of {activeSectionRule.label}. Review your answers within this section—the next section opens automatically when the timer reaches 00:00.
+                  </span>
+                </div>
+              )}
             </div>
           )}
         </div>
@@ -1931,14 +2243,28 @@ export const CompetitiveExamPlayerScreen: React.FC<CompetitiveExamPlayerScreenPr
                 </div>
 
                 {/* Submit Exam Button */}
-                <div className="pt-3 border-t border-surface-border dark:border-darkSurface-border">
+                <div className="pt-3 border-t border-surface-border dark:border-darkSurface-border space-y-1.5">
                   <button
-                    onClick={() => setShowSubmitModal(true)}
-                    className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-brand-primary hover:bg-brand-primary/90 text-white text-xs font-bold transition-all shadow-sm shadow-brand-primary/20"
+                    type="button"
+                    disabled={Boolean(sectionalPlan && !isFinalSection)}
+                    onClick={() => {
+                      if (sectionalPlan && !isFinalSection) return;
+                      setShowSubmitModal(true);
+                    }}
+                    className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-brand-primary hover:bg-brand-primary/90 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-bold transition-all shadow-sm shadow-brand-primary/20"
                   >
-                    <Send className="w-3.5 h-3.5" />
+                    {sectionalPlan && !isFinalSection ? (
+                      <Lock className="w-3.5 h-3.5" />
+                    ) : (
+                      <Send className="w-3.5 h-3.5" />
+                    )}
                     <span>Submit Examination</span>
                   </button>
+                  {sectionalPlan && !isFinalSection && (
+                    <p className="text-[10px] text-center text-surface-muted leading-snug">
+                      Locked until the final section. Current section auto-submits at 00:00.
+                    </p>
+                  )}
                 </div>
               </>
             )}
@@ -2158,7 +2484,7 @@ export const CompetitiveExamPlayerScreen: React.FC<CompetitiveExamPlayerScreenPr
                   {(paper as any).isUntimed ? 'Time Elapsed:' : 'Time left:'}
                 </span>
                 <span className="text-base font-extrabold font-mono text-surface-text dark:text-darkSurface-text mt-0.5 block">
-                  {(paper as any).isUntimed ? formatTime(elapsedSeconds) : formatTime(timeRemaining)}
+                  {(paper as any).isUntimed ? formatTime(elapsedSecondsRef.current) : formatTime(timeRemainingRef.current)}
                 </span>
               </div>
             </div>
@@ -2272,19 +2598,35 @@ export const CompetitiveExamPlayerScreen: React.FC<CompetitiveExamPlayerScreenPr
 
             {/* Sections Selector */}
             <div className="p-3 border-b border-surface-border dark:border-darkSurface-border flex gap-1.5 overflow-x-auto scrollbar-none">
-              {paper.sections.map((sec) => (
-                <button
-                  key={sec.id}
-                  onClick={() => handleSelectSection(sec.id)}
-                  className={`px-3 py-1 rounded-lg text-[11px] font-bold shrink-0 transition-colors cursor-pointer ${
-                    currentSection.id === sec.id
-                      ? 'bg-brand-primary text-white'
-                      : 'bg-surface-elev2 text-surface-muted hover:text-surface-text'
-                  }`}
-                >
-                  {sec.name} ({sec.questionCount})
-                </button>
-              ))}
+              {paper.sections.map((sec, secIdx) => {
+                const isLocked = Boolean(
+                  sectionalPlan && !isSectionNavigable(sectionalPlan, activeSectionIndex, sec.id)
+                );
+                const isCompleted = Boolean(
+                  sectionalPlan && (lockedSectionIdsSet.has(sec.id) || secIdx < activeSectionIndex)
+                );
+                return (
+                  <button
+                    key={sec.id}
+                    type="button"
+                    disabled={isLocked}
+                    aria-disabled={isLocked}
+                    onClick={() => handleSelectSection(sec.id)}
+                    className={`px-3 py-1 rounded-lg text-[11px] font-bold shrink-0 transition-colors inline-flex items-center gap-1 ${
+                      currentSection.id === sec.id
+                        ? 'bg-brand-primary text-white'
+                        : isCompleted
+                        ? 'bg-surface-elev2/60 text-surface-muted/60 cursor-not-allowed line-through'
+                        : isLocked
+                        ? 'bg-surface-elev2/60 text-surface-muted/60 cursor-not-allowed'
+                        : 'bg-surface-elev2 text-surface-muted hover:text-surface-text cursor-pointer'
+                    }`}
+                  >
+                    {isLocked && <Lock className="w-2.5 h-2.5 shrink-0" />}
+                    <span>{sec.name} ({sec.questionCount})</span>
+                  </button>
+                );
+              })}
             </div>
 
             {/* Status Legend */}
@@ -2370,17 +2712,28 @@ export const CompetitiveExamPlayerScreen: React.FC<CompetitiveExamPlayerScreenPr
             </div>
 
             {/* Bottom Submit Action */}
-            <div className="p-3 border-t border-surface-border dark:border-darkSurface-border">
+            <div className="p-3 border-t border-surface-border dark:border-darkSurface-border space-y-1.5">
               <button
+                disabled={Boolean(sectionalPlan && !isFinalSection)}
                 onClick={() => {
+                  if (sectionalPlan && !isFinalSection) return;
                   setIsMobilePaletteOpen(false);
                   setShowSubmitModal(true);
                 }}
-                className="w-full py-2.5 rounded-xl bg-brand-primary text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm cursor-pointer"
+                className="w-full py-2.5 rounded-xl bg-brand-primary disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm cursor-pointer"
               >
-                <Send className="w-3.5 h-3.5" />
+                {sectionalPlan && !isFinalSection ? (
+                  <Lock className="w-3.5 h-3.5" />
+                ) : (
+                  <Send className="w-3.5 h-3.5" />
+                )}
                 <span>Submit Examination</span>
               </button>
+              {sectionalPlan && !isFinalSection && (
+                <p className="text-[10px] text-center text-surface-muted leading-snug">
+                  Locked until the final section. Current section auto-submits at 00:00.
+                </p>
+              )}
             </div>
           </div>
         </div>

@@ -414,11 +414,11 @@
       "questionNumber": 4,
       "sectionId": "ga",
       "sectionName": "General Aptitude",
-      "questionText": "For positive non-zero real variables 𝑥 and 𝑦, if\n\nln ( \\(\\frac{𝑦}{2}\\) ) = \\(\\frac{1}{2}\\) [ln⁡(𝑥) + ln⁡(𝑦)]\n\nthen, the value of _{𝑦}+ <u>𝑥</u> 𝑦 \\(\\frac{𝑦}{𝑥}\\) is",
+      "questionText": "For positive non-zero real variables 𝑥 and 𝑦, if\n\nln ( \\(\\frac{𝑦}{2}\\) ) = \\(\\frac{1}{2}\\) [ln(𝑥) + ln(𝑦)]\n\nthen, the value of _{𝑦}+ <u>𝑥</u> 𝑦 \\(\\frac{𝑦}{𝑥}\\) is",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "For positive non-zero real variables 𝑥 and 𝑦, if\n\nln ( \\(\\frac{𝑦}{2}\\) ) = \\(\\frac{1}{2}\\) [ln⁡(𝑥) + ln⁡(𝑦)]\n\nthen, the value of _{𝑦}+ <u>𝑥</u> 𝑦 \\(\\frac{𝑦}{𝑥}\\) is",
+          "content": "For positive non-zero real variables 𝑥 and 𝑦, if\n\nln ( \\(\\frac{𝑦}{2}\\) ) = \\(\\frac{1}{2}\\) [ln(𝑥) + ln(𝑦)]\n\nthen, the value of _{𝑦}+ <u>𝑥</u> 𝑦 \\(\\frac{𝑦}{𝑥}\\) is",
           "confidence": "VERIFIED"
         }
       ],
@@ -1414,11 +1414,11 @@
       "questionNumber": 12,
       "sectionId": "cs2_core",
       "sectionName": "Computer Science & IT (Session 2)",
-      "questionText": "Let 𝑝 and 𝑞⁡be the following propositions:\n\n𝑝: Fail grade can be given.\n\n𝑞: Student scores more than 50% marks.\n\nConsider the statement: \"Fail grade cannot be given when student scores more than 50% marks.\"\n\nWhich one of the following is the CORRECT representation of the above statement in propositional logic?",
+      "questionText": "Let 𝑝 and 𝑞be the following propositions:\n\n𝑝: Fail grade can be given.\n\n𝑞: Student scores more than 50% marks.\n\nConsider the statement: \"Fail grade cannot be given when student scores more than 50% marks.\"\n\nWhich one of the following is the CORRECT representation of the above statement in propositional logic?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Let 𝑝 and 𝑞⁡be the following propositions:\n\n𝑝: Fail grade can be given.\n\n𝑞: Student scores more than 50% marks.\n\nConsider the statement: \"Fail grade cannot be given when student scores more than 50% marks.\"\n\nWhich one of the following is the CORRECT representation of the above statement in propositional logic?",
+          "content": "Let 𝑝 and 𝑞be the following propositions:\n\n𝑝: Fail grade can be given.\n\n𝑞: Student scores more than 50% marks.\n\nConsider the statement: \"Fail grade cannot be given when student scores more than 50% marks.\"\n\nWhich one of the following is the CORRECT representation of the above statement in propositional logic?",
           "confidence": "VERIFIED"
         }
       ],
@@ -1428,22 +1428,22 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "\\(𝑞→ \\neg ⁡𝑝\\)",
+        "\\(𝑞→ \\neg 𝑝\\)",
         "𝑞→𝑝",
         "𝑝→𝑞",
-        "\\(\\neg ⁡𝑝→𝑞\\)"
+        "\\(\\neg 𝑝→𝑞\\)"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "\\(𝑞→ \\neg ⁡𝑝\\)",
+          "text": "\\(𝑞→ \\neg 𝑝\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "𝑞→ \\neg ⁡𝑝",
-              "content": "\\(𝑞→ \\neg ⁡𝑝\\)",
+              "latex": "𝑞→ \\neg 𝑝",
+              "content": "\\(𝑞→ \\neg 𝑝\\)",
               "confidence": "VERIFIED"
             }
           ],
@@ -1483,13 +1483,13 @@
         },
         {
           "id": "D",
-          "text": "\\(\\neg ⁡𝑝→𝑞\\)",
+          "text": "\\(\\neg 𝑝→𝑞\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "\\neg ⁡𝑝→𝑞",
-              "content": "\\(\\neg ⁡𝑝→𝑞\\)",
+              "latex": "\\neg 𝑝→𝑞",
+              "content": "\\(\\neg 𝑝→𝑞\\)",
               "confidence": "VERIFIED"
             }
           ],
@@ -1810,22 +1810,22 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "\\(𝑇(𝑛) = ⁡Θ(2^{𝑛})⁡\\)",
-        "\\(𝑇(𝑛) = ⁡Θ(𝑛2^{𝑛})\\)",
-        "\\(𝑇(𝑛) = ⁡Θ(3^{𝑛})\\)",
-        "\\(𝑇(𝑛) = ⁡Θ(𝑛3^{𝑛})\\)"
+        "\\(𝑇(𝑛) = Θ(2^{𝑛})\\)",
+        "\\(𝑇(𝑛) = Θ(𝑛2^{𝑛})\\)",
+        "\\(𝑇(𝑛) = Θ(3^{𝑛})\\)",
+        "\\(𝑇(𝑛) = Θ(𝑛3^{𝑛})\\)"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "\\(𝑇(𝑛) = ⁡Θ(2^{𝑛})⁡\\)",
+          "text": "\\(𝑇(𝑛) = Θ(2^{𝑛})\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "𝑇(𝑛) = ⁡Θ(2^{𝑛})⁡",
-              "content": "\\(𝑇(𝑛) = ⁡Θ(2^{𝑛})⁡\\)",
+              "latex": "𝑇(𝑛) = Θ(2^{𝑛})",
+              "content": "\\(𝑇(𝑛) = Θ(2^{𝑛})\\)",
               "confidence": "VERIFIED"
             }
           ],
@@ -1835,13 +1835,13 @@
         },
         {
           "id": "B",
-          "text": "\\(𝑇(𝑛) = ⁡Θ(𝑛2^{𝑛})\\)",
+          "text": "\\(𝑇(𝑛) = Θ(𝑛2^{𝑛})\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "𝑇(𝑛) = ⁡Θ(𝑛2^{𝑛})",
-              "content": "\\(𝑇(𝑛) = ⁡Θ(𝑛2^{𝑛})\\)",
+              "latex": "𝑇(𝑛) = Θ(𝑛2^{𝑛})",
+              "content": "\\(𝑇(𝑛) = Θ(𝑛2^{𝑛})\\)",
               "confidence": "VERIFIED"
             }
           ],
@@ -1851,13 +1851,13 @@
         },
         {
           "id": "C",
-          "text": "\\(𝑇(𝑛) = ⁡Θ(3^{𝑛})\\)",
+          "text": "\\(𝑇(𝑛) = Θ(3^{𝑛})\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "𝑇(𝑛) = ⁡Θ(3^{𝑛})",
-              "content": "\\(𝑇(𝑛) = ⁡Θ(3^{𝑛})\\)",
+              "latex": "𝑇(𝑛) = Θ(3^{𝑛})",
+              "content": "\\(𝑇(𝑛) = Θ(3^{𝑛})\\)",
               "confidence": "VERIFIED"
             }
           ],
@@ -1867,13 +1867,13 @@
         },
         {
           "id": "D",
-          "text": "\\(𝑇(𝑛) = ⁡Θ(𝑛3^{𝑛})\\)",
+          "text": "\\(𝑇(𝑛) = Θ(𝑛3^{𝑛})\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "𝑇(𝑛) = ⁡Θ(𝑛3^{𝑛})",
-              "content": "\\(𝑇(𝑛) = ⁡Θ(𝑛3^{𝑛})\\)",
+              "latex": "𝑇(𝑛) = Θ(𝑛3^{𝑛})",
+              "content": "\\(𝑇(𝑛) = Θ(𝑛3^{𝑛})\\)",
               "confidence": "VERIFIED"
             }
           ],
@@ -4236,11 +4236,11 @@
       "questionNumber": 34,
       "sectionId": "cs2_core",
       "sectionName": "Computer Science & IT (Session 2)",
-      "questionText": "Let 𝑃 be the partial order defined on the set {1,2,3,4} as follows\n\n𝑃= {(𝑥, 𝑥)⁡|⁡𝑥⁡ \\in {1,2,3,4}} \\cup {(1,2), (3,2), (3,4)}\n\nThe number of total orders on {1,2,3,4} that contain 𝑃 is __________",
+      "questionText": "Let 𝑃 be the partial order defined on the set {1,2,3,4} as follows\n\n𝑃= {(𝑥, 𝑥)|𝑥 \\in {1,2,3,4}} \\cup {(1,2), (3,2), (3,4)}\n\nThe number of total orders on {1,2,3,4} that contain 𝑃 is __________",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Let 𝑃 be the partial order defined on the set {1,2,3,4} as follows\n\n𝑃= {(𝑥, 𝑥)⁡|⁡𝑥⁡ \\in {1,2,3,4}} \\cup {(1,2), (3,2), (3,4)}\n\nThe number of total orders on {1,2,3,4} that contain 𝑃 is __________",
+          "content": "Let 𝑃 be the partial order defined on the set {1,2,3,4} as follows\n\n𝑃= {(𝑥, 𝑥)|𝑥 \\in {1,2,3,4}} \\cup {(1,2), (3,2), (3,4)}\n\nThe number of total orders on {1,2,3,4} that contain 𝑃 is __________",
           "confidence": "VERIFIED"
         }
       ],
@@ -4296,11 +4296,11 @@
       "questionNumber": 35,
       "sectionId": "cs2_core",
       "sectionName": "Computer Science & IT (Session 2)",
-      "questionText": "Let 𝐴⁡be an array containing integer values. The distance of 𝐴 is defined as the minimum number of elements in 𝐴 that must be replaced with another integer so that the resulting array is sorted in non-decreasing order. The distance of the array [2, 5, 3, 1, 4, 2, 6] is ___________",
+      "questionText": "Let 𝐴be an array containing integer values. The distance of 𝐴 is defined as the minimum number of elements in 𝐴 that must be replaced with another integer so that the resulting array is sorted in non-decreasing order. The distance of the array [2, 5, 3, 1, 4, 2, 6] is ___________",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Let 𝐴⁡be an array containing integer values. The distance of 𝐴 is defined as the minimum number of elements in 𝐴 that must be replaced with another integer so that the resulting array is sorted in non-decreasing order. The distance of the array [2, 5, 3, 1, 4, 2, 6] is ___________",
+          "content": "Let 𝐴be an array containing integer values. The distance of 𝐴 is defined as the minimum number of elements in 𝐴 that must be replaced with another integer so that the resulting array is sorted in non-decreasing order. The distance of the array [2, 5, 3, 1, 4, 2, 6] is ___________",
           "confidence": "VERIFIED"
         }
       ],
@@ -4854,11 +4854,11 @@
       "questionNumber": 40,
       "sectionId": "cs2_core",
       "sectionName": "Computer Science & IT (Session 2)",
-      "questionText": "Consider the following context-free grammar where the start symbol is 𝑆 and the set of terminals is {𝑎,𝑏,𝑐,𝑑}. 𝑆→𝐴𝑎𝐴𝑏⁡|⁡𝐵𝑏𝐵𝑎 𝐴→𝑐𝑆⁡|⁡𝜖 𝐵→𝑑𝑆⁡|⁡𝜖 The following is a partially-filled LL(1) parsing table.\n\n| 𝑎 | 𝑏 | 𝑐 | 𝑑 | $ |\n| :--- | :--- | :--- | :--- | :--- |\n| 𝑆 | 𝑆 → 𝐴𝑎𝐴𝑏 | 𝑆 → 𝐵𝑏𝐵𝑎 | (1) | (2) |\n| 𝐴 | 𝐴 → 𝜖 | (3) | 𝐴 → 𝑐𝑆 |\n| 𝐵 | (4) | 𝐵 → 𝜖 | 𝐵 → 𝑑𝑆 |\n\nWhich one of the following options represents the CORRECT combination for the numbered cells in the parsing table? Note: In the options, “blank” denotes that the corresponding cell is empty.",
+      "questionText": "Consider the following context-free grammar where the start symbol is 𝑆 and the set of terminals is {𝑎,𝑏,𝑐,𝑑}. 𝑆→𝐴𝑎𝐴𝑏|𝐵𝑏𝐵𝑎 𝐴→𝑐𝑆|𝜖 𝐵→𝑑𝑆|𝜖 The following is a partially-filled LL(1) parsing table.\n\n| 𝑎 | 𝑏 | 𝑐 | 𝑑 | $ |\n| :--- | :--- | :--- | :--- | :--- |\n| 𝑆 | 𝑆 → 𝐴𝑎𝐴𝑏 | 𝑆 → 𝐵𝑏𝐵𝑎 | (1) | (2) |\n| 𝐴 | 𝐴 → 𝜖 | (3) | 𝐴 → 𝑐𝑆 |\n| 𝐵 | (4) | 𝐵 → 𝜖 | 𝐵 → 𝑑𝑆 |\n\nWhich one of the following options represents the CORRECT combination for the numbered cells in the parsing table? Note: In the options, “blank” denotes that the corresponding cell is empty.",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Consider the following context-free grammar where the start symbol is 𝑆 and the set of terminals is {𝑎,𝑏,𝑐,𝑑}.\n\n𝑆→𝐴𝑎𝐴𝑏⁡|⁡𝐵𝑏𝐵𝑎 𝐴→𝑐𝑆⁡|⁡𝜖 𝐵→𝑑𝑆⁡|⁡𝜖\n\nThe following is a partially-filled LL(1) parsing table.",
+          "content": "Consider the following context-free grammar where the start symbol is 𝑆 and the set of terminals is {𝑎,𝑏,𝑐,𝑑}.\n\n𝑆→𝐴𝑎𝐴𝑏|𝐵𝑏𝐵𝑎 𝐴→𝑐𝑆|𝜖 𝐵→𝑑𝑆|𝜖\n\nThe following is a partially-filled LL(1) parsing table.",
           "confidence": "VERIFIED"
         },
         {
@@ -5035,22 +5035,22 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "\\(⁡(00)^{∗}⁡+ ⁡1(11)^{∗}\\)",
-        "\\(⁡0^{∗}+ (1 + 0(00)^{∗})(11)^{∗}⁡\\)",
-        "\\(⁡(00)^{∗}+ (1 + (00)^{∗})(11)^{∗}⁡\\)",
-        "\\(⁡0^{+} + 1(11)^{∗}+ 0(11)^{∗}⁡\\)"
+        "\\((00)^{∗}+ 1(11)^{∗}\\)",
+        "\\(0^{∗}+ (1 + 0(00)^{∗})(11)^{∗}\\)",
+        "\\((00)^{∗}+ (1 + (00)^{∗})(11)^{∗}\\)",
+        "\\(0^{+} + 1(11)^{∗}+ 0(11)^{∗}\\)"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "\\(⁡(00)^{∗}⁡+ ⁡1(11)^{∗}\\)",
+          "text": "\\((00)^{∗}+ 1(11)^{∗}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "⁡(00)^{∗}⁡+ ⁡1(11)^{∗}",
-              "content": "\\(⁡(00)^{∗}⁡+ ⁡1(11)^{∗}\\)",
+              "latex": "(00)^{∗}+ 1(11)^{∗}",
+              "content": "\\((00)^{∗}+ 1(11)^{∗}\\)",
               "confidence": "VERIFIED"
             }
           ],
@@ -5060,13 +5060,13 @@
         },
         {
           "id": "B",
-          "text": "\\(⁡0^{∗}+ (1 + 0(00)^{∗})(11)^{∗}⁡\\)",
+          "text": "\\(0^{∗}+ (1 + 0(00)^{∗})(11)^{∗}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "⁡0^{∗}+ (1 + 0(00)^{∗})(11)^{∗}⁡",
-              "content": "\\(⁡0^{∗}+ (1 + 0(00)^{∗})(11)^{∗}⁡\\)",
+              "latex": "0^{∗}+ (1 + 0(00)^{∗})(11)^{∗}",
+              "content": "\\(0^{∗}+ (1 + 0(00)^{∗})(11)^{∗}\\)",
               "confidence": "VERIFIED"
             }
           ],
@@ -5076,13 +5076,13 @@
         },
         {
           "id": "C",
-          "text": "\\(⁡(00)^{∗}+ (1 + (00)^{∗})(11)^{∗}⁡\\)",
+          "text": "\\((00)^{∗}+ (1 + (00)^{∗})(11)^{∗}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "⁡(00)^{∗}+ (1 + (00)^{∗})(11)^{∗}⁡",
-              "content": "\\(⁡(00)^{∗}+ (1 + (00)^{∗})(11)^{∗}⁡\\)",
+              "latex": "(00)^{∗}+ (1 + (00)^{∗})(11)^{∗}",
+              "content": "\\((00)^{∗}+ (1 + (00)^{∗})(11)^{∗}\\)",
               "confidence": "VERIFIED"
             }
           ],
@@ -5092,13 +5092,13 @@
         },
         {
           "id": "D",
-          "text": "\\(⁡0^{+} + 1(11)^{∗}+ 0(11)^{∗}⁡\\)",
+          "text": "\\(0^{+} + 1(11)^{∗}+ 0(11)^{∗}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "⁡0^{+} + 1(11)^{∗}+ 0(11)^{∗}⁡",
-              "content": "\\(⁡0^{+} + 1(11)^{∗}+ 0(11)^{∗}⁡\\)",
+              "latex": "0^{+} + 1(11)^{∗}+ 0(11)^{∗}",
+              "content": "\\(0^{+} + 1(11)^{∗}+ 0(11)^{∗}\\)",
               "confidence": "VERIFIED"
             }
           ],
@@ -5150,11 +5150,11 @@
       "questionNumber": 42,
       "sectionId": "cs2_core",
       "sectionName": "Computer Science & IT (Session 2)",
-      "questionText": "be a sequence of array locations with consecutive indices. The C code snippet given below has been written to compute the length of the longest subarray of X that contains at most two distinct integers. The code has two missing expressions labelled (𝑃)⁡and (𝑄).\n\n```text\nint first=0, second=0, len1=0, len2=0, maxlen=0;\nfor (int i=0; i < n; i++) {\n  if (X[i] == first) {\n    len2++; len1++;\n  } else if (X[i] == second) {\n    len2++;\n    second = first;\n  } else {\n    len1 = 1; second = first;\n  }\n  if (len2 > maxlen) {\n    maxlen = len2;\n  }\n  first = X[i];\n}\n```\n\nWhich one of the following options gives the CORRECT missing expressions? (Hint: At the end of the i-th iteration, the value of len1 is the length of the longest subarray ending with X[i] that contains all equal values, and len2 is the length of the longest subarray ending with X[i] that contains at most two distinct values.)",
+      "questionText": "be a sequence of array locations with consecutive indices. The C code snippet given below has been written to compute the length of the longest subarray of X that contains at most two distinct integers. The code has two missing expressions labelled (𝑃)and (𝑄).\n\n```text\nint first=0, second=0, len1=0, len2=0, maxlen=0;\nfor (int i=0; i < n; i++) {\n  if (X[i] == first) {\n    len2++; len1++;\n  } else if (X[i] == second) {\n    len2++;\n    second = first;\n  } else {\n    len1 = 1; second = first;\n  }\n  if (len2 > maxlen) {\n    maxlen = len2;\n  }\n  first = X[i];\n}\n```\n\nWhich one of the following options gives the CORRECT missing expressions? (Hint: At the end of the i-th iteration, the value of len1 is the length of the longest subarray ending with X[i] that contains all equal values, and len2 is the length of the longest subarray ending with X[i] that contains at most two distinct values.)",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "be a sequence of array locations with consecutive indices. The C code snippet given below has been written to compute the length of the longest subarray of X that contains at most two distinct integers. The code has two missing expressions labelled (𝑃)⁡and (𝑄).",
+          "content": "be a sequence of array locations with consecutive indices. The C code snippet given below has been written to compute the length of the longest subarray of X that contains at most two distinct integers. The code has two missing expressions labelled (𝑃)and (𝑄).",
           "confidence": "VERIFIED"
         },
         {
@@ -5348,21 +5348,21 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "(1) =[]⁡⁡𝑠⁡⁡𝑖 (3) * (0) (2) (6) []=⁡⁡𝑥⁡⁡𝑖",
-        "(1) []=⁡⁡𝑠⁡⁡𝑖 (3) -⁡(0)⁡(2) (6) =[] ⁡𝑥⁡⁡(5)",
-        "(1) =[] ⁡𝑠⁡𝑖 (3) * (0)⁡⁡(2) (6) []= ⁡𝑥⁡⁡(5)",
-        "(1) []= ⁡𝑠⁡⁡𝑖 (3) -⁡(0)⁡(2) (6) =[] 𝑥⁡⁡𝑖"
+        "(1) =[]𝑠𝑖 (3) * (0) (2) (6) []=𝑥𝑖",
+        "(1) []=𝑠𝑖 (3) -(0)(2) (6) =[] 𝑥(5)",
+        "(1) =[] 𝑠𝑖 (3) * (0)(2) (6) []= 𝑥(5)",
+        "(1) []= 𝑠𝑖 (3) -(0)(2) (6) =[] 𝑥𝑖"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "(1) =[]⁡⁡𝑠⁡⁡𝑖 (3) * (0) (2) (6) []=⁡⁡𝑥⁡⁡𝑖",
+          "text": "(1) =[]𝑠𝑖 (3) * (0) (2) (6) []=𝑥𝑖",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "(1) =[]⁡⁡𝑠⁡⁡𝑖 (3) * (0) (2) (6) []=⁡⁡𝑥⁡⁡𝑖",
+              "content": "(1) =[]𝑠𝑖 (3) * (0) (2) (6) []=𝑥𝑖",
               "confidence": "VERIFIED"
             }
           ],
@@ -5372,12 +5372,12 @@
         },
         {
           "id": "B",
-          "text": "(1) []=⁡⁡𝑠⁡⁡𝑖 (3) -⁡(0)⁡(2) (6) =[] ⁡𝑥⁡⁡(5)",
+          "text": "(1) []=𝑠𝑖 (3) -(0)(2) (6) =[] 𝑥(5)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "(1) []=⁡⁡𝑠⁡⁡𝑖 (3) -⁡(0)⁡(2) (6) =[] ⁡𝑥⁡⁡(5)",
+              "content": "(1) []=𝑠𝑖 (3) -(0)(2) (6) =[] 𝑥(5)",
               "confidence": "VERIFIED"
             }
           ],
@@ -5387,12 +5387,12 @@
         },
         {
           "id": "C",
-          "text": "(1) =[] ⁡𝑠⁡𝑖 (3) * (0)⁡⁡(2) (6) []= ⁡𝑥⁡⁡(5)",
+          "text": "(1) =[] 𝑠𝑖 (3) * (0)(2) (6) []= 𝑥(5)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "(1) =[] ⁡𝑠⁡𝑖 (3) * (0)⁡⁡(2) (6) []= ⁡𝑥⁡⁡(5)",
+              "content": "(1) =[] 𝑠𝑖 (3) * (0)(2) (6) []= 𝑥(5)",
               "confidence": "VERIFIED"
             }
           ],
@@ -5402,12 +5402,12 @@
         },
         {
           "id": "D",
-          "text": "(1) []= ⁡𝑠⁡⁡𝑖 (3) -⁡(0)⁡(2) (6) =[] 𝑥⁡⁡𝑖",
+          "text": "(1) []= 𝑠𝑖 (3) -(0)(2) (6) =[] 𝑥𝑖",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "(1) []= ⁡𝑠⁡⁡𝑖 (3) -⁡(0)⁡(2) (6) =[] 𝑥⁡⁡𝑖",
+              "content": "(1) []= 𝑠𝑖 (3) -(0)(2) (6) =[] 𝑥𝑖",
               "confidence": "VERIFIED"
             }
           ],
@@ -5471,21 +5471,21 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "𝑧̅ =⁡𝑥̅𝑦̅",
-        "𝑧̅⁡ \\le ⁡𝑥̅𝑦̅",
-        "𝑧̅⁡ \\ge ⁡𝑥⁡̅𝑦̅",
-        "𝑧̅⁡ \\le ⁡𝑥̅⁡"
+        "𝑧̅ =𝑥̅𝑦̅",
+        "𝑧̅ \\le 𝑥̅𝑦̅",
+        "𝑧̅ \\ge 𝑥̅𝑦̅",
+        "𝑧̅ \\le 𝑥̅"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "𝑧̅ =⁡𝑥̅𝑦̅",
+          "text": "𝑧̅ =𝑥̅𝑦̅",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "𝑧̅ =⁡𝑥̅𝑦̅",
+              "content": "𝑧̅ =𝑥̅𝑦̅",
               "confidence": "VERIFIED"
             }
           ],
@@ -5495,12 +5495,12 @@
         },
         {
           "id": "B",
-          "text": "𝑧̅⁡ \\le ⁡𝑥̅𝑦̅",
+          "text": "𝑧̅ \\le 𝑥̅𝑦̅",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "𝑧̅⁡ \\le ⁡𝑥̅𝑦̅",
+              "content": "𝑧̅ \\le 𝑥̅𝑦̅",
               "confidence": "VERIFIED"
             }
           ],
@@ -5510,12 +5510,12 @@
         },
         {
           "id": "C",
-          "text": "𝑧̅⁡ \\ge ⁡𝑥⁡̅𝑦̅",
+          "text": "𝑧̅ \\ge 𝑥̅𝑦̅",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "𝑧̅⁡ \\ge ⁡𝑥⁡̅𝑦̅",
+              "content": "𝑧̅ \\ge 𝑥̅𝑦̅",
               "confidence": "VERIFIED"
             }
           ],
@@ -5525,12 +5525,12 @@
         },
         {
           "id": "D",
-          "text": "𝑧̅⁡ \\le ⁡𝑥̅⁡",
+          "text": "𝑧̅ \\le 𝑥̅",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "𝑧̅⁡ \\le ⁡𝑥̅⁡",
+              "content": "𝑧̅ \\le 𝑥̅",
               "confidence": "VERIFIED"
             }
           ],
@@ -5848,8 +5848,8 @@
       "options": [
         "The determinant of 𝐵 is the negative of the determinant of 𝐴",
         "If 𝐴 is invertible, then 𝐵 is also invertible",
-        "If 𝐴⁡is symmetric, then 𝐵 is also symmetric",
-        "If the trace of 𝐴 is zero, then the trace of 𝐵⁡is also zero"
+        "If 𝐴is symmetric, then 𝐵 is also symmetric",
+        "If the trace of 𝐴 is zero, then the trace of 𝐵is also zero"
       ],
       "optionImages": null,
       "richOptions": [
@@ -5885,12 +5885,12 @@
         },
         {
           "id": "C",
-          "text": "If 𝐴⁡is symmetric, then 𝐵 is also symmetric",
+          "text": "If 𝐴is symmetric, then 𝐵 is also symmetric",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "If 𝐴⁡is symmetric, then 𝐵 is also symmetric",
+              "content": "If 𝐴is symmetric, then 𝐵 is also symmetric",
               "confidence": "VERIFIED"
             }
           ],
@@ -5900,12 +5900,12 @@
         },
         {
           "id": "D",
-          "text": "If the trace of 𝐴 is zero, then the trace of 𝐵⁡is also zero",
+          "text": "If the trace of 𝐴 is zero, then the trace of 𝐵is also zero",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "If the trace of 𝐴 is zero, then the trace of 𝐵⁡is also zero",
+              "content": "If the trace of 𝐴 is zero, then the trace of 𝐵is also zero",
               "confidence": "VERIFIED"
             }
           ],
@@ -6487,11 +6487,11 @@
       "questionNumber": 52,
       "sectionId": "cs2_core",
       "sectionName": "Computer Science & IT (Session 2)",
-      "questionText": "Consider a context-free grammar 𝐺 with the following 3 rules.\n\n𝑆→𝑎𝑆, 𝑆→𝑎𝑆𝑏𝑆, 𝑆→𝑐\n\nLet 𝑤 \\in ⁡𝐿(𝐺). Let 𝑛_{𝑎}(𝑤), 𝑛_{𝑏}(𝑤), 𝑛_{𝑐}(𝑤)⁡denote the number of times 𝑎, 𝑏, 𝑐 occur in 𝑤, respectively. Which of the following statements is/are TRUE?",
+      "questionText": "Consider a context-free grammar 𝐺 with the following 3 rules.\n\n𝑆→𝑎𝑆, 𝑆→𝑎𝑆𝑏𝑆, 𝑆→𝑐\n\nLet 𝑤 \\in 𝐿(𝐺). Let 𝑛_{𝑎}(𝑤), 𝑛_{𝑏}(𝑤), 𝑛_{𝑐}(𝑤)denote the number of times 𝑎, 𝑏, 𝑐 occur in 𝑤, respectively. Which of the following statements is/are TRUE?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Consider a context-free grammar 𝐺 with the following 3 rules.\n\n𝑆→𝑎𝑆, 𝑆→𝑎𝑆𝑏𝑆, 𝑆→𝑐\n\nLet 𝑤 \\in ⁡𝐿(𝐺). Let 𝑛_{𝑎}(𝑤), 𝑛_{𝑏}(𝑤), 𝑛_{𝑐}(𝑤)⁡denote the number of times 𝑎, 𝑏, 𝑐 occur in 𝑤, respectively. Which of the following statements is/are TRUE?",
+          "content": "Consider a context-free grammar 𝐺 with the following 3 rules.\n\n𝑆→𝑎𝑆, 𝑆→𝑎𝑆𝑏𝑆, 𝑆→𝑐\n\nLet 𝑤 \\in 𝐿(𝐺). Let 𝑛_{𝑎}(𝑤), 𝑛_{𝑏}(𝑤), 𝑛_{𝑐}(𝑤)denote the number of times 𝑎, 𝑏, 𝑐 occur in 𝑤, respectively. Which of the following statements is/are TRUE?",
           "confidence": "VERIFIED"
         }
       ],
@@ -6501,7 +6501,7 @@
       "confidence": "VERIFIED",
       "questionType": "MSQ",
       "options": [
-        "\\(𝑛_{𝑎}(𝑤) > 𝑛_{𝑏}(𝑤)⁡\\)",
+        "\\(𝑛_{𝑎}(𝑤) > 𝑛_{𝑏}(𝑤)\\)",
         "\\(𝑛_{𝑎}(𝑤) > 𝑛_{𝑐}(𝑤) -2\\)",
         "\\(𝑛_{𝑐}(𝑤) = 𝑛_{𝑏}(𝑤) + 1\\)",
         "\\(𝑛_{𝑐}(𝑤) = 𝑛_{𝑏}(𝑤) ∗2\\)"
@@ -6510,13 +6510,13 @@
       "richOptions": [
         {
           "id": "A",
-          "text": "\\(𝑛_{𝑎}(𝑤) > 𝑛_{𝑏}(𝑤)⁡\\)",
+          "text": "\\(𝑛_{𝑎}(𝑤) > 𝑛_{𝑏}(𝑤)\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "𝑛_{𝑎}(𝑤) > 𝑛_{𝑏}(𝑤)⁡",
-              "content": "\\(𝑛_{𝑎}(𝑤) > 𝑛_{𝑏}(𝑤)⁡\\)",
+              "latex": "𝑛_{𝑎}(𝑤) > 𝑛_{𝑏}(𝑤)",
+              "content": "\\(𝑛_{𝑎}(𝑤) > 𝑛_{𝑏}(𝑤)\\)",
               "confidence": "VERIFIED"
             }
           ],
@@ -6800,11 +6800,11 @@
       "questionNumber": 56,
       "sectionId": "cs2_core",
       "sectionName": "Computer Science & IT (Session 2)",
-      "questionText": "A functional dependency 𝐹:⁡𝑋→𝑌 is termed as a useful functional dependency if and only if it satisfies all the following three conditions:\n\n• 𝑋 is not the empty set. • 𝑌 is not the empty set. • Intersection of 𝑋 and 𝑌 is the empty set.\n\nFor a relation 𝑅 with 4 attributes, the total number of possible useful functional dependencies is ________",
+      "questionText": "A functional dependency 𝐹:𝑋→𝑌 is termed as a useful functional dependency if and only if it satisfies all the following three conditions:\n\n• 𝑋 is not the empty set. • 𝑌 is not the empty set. • Intersection of 𝑋 and 𝑌 is the empty set.\n\nFor a relation 𝑅 with 4 attributes, the total number of possible useful functional dependencies is ________",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "A functional dependency 𝐹:⁡𝑋→𝑌 is termed as a useful functional dependency if and only if it satisfies all the following three conditions:\n\n• 𝑋 is not the empty set. • 𝑌 is not the empty set. • Intersection of 𝑋 and 𝑌 is the empty set.\n\nFor a relation 𝑅 with 4 attributes, the total number of possible useful functional dependencies is ________",
+          "content": "A functional dependency 𝐹:𝑋→𝑌 is termed as a useful functional dependency if and only if it satisfies all the following three conditions:\n\n• 𝑋 is not the empty set. • 𝑌 is not the empty set. • Intersection of 𝑋 and 𝑌 is the empty set.\n\nFor a relation 𝑅 with 4 attributes, the total number of possible useful functional dependencies is ________",
           "confidence": "VERIFIED"
         }
       ],
@@ -7176,11 +7176,11 @@
       "questionNumber": 62,
       "sectionId": "cs2_core",
       "sectionName": "Computer Science & IT (Session 2)",
-      "questionText": "and 𝐿_{2} = {⁡𝑤 \\in (𝑎+ 𝑏)^{∗}⁡|⁡⁡|𝑤| \\le 4}, where |𝑤| denotes the length of string 𝑤. The number of strings in 𝐿_{2} which are also in 𝐿_{1} is ___________",
+      "questionText": "and 𝐿_{2} = {𝑤 \\in (𝑎+ 𝑏)^{∗}||𝑤| \\le 4}, where |𝑤| denotes the length of string 𝑤. The number of strings in 𝐿_{2} which are also in 𝐿_{1} is ___________",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "and 𝐿_{2} = {⁡𝑤 \\in (𝑎+ 𝑏)^{∗}⁡|⁡⁡|𝑤| \\le 4}, where |𝑤| denotes the length of string 𝑤. The number of strings in 𝐿_{2} which are also in 𝐿_{1} is ___________",
+          "content": "and 𝐿_{2} = {𝑤 \\in (𝑎+ 𝑏)^{∗}||𝑤| \\le 4}, where |𝑤| denotes the length of string 𝑤. The number of strings in 𝐿_{2} which are also in 𝐿_{1} is ___________",
           "confidence": "VERIFIED"
         }
       ],
@@ -7356,11 +7356,11 @@
       "questionNumber": 65,
       "sectionId": "cs2_core",
       "sectionName": "Computer Science & IT (Session 2)",
-      "questionText": "Consider the following augmented grammar, which is to be parsed with a SLR parser. The set of terminals is {𝑎,𝑏,𝑐,𝑑,#,@} 𝑆^{′} →𝑆 𝑆→𝑆𝑆⁡|⁡𝐴𝑎⁡|⁡𝑏𝐴𝑐⁡|⁡𝐵𝑐⁡|⁡𝑏𝐵𝑎 𝐴→𝑑# 𝐵→@ Let 𝐼_{0} = 𝐶𝐿𝑂𝑆𝑈𝑅𝐸({𝑆^{′} →⁡• 𝑆}). The number of items in the set 𝐺𝑂𝑇𝑂(𝐼_{0}, 𝑆) is ___________",
+      "questionText": "Consider the following augmented grammar, which is to be parsed with a SLR parser. The set of terminals is {𝑎,𝑏,𝑐,𝑑,#,@} 𝑆^{′} →𝑆 𝑆→𝑆𝑆|𝐴𝑎|𝑏𝐴𝑐|𝐵𝑐|𝑏𝐵𝑎 𝐴→𝑑# 𝐵→@ Let 𝐼_{0} = 𝐶𝐿𝑂𝑆𝑈𝑅𝐸({𝑆^{′} →• 𝑆}). The number of items in the set 𝐺𝑂𝑇𝑂(𝐼_{0}, 𝑆) is ___________",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Consider the following augmented grammar, which is to be parsed with a SLR parser. The set of terminals is {𝑎,𝑏,𝑐,𝑑,#,@} 𝑆^{′} →𝑆 𝑆→𝑆𝑆⁡|⁡𝐴𝑎⁡|⁡𝑏𝐴𝑐⁡|⁡𝐵𝑐⁡|⁡𝑏𝐵𝑎 𝐴→𝑑# 𝐵→@ Let 𝐼_{0} = 𝐶𝐿𝑂𝑆𝑈𝑅𝐸({𝑆^{′} →⁡• 𝑆}). The number of items in the set 𝐺𝑂𝑇𝑂(𝐼_{0}, 𝑆) is ___________",
+          "content": "Consider the following augmented grammar, which is to be parsed with a SLR parser. The set of terminals is {𝑎,𝑏,𝑐,𝑑,#,@} 𝑆^{′} →𝑆 𝑆→𝑆𝑆|𝐴𝑎|𝑏𝐴𝑐|𝐵𝑐|𝑏𝐵𝑎 𝐴→𝑑# 𝐵→@ Let 𝐼_{0} = 𝐶𝐿𝑂𝑆𝑈𝑅𝐸({𝑆^{′} →• 𝑆}). The number of items in the set 𝐺𝑂𝑇𝑂(𝐼_{0}, 𝑆) is ___________",
           "confidence": "VERIFIED"
         }
       ],

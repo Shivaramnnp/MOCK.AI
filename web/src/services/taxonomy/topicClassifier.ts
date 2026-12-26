@@ -206,6 +206,22 @@ function isTopicMetadataObject(obj: unknown): obj is QuestionTopicMetadata {
  * Resolves or classifies the topic metadata for a single question.
  * Strictly avoids inventing classifications when no high-confidence match is found.
  */
+const compiledKeywordRegexCache = new WeakMap<object, Array<{ kw: string; regex: RegExp }>>();
+const baseClassificationCache = new WeakMap<object, Map<string, QuestionTopicMetadata>>();
+
+function getCompiledKeywordRegexes(
+  owner: { keywords?: string[] }
+): Array<{ kw: string; regex: RegExp }> {
+  const cached = compiledKeywordRegexCache.get(owner);
+  if (cached) return cached;
+  const compiled = (owner.keywords || []).map((kw) => ({
+    kw,
+    regex: new RegExp(`\\b${escapeRegExp(kw)}\\b`, 'i'),
+  }));
+  compiledKeywordRegexCache.set(owner, compiled);
+  return compiled;
+}
+
 export function getQuestionTopicMetadata(
   question: QuestionInput,
   examId?: string,
@@ -219,6 +235,29 @@ export function getQuestionTopicMetadata(
       return staffOverride;
     }
   }
+
+  // Fast WeakMap cache for static base classification (keyed on question object, so live staff overrides above always win and GC cleans up automatically)
+  const cacheKey = `${examId || ''}|${sectionIdentifier || question.sectionName || question.sectionId || ''}`;
+  let perQuestionCache = baseClassificationCache.get(question);
+  if (perQuestionCache) {
+    const hit = perQuestionCache.get(cacheKey);
+    if (hit) return hit;
+  }
+
+  const result = computeBaseQuestionTopicMetadata(question, examId, sectionIdentifier);
+  if (!perQuestionCache) {
+    perQuestionCache = new Map<string, QuestionTopicMetadata>();
+    baseClassificationCache.set(question, perQuestionCache);
+  }
+  perQuestionCache.set(cacheKey, result);
+  return result;
+}
+
+function computeBaseQuestionTopicMetadata(
+  question: QuestionInput,
+  examId?: string,
+  sectionIdentifier?: string
+): QuestionTopicMetadata {
 
   // 0b. Empty or whitespace-only stem safety invariant:
   // If effective stem (from questionText, stem, or prompt) is empty or whitespace-only
@@ -470,11 +509,10 @@ function matchQuestionToTopics(
       }
     }
 
-    // Check keywords (medium precision)
-    if (topic.keywords) {
-      for (const kw of topic.keywords) {
-        const kwRegex = new RegExp(`\\b${escapeRegExp(kw)}\\b`, 'i');
-        if (kwRegex.test(text)) {
+    // Check keywords (medium precision, precompiled regexes cached per topic)
+    if (topic.keywords && topic.keywords.length > 0) {
+      for (const { kw, regex } of getCompiledKeywordRegexes(topic)) {
+        if (regex.test(text)) {
           score += 4;
           evidence.push(`kw:${kw}`);
         }
@@ -494,10 +532,9 @@ function matchQuestionToTopics(
             }
           }
         }
-        if (sub.keywords) {
-          for (const kw of sub.keywords) {
-            const kwRegex = new RegExp(`\\b${escapeRegExp(kw)}\\b`, 'i');
-            if (kwRegex.test(text)) {
+        if (sub.keywords && sub.keywords.length > 0) {
+          for (const { kw, regex } of getCompiledKeywordRegexes(sub)) {
+            if (regex.test(text)) {
               score += 3;
               subScore += 3;
               evidence.push(`subkw:${kw}`);

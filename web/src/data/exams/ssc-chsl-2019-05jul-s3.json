@@ -1060,11 +1060,11 @@
       "questionNumber": 13,
       "sectionId": "reasoning",
       "sectionName": "General Intelligence & Reasoning",
-      "questionText": "Select the option that is related to the third letter-cluster in the same way as the second\nletter-cluster is related to the ﬁrst letter-cluster.\nGSDL : JPGI : : UCWF : ?",
+      "questionText": "Select the option that is related to the third letter-cluster in the same way as the second\nletter-cluster is related to the first letter-cluster.\nGSDL : JPGI : : UCWF : ?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Select the option that is related to the third letter-cluster in the same way as the second\nletter-cluster is related to the ﬁrst letter-cluster.\nGSDL : JPGI : : UCWF : ?",
+          "content": "Select the option that is related to the third letter-cluster in the same way as the second\nletter-cluster is related to the first letter-cluster.\nGSDL : JPGI : : UCWF : ?",
           "confidence": "VERIFIED"
         }
       ],
@@ -2222,11 +2222,11 @@
       "questionNumber": 32,
       "sectionId": "general_awareness",
       "sectionName": "General Awareness",
-      "questionText": "In 2019 who became the ﬁrst Indian to win an election in Japan?",
+      "questionText": "In 2019 who became the first Indian to win an election in Japan?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "In 2019 who became the ﬁrst Indian to win an election in Japan?",
+          "content": "In 2019 who became the first Indian to win an election in Japan?",
           "confidence": "VERIFIED"
         }
       ],
@@ -2236,7 +2236,7 @@
       "options": [
         "Charandeep Singh",
         "Yogendra Puranik",
-        "Kishore Kaﬂey",
+        "Kishore Kafley",
         "Piyush Jindal"
       ],
       "optionImages": null,
@@ -2478,11 +2478,11 @@
       "questionNumber": 37,
       "sectionId": "general_awareness",
       "sectionName": "General Awareness",
-      "questionText": "In 1991, India's ﬁrst indigenous supercomputer named____________was developed by Vijay\nBhatkar.",
+      "questionText": "In 1991, India's first indigenous supercomputer named____________was developed by Vijay\nBhatkar.",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "In 1991, India's ﬁrst indigenous supercomputer named____________was developed by Vijay\nBhatkar.",
+          "content": "In 1991, India's first indigenous supercomputer named____________was developed by Vijay\nBhatkar.",
           "confidence": "VERIFIED"
         }
       ],
@@ -2541,7 +2541,7 @@
       ],
       "options": [
         "one-tenth",
-        "one-ﬁfth",
+        "one-fifth",
         "one-third",
         "half"
       ],
@@ -3386,11 +3386,11 @@
       "questionNumber": 53,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "If 6( sec? 59° — cot?31°) — = sin90° — 3tan?56° y tan?34° = : . then the value of y is:",
+      "questionText": "If $6(\\sec^2 59^\\circ - \\cot^2 31^\\circ) - \\frac{2}{3}\\sin 90^\\circ - 3\\tan^2 56^\\circ\\, y\\tan^2 34^\\circ = \\frac{y}{3}$, then the value of $y$ is:",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "If 6( sec? 59° — cot?31°) — = sin90° — 3tan?56° y tan?34° = : . then the value of y is:",
+          "content": "If $6(\\sec^2 59^\\circ - \\cot^2 31^\\circ) - \\frac{2}{3}\\sin 90^\\circ - 3\\tan^2 56^\\circ\\, y\\tan^2 34^\\circ = \\frac{y}{3}$, then the value of $y$ is:",
           "confidence": "VERIFIED"
         }
       ],
@@ -3530,11 +3530,11 @@
       "questionNumber": 54,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "If x = 2 — ¥3 then the value of x? — x~? is:",
+      "questionText": "If $x = 2 - \\sqrt{3}$ then the value of $x^3 - x^{-3}$ is:",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "If x = 2 — ¥3 then the value of x? — x~? is:",
+          "content": "If $x = 2 - \\sqrt{3}$ then the value of $x^3 - x^{-3}$ is:",
           "confidence": "VERIFIED"
         }
       ],
@@ -3542,13 +3542,82 @@
         "text"
       ],
       "options": [
-        "-30√3",
-        "30√3",
-        "-30√2",
-        "302"
+        "$-30\\sqrt{3}$",
+        "$30\\sqrt{3}$",
+        "$-30\\sqrt{2}$",
+        "$30\\sqrt{2}$"
       ],
       "optionImages": null,
-      "richOptions": null,
+      "richOptions": [
+        {
+          "text": "$-30\\sqrt{3}$",
+          "imageUrl": null,
+          "id": "A",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "math",
+              "latex": "-30\\sqrt{3}",
+              "content": "$-30\\sqrt{3}$",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "math"
+          ]
+        },
+        {
+          "text": "$30\\sqrt{3}$",
+          "imageUrl": null,
+          "id": "B",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "math",
+              "latex": "30\\sqrt{3}",
+              "content": "$30\\sqrt{3}$",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "math"
+          ]
+        },
+        {
+          "text": "$-30\\sqrt{2}$",
+          "imageUrl": null,
+          "id": "C",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "math",
+              "latex": "-30\\sqrt{2}",
+              "content": "$-30\\sqrt{2}$",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "math"
+          ]
+        },
+        {
+          "text": "$30\\sqrt{2}$",
+          "imageUrl": null,
+          "id": "D",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "math",
+              "latex": "30\\sqrt{2}",
+              "content": "$30\\sqrt{2}$",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "math"
+          ]
+        }
+      ],
       "correctAnswer": "A",
       "correctAnswerIndex": 0,
       "explanation": "The official answer key provided by Staff Selection Commission is Option (A).",
@@ -4081,11 +4150,11 @@
       "questionNumber": 63,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "A person purchased a vehicle for €4.90.828 and sold it for €5.52,920. What is the percent profit earned on this vehicle (correct to two decimal places)?",
+      "questionText": "A person purchased a vehicle for ₹4.90.828 and sold it for ₹5.52,920. What is the percent profit earned on this vehicle (correct to two decimal places)?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "A person purchased a vehicle for €4.90.828 and sold it for €5.52,920. What is the percent profit earned on this vehicle (correct to two decimal places)?",
+          "content": "A person purchased a vehicle for ₹4.90.828 and sold it for ₹5.52,920. What is the percent profit earned on this vehicle (correct to two decimal places)?",
           "confidence": "VERIFIED"
         }
       ],
@@ -4245,11 +4314,11 @@
       "questionNumber": 66,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "The chord of the contact of tangents drawn from a point on the circle x? + y* =a? to the circle x* + y* = b* touches the circle x* +y* =c? such that bP = a™c\" . where m,n, p € N. and m, n, p are prime to each other, then the value of m +n+p +3 is:",
+      "questionText": "The chord of the contact of tangents drawn from a point on the circle $x^2 + y^2 = a^2$ to the circle $x^2 + y^2 = b^2$ touches the circle $x^2 + y^2 = c^2$ such that $b^p = a^m c^n$, where $m, n, p \\in \\mathbb{N}$, and $m, n, p$ are prime to each other, then the value of $m + n + p + 3$ is:",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "The chord of the contact of tangents drawn from a point on the circle x? + y* =a? to the circle x* + y* = b* touches the circle x* +y* =c? such that bP = a™c\" . where m,n, p € N. and m, n, p are prime to each other, then the value of m +n+p +3 is:",
+          "content": "The chord of the contact of tangents drawn from a point on the circle $x^2 + y^2 = a^2$ to the circle $x^2 + y^2 = b^2$ touches the circle $x^2 + y^2 = c^2$ such that $b^p = a^m c^n$, where $m, n, p \\in \\mathbb{N}$, and $m, n, p$ are prime to each other, then the value of $m + n + p + 3$ is:",
           "confidence": "VERIFIED"
         }
       ],
@@ -4263,7 +4332,72 @@
         "7"
       ],
       "optionImages": null,
-      "richOptions": null,
+      "richOptions": [
+        {
+          "text": "6",
+          "imageUrl": null,
+          "id": "A",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "6",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        },
+        {
+          "text": "5",
+          "imageUrl": null,
+          "id": "B",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "5",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        },
+        {
+          "text": "2",
+          "imageUrl": null,
+          "id": "C",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "2",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        },
+        {
+          "text": "7",
+          "imageUrl": null,
+          "id": "D",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "7",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        }
+      ],
       "correctAnswer": "D",
       "correctAnswerIndex": 3,
       "explanation": "The official answer key provided by Staff Selection Commission is Option (D).",
@@ -5287,7 +5421,7 @@
         "text"
       ],
       "options": [
-        "ﬁerce",
+        "fierce",
         "prudent",
         "gentle",
         "cunning"
@@ -5325,11 +5459,11 @@
       "questionNumber": 87,
       "sectionId": "english",
       "sectionName": "English Language",
-      "questionText": "SubQuestion No : 12\nQ.12 Select the most appropriate option to ﬁll in blank number 1",
+      "questionText": "SubQuestion No : 12\nQ.12 Select the most appropriate option to fill in blank number 1",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "SubQuestion No : 12\nQ.12 Select the most appropriate option to ﬁll in blank number 1",
+          "content": "SubQuestion No : 12\nQ.12 Select the most appropriate option to fill in blank number 1",
           "confidence": "VERIFIED"
         }
       ],
@@ -5375,11 +5509,11 @@
       "questionNumber": 88,
       "sectionId": "english",
       "sectionName": "English Language",
-      "questionText": "Comprehension:\nIn the following passage some words have been deleted. Fill in the blanks with the help of the\nalternatives given. Select the most appropriate option for each blank.\nMy grandmother is the genealogist of the family. She (1) ______ records of births, deaths,\nmarriages and divorces. She takes the job (2) ______ seriously. She sends (3) ______ to the\nfamily whenever something noteworthy (4) ______. We recently had a bulletin about the (5)\n______ of a relative who bequeathed his antique furniture to his descendants.\nSubQuestion No : 13\nQ.13 Select the most appropriate option to ﬁll in blank number 2",
+      "questionText": "Comprehension:\nIn the following passage some words have been deleted. Fill in the blanks with the help of the\nalternatives given. Select the most appropriate option for each blank.\nMy grandmother is the genealogist of the family. She (1) ______ records of births, deaths,\nmarriages and divorces. She takes the job (2) ______ seriously. She sends (3) ______ to the\nfamily whenever something noteworthy (4) ______. We recently had a bulletin about the (5)\n______ of a relative who bequeathed his antique furniture to his descendants.\nSubQuestion No : 13\nQ.13 Select the most appropriate option to fill in blank number 2",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Comprehension:\nIn the following passage some words have been deleted. Fill in the blanks with the help of the\nalternatives given. Select the most appropriate option for each blank.\nMy grandmother is the genealogist of the family. She (1) ______ records of births, deaths,\nmarriages and divorces. She takes the job (2) ______ seriously. She sends (3) ______ to the\nfamily whenever something noteworthy (4) ______. We recently had a bulletin about the (5)\n______ of a relative who bequeathed his antique furniture to his descendants.\nSubQuestion No : 13\nQ.13 Select the most appropriate option to ﬁll in blank number 2",
+          "content": "Comprehension:\nIn the following passage some words have been deleted. Fill in the blanks with the help of the\nalternatives given. Select the most appropriate option for each blank.\nMy grandmother is the genealogist of the family. She (1) ______ records of births, deaths,\nmarriages and divorces. She takes the job (2) ______ seriously. She sends (3) ______ to the\nfamily whenever something noteworthy (4) ______. We recently had a bulletin about the (5)\n______ of a relative who bequeathed his antique furniture to his descendants.\nSubQuestion No : 13\nQ.13 Select the most appropriate option to fill in blank number 2",
           "confidence": "VERIFIED"
         }
       ],
@@ -5429,11 +5563,11 @@
       "questionNumber": 89,
       "sectionId": "english",
       "sectionName": "English Language",
-      "questionText": "Comprehension:\nIn the following passage some words have been deleted. Fill in the blanks with the help of the\nalternatives given. Select the most appropriate option for each blank.\nMy grandmother is the genealogist of the family. She (1) ______ records of births, deaths,\nmarriages and divorces. She takes the job (2) ______ seriously. She sends (3) ______ to the\nfamily whenever something noteworthy (4) ______. We recently had a bulletin about the (5)\n______ of a relative who bequeathed his antique furniture to his descendants.\nSubQuestion No : 14\nQ.14 Select the most appropriate option to ﬁll in blank number 3",
+      "questionText": "Comprehension:\nIn the following passage some words have been deleted. Fill in the blanks with the help of the\nalternatives given. Select the most appropriate option for each blank.\nMy grandmother is the genealogist of the family. She (1) ______ records of births, deaths,\nmarriages and divorces. She takes the job (2) ______ seriously. She sends (3) ______ to the\nfamily whenever something noteworthy (4) ______. We recently had a bulletin about the (5)\n______ of a relative who bequeathed his antique furniture to his descendants.\nSubQuestion No : 14\nQ.14 Select the most appropriate option to fill in blank number 3",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Comprehension:\nIn the following passage some words have been deleted. Fill in the blanks with the help of the\nalternatives given. Select the most appropriate option for each blank.\nMy grandmother is the genealogist of the family. She (1) ______ records of births, deaths,\nmarriages and divorces. She takes the job (2) ______ seriously. She sends (3) ______ to the\nfamily whenever something noteworthy (4) ______. We recently had a bulletin about the (5)\n______ of a relative who bequeathed his antique furniture to his descendants.\nSubQuestion No : 14\nQ.14 Select the most appropriate option to ﬁll in blank number 3",
+          "content": "Comprehension:\nIn the following passage some words have been deleted. Fill in the blanks with the help of the\nalternatives given. Select the most appropriate option for each blank.\nMy grandmother is the genealogist of the family. She (1) ______ records of births, deaths,\nmarriages and divorces. She takes the job (2) ______ seriously. She sends (3) ______ to the\nfamily whenever something noteworthy (4) ______. We recently had a bulletin about the (5)\n______ of a relative who bequeathed his antique furniture to his descendants.\nSubQuestion No : 14\nQ.14 Select the most appropriate option to fill in blank number 3",
           "confidence": "VERIFIED"
         }
       ],
@@ -5483,11 +5617,11 @@
       "questionNumber": 90,
       "sectionId": "english",
       "sectionName": "English Language",
-      "questionText": "Comprehension:\nIn the following passage some words have been deleted. Fill in the blanks with the help of the\nalternatives given. Select the most appropriate option for each blank.\nMy grandmother is the genealogist of the family. She (1) ______ records of births, deaths,\nmarriages and divorces. She takes the job (2) ______ seriously. She sends (3) ______ to the\nfamily whenever something noteworthy (4) ______. We recently had a bulletin about the (5)\n______ of a relative who bequeathed his antique furniture to his descendants.\nSubQuestion No : 15\nQ.15 Select the most appropriate option to ﬁll in blank number 4",
+      "questionText": "Comprehension:\nIn the following passage some words have been deleted. Fill in the blanks with the help of the\nalternatives given. Select the most appropriate option for each blank.\nMy grandmother is the genealogist of the family. She (1) ______ records of births, deaths,\nmarriages and divorces. She takes the job (2) ______ seriously. She sends (3) ______ to the\nfamily whenever something noteworthy (4) ______. We recently had a bulletin about the (5)\n______ of a relative who bequeathed his antique furniture to his descendants.\nSubQuestion No : 15\nQ.15 Select the most appropriate option to fill in blank number 4",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Comprehension:\nIn the following passage some words have been deleted. Fill in the blanks with the help of the\nalternatives given. Select the most appropriate option for each blank.\nMy grandmother is the genealogist of the family. She (1) ______ records of births, deaths,\nmarriages and divorces. She takes the job (2) ______ seriously. She sends (3) ______ to the\nfamily whenever something noteworthy (4) ______. We recently had a bulletin about the (5)\n______ of a relative who bequeathed his antique furniture to his descendants.\nSubQuestion No : 15\nQ.15 Select the most appropriate option to ﬁll in blank number 4",
+          "content": "Comprehension:\nIn the following passage some words have been deleted. Fill in the blanks with the help of the\nalternatives given. Select the most appropriate option for each blank.\nMy grandmother is the genealogist of the family. She (1) ______ records of births, deaths,\nmarriages and divorces. She takes the job (2) ______ seriously. She sends (3) ______ to the\nfamily whenever something noteworthy (4) ______. We recently had a bulletin about the (5)\n______ of a relative who bequeathed his antique furniture to his descendants.\nSubQuestion No : 15\nQ.15 Select the most appropriate option to fill in blank number 4",
           "confidence": "VERIFIED"
         }
       ],
@@ -5537,11 +5671,11 @@
       "questionNumber": 91,
       "sectionId": "english",
       "sectionName": "English Language",
-      "questionText": "Comprehension:\nIn the following passage some words have been deleted. Fill in the blanks with the help of the\nalternatives given. Select the most appropriate option for each blank.\nMy grandmother is the genealogist of the family. She (1) ______ records of births, deaths,\nmarriages and divorces. She takes the job (2) ______ seriously. She sends (3) ______ to the\nfamily whenever something noteworthy (4) ______. We recently had a bulletin about the (5)\n______ of a relative who bequeathed his antique furniture to his descendants.\nSubQuestion No : 16\nQ.16 Select the most appropriate option to ﬁll in blank number 5",
+      "questionText": "Comprehension:\nIn the following passage some words have been deleted. Fill in the blanks with the help of the\nalternatives given. Select the most appropriate option for each blank.\nMy grandmother is the genealogist of the family. She (1) ______ records of births, deaths,\nmarriages and divorces. She takes the job (2) ______ seriously. She sends (3) ______ to the\nfamily whenever something noteworthy (4) ______. We recently had a bulletin about the (5)\n______ of a relative who bequeathed his antique furniture to his descendants.\nSubQuestion No : 16\nQ.16 Select the most appropriate option to fill in blank number 5",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Comprehension:\nIn the following passage some words have been deleted. Fill in the blanks with the help of the\nalternatives given. Select the most appropriate option for each blank.\nMy grandmother is the genealogist of the family. She (1) ______ records of births, deaths,\nmarriages and divorces. She takes the job (2) ______ seriously. She sends (3) ______ to the\nfamily whenever something noteworthy (4) ______. We recently had a bulletin about the (5)\n______ of a relative who bequeathed his antique furniture to his descendants.\nSubQuestion No : 16\nQ.16 Select the most appropriate option to ﬁll in blank number 5",
+          "content": "Comprehension:\nIn the following passage some words have been deleted. Fill in the blanks with the help of the\nalternatives given. Select the most appropriate option for each blank.\nMy grandmother is the genealogist of the family. She (1) ______ records of births, deaths,\nmarriages and divorces. She takes the job (2) ______ seriously. She sends (3) ______ to the\nfamily whenever something noteworthy (4) ______. We recently had a bulletin about the (5)\n______ of a relative who bequeathed his antique furniture to his descendants.\nSubQuestion No : 16\nQ.16 Select the most appropriate option to fill in blank number 5",
           "confidence": "VERIFIED"
         }
       ],

@@ -231,6 +231,10 @@ export function validateCloudExamPaper(
   return normalized;
 }
 
+const HYDRATION_CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes TTL to prevent duplicate boot/paper-open RPC waterfalls
+const hydrationCacheMeta = new Map<string, { timestamp: number; loaded: number }>();
+const inFlightHydrations = new Map<string, Promise<HydrationResult>>();
+
 export class TopicPracticeCloudSync {
   private static listeners: Set<SyncStatusListener> = new Set();
   private static activeFlushEpoch = 0;
@@ -843,12 +847,34 @@ export class TopicPracticeCloudSync {
    * PROVISIONAL_RULE, REJECTED, PENDING_REVIEW, REVIEW_REQUIRED) from Supabase via
    * `get_public_topic_classifications` RPC with full pagination beyond PostgREST's 1,000-row limit.
    */
-  static async hydrateVerifiedClassificationsRemote(examId?: string): Promise<HydrationResult> {
+  static async hydrateVerifiedClassificationsRemote(
+    examId?: string,
+    options?: { force?: boolean }
+  ): Promise<HydrationResult> {
     const client = supabaseService.getClient();
     if (!client) {
       return { loaded: 0, applied: 0, pagesFetched: 0, error: 'Supabase client unavailable' };
     }
 
+    const cacheKey = examId || '__ALL__';
+    const force = Boolean(options?.force);
+    const cached = hydrationCacheMeta.get(cacheKey);
+    const globalCached = hydrationCacheMeta.get('__ALL__');
+    const now = Date.now();
+    if (!force) {
+      if (cached && now - cached.timestamp < HYDRATION_CACHE_TTL_MS) {
+        return { loaded: cached.loaded, applied: 0, pagesFetched: 0, error: null };
+      }
+      if (examId && globalCached && now - globalCached.timestamp < HYDRATION_CACHE_TTL_MS) {
+        return { loaded: globalCached.loaded, applied: 0, pagesFetched: 0, error: null };
+      }
+      const inFlight = inFlightHydrations.get(cacheKey) || (examId ? inFlightHydrations.get('__ALL__') : undefined);
+      if (inFlight) {
+        return inFlight;
+      }
+    }
+
+    const run = (async (): Promise<HydrationResult> => {
     const hydrated: Record<string, StoredStaffClassification> = {};
     let offset = 0;
     let pagesFetched = 0;
@@ -916,8 +942,10 @@ export class TopicPracticeCloudSync {
       }
 
       const applied = TopicClassificationStore.mergeRemoteOverrides(hydrated);
+      const loaded = Object.keys(hydrated).length;
+      hydrationCacheMeta.set(cacheKey, { timestamp: Date.now(), loaded });
       return {
-        loaded: Object.keys(hydrated).length,
+        loaded,
         applied,
         pagesFetched,
         error: null,
@@ -930,6 +958,12 @@ export class TopicPracticeCloudSync {
         error: err?.message || 'Classification hydration network error',
       };
     }
+    })().finally(() => {
+      inFlightHydrations.delete(cacheKey);
+    });
+
+    inFlightHydrations.set(cacheKey, run);
+    return run;
   }
 
   /**

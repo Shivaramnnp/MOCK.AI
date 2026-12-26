@@ -2559,11 +2559,11 @@
       "questionNumber": 21,
       "sectionId": "ph_core",
       "sectionName": "Physics",
-      "questionText": "Consider the function 𝑓(𝑧) = \\(\\frac{1}{𝑧2(𝑧-2)3}\\) of a complex variable 𝑧. The residues of the function at 𝑧= 0 and 𝑧= 2, respectively, are",
+      "questionText": "Consider the function 𝑓(𝑧) = \\(\\frac{1}{z^2(z-2)^3}\\) of a complex variable 𝑧. The residues of the function at 𝑧= 0 and 𝑧= 2, respectively, are",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Consider the function 𝑓(𝑧) = \\(\\frac{1}{𝑧2(𝑧-2)3}\\) of a complex variable 𝑧. The residues of the function at 𝑧= 0 and 𝑧= 2, respectively, are",
+          "content": "Consider the function 𝑓(𝑧) = \\(\\frac{1}{z^2(z-2)^3}\\) of a complex variable 𝑧. The residues of the function at 𝑧= 0 and 𝑧= 2, respectively, are",
           "confidence": "VERIFIED"
         }
       ],
@@ -2573,76 +2573,80 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "\\(\\frac{3}{8}\\) and \\(\\frac{3}{8}\\)",
-        "\\(\\frac{3}{8}\\) and \\(\\frac{3}{16}\\)",
-        "\\(\\frac{3}{16}\\) and \\(\\frac{3}{16}\\)",
-        "\\(\\frac{3}{8}\\) and \\(\\frac{3}{16}\\)"
+        "\\(-\\frac{3}{8}\\) and \\(\\frac{3}{8}\\)",
+        "\\(\\frac{3}{8}\\) and \\(-\\frac{3}{16}\\)",
+        "\\(-\\frac{3}{16}\\) and \\(\\frac{3}{16}\\)",
+        "\\(-\\frac{3}{8}\\) and \\(\\frac{3}{16}\\)"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "\\(\\frac{3}{8}\\) and \\(\\frac{3}{8}\\)",
+          "text": "\\(-\\frac{3}{8}\\) and \\(\\frac{3}{8}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "\\frac{3}{8}\\) and \\(\\frac{3}{8}",
-              "content": "\\(\\frac{3}{8}\\) and \\(\\frac{3}{8}\\)",
+              "latex": "-\\frac{3}{8}\\) and \\(\\frac{3}{8}",
+              "content": "\\(-\\frac{3}{8}\\) and \\(\\frac{3}{8}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "math"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "B",
-          "text": "\\(\\frac{3}{8}\\) and \\(\\frac{3}{16}\\)",
+          "text": "\\(\\frac{3}{8}\\) and \\(-\\frac{3}{16}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "\\frac{3}{8}\\) and \\(\\frac{3}{16}",
-              "content": "\\(\\frac{3}{8}\\) and \\(\\frac{3}{16}\\)",
+              "latex": "\\frac{3}{8}\\) and \\(-\\frac{3}{16}",
+              "content": "\\(\\frac{3}{8}\\) and \\(-\\frac{3}{16}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "math"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "C",
-          "text": "\\(\\frac{3}{16}\\) and \\(\\frac{3}{16}\\)",
+          "text": "\\(-\\frac{3}{16}\\) and \\(\\frac{3}{16}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "\\frac{3}{16}\\) and \\(\\frac{3}{16}",
-              "content": "\\(\\frac{3}{16}\\) and \\(\\frac{3}{16}\\)",
+              "latex": "-\\frac{3}{16}\\) and \\(\\frac{3}{16}",
+              "content": "\\(-\\frac{3}{16}\\) and \\(\\frac{3}{16}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "math"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "D",
-          "text": "\\(\\frac{3}{8}\\) and \\(\\frac{3}{16}\\)",
+          "text": "\\(-\\frac{3}{8}\\) and \\(\\frac{3}{16}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "\\frac{3}{8}\\) and \\(\\frac{3}{16}",
-              "content": "\\(\\frac{3}{8}\\) and \\(\\frac{3}{16}\\)",
+              "latex": "-\\frac{3}{8}\\) and \\(\\frac{3}{16}",
+              "content": "\\(-\\frac{3}{8}\\) and \\(\\frac{3}{16}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "math"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         }
       ],
       "correctAnswer": "C",
@@ -2679,7 +2683,8 @@
         "confidence": 0.9,
         "reviewNotes": "Automated match to Physics official syllabus section"
       },
-      "topic": "Mathematical Physics"
+      "topic": "Mathematical Physics",
+      "verificationStatus": "VERIFIED"
     },
     {
       "id": "gate-2025-ph-q22",
@@ -5230,11 +5235,11 @@
       "questionNumber": 45,
       "sectionId": "ph_core",
       "sectionName": "Physics",
-      "questionText": "An electron with mass 𝑚 and charge 𝑞 is in the spin up state (1 constant magnetic field is applied along the 𝑦-axis, 𝐵= 𝐵_{0} 𝑗̂, where 𝐵_{0} is a constant. The Hamiltonian of the system is 𝐻= - ℏ𝜔𝜎_{𝑦}, where 𝜔= 𝜎_{𝑦}= (0 state along the 𝑥-axis, i.e., 𝑖 -𝑖 0 ). The minimum time after which the electron will be in the spin down \\(\\frac{1}{\\sqrt{2}\\}) ( 1 -1) , is 0) at time 𝑡= 0. A\n\n<u>𝑞𝐵0</u> _{2𝑚}> 0 and",
+      "questionText": "An electron with mass 𝑚 and charge 𝑞 is in the spin up state (1 constant magnetic field is applied along the 𝑦-axis, 𝐵= 𝐵_{0} 𝑗̂, where 𝐵_{0} is a constant. The Hamiltonian of the system is 𝐻= - ℏ𝜔𝜎_{𝑦}, where 𝜔= 𝜎_{𝑦}= (0 state along the 𝑥-axis, i.e., 𝑖 -𝑖 0 ). The minimum time after which the electron will be in the spin down \\(\\frac{1}{\\sqrt{2}}\\) ( 1 -1) , is 0) at time 𝑡= 0. A\n\n<u>𝑞𝐵0</u> _{2𝑚}> 0 and",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "An electron with mass 𝑚 and charge 𝑞 is in the spin up state (1 constant magnetic field is applied along the 𝑦-axis, 𝐵= 𝐵_{0} 𝑗̂, where 𝐵_{0} is a constant. The Hamiltonian of the system is 𝐻= - ℏ𝜔𝜎_{𝑦}, where 𝜔= 𝜎_{𝑦}= (0 state along the 𝑥-axis, i.e., 𝑖 -𝑖 0 ). The minimum time after which the electron will be in the spin down \\(\\frac{1}{\\sqrt{2}\\}) ( 1 -1) , is 0) at time 𝑡= 0. A\n\n<u>𝑞𝐵0</u> _{2𝑚}> 0 and",
+          "content": "An electron with mass 𝑚 and charge 𝑞 is in the spin up state (1 constant magnetic field is applied along the 𝑦-axis, 𝐵= 𝐵_{0} 𝑗̂, where 𝐵_{0} is a constant. The Hamiltonian of the system is 𝐻= - ℏ𝜔𝜎_{𝑦}, where 𝜔= 𝜎_{𝑦}= (0 state along the 𝑥-axis, i.e., 𝑖 -𝑖 0 ). The minimum time after which the electron will be in the spin down \\(\\frac{1}{\\sqrt{2}}\\) ( 1 -1) , is 0) at time 𝑡= 0. A\n\n<u>𝑞𝐵0</u> _{2𝑚}> 0 and",
           "confidence": "VERIFIED"
         }
       ],
@@ -7170,11 +7175,11 @@
       "questionNumber": 61,
       "sectionId": "ph_core",
       "sectionName": "Physics",
-      "questionText": "Consider the set {1, 𝑥, 𝑥^{2}}. An orthonormal basis in 𝑥 \\in [-1,1] is formed from these three terms, where the normalization of a function 𝑓(𝑥) is defined via \\int -1 1 𝑥^{2}[𝑓(𝑥)]^{2}𝑑𝑥= 1 . If the orthonormal basis set is\n\n(\\sqrt{\\}(\\frac{3}{2}\\) , \\sqrt{\\}(\\frac{5}{2}\\) 𝑥 , \\(\\frac{1}{2}\\) \\sqrt{3} 5 1 <u>21</u> (\\sqrt{3} 2 , \\sqrt{5} 2 𝑥 , 1 2 \\sqrt{<u>21<}/u> 𝑁(5𝑥2 -3)) , then the value of 𝑁 (in integer) is ______",
+      "questionText": "Consider the set {1, 𝑥, 𝑥^{2}}. An orthonormal basis in 𝑥 \\in [-1,1] is formed from these three terms, where the normalization of a function 𝑓(𝑥) is defined via \\int -1 1 𝑥^{2}[𝑓(𝑥)]^{2}𝑑𝑥= 1 . If the orthonormal basis set is\n\n(\\(\\sqrt{\\frac{3}{2}}\\) , \\(\\sqrt{\\frac{5}{2}}\\) 𝑥 , \\(\\frac{1}{2}\\) \\sqrt{3} 5 1 <u>21</u> (\\sqrt{3} 2 , \\sqrt{5} 2 𝑥 , 1 2 \\sqrt{<u>21<}/u> 𝑁(5𝑥2 -3)) , then the value of 𝑁 (in integer) is ______",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Consider the set {1, 𝑥, 𝑥^{2}}. An orthonormal basis in 𝑥 \\in [-1,1] is formed from these three terms, where the normalization of a function 𝑓(𝑥) is defined via \\int -1 1 𝑥^{2}[𝑓(𝑥)]^{2}𝑑𝑥= 1 . If the orthonormal basis set is\n\n(\\sqrt{\\}(\\frac{3}{2}\\) , \\sqrt{\\}(\\frac{5}{2}\\) 𝑥 , \\(\\frac{1}{2}\\) \\sqrt{3} 5 1 <u>21</u> (\\sqrt{3} 2 , \\sqrt{5} 2 𝑥 , 1 2 \\sqrt{<u>21<}/u> 𝑁(5𝑥2 -3)) , then the value of 𝑁 (in integer) is ______",
+          "content": "Consider the set {1, 𝑥, 𝑥^{2}}. An orthonormal basis in 𝑥 \\in [-1,1] is formed from these three terms, where the normalization of a function 𝑓(𝑥) is defined via \\int -1 1 𝑥^{2}[𝑓(𝑥)]^{2}𝑑𝑥= 1 . If the orthonormal basis set is\n\n(\\(\\sqrt{\\frac{3}{2}}\\) , \\(\\sqrt{\\frac{5}{2}}\\) 𝑥 , \\(\\frac{1}{2}\\) \\sqrt{3} 5 1 <u>21</u> (\\sqrt{3} 2 , \\sqrt{5} 2 𝑥 , 1 2 \\sqrt{<u>21<}/u> 𝑁(5𝑥2 -3)) , then the value of 𝑁 (in integer) is ______",
           "confidence": "VERIFIED"
         }
       ],

@@ -10,3 +10,13 @@ interface ImportMetaEnv {
 interface ImportMeta {
   readonly env: ImportMetaEnv;
 }
+
+declare module 'virtual:paper-manifest' {
+  import type { PaperMetadata } from './data/exams/catalog';
+  export const PAPER_MANIFEST: PaperMetadata[];
+}
+
+declare module 'virtual:paper-seed' {
+  import type { ExamPaper } from './types';
+  export const EAGER_TEST_PAPERS: ExamPaper[];
+}

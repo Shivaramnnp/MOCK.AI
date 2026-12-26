@@ -2250,11 +2250,11 @@
       "questionNumber": 42,
       "sectionId": "reasoning",
       "sectionName": "General Intelligence & Reasoning",
-      "questionText": "What will come in the place of *?’ in the following equation, if +’ and ‘— are interchanged and ***and ‘+’ are interchanged? l6+4715*5-47=?",
+      "questionText": "What will come in the place of the question mark (?) in the following equation, if ‘+’ and ‘–’ are interchanged and ‘×’ and ‘÷’ are interchanged?\n16 ÷ 4 + 15 × 5 – 47 = ?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "What will come in the place of *?’ in the following equation, if +’ and ‘— are interchanged and ***and ‘+’ are interchanged? l6+4715*5-47=?",
+          "content": "What will come in the place of the question mark (?) in the following equation, if ‘+’ and ‘–’ are interchanged and ‘×’ and ‘÷’ are interchanged?\n16 ÷ 4 + 15 × 5 – 47 = ?",
           "confidence": "VERIFIED"
         }
       ],
@@ -2448,16 +2448,16 @@
         "image"
       ],
       "options": [
-        "S",
-        "$(9$",
-        "$9)$",
-        "S"
+        "[Option A figure — see source paper]",
+        "[Option B figure — see source paper]",
+        "[Option C figure — see source paper]",
+        "[Option D figure — see source paper]"
       ],
       "optionImages": null,
       "richOptions": null,
       "correctAnswer": "C",
       "correctAnswerIndex": 2,
-      "explanation": "The official answer key provided by Staff Selection Commission is Option (C).",
+      "explanation": "The official answer key provided by Staff Selection Commission is Option (C). Note: Options are graphical figures in the official source PDF; option images are not yet attached.",
       "diagramUrl": "/exam-assets/ssc/chsl/2023/ssc-chsl-2023-08aug-s3/q44_diag.jpeg",
       "diagramUrls": [
         "/exam-assets/ssc/chsl/2023/ssc-chsl-2023-08aug-s3/q44_diag.jpeg"
@@ -2476,7 +2476,7 @@
       "shift": "Shift 3",
       "tier": "Tier 1",
       "language": "English",
-      "verificationStatus": "VERIFIED",
+      "verificationStatus": "REVIEW_REQUIRED",
       "topic": "Spatial & Visual Reasoning",
       "topicMetadata": {
         "primaryTopicId": "spatial_visual",
@@ -2547,11 +2547,11 @@
       "questionNumber": 46,
       "sectionId": "reasoning",
       "sectionName": "General Intelligence & Reasoning",
-      "questionText": "What will come in the place of *?’ in the following equation, if +’ and ‘— are interchanged and ***and ‘+’ are interchanged? 274+3-84+65%5=?",
+      "questionText": "What will come in the place of the question mark (?) in the following equation, if ‘+’ and ‘–’ are interchanged and ‘×’ and ‘÷’ are interchanged?\n27 ÷ 3 – 84 + 65 × 5 = ?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "What will come in the place of *?’ in the following equation, if +’ and ‘— are interchanged and ***and ‘+’ are interchanged? 274+3-84+65%5=?",
+          "content": "What will come in the place of the question mark (?) in the following equation, if ‘+’ and ‘–’ are interchanged and ‘×’ and ‘÷’ are interchanged?\n27 ÷ 3 – 84 + 65 × 5 = ?",
           "confidence": "VERIFIED"
         }
       ],
@@ -2900,11 +2900,11 @@
       "questionNumber": 53,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "If Sin® = 5/6, the value of CotO.Sin@.Cos@ Is ;",
+      "questionText": "If $\\sin\\theta = 5/6$, the value of $\\cot\\theta \\cdot \\sin\\theta \\cdot \\cos\\theta$ is ______.",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "If Sin® = 5/6, the value of CotO.Sin@.Cos@ Is ;",
+          "content": "If $\\sin\\theta = 5/6$, the value of $\\cot\\theta \\cdot \\sin\\theta \\cdot \\cos\\theta$ is ______.",
           "confidence": "VERIFIED"
         }
       ],
@@ -2915,10 +2915,79 @@
         "$\\frac{6}{5}$",
         "$\\frac{25}{36}$",
         "$\\frac{5}{6}$",
-        "$\\frac{1}{36}$"
+        "$\\frac{11}{36}$"
       ],
       "optionImages": null,
-      "richOptions": null,
+      "richOptions": [
+        {
+          "text": "$\\frac{6}{5}$",
+          "imageUrl": null,
+          "id": "A",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "math",
+              "latex": "\\frac{6}{5}",
+              "content": "$\\frac{6}{5}$",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "math"
+          ]
+        },
+        {
+          "text": "$\\frac{25}{36}$",
+          "imageUrl": null,
+          "id": "B",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "math",
+              "latex": "\\frac{25}{36}",
+              "content": "$\\frac{25}{36}$",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "math"
+          ]
+        },
+        {
+          "text": "$\\frac{5}{6}$",
+          "imageUrl": null,
+          "id": "C",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "math",
+              "latex": "\\frac{5}{6}",
+              "content": "$\\frac{5}{6}$",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "math"
+          ]
+        },
+        {
+          "text": "$\\frac{11}{36}$",
+          "imageUrl": null,
+          "id": "D",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "math",
+              "latex": "\\frac{11}{36}",
+              "content": "$\\frac{11}{36}$",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "math"
+          ]
+        }
+      ],
       "correctAnswer": "D",
       "correctAnswerIndex": 3,
       "explanation": "The official answer key provided by Staff Selection Commission is Option (D).",
@@ -3482,11 +3551,11 @@
       "questionNumber": 64,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "If x* + = = 194 x > 0, then find the value of x? + = +x+ ee 3 xX xX",
+      "questionText": "If $x^4 + \\frac{1}{x^4} = 194$, $x > 0$, then find the value of $x^3 + \\frac{1}{x^3} + x + \\frac{1}{x}$.",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "If x* + = = 194 x > 0, then find the value of x? + = +x+ ee 3 xX xX",
+          "content": "If $x^4 + \\frac{1}{x^4} = 194$, $x > 0$, then find the value of $x^3 + \\frac{1}{x^3} + x + \\frac{1}{x}$.",
           "confidence": "VERIFIED"
         }
       ],
@@ -3835,11 +3904,11 @@
       "questionNumber": 71,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "’ : 13 If 8 is an acute angle and sin? = a what is the value of cos@?",
+      "questionText": "If $\\theta$ is an acute angle and $\\sin\\theta = \\frac{13}{19}$, what is the value of $\\cos\\theta$?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "’ : 13 If 8 is an acute angle and sin? = a what is the value of cos@?",
+          "content": "If $\\theta$ is an acute angle and $\\sin\\theta = \\frac{13}{19}$, what is the value of $\\cos\\theta$?",
           "confidence": "VERIFIED"
         }
       ],
@@ -4014,11 +4083,11 @@
       "questionNumber": 73,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "Ifat+b+c=5 and a* + b* +c? = 15, then find the value ofa? + b? + c? — 3abc — 27.",
+      "questionText": "If $a + b + c = 5$ and $a^2 + b^2 + c^2 = 15$, then find the value of $a^3 + b^3 + c^3 - 3abc - 27$.",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Ifat+b+c=5 and a* + b* +c? = 15, then find the value ofa? + b? + c? — 3abc — 27.",
+          "content": "If $a + b + c = 5$ and $a^2 + b^2 + c^2 = 15$, then find the value of $a^3 + b^3 + c^3 - 3abc - 27$.",
           "confidence": "VERIFIED"
         }
       ],
@@ -4127,11 +4196,11 @@
       "questionNumber": 75,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "Ifx? + y? = 427 and xy = 202, then find the value of —. x—¥",
+      "questionText": "If $x^2 + y^2 = 427$ and $xy = 202$, then find the value of $\\frac{x + y}{x - y}$.",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Ifx? + y? = 427 and xy = 202, then find the value of —. x—¥",
+          "content": "If $x^2 + y^2 = 427$ and $xy = 202$, then find the value of $\\frac{x + y}{x - y}$.",
           "confidence": "VERIFIED"
         }
       ],

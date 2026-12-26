@@ -1,5 +1,19 @@
 export interface EcetBranchMeta {
-  code: 'cse' | 'ece' | 'eee' | 'mech' | 'civil';
+  code:
+    | 'cse'
+    | 'ece'
+    | 'eee'
+    | 'mech'
+    | 'civil'
+    | 'age'
+    | 'bsc'
+    | 'bsm'
+    | 'cer'
+    | 'che'
+    | 'eie'
+    | 'met'
+    | 'min'
+    | 'phm';
   label: string;
   name: string;
   subjectId: string;
@@ -11,6 +25,15 @@ export const ECET_BRANCHES: EcetBranchMeta[] = [
   { code: 'eee', label: 'EEE', name: 'Electrical & Electronics Engineering', subjectId: 'electrical_engineering' },
   { code: 'mech', label: 'MECH', name: 'Mechanical Engineering', subjectId: 'mechanical_engineering' },
   { code: 'civil', label: 'CIVIL', name: 'Civil Engineering', subjectId: 'civil_engineering' },
+  { code: 'age', label: 'AGE', name: 'Agricultural Engineering', subjectId: 'agricultural_engineering' },
+  { code: 'cer', label: 'CER', name: 'Ceramic Technology', subjectId: 'ceramic_technology' },
+  { code: 'che', label: 'CHE', name: 'Chemical Engineering', subjectId: 'chemical_engineering' },
+  { code: 'eie', label: 'EIE', name: 'Electronics & Instrumentation Engineering', subjectId: 'electronics_instrumentation' },
+  { code: 'met', label: 'MET', name: 'Metallurgical Engineering', subjectId: 'metallurgical_engineering' },
+  { code: 'min', label: 'MIN', name: 'Mining Engineering', subjectId: 'mining_engineering' },
+  { code: 'bsc', label: 'BSC', name: 'B.Sc. Mathematics (AP)', subjectId: 'mathematics' },
+  { code: 'bsm', label: 'BSM', name: 'B.Sc. Mathematics (TG)', subjectId: 'mathematics' },
+  { code: 'phm', label: 'PHM', name: 'Pharmacy', subjectId: 'pharmaceutics' },
 ];
 
 export interface StateEntranceExamMeta {

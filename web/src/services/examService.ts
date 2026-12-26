@@ -15,12 +15,17 @@ import {
 import {
   COMPETITIVE_EXAMS_CATALOG,
   EXAM_PAPERS_MAP,
+  PaperMetadata,
+  ensurePaperLoaded,
+  getPaperMetadata,
+  getPaperMetadataForExam,
   getPapersForExam,
   getPaperById,
   registerExamPaper,
 } from '../data/exams/catalog';
 import { examRepository, paperRepository, questionRepository } from '../repositories';
 import { ExamSessionService } from './examSessionService';
+import { TimerAccommodationMode } from './exam/sectionalTimerPolicy';
 import { getQuestionTopicMetadata } from './taxonomy/topicClassifier';
 import { TopicPracticeCloudSync } from './practice/topicPracticeCloudSync';
 
@@ -99,6 +104,20 @@ export class ExamService {
    */
   static getExamById(examId: string): CompetitiveExam | undefined {
     return COMPETITIVE_EXAMS_CATALOG.find((e) => e.id === examId);
+  }
+
+  /**
+   * Retrieve lightweight metadata for all papers of an exam without downloading question JSONs.
+   */
+  static getPaperMetadataForExam(examId: string): PaperMetadata[] {
+    return getPaperMetadataForExam(examId);
+  }
+
+  /**
+   * Retrieve lightweight metadata for a single paper by ID.
+   */
+  static getPaperMetadataById(paperId: string): PaperMetadata | undefined {
+    return getPaperMetadata(paperId);
   }
 
   /**
@@ -222,8 +241,8 @@ export class ExamService {
     ]);
 
     if (!meta) {
-      // Full local fallback
-      return getPaperById(paperId);
+      // Full local lazy-loaded fallback
+      return await ensurePaperLoaded(paperId);
     }
 
     return {
@@ -236,8 +255,12 @@ export class ExamService {
   /**
    * Initialize a fresh exam test session with official section and question states.
    */
-  static createExamSession(paper: ExamPaper, userId: string = 'guest'): ExamTestSession {
-    return ExamSessionService.createSession(paper, userId);
+  static createExamSession(
+    paper: ExamPaper,
+    userId: string = 'guest',
+    options?: { timerMode?: TimerAccommodationMode }
+  ): ExamTestSession {
+    return ExamSessionService.createSession(paper, userId, options);
   }
 
   /**

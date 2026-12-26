@@ -3454,11 +3454,11 @@
       "questionNumber": 56,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "If a? + b? = 1344 and a+ b = 28, then (a + b)* — 3ab is equal to:",
+      "questionText": "If $a^3 + b^3 = 1344$ and $a + b = 28$, then $(a + b)^2 - 3ab$ is equal to:",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "If a? + b? = 1344 and a+ b = 28, then (a + b)* — 3ab is equal to:",
+          "content": "If $a^3 + b^3 = 1344$ and $a + b = 28$, then $(a + b)^2 - 3ab$ is equal to:",
           "confidence": "VERIFIED"
         }
       ],
@@ -4098,11 +4098,11 @@
       "questionNumber": 65,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "If 4(cosec?65° — tan?25°) — sin90° — tan?63°y tan? 27° = x then the value of y is:",
+      "questionText": "If $4(\\operatorname{cosec}^2 65^\\circ - \\tan^2 25^\\circ) - \\sin 90^\\circ - \\tan^2 63^\\circ\\, y\\tan^2 27^\\circ = \\frac{y}{2}$, then the value of $y$ is:",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "If 4(cosec?65° — tan?25°) — sin90° — tan?63°y tan? 27° = x then the value of y is:",
+          "content": "If $4(\\operatorname{cosec}^2 65^\\circ - \\tan^2 25^\\circ) - \\sin 90^\\circ - \\tan^2 63^\\circ\\, y\\tan^2 27^\\circ = \\frac{y}{2}$, then the value of $y$ is:",
           "confidence": "VERIFIED"
         }
       ],
@@ -4392,11 +4392,11 @@
       "questionNumber": 69,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "If x* +x~* = 47, (x > 0), then the value of (2x— 3)? is:",
+      "questionText": "If $x^4 + x^{-4} = 47$, ($x > 0$), then the value of $(2x - 3)^2$ is:",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "If x* +x~* = 47, (x > 0), then the value of (2x— 3)? is:",
+          "content": "If $x^4 + x^{-4} = 47$, ($x > 0$), then the value of $(2x - 3)^2$ is:",
           "confidence": "VERIFIED"
         }
       ],
@@ -4410,7 +4410,72 @@
         "4"
       ],
       "optionImages": null,
-      "richOptions": null,
+      "richOptions": [
+        {
+          "text": "2",
+          "imageUrl": null,
+          "id": "A",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "2",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        },
+        {
+          "text": "3",
+          "imageUrl": null,
+          "id": "B",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "3",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        },
+        {
+          "text": "5",
+          "imageUrl": null,
+          "id": "C",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "5",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        },
+        {
+          "text": "4",
+          "imageUrl": null,
+          "id": "D",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "4",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        }
+      ],
       "correctAnswer": "C",
       "correctAnswerIndex": 2,
       "explanation": "The official answer key provided by Staff Selection Commission is Option (C).",

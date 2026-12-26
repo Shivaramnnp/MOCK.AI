@@ -7,7 +7,7 @@
 
 import { ExamPaper } from '../types';
 import { getContentClient, isContentBackendAvailable } from '../lib/supabaseContent';
-import { getPapersForExam, getPaperById } from '../data/exams/catalog';
+import { getPaperMetadataForExam, getPaperMetadata } from '../data/exams/catalog';
 
 export interface RemotePaperRow {
   id: string;
@@ -163,7 +163,7 @@ export const paperRepository = {
     }
 
     if (!isContentBackendAvailable()) {
-      const local = getPapersForExam(examId);
+      const local = getPaperMetadataForExam(examId);
       papersByExamCache.set(examId, { data: local, timestamp: now });
       setSessionCachedPapers(examId, local);
       for (const p of local) {
@@ -175,7 +175,7 @@ export const paperRepository = {
 
     const client = getContentClient();
     if (!client) {
-      const local = getPapersForExam(examId);
+      const local = getPaperMetadataForExam(examId);
       papersByExamCache.set(examId, { data: local, timestamp: now });
       for (const p of local) {
         paperMetaCache.set(p.id, { data: p, timestamp: now });
@@ -206,7 +206,7 @@ export const paperRepository = {
 
       if (error || !data || data.length === 0) {
         console.warn('[paperRepository] Falling back to local:', error?.message);
-        const local = getPapersForExam(examId);
+        const local = getPaperMetadataForExam(examId);
         return year ? local.filter((p) => p.editionYear === year) : local;
       }
 
@@ -220,7 +220,7 @@ export const paperRepository = {
       return year ? mapped.filter((p) => p.editionYear === year) : mapped;
     } catch (err) {
       console.warn('[paperRepository] Remote fetch failed, using local:', err);
-      const local = getPapersForExam(examId);
+      const local = getPaperMetadataForExam(examId);
       papersByExamCache.set(examId, { data: local, timestamp: now });
       setSessionCachedPapers(examId, local);
       for (const p of local) {
@@ -241,20 +241,16 @@ export const paperRepository = {
     }
 
     if (!isContentBackendAvailable()) {
-      const local = getPaperById(paperId);
-      if (!local) return undefined;
-      const { questions: _q, ...meta } = local;
-      void _q;
+      const meta = getPaperMetadata(paperId);
+      if (!meta) return undefined;
       paperMetaCache.set(paperId, { data: meta, timestamp: now });
       return meta;
     }
 
     const client = getContentClient();
     if (!client) {
-      const local = getPaperById(paperId);
-      if (!local) return undefined;
-      const { questions: _q, ...meta } = local;
-      void _q;
+      const meta = getPaperMetadata(paperId);
+      if (!meta) return undefined;
       paperMetaCache.set(paperId, { data: meta, timestamp: now });
       return meta;
     }
@@ -273,10 +269,8 @@ export const paperRepository = {
         .maybeSingle();
 
       if (error || !data) {
-        const local = getPaperById(paperId);
-        if (!local) return undefined;
-        const { questions: _q, ...meta } = local;
-        void _q;
+        const meta = getPaperMetadata(paperId);
+        if (!meta) return undefined;
         paperMetaCache.set(paperId, { data: meta, timestamp: now });
         return meta;
       }
@@ -286,10 +280,8 @@ export const paperRepository = {
       return mapped;
     } catch (err) {
       console.warn('[paperRepository] getPaperMeta fallback:', err);
-      const local = getPaperById(paperId);
-      if (!local) return undefined;
-      const { questions: _q, ...meta } = local;
-      void _q;
+      const meta = getPaperMetadata(paperId);
+      if (!meta) return undefined;
       paperMetaCache.set(paperId, { data: meta, timestamp: now });
       return meta;
     }

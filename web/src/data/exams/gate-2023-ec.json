@@ -811,75 +811,80 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "\\(f ( ) x = x ^{2}2 x -\\)",
-        "\\(f ( ) x = x ^{.}2 x -\\)",
-        "f ( ) x = x 2 x -",
-        "\\(f ( ) x = x ^{.}2 x -\\)"
+        "\\(f(x) = x^2 2^{-|x|}\\)",
+        "\\(f(x) = x 2^{-|x|}\\)",
+        "\\(f(x) = |x| 2^{-x}\\)",
+        "\\(f(x) = x 2^{-x}\\)"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "\\(f ( ) x = x ^{2}2 x -\\)",
+          "text": "\\(f(x) = x^2 2^{-|x|}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "f ( ) x = x ^{2}2 x -",
-              "content": "\\(f ( ) x = x ^{2}2 x -\\)",
+              "latex": "f(x) = x^2 2^{-|x|}",
+              "content": "\\(f(x) = x^2 2^{-|x|}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "math"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "B",
-          "text": "\\(f ( ) x = x ^{.}2 x -\\)",
+          "text": "\\(f(x) = x 2^{-|x|}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "f ( ) x = x ^{.}2 x -",
-              "content": "\\(f ( ) x = x ^{.}2 x -\\)",
+              "latex": "f(x) = x 2^{-|x|}",
+              "content": "\\(f(x) = x 2^{-|x|}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "math"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "C",
-          "text": "f ( ) x = x 2 x -",
-          "imageUrl": null,
-          "contentBlocks": [
-            {
-              "type": "text",
-              "content": "f ( ) x = x 2 x -",
-              "confidence": "VERIFIED"
-            }
-          ],
-          "contentTypes": [
-            "text"
-          ]
-        },
-        {
-          "id": "D",
-          "text": "\\(f ( ) x = x ^{.}2 x -\\)",
+          "text": "\\(f(x) = |x| 2^{-x}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "f ( ) x = x ^{.}2 x -",
-              "content": "\\(f ( ) x = x ^{.}2 x -\\)",
+              "latex": "f(x) = |x| 2^{-x}",
+              "content": "\\(f(x) = |x| 2^{-x}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "math"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
+        },
+        {
+          "id": "D",
+          "text": "\\(f(x) = x 2^{-x}\\)",
+          "imageUrl": null,
+          "contentBlocks": [
+            {
+              "type": "math",
+              "latex": "f(x) = x 2^{-x}",
+              "content": "\\(f(x) = x 2^{-x}\\)",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "math"
+          ],
+          "displayMode": "TEXT_ONLY"
         }
       ],
       "correctAnswer": "A",
@@ -918,7 +923,8 @@
         "confidence": 0.7,
         "reviewNotes": "Automated classification: GATE General Aptitude syllabus"
       },
-      "topic": "Verbal Aptitude"
+      "topic": "Verbal Aptitude",
+      "verificationStatus": "VERIFIED"
     },
     {
       "id": "gate-2023-ec-q8",
@@ -2306,72 +2312,76 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "\\(w_{dep}\\) \\(v_{fb}\\) \\(v_{t}\\) \\(v_{g}\\) accumulation depletion inversion",
-        "\\(w_{dep}\\) \\(v_{fb}\\) \\(v_{t}\\) \\(v_{g}\\) accumulation depletion inversion",
-        "\\(w_{dep}\\) \\(v_{fb}\\) \\(v_{t}\\) \\(v_{g}\\) accumulation depletion inversion",
-        "\\(w_{dep}\\) \\(v_{fb}\\) \\(v_{t}\\) \\(v_{g}\\) accumulation depletion inversion"
+        "[Option A figure — see source paper]",
+        "[Option B figure — see source paper]",
+        "[Option C figure — see source paper]",
+        "[Option D figure — see source paper]"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "\\(w_{dep}\\) \\(v_{fb}\\) \\(v_{t}\\) \\(v_{g}\\) accumulation depletion inversion",
+          "text": "[Option A figure — see source paper]",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "\\(w_{dep}\\) \\(v_{fb}\\) \\(v_{t}\\) \\(v_{g}\\) accumulation depletion inversion",
+              "content": "[Option A figure — see source paper]",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "B",
-          "text": "\\(w_{dep}\\) \\(v_{fb}\\) \\(v_{t}\\) \\(v_{g}\\) accumulation depletion inversion",
+          "text": "[Option B figure — see source paper]",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "\\(w_{dep}\\) \\(v_{fb}\\) \\(v_{t}\\) \\(v_{g}\\) accumulation depletion inversion",
+              "content": "[Option B figure — see source paper]",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "C",
-          "text": "\\(w_{dep}\\) \\(v_{fb}\\) \\(v_{t}\\) \\(v_{g}\\) accumulation depletion inversion",
+          "text": "[Option C figure — see source paper]",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "\\(w_{dep}\\) \\(v_{fb}\\) \\(v_{t}\\) \\(v_{g}\\) accumulation depletion inversion",
+              "content": "[Option C figure — see source paper]",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "D",
-          "text": "\\(w_{dep}\\) \\(v_{fb}\\) \\(v_{t}\\) \\(v_{g}\\) accumulation depletion inversion",
+          "text": "[Option D figure — see source paper]",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "\\(w_{dep}\\) \\(v_{fb}\\) \\(v_{t}\\) \\(v_{g}\\) accumulation depletion inversion",
+              "content": "[Option D figure — see source paper]",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         }
       ],
       "correctAnswer": "B",
@@ -2382,7 +2392,7 @@
       "answerRange": null,
       "answerRanges": null,
       "isMta": false,
-      "explanation": "The official answer key provided by IIT Kanpur is Option (B).",
+      "explanation": "The official answer key provided by IIT Kanpur is Option (B). Note: Options are graphical figures in the official source PDF; option images are not yet attached.",
       "diagramUrl": null,
       "diagramUrls": null,
       "marks": 1.0,
@@ -2408,7 +2418,8 @@
         "confidence": 0.65,
         "reviewNotes": "Tentative match to Electronics & Communication Engineering section"
       },
-      "topic": "Electronic Devices"
+      "topic": "Electronic Devices",
+      "verificationStatus": "REVIEW_REQUIRED"
     },
     {
       "id": "gate-2023-ec-q20",
@@ -3439,73 +3450,80 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "\\sqrt 𝜋 𝑒 \\(\\frac{𝜔2}{2}\\)",
-        "\\(\\frac{𝜔2}{4}\\) \\(\\frac{𝑒-4}{2 \\sqrt 𝜋}\\)",
-        "\\sqrt 𝜋 𝑒 \\(\\frac{𝜔2}{4}\\)",
-        "\\sqrt 𝜋 𝑒 \\(\\frac{𝜔2}{2}\\)"
+        "\\(\\sqrt{\\pi}\\, e^{\\frac{\\omega^2}{2}}\\)",
+        "\\(\\frac{e^{-\\frac{\\omega^2}{4}}}{2\\sqrt{\\pi}}\\)",
+        "\\(\\sqrt{\\pi}\\, e^{-\\frac{\\omega^2}{4}}\\)",
+        "\\(\\sqrt{\\pi}\\, e^{-\\frac{\\omega^2}{2}}\\)"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "\\sqrt 𝜋 𝑒 \\(\\frac{𝜔2}{2}\\)",
-          "imageUrl": null,
-          "contentBlocks": [
-            {
-              "type": "text",
-              "content": "\\sqrt 𝜋 𝑒 \\(\\frac{𝜔2}{2}\\)",
-              "confidence": "VERIFIED"
-            }
-          ],
-          "contentTypes": [
-            "text"
-          ]
-        },
-        {
-          "id": "B",
-          "text": "\\(\\frac{𝜔2}{4}\\) \\(\\frac{𝑒-4}{2 \\sqrt 𝜋}\\)",
+          "text": "\\(\\sqrt{\\pi}\\, e^{\\frac{\\omega^2}{2}}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "\\frac{𝜔2}{4}\\) \\(\\frac{𝑒-4}{2 \\sqrt 𝜋}",
-              "content": "\\(\\frac{𝜔2}{4}\\) \\(\\frac{𝑒-4}{2 \\sqrt 𝜋}\\)",
+              "latex": "\\sqrt{\\pi}\\, e^{\\frac{\\omega^2}{2}}",
+              "content": "\\(\\sqrt{\\pi}\\, e^{\\frac{\\omega^2}{2}}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "math"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
+        },
+        {
+          "id": "B",
+          "text": "\\(\\frac{e^{-\\frac{\\omega^2}{4}}}{2\\sqrt{\\pi}}\\)",
+          "imageUrl": null,
+          "contentBlocks": [
+            {
+              "type": "math",
+              "latex": "\\frac{e^{-\\frac{\\omega^2}{4}}}{2\\sqrt{\\pi}}",
+              "content": "\\(\\frac{e^{-\\frac{\\omega^2}{4}}}{2\\sqrt{\\pi}}\\)",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "math"
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "C",
-          "text": "\\sqrt 𝜋 𝑒 \\(\\frac{𝜔2}{4}\\)",
+          "text": "\\(\\sqrt{\\pi}\\, e^{-\\frac{\\omega^2}{4}}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "text",
-              "content": "\\sqrt 𝜋 𝑒 \\(\\frac{𝜔2}{4}\\)",
+              "type": "math",
+              "latex": "\\sqrt{\\pi}\\, e^{-\\frac{\\omega^2}{4}}",
+              "content": "\\(\\sqrt{\\pi}\\, e^{-\\frac{\\omega^2}{4}}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "text"
-          ]
+            "math"
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "D",
-          "text": "\\sqrt 𝜋 𝑒 \\(\\frac{𝜔2}{2}\\)",
+          "text": "\\(\\sqrt{\\pi}\\, e^{-\\frac{\\omega^2}{2}}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "text",
-              "content": "\\sqrt 𝜋 𝑒 \\(\\frac{𝜔2}{2}\\)",
+              "type": "math",
+              "latex": "\\sqrt{\\pi}\\, e^{-\\frac{\\omega^2}{2}}",
+              "content": "\\(\\sqrt{\\pi}\\, e^{-\\frac{\\omega^2}{2}}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "text"
-          ]
+            "math"
+          ],
+          "displayMode": "TEXT_ONLY"
         }
       ],
       "correctAnswer": "C",
@@ -3542,7 +3560,8 @@
         "confidence": 0.65,
         "reviewNotes": "Tentative match to Electronics & Communication Engineering section"
       },
-      "topic": "Networks, Signals and Systems"
+      "topic": "Networks, Signals and Systems",
+      "verificationStatus": "VERIFIED"
     },
     {
       "id": "gate-2023-ec-q29",

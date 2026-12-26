@@ -2708,21 +2708,21 @@
       "confidence": "VERIFIED",
       "questionType": "MSQ",
       "options": [
-        "P(AB) = P(A) P(B), if A and B are mutually exclusive.",
-        "Conditional probability, P(A|B) = 1 if B  A.",
-        "P(AB) = P(A) + P(B), if A and B are mutually exclusive.",
-        "P(AB) = 0, if A and B are independent."
+        "P(A∩B) = P(A) P(B), if A and B are mutually exclusive.",
+        "Conditional probability, P(A|B) = 1 if B ⊂ A.",
+        "P(A∪B) = P(A) + P(B), if A and B are mutually exclusive.",
+        "P(A∩B) = 0, if A and B are independent."
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "P(AB) = P(A) P(B), if A and B are mutually exclusive.",
+          "text": "P(A∩B) = P(A) P(B), if A and B are mutually exclusive.",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "P(AB) = P(A) P(B), if A and B are mutually exclusive.",
+              "content": "P(A∩B) = P(A) P(B), if A and B are mutually exclusive.",
               "confidence": "VERIFIED"
             }
           ],
@@ -2732,12 +2732,12 @@
         },
         {
           "id": "B",
-          "text": "Conditional probability, P(A|B) = 1 if B  A.",
+          "text": "Conditional probability, P(A|B) = 1 if B ⊂ A.",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "Conditional probability, P(A|B) = 1 if B  A.",
+              "content": "Conditional probability, P(A|B) = 1 if B ⊂ A.",
               "confidence": "VERIFIED"
             }
           ],
@@ -2747,12 +2747,12 @@
         },
         {
           "id": "C",
-          "text": "P(AB) = P(A) + P(B), if A and B are mutually exclusive.",
+          "text": "P(A∪B) = P(A) + P(B), if A and B are mutually exclusive.",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "P(AB) = P(A) + P(B), if A and B are mutually exclusive.",
+              "content": "P(A∪B) = P(A) + P(B), if A and B are mutually exclusive.",
               "confidence": "VERIFIED"
             }
           ],
@@ -2762,12 +2762,12 @@
         },
         {
           "id": "D",
-          "text": "P(AB) = 0, if A and B are independent.",
+          "text": "P(A∩B) = 0, if A and B are independent.",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "P(AB) = 0, if A and B are independent.",
+              "content": "P(A∩B) = 0, if A and B are independent.",
               "confidence": "VERIFIED"
             }
           ],

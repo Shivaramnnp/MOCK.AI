@@ -3005,11 +3005,11 @@
       "questionNumber": 51,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": ": 12 sin? @ —cos* 6 1 If sin@ = — ,0 < 6 < 90°, then ————_—_ xX —— = . 13 2sin@. cos@ tan? 6 ———",
+      "questionText": "If $\\sin\\theta = \\frac{12}{13}$, $0 < \\theta < 90^\\circ$, then $\\frac{\\sin^2\\theta - \\cos^2\\theta}{2\\sin\\theta \\cdot \\cos\\theta} \\times \\frac{1}{\\tan^2\\theta} =$ ______.",
       "contentBlocks": [
         {
           "type": "text",
-          "content": ": 12 sin? @ —cos* 6 1 If sin@ = — ,0 < 6 < 90°, then ————_—_ xX —— = . 13 2sin@. cos@ tan? 6 ———",
+          "content": "If $\\sin\\theta = \\frac{12}{13}$, $0 < \\theta < 90^\\circ$, then $\\frac{\\sin^2\\theta - \\cos^2\\theta}{2\\sin\\theta \\cdot \\cos\\theta} \\times \\frac{1}{\\tan^2\\theta} =$ ______.",
           "confidence": "VERIFIED"
         }
       ],
@@ -3321,11 +3321,11 @@
       "questionNumber": 57,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "Ifx -= = 11 and x> 0, what is the value of (x*-=)?",
+      "questionText": "If $x - \\frac{1}{x} = 11$ and $x > 0$, what is the value of $\\left(x^2 - \\frac{1}{x^2}\\right)$?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Ifx -= = 11 and x> 0, what is the value of (x*-=)?",
+          "content": "If $x - \\frac{1}{x} = 11$ and $x > 0$, what is the value of $\\left(x^2 - \\frac{1}{x^2}\\right)$?",
           "confidence": "VERIFIED"
         }
       ],
@@ -3333,13 +3333,82 @@
         "text"
       ],
       "options": [
-        "-11√123",
-        "55√5",
-        "11√123",
-        "-55√5"
+        "$-11\\sqrt{123}$",
+        "$55\\sqrt{5}$",
+        "$11\\sqrt{123}$",
+        "$-55\\sqrt{5}$"
       ],
       "optionImages": null,
-      "richOptions": null,
+      "richOptions": [
+        {
+          "text": "$-11\\sqrt{123}$",
+          "imageUrl": null,
+          "id": "A",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "math",
+              "latex": "-11\\sqrt{123}",
+              "content": "$-11\\sqrt{123}$",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "math"
+          ]
+        },
+        {
+          "text": "$55\\sqrt{5}$",
+          "imageUrl": null,
+          "id": "B",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "math",
+              "latex": "55\\sqrt{5}",
+              "content": "$55\\sqrt{5}$",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "math"
+          ]
+        },
+        {
+          "text": "$11\\sqrt{123}$",
+          "imageUrl": null,
+          "id": "C",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "math",
+              "latex": "11\\sqrt{123}",
+              "content": "$11\\sqrt{123}$",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "math"
+          ]
+        },
+        {
+          "text": "$-55\\sqrt{5}$",
+          "imageUrl": null,
+          "id": "D",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "math",
+              "latex": "-55\\sqrt{5}",
+              "content": "$-55\\sqrt{5}$",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "math"
+          ]
+        }
+      ],
       "correctAnswer": "B",
       "correctAnswerIndex": 1,
       "explanation": "The official answer key provided by Staff Selection Commission is Option (B).",
@@ -3575,11 +3644,11 @@
       "questionNumber": 62,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "Find the radius of the circle x* + y* —4x + 6y = 12.",
+      "questionText": "Find the radius of the circle $x^2 + y^2 - 4x + 6y = 12$.",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Find the radius of the circle x* + y* —4x + 6y = 12.",
+          "content": "Find the radius of the circle $x^2 + y^2 - 4x + 6y = 12$.",
           "confidence": "VERIFIED"
         }
       ],

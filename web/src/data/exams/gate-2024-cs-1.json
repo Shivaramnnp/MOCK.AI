@@ -2832,11 +2832,11 @@
       "questionNumber": 23,
       "sectionId": "cs1_core",
       "sectionName": "Computer Science & IT (Session 1)",
-      "questionText": "Let 𝐿_{1}, 𝐿_{2} be two regular languages and 𝐿_{3} a language which is not regular. Which of the following statements is/are always TRUE?",
+      "questionText": "Let \\(L_1, L_2\\) be two regular languages and \\(L_3\\) a language which is not regular. Which of the following statements is/are always TRUE?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Let 𝐿_{1}, 𝐿_{2} be two regular languages and 𝐿_{3} a language which is not regular. Which of the following statements is/are always TRUE?",
+          "content": "Let \\(L_1, L_2\\) be two regular languages and \\(L_3\\) a language which is not regular. Which of the following statements is/are always TRUE?",
           "confidence": "VERIFIED"
         }
       ],
@@ -2846,36 +2846,39 @@
       "confidence": "VERIFIED",
       "questionType": "MSQ",
       "options": [
-        "𝐿_{1} = 𝐿_{2\\(}^{if and only if}\\)𝐿_{1} \\cap 𝐿_{2} ̅̅̅ = 𝜙",
-        "𝐿_{1} \\cup 𝐿_{3\\(}^{is not regular}\\)",
-        "̅̅̅_{is not regular} 𝐿_{3}",
-        "\\(̅̅̅ \\cup 𝐿_{2} 𝐿_{1} ̅̅̅_{is regular}\\)"
+        "\\(L_1 = L_2\\) if and only if \\(L_1 \\cap \\overline{L_2} = \\phi\\)",
+        "\\(L_1 \\cup L_3\\) is not regular",
+        "\\(\\overline{L_3}\\) is not regular",
+        "\\(\\overline{L_1} \\cup \\overline{L_2}\\) is regular"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "𝐿_{1} = 𝐿_{2\\(}^{if and only if}\\)𝐿_{1} \\cap 𝐿_{2} ̅̅̅ = 𝜙",
+          "text": "\\(L_1 = L_2\\) if and only if \\(L_1 \\cap \\overline{L_2} = \\phi\\)",
           "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
           "contentBlocks": [
             {
-              "type": "text",
-              "content": "𝐿_{1} = 𝐿_{2\\(}^{if and only if}\\)𝐿_{1} \\cap 𝐿_{2} ̅̅̅ = 𝜙",
+              "type": "math",
+              "latex": "L_1 = L_2\\) if and only if \\(L_1 \\cap \\overline{L_2} = \\phi",
+              "content": "\\(L_1 = L_2\\) if and only if \\(L_1 \\cap \\overline{L_2} = \\phi\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "text"
+            "math"
           ]
         },
         {
           "id": "B",
-          "text": "𝐿_{1} \\cup 𝐿_{3\\(}^{is not regular}\\)",
+          "text": "\\(L_1 \\cup L_3\\) is not regular",
           "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
           "contentBlocks": [
             {
               "type": "text",
-              "content": "𝐿_{1} \\cup 𝐿_{3\\(}^{is not regular}\\)",
+              "content": "\\(L_1 \\cup L_3\\) is not regular",
               "confidence": "VERIFIED"
             }
           ],
@@ -2885,12 +2888,13 @@
         },
         {
           "id": "C",
-          "text": "̅̅̅_{is not regular} 𝐿_{3}",
+          "text": "\\(\\overline{L_3}\\) is not regular",
           "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
           "contentBlocks": [
             {
               "type": "text",
-              "content": "̅̅̅_{is not regular} 𝐿_{3}",
+              "content": "\\(\\overline{L_3}\\) is not regular",
               "confidence": "VERIFIED"
             }
           ],
@@ -2900,18 +2904,18 @@
         },
         {
           "id": "D",
-          "text": "\\(̅̅̅ \\cup 𝐿_{2} 𝐿_{1} ̅̅̅_{is regular}\\)",
+          "text": "\\(\\overline{L_1} \\cup \\overline{L_2}\\) is regular",
           "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
           "contentBlocks": [
             {
-              "type": "math",
-              "latex": "̅̅̅ \\cup 𝐿_{2} 𝐿_{1} ̅̅̅_{is regular}",
-              "content": "\\(̅̅̅ \\cup 𝐿_{2} 𝐿_{1} ̅̅̅_{is regular}\\)",
+              "type": "text",
+              "content": "\\(\\overline{L_1} \\cup \\overline{L_2}\\) is regular",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "math"
+            "text"
           ]
         }
       ],

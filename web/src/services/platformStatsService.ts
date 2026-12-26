@@ -17,7 +17,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { supabaseService } from './supabase';
 import { getContentClient, isContentBackendAvailable } from '../lib/supabaseContent';
-import { EXAM_PAPERS_MAP } from '../data/exams/catalog';
+import { PAPER_MANIFEST } from '../data/exams/catalog';
 import { storage } from './storage';
 
 export interface PlatformStats {
@@ -164,10 +164,10 @@ export async function getPlatformStats(forceRefresh = false): Promise<PlatformSt
     let availablePapers: number | null = null;
 
     // ── 1. Available Papers Count ─────────────────────────────────────────
-    // Mock.AI local catalog (EXAM_PAPERS_MAP) contains 285 statically bundled papers.
+    // Mock.AI local catalog (PAPER_MANIFEST) tracks all packaged papers without eagerly loading JSON payloads.
     // We only probe remote exam_papers count if persistent cache is expired or missing.
     try {
-      const localCatalogCount = Object.keys(EXAM_PAPERS_MAP).length;
+      const localCatalogCount = PAPER_MANIFEST.length;
       let remoteCatalogCount = getValidRemotePapersCount();
 
       // Only probe remote if not yet cached in persistent storage
@@ -189,7 +189,7 @@ export async function getPlatformStats(forceRefresh = false): Promise<PlatformSt
       availablePapers = Math.max(remoteCatalogCount ?? 0, localCatalogCount);
     } catch (err) {
       console.warn('[PlatformStats] Error counting available papers:', err);
-      availablePapers = Object.keys(EXAM_PAPERS_MAP).length || null;
+      availablePapers = PAPER_MANIFEST.length || null;
     }
 
     // ── 2. Registered Students & Tests Taken ───────────────────────────────
@@ -270,7 +270,7 @@ export function usePlatformStats() {
       getValidCachedStats() || {
         registeredStudents: null,
         testsTaken: null,
-        availablePapers: Object.keys(EXAM_PAPERS_MAP).length || null,
+        availablePapers: PAPER_MANIFEST.length || null,
       }
     );
   });

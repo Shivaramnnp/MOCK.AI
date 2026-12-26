@@ -13,7 +13,7 @@ export interface ExamAssetProps {
   fallbackText?: string;
 }
 
-export const ExamAsset: React.FC<ExamAssetProps> = ({
+export const ExamAsset: React.FC<ExamAssetProps> = React.memo(({
   url,
   alt,
   variant = 'diagram',
@@ -155,6 +155,7 @@ export const ExamAsset: React.FC<ExamAssetProps> = ({
           src={currentSrc}
           alt={alt}
           loading="lazy"
+          decoding="async"
           className="max-h-16 max-w-full object-contain cursor-default"
           onLoad={handleImageLoad}
           onError={handleError}
@@ -172,6 +173,7 @@ export const ExamAsset: React.FC<ExamAssetProps> = ({
           src={currentSrc}
           alt={alt}
           loading="lazy"
+          decoding="async"
           className={`max-h-24 sm:max-h-28 max-w-full object-contain rounded transition-opacity ${
             canZoomOption ? 'cursor-zoom-in hover:opacity-95' : 'cursor-default'
           }`}
@@ -200,6 +202,7 @@ export const ExamAsset: React.FC<ExamAssetProps> = ({
         src={currentSrc}
         alt={alt}
         loading="lazy"
+        decoding="async"
         className={`rounded-lg max-h-72 max-w-full object-contain mx-auto transition-opacity ${
           canZoom ? 'cursor-zoom-in hover:opacity-95' : 'cursor-default'
         }`}
@@ -224,4 +227,4 @@ export const ExamAsset: React.FC<ExamAssetProps> = ({
       )}
     </div>
   );
-};
+});

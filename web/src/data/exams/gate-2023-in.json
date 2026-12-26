@@ -1291,11 +1291,11 @@
       "questionNumber": 11,
       "sectionId": "in_core",
       "sectionName": "Instrumentation Engineering",
-      "questionText": "Choose solution set 𝑆 corresponding to the systems of two equations\n\n𝑥-2𝑦+ 𝑧= 0 𝑥-𝑧= 0\n\nNote:  denotes the set of real numbers",
+      "questionText": "Choose solution set $S$ corresponding to the systems of two equations\n\n$$x - 2y + z = 0$$\n$$x - z = 0$$\n\nNote: $\\mathbb{R}$ denotes the set of real numbers",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Choose solution set 𝑆 corresponding to the systems of two equations\n\n𝑥-2𝑦+ 𝑧= 0 𝑥-𝑧= 0\n\nNote:  denotes the set of real numbers",
+          "content": "Choose solution set $S$ corresponding to the systems of two equations\n\n$$x - 2y + z = 0$$\n$$x - z = 0$$\n\nNote: $\\mathbb{R}$ denotes the set of real numbers",
           "confidence": "VERIFIED"
         }
       ],
@@ -1305,72 +1305,76 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "𝑆= { 𝛼 ( 1 1 ) ∣∣∣∣ 𝛼 \\in }",
-        "𝑆= { 𝛼 ( 1 1 ) + 𝛽( 1 0 ) ∣∣∣∣ 𝛼, 𝛽 \\in }",
-        "𝑆= { 𝛼 ( 1 1 ) + 𝛽( 2 1 ) ∣∣∣∣ 𝛼, 𝛽 \\in }",
-        "𝑆= { 𝛼 ( 1 0 1 ) ∣∣∣∣ 𝛼 \\in }"
+        "$S = \\left\\{ \\alpha \\begin{pmatrix} 1 \\\\ 1 \\\\ 1 \\end{pmatrix} \\,\\middle|\\, \\alpha \\in \\mathbb{R} \\right\\}$",
+        "$S = \\left\\{ \\alpha \\begin{pmatrix} 1 \\\\ 1 \\\\ 1 \\end{pmatrix} + \\beta \\begin{pmatrix} 1 \\\\ 0 \\\\ 1 \\end{pmatrix} \\,\\middle|\\, \\alpha, \\beta \\in \\mathbb{R} \\right\\}$",
+        "$S = \\left\\{ \\alpha \\begin{pmatrix} 1 \\\\ 1 \\\\ 1 \\end{pmatrix} + \\beta \\begin{pmatrix} 2 \\\\ 1 \\\\ 2 \\end{pmatrix} \\,\\middle|\\, \\alpha, \\beta \\in \\mathbb{R} \\right\\}$",
+        "$S = \\left\\{ \\alpha \\begin{pmatrix} 1 \\\\ 0 \\\\ 1 \\end{pmatrix} \\,\\middle|\\, \\alpha \\in \\mathbb{R} \\right\\}$"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "𝑆= { 𝛼 ( 1 1 ) ∣∣∣∣ 𝛼 \\in }",
+          "text": "$S = \\left\\{ \\alpha \\begin{pmatrix} 1 \\\\ 1 \\\\ 1 \\end{pmatrix} \\,\\middle|\\, \\alpha \\in \\mathbb{R} \\right\\}$",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "𝑆= { 𝛼 ( 1 1 ) ∣∣∣∣ 𝛼 \\in }",
+              "content": "$S = \\left\\{ \\alpha \\begin{pmatrix} 1 \\\\ 1 \\\\ 1 \\end{pmatrix} \\,\\middle|\\, \\alpha \\in \\mathbb{R} \\right\\}$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "B",
-          "text": "𝑆= { 𝛼 ( 1 1 ) + 𝛽( 1 0 ) ∣∣∣∣ 𝛼, 𝛽 \\in }",
+          "text": "$S = \\left\\{ \\alpha \\begin{pmatrix} 1 \\\\ 1 \\\\ 1 \\end{pmatrix} + \\beta \\begin{pmatrix} 1 \\\\ 0 \\\\ 1 \\end{pmatrix} \\,\\middle|\\, \\alpha, \\beta \\in \\mathbb{R} \\right\\}$",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "𝑆= { 𝛼 ( 1 1 ) + 𝛽( 1 0 ) ∣∣∣∣ 𝛼, 𝛽 \\in }",
+              "content": "$S = \\left\\{ \\alpha \\begin{pmatrix} 1 \\\\ 1 \\\\ 1 \\end{pmatrix} + \\beta \\begin{pmatrix} 1 \\\\ 0 \\\\ 1 \\end{pmatrix} \\,\\middle|\\, \\alpha, \\beta \\in \\mathbb{R} \\right\\}$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "C",
-          "text": "𝑆= { 𝛼 ( 1 1 ) + 𝛽( 2 1 ) ∣∣∣∣ 𝛼, 𝛽 \\in }",
+          "text": "$S = \\left\\{ \\alpha \\begin{pmatrix} 1 \\\\ 1 \\\\ 1 \\end{pmatrix} + \\beta \\begin{pmatrix} 2 \\\\ 1 \\\\ 2 \\end{pmatrix} \\,\\middle|\\, \\alpha, \\beta \\in \\mathbb{R} \\right\\}$",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "𝑆= { 𝛼 ( 1 1 ) + 𝛽( 2 1 ) ∣∣∣∣ 𝛼, 𝛽 \\in }",
+              "content": "$S = \\left\\{ \\alpha \\begin{pmatrix} 1 \\\\ 1 \\\\ 1 \\end{pmatrix} + \\beta \\begin{pmatrix} 2 \\\\ 1 \\\\ 2 \\end{pmatrix} \\,\\middle|\\, \\alpha, \\beta \\in \\mathbb{R} \\right\\}$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "D",
-          "text": "𝑆= { 𝛼 ( 1 0 1 ) ∣∣∣∣ 𝛼 \\in }",
+          "text": "$S = \\left\\{ \\alpha \\begin{pmatrix} 1 \\\\ 0 \\\\ 1 \\end{pmatrix} \\,\\middle|\\, \\alpha \\in \\mathbb{R} \\right\\}$",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "𝑆= { 𝛼 ( 1 0 1 ) ∣∣∣∣ 𝛼 \\in }",
+              "content": "$S = \\left\\{ \\alpha \\begin{pmatrix} 1 \\\\ 0 \\\\ 1 \\end{pmatrix} \\,\\middle|\\, \\alpha \\in \\mathbb{R} \\right\\}$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         }
       ],
       "correctAnswer": "A",
@@ -2084,7 +2088,7 @@
       "questionNumber": 17,
       "sectionId": "in_core",
       "sectionName": "Instrumentation Engineering",
-      "questionText": "Match the Exclusive-OR (XOR) operations (i) to (iv) with the results (p) to (s), where 𝑋 is a Boolean input.\n\n| (i) 𝑋  𝑋 | (p) 1 |\n| :--- | :--- |\n| (ii) 𝑋  𝑋̅ | (q) 0 |\n| (iii) 𝑋  0 | (r) 𝑋̅ |\n| (iv) 𝑋  1 | (s) 𝑋 |",
+      "questionText": "Match the Exclusive-OR (XOR) operations (i) to (iv) with the results (p) to (s), where 𝑋 is a Boolean input.\n\n| (i) 𝑋 ⊕ 𝑋 | (p) 1 |\n| :--- | :--- |\n| (ii) 𝑋 ⊕ 𝑋̅ | (q) 0 |\n| (iii) 𝑋 ⊕ 0 | (r) 𝑋̅ |\n| (iv) 𝑋 ⊕ 1 | (s) 𝑋 |",
       "contentBlocks": [
         {
           "type": "text",
@@ -2094,20 +2098,20 @@
         {
           "type": "table",
           "headers": [
-            "(i) 𝑋  𝑋",
+            "(i) 𝑋 ⊕ 𝑋",
             "(p) 1"
           ],
           "rows": [
             [
-              "(ii) 𝑋  𝑋̅",
+              "(ii) 𝑋 ⊕ 𝑋̅",
               "(q) 0"
             ],
             [
-              "(iii) 𝑋  0",
+              "(iii) 𝑋 ⊕ 0",
               "(r) 𝑋̅"
             ],
             [
-              "(iv) 𝑋  1",
+              "(iv) 𝑋 ⊕ 1",
               "(s) 𝑋"
             ]
           ],

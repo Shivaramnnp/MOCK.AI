@@ -1559,11 +1559,11 @@
       "questionNumber": 30,
       "sectionId": "reasoning",
       "sectionName": "General Intelligence & Reasoning",
-      "questionText": "Which of the following interchanges in two mathematical operators will balance the equation given below? 85 -28x3+114+6=150",
+      "questionText": "Which of the following interchanges in two mathematical operators will balance the equation given below?\n85 – 28 × 3 + 114 ÷ 6 = 150",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Which of the following interchanges in two mathematical operators will balance the equation given below? 85 -28x3+114+6=150",
+          "content": "Which of the following interchanges in two mathematical operators will balance the equation given below?\n85 – 28 × 3 + 114 ÷ 6 = 150",
           "confidence": "VERIFIED"
         }
       ],
@@ -1571,13 +1571,78 @@
         "text"
       ],
       "options": [
-        "+ and x",
-        "- and +",
-        "+ and x",
-        "+ and -"
+        "+ and ×",
+        "– and ÷",
+        "÷ and ×",
+        "+ and –"
       ],
       "optionImages": null,
-      "richOptions": null,
+      "richOptions": [
+        {
+          "text": "+ and ×",
+          "imageUrl": null,
+          "id": "A",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "+ and ×",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        },
+        {
+          "text": "– and ÷",
+          "imageUrl": null,
+          "id": "B",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "– and ÷",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        },
+        {
+          "text": "÷ and ×",
+          "imageUrl": null,
+          "id": "C",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "÷ and ×",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        },
+        {
+          "text": "+ and –",
+          "imageUrl": null,
+          "id": "D",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "+ and –",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        }
+      ],
       "correctAnswer": "D",
       "correctAnswerIndex": 3,
       "explanation": "The official answer key provided by Staff Selection Commission is Option (D).",
@@ -2529,11 +2594,11 @@
       "questionNumber": 47,
       "sectionId": "reasoning",
       "sectionName": "General Intelligence & Reasoning",
-      "questionText": "DGEC is related to KNL] in a certain way based on the English alphabetical order. In the same way, NQOM is related to UXVT. To which of the following is ILJH related to, following the same logic?",
+      "questionText": "DGEC is related to KNLJ in a certain way based on the English alphabetical order. In the same way, NQOM is related to UXVT. To which of the following is ILJH related to, following the same logic?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "DGEC is related to KNL] in a certain way based on the English alphabetical order. In the same way, NQOM is related to UXVT. To which of the following is ILJH related to, following the same logic?",
+          "content": "DGEC is related to KNLJ in a certain way based on the English alphabetical order. In the same way, NQOM is related to UXVT. To which of the following is ILJH related to, following the same logic?",
           "confidence": "VERIFIED"
         }
       ],
@@ -2656,11 +2721,76 @@
       "options": [
         "4",
         "9",
-        "4",
+        "1",
         "0"
       ],
       "optionImages": null,
-      "richOptions": null,
+      "richOptions": [
+        {
+          "text": "4",
+          "imageUrl": null,
+          "id": "A",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "4",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        },
+        {
+          "text": "9",
+          "imageUrl": null,
+          "id": "B",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "9",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        },
+        {
+          "text": "1",
+          "imageUrl": null,
+          "id": "C",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "1",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        },
+        {
+          "text": "0",
+          "imageUrl": null,
+          "id": "D",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "0",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        }
+      ],
       "correctAnswer": "D",
       "correctAnswerIndex": 3,
       "explanation": "The official answer key provided by Staff Selection Commission is Option (D).",
@@ -3218,11 +3348,11 @@
       "questionNumber": 58,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "’ 39 ; If 8 is an acute angle and cos@ = , what is the value of sin8?",
+      "questionText": "’ 39 ; If 8 is an acute angle and cosθ = , what is the value of sin8?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "’ 39 ; If 8 is an acute angle and cos@ = , what is the value of sin8?",
+          "content": "’ 39 ; If 8 is an acute angle and cosθ = , what is the value of sin8?",
           "confidence": "VERIFIED"
         }
       ],
@@ -3383,11 +3513,11 @@
       "questionNumber": 61,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "Ifa+—= 5, then determine the value of a? + = a a",
+      "questionText": "If $a + \\frac{1}{a} = 5$, then determine the value of $a^3 + \\frac{1}{a^3}$.",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Ifa+—= 5, then determine the value of a? + = a a",
+          "content": "If $a + \\frac{1}{a} = 5$, then determine the value of $a^3 + \\frac{1}{a^3}$.",
           "confidence": "VERIFIED"
         }
       ],
@@ -3949,11 +4079,11 @@
       "questionNumber": 72,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "on (7 + 3y5), then find the value of x? + =",
+      "questionText": "If $x = (7 + 3\\sqrt{5})$, then find the value of $x^2 + \\frac{1}{x^2}$.",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "on (7 + 3y5), then find the value of x? + =",
+          "content": "If $x = (7 + 3\\sqrt{5})$, then find the value of $x^2 + \\frac{1}{x^2}$.",
           "confidence": "VERIFIED"
         }
       ],

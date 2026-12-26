@@ -1339,11 +1339,11 @@
       "questionNumber": 11,
       "sectionId": "in_core",
       "sectionName": "Instrumentation Engineering",
-      "questionText": "A 2 n  2 n matrix A = [ a ij ] has its elements as\n\na ij = -   \\(\\beta\\) \\(\\beta\\) if ( if ( i i + + j j ) is even, ) is odd,\n\nwhere n is any integer greater than 2 and \\(\\beta\\) is any non-zero real number. The rank of A is",
+      "questionText": "A 2 n × 2 n matrix A = [ a ij ] has its elements as\n\n$$a_{ij} = \\begin{cases} \\beta & \\text{if } (i + j) \\text{ is odd,} \\\\ -\\beta & \\text{if } (i + j) \\text{ is even,} \\end{cases}$$\n\nwhere $n$ is any integer greater than 2 and \\(\\beta\\) is any non-zero real number. The rank of A is",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "A 2 n  2 n matrix A = [ a ij ] has its elements as\n\na ij = -   \\(\\beta\\) \\(\\beta\\) if ( if ( i i + + j j ) is even, ) is odd,\n\nwhere n is any integer greater than 2 and \\(\\beta\\) is any non-zero real number. The rank of A is",
+          "content": "A 2 n × 2 n matrix A = [ a ij ] has its elements as\n\n$$a_{ij} = \\begin{cases} \\beta & \\text{if } (i + j) \\text{ is odd,} \\\\ -\\beta & \\text{if } (i + j) \\text{ is even,} \\end{cases}$$\n\nwhere $n$ is any integer greater than 2 and \\(\\beta\\) is any non-zero real number. The rank of A is",
           "confidence": "VERIFIED"
         }
       ],
@@ -1985,9 +1985,9 @@
       "questionType": "MCQ",
       "options": [
         "\\(\\pi\\)",
-        "\\(\\frac{\\(\\pi\\)}{2}\\)",
-        "\\(\\frac{\\(\\pi\\)}{5}\\)",
-        "\\(\\frac{\\(\\pi\\)}{9}\\)"
+        "\\(\\frac{\\pi}{2}\\)",
+        "\\(\\frac{\\pi}{5}\\)",
+        "\\(\\frac{\\pi}{9}\\)"
       ],
       "optionImages": null,
       "richOptions": [
@@ -2117,22 +2117,22 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "\\(Y = R + (P_{}Q)\\)",
-        "\\(Y = R (P_{}Q)\\)",
-        "Y = R + ( P  Q )",
-        "\\(Y = R_{}(P_{}Q)\\)"
+        "\\(Y = R + (P_{⊕}Q)\\)",
+        "\\(Y = R (P_{⊕}Q)\\)",
+        "Y = R + ( P ⊕ Q )",
+        "\\(Y = R_{⊕}(P_{⊕}Q)\\)"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "\\(Y = R + (P_{}Q)\\)",
+          "text": "\\(Y = R + (P_{⊕}Q)\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "Y = R + (P_{}Q)",
-              "content": "\\(Y = R + (P_{}Q)\\)",
+              "latex": "Y = R + (P_{⊕}Q)",
+              "content": "\\(Y = R + (P_{⊕}Q)\\)",
               "confidence": "VERIFIED"
             }
           ],
@@ -2142,13 +2142,13 @@
         },
         {
           "id": "B",
-          "text": "\\(Y = R (P_{}Q)\\)",
+          "text": "\\(Y = R (P_{⊕}Q)\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "Y = R (P_{}Q)",
-              "content": "\\(Y = R (P_{}Q)\\)",
+              "latex": "Y = R (P_{⊕}Q)",
+              "content": "\\(Y = R (P_{⊕}Q)\\)",
               "confidence": "VERIFIED"
             }
           ],
@@ -2158,12 +2158,12 @@
         },
         {
           "id": "C",
-          "text": "Y = R + ( P  Q )",
+          "text": "Y = R + ( P ⊕ Q )",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "Y = R + ( P  Q )",
+              "content": "Y = R + ( P ⊕ Q )",
               "confidence": "VERIFIED"
             }
           ],
@@ -2173,13 +2173,13 @@
         },
         {
           "id": "D",
-          "text": "\\(Y = R_{}(P_{}Q)\\)",
+          "text": "\\(Y = R_{⊕}(P_{⊕}Q)\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "Y = R_{}(P_{}Q)",
-              "content": "\\(Y = R_{}(P_{}Q)\\)",
+              "latex": "Y = R_{⊕}(P_{⊕}Q)",
+              "content": "\\(Y = R_{⊕}(P_{⊕}Q)\\)",
               "confidence": "VERIFIED"
             }
           ],
@@ -2501,72 +2501,76 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "    R R 3 1 + + R R 3 4     R 1",
-        "    R R 2 1 + + R R 3 4     R 3",
-        "R 1 + R 3",
-        "R 3 + R 4"
+        "$\\left(\\frac{R_3 + R_4}{R_1 + R_3}\\right) R_1$",
+        "$\\left(\\frac{R_2 + R_4}{R_1 + R_3}\\right) R_3$",
+        "$R_1 + R_3$",
+        "$R_3 + R_4$"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "    R R 3 1 + + R R 3 4     R 1",
+          "text": "$\\left(\\frac{R_3 + R_4}{R_1 + R_3}\\right) R_1$",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "    R R 3 1 + + R R 3 4     R 1",
+              "content": "$\\left(\\frac{R_3 + R_4}{R_1 + R_3}\\right) R_1$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "B",
-          "text": "    R R 2 1 + + R R 3 4     R 3",
+          "text": "$\\left(\\frac{R_2 + R_4}{R_1 + R_3}\\right) R_3$",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "    R R 2 1 + + R R 3 4     R 3",
+              "content": "$\\left(\\frac{R_2 + R_4}{R_1 + R_3}\\right) R_3$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "C",
-          "text": "R 1 + R 3",
+          "text": "$R_1 + R_3$",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "R 1 + R 3",
+              "content": "$R_1 + R_3$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "D",
-          "text": "R 3 + R 4",
+          "text": "$R_3 + R_4$",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "R 3 + R 4",
+              "content": "$R_3 + R_4$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         }
       ],
       "correctAnswer": "A",
@@ -2893,11 +2897,11 @@
       "questionNumber": 23,
       "sectionId": "in_core",
       "sectionName": "Instrumentation Engineering",
-      "questionText": "A 3 12 digit digital voltmeter has a specified accuracy of (0.5%  + 1) . If it is used to measure 10V DC voltage, the error in the measurement would be Note: Accuracy of the digital voltmeter is expressed as (% of reading + digit).",
+      "questionText": "A $3\\frac{1}{2}$ digit digital voltmeter has a specified accuracy of ±(0.5% + 1) . If it is used to measure 10V DC voltage, the error in the measurement would be Note: Accuracy of the digital voltmeter is expressed as ±(% of reading + digit).",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "A 3 12 digit digital voltmeter has a specified accuracy of (0.5%  + 1) . If it is used to measure 10V DC voltage, the error in the measurement would be Note: Accuracy of the digital voltmeter is expressed as (% of reading + digit).",
+          "content": "A $3\\frac{1}{2}$ digit digital voltmeter has a specified accuracy of ±(0.5% + 1) . If it is used to measure 10V DC voltage, the error in the measurement would be Note: Accuracy of the digital voltmeter is expressed as ±(% of reading + digit).",
           "confidence": "VERIFIED"
         }
       ],
@@ -2907,21 +2911,21 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        " 0.4 %",
-        " 1.5%",
-        " 0.6 %",
-        " 1%"
+        "± 0.4 %",
+        "± 1.5%",
+        "± 0.6 %",
+        "± 1%"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": " 0.4 %",
+          "text": "± 0.4 %",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": " 0.4 %",
+              "content": "± 0.4 %",
               "confidence": "VERIFIED"
             }
           ],
@@ -2931,12 +2935,12 @@
         },
         {
           "id": "B",
-          "text": " 1.5%",
+          "text": "± 1.5%",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": " 1.5%",
+              "content": "± 1.5%",
               "confidence": "VERIFIED"
             }
           ],
@@ -2946,12 +2950,12 @@
         },
         {
           "id": "C",
-          "text": " 0.6 %",
+          "text": "± 0.6 %",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": " 0.6 %",
+              "content": "± 0.6 %",
               "confidence": "VERIFIED"
             }
           ],
@@ -2961,12 +2965,12 @@
         },
         {
           "id": "D",
-          "text": " 1%",
+          "text": "± 1%",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": " 1%",
+              "content": "± 1%",
               "confidence": "VERIFIED"
             }
           ],
@@ -3147,11 +3151,11 @@
       "questionNumber": 25,
       "sectionId": "in_core",
       "sectionName": "Instrumentation Engineering",
-      "questionText": "Three parallel admittances Y a = - j 2 S, Y b = 3 S, and _{c}Y = j S 4 connected in parallel with a voltage source _{s}V = 10 45  V, draw a total current _{s}I from the source. The currents flowing through each of these admittances are _{a}I_{,} _{b}I , and _{c}I , respectively. Let I = I b + I c . The phase relation between I and _{s}I is",
+      "questionText": "Three parallel admittances Y a = - j 2 S, Y b = 3 S, and _{c}Y = j S 4 connected in parallel with a voltage source _{s}V = 10 45 ∠ °V, draw a total current _{s}I from the source. The currents flowing through each of these admittances are _{a}I_{,} _{b}I , and _{c}I , respectively. Let I = I b + I c . The phase relation between I and _{s}I is",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Three parallel admittances Y a = - j 2 S, Y b = 3 S, and _{c}Y = j S 4 connected in parallel with a voltage source _{s}V = 10 45  V, draw a total current _{s}I from the source. The currents flowing through each of these admittances are _{a}I_{,} _{b}I , and _{c}I , respectively. Let I = I b + I c . The phase relation between I and _{s}I is",
+          "content": "Three parallel admittances Y a = - j 2 S, Y b = 3 S, and _{c}Y = j S 4 connected in parallel with a voltage source _{s}V = 10 45 ∠ °V, draw a total current _{s}I from the source. The currents flowing through each of these admittances are _{a}I_{,} _{b}I , and _{c}I , respectively. Let I = I b + I c . The phase relation between I and _{s}I is",
           "confidence": "VERIFIED"
         }
       ],
@@ -3161,22 +3165,22 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "\\(I_{leads} _{s}I by 19.44\\)",
-        "\\(I_{lags} _{s}I by 19.44\\)",
-        "\\(I_{leads} _{s}I by 33.69\\)",
-        "\\(I_{lags} _{s}I by 33.69\\)"
+        "\\(I_{leads} _{s}I by 19.44°\\)",
+        "\\(I_{lags} _{s}I by 19.44°\\)",
+        "\\(I_{leads} _{s}I by 33.69°\\)",
+        "\\(I_{lags} _{s}I by 33.69°\\)"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "\\(I_{leads} _{s}I by 19.44\\)",
+          "text": "\\(I_{leads} _{s}I by 19.44°\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "I_{leads} _{s}I by 19.44",
-              "content": "\\(I_{leads} _{s}I by 19.44\\)",
+              "latex": "I_{leads} _{s}I by 19.44°",
+              "content": "\\(I_{leads} _{s}I by 19.44°\\)",
               "confidence": "VERIFIED"
             }
           ],
@@ -3186,13 +3190,13 @@
         },
         {
           "id": "B",
-          "text": "\\(I_{lags} _{s}I by 19.44\\)",
+          "text": "\\(I_{lags} _{s}I by 19.44°\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "I_{lags} _{s}I by 19.44",
-              "content": "\\(I_{lags} _{s}I by 19.44\\)",
+              "latex": "I_{lags} _{s}I by 19.44°",
+              "content": "\\(I_{lags} _{s}I by 19.44°\\)",
               "confidence": "VERIFIED"
             }
           ],
@@ -3202,13 +3206,13 @@
         },
         {
           "id": "C",
-          "text": "\\(I_{leads} _{s}I by 33.69\\)",
+          "text": "\\(I_{leads} _{s}I by 33.69°\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "I_{leads} _{s}I by 33.69",
-              "content": "\\(I_{leads} _{s}I by 33.69\\)",
+              "latex": "I_{leads} _{s}I by 33.69°",
+              "content": "\\(I_{leads} _{s}I by 33.69°\\)",
               "confidence": "VERIFIED"
             }
           ],
@@ -3218,13 +3222,13 @@
         },
         {
           "id": "D",
-          "text": "\\(I_{lags} _{s}I by 33.69\\)",
+          "text": "\\(I_{lags} _{s}I by 33.69°\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "I_{lags} _{s}I by 33.69",
-              "content": "\\(I_{lags} _{s}I by 33.69\\)",
+              "latex": "I_{lags} _{s}I by 33.69°",
+              "content": "\\(I_{lags} _{s}I by 33.69°\\)",
               "confidence": "VERIFIED"
             }
           ],
@@ -3397,11 +3401,11 @@
       "questionNumber": 27,
       "sectionId": "in_core",
       "sectionName": "Instrumentation Engineering",
-      "questionText": "For the transfer function G ( ) s = + 1 \\(\\frac{21s-}{325322sss+++}\\) , the number of zeros lying in the left half of the s-plane is",
+      "questionText": "For the transfer function \\(G(s) = 1 + \\frac{2s - 1}{s^3 + 5s^2 + 3s + 22}\\), the number of zeros lying in the left half of the \\(s\\)-plane is",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "For the transfer function G ( ) s = + 1 \\(\\frac{21s-}{325322sss+++}\\) , the number of zeros lying in the left half of the s-plane is",
+          "content": "For the transfer function \\(G(s) = 1 + \\frac{2s - 1}{s^3 + 5s^2 + 3s + 22}\\), the number of zeros lying in the left half of the \\(s\\)-plane is",
           "confidence": "VERIFIED"
         }
       ],
@@ -3651,11 +3655,11 @@
       "questionNumber": 29,
       "sectionId": "in_core",
       "sectionName": "Instrumentation Engineering",
-      "questionText": "A Boolean function X is given as X = A B + A C . The reduced form of X is",
+      "questionText": "A Boolean function X is given as \\(X = \\bar{A}\\bar{B} + \\bar{A}\\bar{C}\\). The reduced form of \\(\\bar{X}\\) is",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "A Boolean function X is given as X = A B + A C . The reduced form of X is",
+          "content": "A Boolean function X is given as \\(X = \\bar{A}\\bar{B} + \\bar{A}\\bar{C}\\). The reduced form of \\(\\bar{X}\\) is",
           "confidence": "VERIFIED"
         }
       ],
@@ -3665,72 +3669,80 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "+ +",
-        "+ B C",
-        "+ +",
-        "+ AC"
+        "\\(\\bar{A} + \\bar{B} + \\bar{C}\\)",
+        "\\(A + BC\\)",
+        "\\(\\bar{A} + \\bar{B} + C\\)",
+        "\\(B + AC\\)"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "+ +",
+          "text": "\\(\\bar{A} + \\bar{B} + \\bar{C}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "text",
-              "content": "+ +",
+              "type": "math",
+              "latex": "\\bar{A} + \\bar{B} + \\bar{C}",
+              "content": "\\(\\bar{A} + \\bar{B} + \\bar{C}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "text"
-          ]
+            "math"
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "B",
-          "text": "+ B C",
+          "text": "\\(A + BC\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "text",
-              "content": "+ B C",
+              "type": "math",
+              "latex": "A + BC",
+              "content": "\\(A + BC\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "text"
-          ]
+            "math"
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "C",
-          "text": "+ +",
+          "text": "\\(\\bar{A} + \\bar{B} + C\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "text",
-              "content": "+ +",
+              "type": "math",
+              "latex": "\\bar{A} + \\bar{B} + C",
+              "content": "\\(\\bar{A} + \\bar{B} + C\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "text"
-          ]
+            "math"
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "D",
-          "text": "+ AC",
+          "text": "\\(B + AC\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "text",
-              "content": "+ AC",
+              "type": "math",
+              "latex": "B + AC",
+              "content": "\\(B + AC\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "text"
-          ]
+            "math"
+          ],
+          "displayMode": "TEXT_ONLY"
         }
       ],
       "correctAnswer": "B",
@@ -3767,7 +3779,8 @@
         "confidence": 0.5,
         "reviewNotes": "Section fallback for Instrumentation Engineering"
       },
-      "topic": "Engineering Mathematics"
+      "topic": "Engineering Mathematics",
+      "verificationStatus": "VERIFIED"
     },
     {
       "id": "gate-2025-in-q30",
@@ -4036,11 +4049,11 @@
       "questionNumber": 32,
       "sectionId": "in_core",
       "sectionName": "Instrumentation Engineering",
-      "questionText": "If one of the eigenvectors of the matrix A =    - x 1 - - 4 1    is along the direction\n\nof    2 \\(\\alpha\\) \\(\\alpha\\)    , where \\(\\alpha\\) is any non-zero real number, then the value of x\n\nis ______ (in integer).",
+      "questionText": "If one of the eigenvectors of the matrix $A = \\begin{bmatrix} -1 & -1 \\\\ x & -4 \\end{bmatrix}$ is along the direction of $\\begin{bmatrix} \\alpha \\\\ 2\\alpha \\end{bmatrix}$, where $\\alpha$ is any non-zero real number, then the value of $x$ is ______ (in integer).",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "If one of the eigenvectors of the matrix A =    - x 1 - - 4 1    is along the direction\n\nof    2 \\(\\alpha\\) \\(\\alpha\\)    , where \\(\\alpha\\) is any non-zero real number, then the value of x\n\nis ______ (in integer).",
+          "content": "If one of the eigenvectors of the matrix $A = \\begin{bmatrix} -1 & -1 \\\\ x & -4 \\end{bmatrix}$ is along the direction of $\\begin{bmatrix} \\alpha \\\\ 2\\alpha \\end{bmatrix}$, where $\\alpha$ is any non-zero real number, then the value of $x$ is ______ (in integer).",
           "confidence": "VERIFIED"
         }
       ],
@@ -4284,11 +4297,11 @@
       "questionNumber": 36,
       "sectionId": "in_core",
       "sectionName": "Instrumentation Engineering",
-      "questionText": "The value of the surface integral  S (2 x + z )d d y z + (2 x + z )d d x z + (2 z + y )d d x y\n\nover the sphere S x :\n\n2 + y 2 + z 2 = 9 is",
+      "questionText": "The value of the surface integral $\\iint_S (2x + z)\\, dy\\, dz + (2x + z)\\, dx\\, dz + (2z + y)\\, dx\\, dy$ over the sphere $S: x^2 + y^2 + z^2 = 9$ is",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "The value of the surface integral  S (2 x + z )d d y z + (2 x + z )d d x z + (2 z + y )d d x y\n\nover the sphere S x :\n\n2 + y 2 + z 2 = 9 is",
+          "content": "The value of the surface integral $\\iint_S (2x + z)\\, dy\\, dz + (2x + z)\\, dx\\, dz + (2z + y)\\, dx\\, dy$ over the sphere $S: x^2 + y^2 + z^2 = 9$ is",
           "confidence": "VERIFIED"
         }
       ],
@@ -4530,11 +4543,11 @@
       "questionNumber": 38,
       "sectionId": "in_core",
       "sectionName": "Instrumentation Engineering",
-      "questionText": "The value of the integral - \\(\\pi\\)  \\(\\pi\\) ( cos 6 x + cos 4 x ) d x is",
+      "questionText": "The value of the integral $\\int_{-\\pi}^{\\pi} (\\cos^6 x + \\cos^4 x)\\, dx$ is",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "The value of the integral - \\(\\pi\\)  \\(\\pi\\) ( cos 6 x + cos 4 x ) d x is",
+          "content": "The value of the integral $\\int_{-\\pi}^{\\pi} (\\cos^6 x + \\cos^4 x)\\, dx$ is",
           "confidence": "VERIFIED"
         }
       ],
@@ -4544,76 +4557,76 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "\\(\\frac{\\(\\pi\\)}{2}\\)",
-        "\\(\\frac{5\\(\\pi\\)}{8}\\)",
-        "\\(\\frac{11\\(\\pi\\)}{8}\\)",
-        "\\(\\frac{9\\(\\pi\\)}{8}\\)"
+        "\\(\\frac{\\pi}{2}\\)",
+        "\\(\\frac{5\\pi}{8}\\)",
+        "\\(\\frac{11\\pi}{8}\\)",
+        "\\(\\frac{9\\pi}{8}\\)"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "\\(\\frac{\\(\\pi\\)}{2}\\)",
+          "text": "\\(\\frac{\\pi}{2}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "math",
-              "latex": "\\frac{\\(\\pi\\)}{2}",
-              "content": "\\(\\frac{\\(\\pi\\)}{2}\\)",
+              "type": "text",
+              "content": "\\(\\frac{\\pi}{2}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "math"
-          ]
+            "text"
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "B",
-          "text": "\\(\\frac{5\\(\\pi\\)}{8}\\)",
+          "text": "\\(\\frac{5\\pi}{8}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "math",
-              "latex": "\\frac{5\\(\\pi\\)}{8}",
-              "content": "\\(\\frac{5\\(\\pi\\)}{8}\\)",
+              "type": "text",
+              "content": "\\(\\frac{5\\pi}{8}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "math"
-          ]
+            "text"
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "C",
-          "text": "\\(\\frac{11\\(\\pi\\)}{8}\\)",
+          "text": "\\(\\frac{11\\pi}{8}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "math",
-              "latex": "\\frac{11\\(\\pi\\)}{8}",
-              "content": "\\(\\frac{11\\(\\pi\\)}{8}\\)",
+              "type": "text",
+              "content": "\\(\\frac{11\\pi}{8}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "math"
-          ]
+            "text"
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "D",
-          "text": "\\(\\frac{9\\(\\pi\\)}{8}\\)",
+          "text": "\\(\\frac{9\\pi}{8}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "math",
-              "latex": "\\frac{9\\(\\pi\\)}{8}",
-              "content": "\\(\\frac{9\\(\\pi\\)}{8}\\)",
+              "type": "text",
+              "content": "\\(\\frac{9\\pi}{8}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "math"
-          ]
+            "text"
+          ],
+          "displayMode": "TEXT_ONLY"
         }
       ],
       "correctAnswer": "C",
@@ -4657,11 +4670,11 @@
       "questionNumber": 39,
       "sectionId": "in_core",
       "sectionName": "Instrumentation Engineering",
-      "questionText": "Let y n [ ] = \\(\\frac{1}{\\(\\alpha\\)}\\) y n [ - 1] + x n [ ] , where \\(\\alpha\\) and real, represent a difference equation 1 of a causal discrete-time linear time invariant system. The system is initially at rest. If [ ] x n = \\(\\delta\\) [ n - p ] where p  10 , the value of [ y p + 1] is",
+      "questionText": "Let y n [ ] = \\(\\frac{1}{\\alpha}\\) y n [ - 1] + x n [ ] , where \\(\\alpha\\)> and real, represent a difference equation 1 of a causal discrete-time linear time invariant system. The system is initially at rest. If [ ] x n = \\(\\delta\\) [ n - p ] where p > 10 , the value of [ y p + 1] is",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Let y n [ ] = \\(\\frac{1}{\\(\\alpha\\)}\\) y n [ - 1] + x n [ ] , where \\(\\alpha\\) and real, represent a difference equation 1 of a causal discrete-time linear time invariant system. The system is initially at rest. If [ ] x n = \\(\\delta\\) [ n - p ] where p  10 , the value of [ y p + 1] is",
+          "content": "Let y n [ ] = \\(\\frac{1}{\\alpha}\\) y n [ - 1] + x n [ ] , where \\(\\alpha\\)> and real, represent a difference equation 1 of a causal discrete-time linear time invariant system. The system is initially at rest. If [ ] x n = \\(\\delta\\) [ n - p ] where p > 10 , the value of [ y p + 1] is",
           "confidence": "VERIFIED"
         }
       ],
@@ -4673,8 +4686,8 @@
       "options": [
         "0",
         "1",
-        "\\(\\frac{1}{\\(\\alpha\\)}\\)",
-        "\\(\\frac{1}{2\\(\\alpha\\)}\\)"
+        "\\(\\frac{1}{\\alpha}\\)",
+        "\\(\\frac{1}{2\\alpha}\\)"
       ],
       "optionImages": null,
       "richOptions": [
@@ -4934,9 +4947,9 @@
       "questionType": "MCQ",
       "options": [
         "The minimum frequency of s(t) required is 100 Hz and v os ( ) t gets attenuated by the system",
-        "The minimum frequency of s(t) required is 100 Hz and v os ( ) t also gets amplified by the system by a factor \\(\\frac{200}{\\(\\pi\\)}\\)",
+        "The minimum frequency of s(t) required is 100 Hz and v os ( ) t also gets amplified by the system by a factor \\(\\frac{200}{\\pi}\\)",
         "The minimum frequency of s(t) required is 80 Hz and v os ( ) t gets attenuated by the system",
-        "The minimum frequency of s(t) required is 80 Hz and v os ( ) t_{also gets amplified by} the system by a factor \\(\\frac{200}{\\(\\pi\\)}\\)"
+        "The minimum frequency of s(t) required is 80 Hz and v os ( ) t_{also gets amplified by} the system by a factor \\(\\frac{200}{\\pi}\\)"
       ],
       "optionImages": null,
       "richOptions": [
@@ -5197,8 +5210,8 @@
       "options": [
         "\\(R_{in}= 2 kΩ and I = 3 mA\\)",
         "\\(R_{in}= 12 kΩ and I = 0.5 mA\\)",
-        "\\(R_{in}=  Ω and I = 1 mA\\)",
-        "\\(R_{in}=  Ω and I = 3 mA\\)"
+        "\\(R_{in}= ∞ Ω and I = 1 mA\\)",
+        "\\(R_{in}= ∞ Ω and I = 3 mA\\)"
       ],
       "optionImages": null,
       "richOptions": [
@@ -5236,13 +5249,13 @@
         },
         {
           "id": "C",
-          "text": "\\(R_{in}=  Ω and I = 1 mA\\)",
+          "text": "\\(R_{in}= ∞ Ω and I = 1 mA\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "R_{in}=  Ω and I = 1 mA",
-              "content": "\\(R_{in}=  Ω and I = 1 mA\\)",
+              "latex": "R_{in}= ∞ Ω and I = 1 mA",
+              "content": "\\(R_{in}= ∞ Ω and I = 1 mA\\)",
               "confidence": "VERIFIED"
             }
           ],
@@ -5252,13 +5265,13 @@
         },
         {
           "id": "D",
-          "text": "\\(R_{in}=  Ω and I = 3 mA\\)",
+          "text": "\\(R_{in}= ∞ Ω and I = 3 mA\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "R_{in}=  Ω and I = 3 mA",
-              "content": "\\(R_{in}=  Ω and I = 3 mA\\)",
+              "latex": "R_{in}= ∞ Ω and I = 3 mA",
+              "content": "\\(R_{in}= ∞ Ω and I = 3 mA\\)",
               "confidence": "VERIFIED"
             }
           ],
@@ -5691,11 +5704,11 @@
       "questionNumber": 47,
       "sectionId": "in_core",
       "sectionName": "Instrumentation Engineering",
-      "questionText": "The figure shows a closed-loop system with a plant G s ( ) = \\(\\frac{1}{2s}\\) and a lead compensator 𝐶(𝑠). <u>The</u> compensator is designed to place the dominant closed-loop poles at - 5  \\(\\frac{72}{2}\\) . From the following options, choose the phase lead that the compensator needs to contribute.",
+      "questionText": "The figure shows a closed-loop system with a plant G s ( ) = \\(\\frac{1}{2s}\\) and a lead compensator 𝐶(𝑠). <u>The</u> compensator is designed to place the dominant closed-loop poles at - 5 ± \\(\\frac{72}{2}\\) . From the following options, choose the phase lead that the compensator needs to contribute.",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "The figure shows a closed-loop system with a plant G s ( ) = \\(\\frac{1}{2s}\\) and a lead compensator 𝐶(𝑠). <u>The</u> compensator is designed to place the dominant closed-loop poles at - 5  \\(\\frac{72}{2}\\) . From the following options, choose the phase lead that the compensator needs to contribute.",
+          "content": "The figure shows a closed-loop system with a plant G s ( ) = \\(\\frac{1}{2s}\\) and a lead compensator 𝐶(𝑠). <u>The</u> compensator is designed to place the dominant closed-loop poles at - 5 ± \\(\\frac{72}{2}\\) . From the following options, choose the phase lead that the compensator needs to contribute.",
           "confidence": "VERIFIED"
         },
         {
@@ -5711,21 +5724,21 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "30",
-        "60",
-        "90",
-        "120"
+        "30°",
+        "60°",
+        "90°",
+        "120°"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "30",
+          "text": "30°",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "30",
+              "content": "30°",
               "confidence": "VERIFIED"
             }
           ],
@@ -5735,12 +5748,12 @@
         },
         {
           "id": "B",
-          "text": "60",
+          "text": "60°",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "60",
+              "content": "60°",
               "confidence": "VERIFIED"
             }
           ],
@@ -5750,12 +5763,12 @@
         },
         {
           "id": "C",
-          "text": "90",
+          "text": "90°",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "90",
+              "content": "90°",
               "confidence": "VERIFIED"
             }
           ],
@@ -5765,12 +5778,12 @@
         },
         {
           "id": "D",
-          "text": "120",
+          "text": "120°",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "120",
+              "content": "120°",
               "confidence": "VERIFIED"
             }
           ],
@@ -6074,11 +6087,11 @@
       "questionNumber": 50,
       "sectionId": "in_core",
       "sectionName": "Instrumentation Engineering",
-      "questionText": "The plant in the feedback control system shown in the figure is P ( ) s = \\(\\frac{a}{22sb-}\\) , where a  0 and b . The type(s) of controller 0 C s that CANNOT stabilize the plant ( ) is/are",
+      "questionText": "The plant in the feedback control system shown in the figure is P ( ) s = \\(\\frac{a}{22sb-}\\) , where a > 0 and b >. The type(s) of controller 0 C s that CANNOT stabilize the plant ( ) is/are",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "The plant in the feedback control system shown in the figure is P ( ) s = \\(\\frac{a}{22sb-}\\) , where a  0 and b . The type(s) of controller 0 C s that CANNOT stabilize the plant ( ) is/are",
+          "content": "The plant in the feedback control system shown in the figure is P ( ) s = \\(\\frac{a}{22sb-}\\) , where a > 0 and b >. The type(s) of controller 0 C s that CANNOT stabilize the plant ( ) is/are",
           "confidence": "VERIFIED"
         },
         {
@@ -6227,73 +6240,76 @@
       "confidence": "VERIFIED",
       "questionType": "MSQ",
       "options": [
-        "e j 2 3 \\(\\pi\\) t",
-        "cos    2 3 t \\(\\pi\\)   ",
-        "\\(2^{t}\\)",
-        "sin    2 3 t \\(\\pi\\)   "
+        "$e^{j\\frac{2\\pi}{3}t}$",
+        "$\\cos\\left(\\frac{2\\pi}{3}t\\right)$",
+        "$2^t$",
+        "$\\sin\\left(\\frac{2\\pi}{3}t\\right)$"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "e j 2 3 \\(\\pi\\) t",
+          "text": "$e^{j\\frac{2\\pi}{3}t}$",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "e j 2 3 \\(\\pi\\) t",
+              "content": "$e^{j\\frac{2\\pi}{3}t}$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "B",
-          "text": "cos    2 3 t \\(\\pi\\)   ",
+          "text": "$\\cos\\left(\\frac{2\\pi}{3}t\\right)$",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "cos    2 3 t \\(\\pi\\)   ",
+              "content": "$\\cos\\left(\\frac{2\\pi}{3}t\\right)$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "C",
-          "text": "\\(2^{t}\\)",
-          "imageUrl": null,
-          "contentBlocks": [
-            {
-              "type": "math",
-              "latex": "2^{t}",
-              "content": "\\(2^{t}\\)",
-              "confidence": "VERIFIED"
-            }
-          ],
-          "contentTypes": [
-            "math"
-          ]
-        },
-        {
-          "id": "D",
-          "text": "sin    2 3 t \\(\\pi\\)   ",
+          "text": "$2^t$",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "sin    2 3 t \\(\\pi\\)   ",
+              "content": "$2^t$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
+        },
+        {
+          "id": "D",
+          "text": "$\\sin\\left(\\frac{2\\pi}{3}t\\right)$",
+          "imageUrl": null,
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "$\\sin\\left(\\frac{2\\pi}{3}t\\right)$",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ],
+          "displayMode": "TEXT_ONLY"
         }
       ],
       "correctAnswer": "A;C",
@@ -6403,11 +6419,11 @@
       "questionNumber": 53,
       "sectionId": "in_core",
       "sectionName": "Instrumentation Engineering",
-      "questionText": "A metallic strain-gauge (SG) with resistance R_{SG} is connected as shown in the figure, where R_{L1}, R_{L2}, R_{L3} represent the lead wire resistances. The SG has a gauge factor of 2 and nominal resistance R_{N} of 125 Ω. When the SG is subjected to a tensile strain of 210^{-3}, the resulting change in R_{SG} is ΔR. The ΔR value is measured as ΔR_{MEAS}= R_{EQ2} - R_{EQ1}. The R_{EQ1} and R_{EQ2} are the equivalent resistances measured between the terminals 1 and 2, and terminals 2 and 3, respectively.\n\nIf R_{L1} = R_{L2}= 5 Ω, and R_{L3} = 4.95 Ω, the measured value of tensile strain is ___  10^{-} 3 (rounded off to two decimal places).",
+      "questionText": "A metallic strain-gauge (SG) with resistance R_{SG} is connected as shown in the figure, where R_{L1}, R_{L2}, R_{L3} represent the lead wire resistances. The SG has a gauge factor of 2 and nominal resistance R_{N} of 125 Ω. When the SG is subjected to a tensile strain of 2×10^{-3}, the resulting change in R_{SG} is ΔR. The ΔR value is measured as ΔR_{MEAS}= R_{EQ2} - R_{EQ1}. The R_{EQ1} and R_{EQ2} are the equivalent resistances measured between the terminals 1 and 2, and terminals 2 and 3, respectively.\n\nIf R_{L1} = R_{L2}= 5 Ω, and R_{L3} = 4.95 Ω, the measured value of tensile strain is ___ × 10^{-} 3 (rounded off to two decimal places).",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "A metallic strain-gauge (SG) with resistance R_{SG} is connected as shown in the figure, where R_{L1}, R_{L2}, R_{L3} represent the lead wire resistances. The SG has a gauge factor of 2 and nominal resistance R_{N} of 125 Ω. When the SG is subjected to a tensile strain of 210^{-3}, the resulting change in R_{SG} is ΔR. The ΔR value is measured as ΔR_{MEAS}= R_{EQ2} - R_{EQ1}. The R_{EQ1} and R_{EQ2} are the equivalent resistances measured between the terminals 1 and 2, and terminals 2 and 3, respectively.\n\nIf R_{L1} = R_{L2}= 5 Ω, and R_{L3} = 4.95 Ω, the measured value of tensile strain is ___  10^{-} 3 (rounded off to two decimal places).",
+          "content": "A metallic strain-gauge (SG) with resistance R_{SG} is connected as shown in the figure, where R_{L1}, R_{L2}, R_{L3} represent the lead wire resistances. The SG has a gauge factor of 2 and nominal resistance R_{N} of 125 Ω. When the SG is subjected to a tensile strain of 2×10^{-3}, the resulting change in R_{SG} is ΔR. The ΔR value is measured as ΔR_{MEAS}= R_{EQ2} - R_{EQ1}. The R_{EQ1} and R_{EQ2} are the equivalent resistances measured between the terminals 1 and 2, and terminals 2 and 3, respectively.\n\nIf R_{L1} = R_{L2}= 5 Ω, and R_{L3} = 4.95 Ω, the measured value of tensile strain is ___ × 10^{-} 3 (rounded off to two decimal places).",
           "confidence": "VERIFIED"
         },
         {
@@ -6471,11 +6487,11 @@
       "questionNumber": 54,
       "sectionId": "in_core",
       "sectionName": "Instrumentation Engineering",
-      "questionText": "Let X e^{\\(\\omega\\)} represent the discrete time Fourier transform of a 4-length sequence ( j ) x n , where [ ] x [0] 1, [1] = x = 2, [2] x = 2, and [3] 4 x = . X e^{\\(\\omega\\)} is sampled at ( j ) \\(\\omega\\)= k \\(\\frac{2k\\(\\pi\\)}{3}\\) to generate a periodic sequence in k with period 3, where k represents an integer. Let [ ] transform Y k is given as [ ] y n represent another sequence such that its discrete Fourier Y k [ ] = X e ( j k \\(\\omega\\) ) for 0  k  2 . The value of y [0] is______ (in integer).",
+      "questionText": "Let X e^{\\(\\omega\\)} represent the discrete time Fourier transform of a 4-length sequence ( j ) x n , where [ ] x [0] 1, [1] = x = 2, [2] x = 2, and [3] 4 x = . X e^{\\(\\omega\\)} is sampled at ( j ) \\(\\omega\\)= k \\(\\frac{2k\\pi}{3}\\) to generate a periodic sequence in k with period 3, where k represents an integer. Let [ ] transform Y k is given as [ ] y n represent another sequence such that its discrete Fourier Y k [ ] = X e ( j k \\(\\omega\\) ) for 0 ≤ k ≤ 2 . The value of y [0] is______ (in integer).",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Let X e^{\\(\\omega\\)} represent the discrete time Fourier transform of a 4-length sequence ( j ) x n , where [ ] x [0] 1, [1] = x = 2, [2] x = 2, and [3] 4 x = . X e^{\\(\\omega\\)} is sampled at ( j ) \\(\\omega\\)= k \\(\\frac{2k\\(\\pi\\)}{3}\\) to generate a periodic sequence in k with period 3, where k represents an integer. Let [ ] transform Y k is given as [ ] y n represent another sequence such that its discrete Fourier Y k [ ] = X e ( j k \\(\\omega\\) ) for 0  k  2 . The value of y [0] is______ (in integer).",
+          "content": "Let X e^{\\(\\omega\\)} represent the discrete time Fourier transform of a 4-length sequence ( j ) x n , where [ ] x [0] 1, [1] = x = 2, [2] x = 2, and [3] 4 x = . X e^{\\(\\omega\\)} is sampled at ( j ) \\(\\omega\\)= k \\(\\frac{2k\\pi}{3}\\) to generate a periodic sequence in k with period 3, where k represents an integer. Let [ ] transform Y k is given as [ ] y n represent another sequence such that its discrete Fourier Y k [ ] = X e ( j k \\(\\omega\\) ) for 0 ≤ k ≤ 2 . The value of y [0] is______ (in integer).",
           "confidence": "VERIFIED"
         }
       ],
@@ -6531,11 +6547,11 @@
       "questionNumber": 55,
       "sectionId": "in_core",
       "sectionName": "Instrumentation Engineering",
-      "questionText": "A schematic of a Michelson interferometer, used for the measurement of refractive index of gas, is shown in the figure. The transparent chamber is filled with a gas of refractive index _{g}n , where _{g}n , at atmospheric pressure. If a 532 nm laser beam 1 produces 30 interference fringes on the screen, then the number of fringes produced by a 632.8 nm laser beam will be _____ (rounded off to one decimal place).\n\nNote: Assume that the effect of beamsplitter width is negligible. The setup is placed in air medium with refractive index equal to 1.",
+      "questionText": "A schematic of a Michelson interferometer, used for the measurement of refractive index of gas, is shown in the figure. The transparent chamber is filled with a gas of refractive index $n_g$, where $n_g \\neq 1$, at atmospheric pressure. If a 532 nm laser beam produces 30 interference fringes on the screen, then the number of fringes produced by a 632.8 nm laser beam will be _____ (rounded off to one decimal place).\n\nNote: Assume that the effect of beamsplitter width is negligible. The setup is placed in air medium with refractive index equal to 1.",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "A schematic of a Michelson interferometer, used for the measurement of refractive index of gas, is shown in the figure. The transparent chamber is filled with a gas of refractive index _{g}n , where _{g}n , at atmospheric pressure. If a 532 nm laser beam 1 produces 30 interference fringes on the screen, then the number of fringes produced by a 632.8 nm laser beam will be _____ (rounded off to one decimal place).\n\nNote: Assume that the effect of beamsplitter width is negligible. The setup is placed in air medium with refractive index equal to 1.",
+          "content": "A schematic of a Michelson interferometer, used for the measurement of refractive index of gas, is shown in the figure. The transparent chamber is filled with a gas of refractive index $n_g$, where $n_g \\neq 1$, at atmospheric pressure. If a 532 nm laser beam produces 30 interference fringes on the screen, then the number of fringes produced by a 632.8 nm laser beam will be _____ (rounded off to one decimal place).\n\nNote: Assume that the effect of beamsplitter width is negligible. The setup is placed in air medium with refractive index equal to 1.",
           "confidence": "VERIFIED"
         },
         {
@@ -6667,11 +6683,11 @@
       "questionNumber": 57,
       "sectionId": "in_core",
       "sectionName": "Instrumentation Engineering",
-      "questionText": "An air filled parallel plate electrostatic actuator is shown in the figure. The area of each capacitor plate is 100 μm  100 μm . The distance between the plates d = 1 µm when both the capacitor charge and spring restoring force are zero as 0 shown in Figure (a). A linear spring of constant k = 01 N/m is connected to the movable plate. When charge is supplied to the capacitor using a current source, the top plate moves as shown in Figure (b). The magnitude of minimum charge (Q) required to momentarily close the gap between the plates is _______ \\times 10^{-} 14 C (rounded off to two decimal places).\n\nNote: Assume a full range of motion is possible for the top plate and there is no fringe capacitance. The permittivity of free space is \\(\\epsilon\\) o = 85  10 - 12 F/m and relative permittivity of air ( _{r}\\(\\epsilon\\) ) is 1.",
+      "questionText": "An air filled parallel plate electrostatic actuator is shown in the figure. The area of each capacitor plate is 100 μm × 100 μm . The distance between the plates d = 1 µm when both the capacitor charge and spring restoring force are zero as 0 shown in Figure (a). A linear spring of constant k = 01 N/m is connected to the movable plate. When charge is supplied to the capacitor using a current source, the top plate moves as shown in Figure (b). The magnitude of minimum charge (Q) required to momentarily close the gap between the plates is _______ \\times 10^{-} 14 C (rounded off to two decimal places).\n\nNote: Assume a full range of motion is possible for the top plate and there is no fringe capacitance. The permittivity of free space is \\(\\epsilon\\) o = 85 × 10 - 12 F/m and relative permittivity of air ( _{r}\\(\\epsilon\\) ) is 1.",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "An air filled parallel plate electrostatic actuator is shown in the figure. The area of each capacitor plate is 100 μm  100 μm . The distance between the plates d = 1 µm when both the capacitor charge and spring restoring force are zero as 0 shown in Figure (a). A linear spring of constant k = 01 N/m is connected to the movable plate. When charge is supplied to the capacitor using a current source, the top plate moves as shown in Figure (b). The magnitude of minimum charge (Q) required to momentarily close the gap between the plates is _______ \\times 10^{-} 14 C (rounded off to two decimal places).\n\nNote: Assume a full range of motion is possible for the top plate and there is no fringe capacitance. The permittivity of free space is \\(\\epsilon\\) o = 85  10 - 12 F/m and relative permittivity of air ( _{r}\\(\\epsilon\\) ) is 1.",
+          "content": "An air filled parallel plate electrostatic actuator is shown in the figure. The area of each capacitor plate is 100 μm × 100 μm . The distance between the plates d = 1 µm when both the capacitor charge and spring restoring force are zero as 0 shown in Figure (a). A linear spring of constant k = 01 N/m is connected to the movable plate. When charge is supplied to the capacitor using a current source, the top plate moves as shown in Figure (b). The magnitude of minimum charge (Q) required to momentarily close the gap between the plates is _______ \\times 10^{-} 14 C (rounded off to two decimal places).\n\nNote: Assume a full range of motion is possible for the top plate and there is no fringe capacitance. The permittivity of free space is \\(\\epsilon\\) o = 85 × 10 - 12 F/m and relative permittivity of air ( _{r}\\(\\epsilon\\) ) is 1.",
           "confidence": "VERIFIED"
         },
         {
@@ -6860,11 +6876,11 @@
       "questionNumber": 60,
       "sectionId": "in_core",
       "sectionName": "Instrumentation Engineering",
-      "questionText": "The circuit given in the figure is driven by a voltage source V = s 25 2 30  V. The system is operating at a frequency of 50 Hz. The transformers are assumed to be ideal. The average power dissipated, in W, in the 50 kΩ resistance is _______ (rounded off to two decimal places).",
+      "questionText": "The circuit given in the figure is driven by a voltage source V = s 25 2 30 ∠ °V. The system is operating at a frequency of 50 Hz. The transformers are assumed to be ideal. The average power dissipated, in W, in the 50 kΩ resistance is _______ (rounded off to two decimal places).",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "The circuit given in the figure is driven by a voltage source V = s 25 2 30  V. The system is operating at a frequency of 50 Hz. The transformers are assumed to be ideal. The average power dissipated, in W, in the 50 kΩ resistance is _______ (rounded off to two decimal places).",
+          "content": "The circuit given in the figure is driven by a voltage source V = s 25 2 30 ∠ °V. The system is operating at a frequency of 50 Hz. The transformers are assumed to be ideal. The average power dissipated, in W, in the 50 kΩ resistance is _______ (rounded off to two decimal places).",
           "confidence": "VERIFIED"
         },
         {

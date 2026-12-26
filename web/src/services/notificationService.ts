@@ -285,10 +285,14 @@ class NotificationService {
       }
     }
 
-    // Polling fallback every 30 seconds
+    // Adaptive fallback polling: pause when tab is hidden, slower when Realtime channel is active
+    const pollIntervalMs = channel ? 60000 : 30000;
     const interval = setInterval(() => {
+      if (typeof document !== 'undefined' && document.visibilityState === 'hidden') {
+        return;
+      }
       onUpdate();
-    }, 30000);
+    }, pollIntervalMs);
 
     return () => {
       if (channel && client) {

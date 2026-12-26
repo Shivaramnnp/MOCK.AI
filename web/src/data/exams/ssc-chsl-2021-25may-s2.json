@@ -3267,11 +3267,11 @@
       "questionNumber": 54,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "1 . uf If x += =~ 13, what is the value of x* + we xX x",
+      "questionText": "If $x + \\frac{1}{x} = -13$, what is the value of $x^4 + \\frac{1}{x^4}$?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "1 . uf If x += =~ 13, what is the value of x* + we xX x",
+          "content": "If $x + \\frac{1}{x} = -13$, what is the value of $x^4 + \\frac{1}{x^4}$?",
           "confidence": "VERIFIED"
         }
       ],
@@ -3701,16 +3701,81 @@
         "text"
       ],
       "options": [
-        "4165 m3",
-        "4375 m3",
-        "4165 m3",
-        "3850 m3"
+        "4165 m³",
+        "4375 m³",
+        "4165 m³",
+        "3850 m³"
       ],
       "optionImages": null,
-      "richOptions": null,
+      "richOptions": [
+        {
+          "text": "4165 m³",
+          "imageUrl": null,
+          "id": "A",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "4165 m³",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        },
+        {
+          "text": "4375 m³",
+          "imageUrl": null,
+          "id": "B",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "4375 m³",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        },
+        {
+          "text": "4165 m³",
+          "imageUrl": null,
+          "id": "C",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "4165 m³",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        },
+        {
+          "text": "3850 m³",
+          "imageUrl": null,
+          "id": "D",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "3850 m³",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        }
+      ],
       "correctAnswer": "B",
       "correctAnswerIndex": 1,
-      "explanation": "The official answer key provided by Staff Selection Commission is Option (B).",
+      "explanation": "The official answer key provided by Staff Selection Commission is Option (B). Note: Options A and C both print 4165 m³ in the official source PDF.",
       "diagramUrl": null,
       "diagramUrls": null,
       "questionAssets": null,
@@ -4451,11 +4516,11 @@
       "questionNumber": 75,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "Ifx+y+z=0, then find the value of x? + y? + z} — 3xyz.",
+      "questionText": "If $x + y + z = 0$, then find the value of $x^3 + y^3 + z^3 - 3xyz$.",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Ifx+y+z=0, then find the value of x? + y? + z} — 3xyz.",
+          "content": "If $x + y + z = 0$, then find the value of $x^3 + y^3 + z^3 - 3xyz$.",
           "confidence": "VERIFIED"
         }
       ],

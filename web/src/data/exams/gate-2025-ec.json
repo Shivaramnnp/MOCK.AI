@@ -545,11 +545,11 @@
       "questionNumber": 5,
       "sectionId": "ga",
       "sectionName": "General Aptitude",
-      "questionText": "_{Which one of the following plots represents}𝑓(𝑥) = - zero real number? Q.5 <u>|𝑥|</u> 𝑥, where 𝑥 is a non-\n\nNote: The figures shown are representative.",
+      "questionText": "Which one of the following plots represents \\(f(x) = -\\frac{|x|}{x}\\), where \\(x\\) is a non-zero real number? Note: The figures shown are representative.",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "_{Which one of the following plots represents}𝑓(𝑥) = - zero real number? Q.5 <u>|𝑥|</u> 𝑥, where 𝑥 is a non-\n\nNote: The figures shown are representative.",
+          "content": "Which one of the following plots represents \\(f(x) = -\\frac{|x|}{x}\\), where \\(x\\) is a non-zero real number? Note: The figures shown are representative.",
           "confidence": "VERIFIED"
         }
       ],
@@ -559,10 +559,10 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "",
-        "",
-        "(1,0) (-1,0) x",
-        ""
+        "[Option A figure — see source paper]",
+        "[Option B figure — see source paper]",
+        "[Option C figure — see source paper]",
+        "[Option D figure — see source paper]"
       ],
       "optionImages": [
         "/exam-assets/gate/2025/ec/q5_opt_a.png",
@@ -573,23 +573,67 @@
       "richOptions": [
         {
           "id": "A",
-          "text": "",
-          "imageUrl": "/exam-assets/gate/2025/ec/q5_opt_a.png"
+          "text": "[Option A figure — see source paper]",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "[Option A figure — see source paper]",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
         },
         {
           "id": "B",
-          "text": "",
-          "imageUrl": "/exam-assets/gate/2025/ec/q5_opt_b.png"
+          "text": "[Option B figure — see source paper]",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "[Option B figure — see source paper]",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
         },
         {
           "id": "C",
-          "text": "(1,0) (-1,0) x",
-          "imageUrl": "/exam-assets/gate/2025/ec/q5_opt_c.png"
+          "text": "[Option C figure — see source paper]",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "[Option C figure — see source paper]",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
         },
         {
           "id": "D",
-          "text": "",
-          "imageUrl": "/exam-assets/gate/2025/ec/q5_opt_d.png"
+          "text": "[Option D figure — see source paper]",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "[Option D figure — see source paper]",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
         }
       ],
       "correctAnswer": "A",
@@ -600,7 +644,7 @@
       "answerRange": null,
       "answerRanges": null,
       "isMta": false,
-      "explanation": "The official answer key provided by IIT Roorkee is Option (A).",
+      "explanation": "The official answer key provided by IIT Roorkee is Option (A). Note: Options are graphical plots in the official source PDF; option images are not yet attached.",
       "diagramUrl": null,
       "diagramUrls": null,
       "marks": 1.0,
@@ -626,7 +670,8 @@
         "confidence": 0.7,
         "reviewNotes": "Automated classification: GATE General Aptitude syllabus"
       },
-      "topic": "Verbal Aptitude"
+      "topic": "Verbal Aptitude",
+      "verificationStatus": "REVIEW_REQUIRED"
     },
     {
       "id": "gate-2025-ec-q6",
@@ -4807,72 +4852,80 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "[ 10 3 2 3 ⁄ ⁄ 10 3 2 3 ⁄ ⁄ ]",
-        "[ 10 3 2 3 ⁄ ⁄ 10 3 2 3 ⁄ ⁄ ]",
-        "10 2 [ ] 2 10",
-        "[ 10 3 1 3 ⁄ ⁄ 10 3 1 3 ⁄ ⁄ ]"
+        "\\(\\begin{bmatrix} 10/3 & 2/3 \\\\ 2/3 & 10/3 \\end{bmatrix}\\)",
+        "\\(\\begin{bmatrix} 2/3 & 10/3 \\\\ 10/3 & 2/3 \\end{bmatrix}\\)",
+        "\\(\\begin{bmatrix} 10 & 2 \\\\ 2 & 10 \\end{bmatrix}\\)",
+        "\\(\\begin{bmatrix} 10/3 & 1/3 \\\\ 1/3 & 10/3 \\end{bmatrix}\\)"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "[ 10 3 2 3 ⁄ ⁄ 10 3 2 3 ⁄ ⁄ ]",
+          "text": "\\(\\begin{bmatrix} 10/3 & 2/3 \\\\ 2/3 & 10/3 \\end{bmatrix}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "text",
-              "content": "[ 10 3 2 3 ⁄ ⁄ 10 3 2 3 ⁄ ⁄ ]",
+              "type": "math",
+              "latex": "\\begin{bmatrix} 10/3 & 2/3 \\\\ 2/3 & 10/3 \\end{bmatrix}",
+              "content": "\\(\\begin{bmatrix} 10/3 & 2/3 \\\\ 2/3 & 10/3 \\end{bmatrix}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "text"
-          ]
+            "math"
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "B",
-          "text": "[ 10 3 2 3 ⁄ ⁄ 10 3 2 3 ⁄ ⁄ ]",
+          "text": "\\(\\begin{bmatrix} 2/3 & 10/3 \\\\ 10/3 & 2/3 \\end{bmatrix}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "text",
-              "content": "[ 10 3 2 3 ⁄ ⁄ 10 3 2 3 ⁄ ⁄ ]",
+              "type": "math",
+              "latex": "\\begin{bmatrix} 2/3 & 10/3 \\\\ 10/3 & 2/3 \\end{bmatrix}",
+              "content": "\\(\\begin{bmatrix} 2/3 & 10/3 \\\\ 10/3 & 2/3 \\end{bmatrix}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "text"
-          ]
+            "math"
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "C",
-          "text": "10 2 [ ] 2 10",
+          "text": "\\(\\begin{bmatrix} 10 & 2 \\\\ 2 & 10 \\end{bmatrix}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "text",
-              "content": "10 2 [ ] 2 10",
+              "type": "math",
+              "latex": "\\begin{bmatrix} 10 & 2 \\\\ 2 & 10 \\end{bmatrix}",
+              "content": "\\(\\begin{bmatrix} 10 & 2 \\\\ 2 & 10 \\end{bmatrix}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "text"
-          ]
+            "math"
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "D",
-          "text": "[ 10 3 1 3 ⁄ ⁄ 10 3 1 3 ⁄ ⁄ ]",
+          "text": "\\(\\begin{bmatrix} 10/3 & 1/3 \\\\ 1/3 & 10/3 \\end{bmatrix}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "text",
-              "content": "[ 10 3 1 3 ⁄ ⁄ 10 3 1 3 ⁄ ⁄ ]",
+              "type": "math",
+              "latex": "\\begin{bmatrix} 10/3 & 1/3 \\\\ 1/3 & 10/3 \\end{bmatrix}",
+              "content": "\\(\\begin{bmatrix} 10/3 & 1/3 \\\\ 1/3 & 10/3 \\end{bmatrix}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "text"
-          ]
+            "math"
+          ],
+          "displayMode": "TEXT_ONLY"
         }
       ],
       "correctAnswer": "A",
@@ -4911,7 +4964,8 @@
         "confidence": 0.65,
         "reviewNotes": "Tentative match to Electronics & Communication Engineering section"
       },
-      "topic": "Networks, Signals and Systems"
+      "topic": "Networks, Signals and Systems",
+      "verificationStatus": "VERIFIED"
     },
     {
       "id": "gate-2025-ec-q41",
@@ -7173,11 +7227,11 @@
       "questionNumber": 59,
       "sectionId": "ec_core",
       "sectionName": "Electronics & Communication Engineering",
-      "questionText": "Consider the vectors\n\n𝒂= [ 1 1 ] , 𝒃= [ \\(\\frac{0}{3\\sqrt{2}\\})\n\nFor real-valued scalar variable 𝑥, the value of\n\nmin 𝑥‖𝒂𝑥-𝒃‖2 is ____________ (rounded off to two decimal places).\n\n‖⋅‖_{2} denotes the Euclidean norm, i.e., for 𝒚= [ 𝑦_{2} 𝑦_{1} ], ‖𝒚‖_{2} = \\sqrt 𝑦_{1} 2 + 𝑦2",
+      "questionText": "Consider the vectors\n\n𝒂= [ 1 1 ] , 𝒃= [ \\(\\frac{0}{3\\sqrt{2}}\\)\n\nFor real-valued scalar variable 𝑥, the value of\n\nmin 𝑥‖𝒂𝑥-𝒃‖2 is ____________ (rounded off to two decimal places).\n\n‖⋅‖_{2} denotes the Euclidean norm, i.e., for 𝒚= [ 𝑦_{2} 𝑦_{1} ], ‖𝒚‖_{2} = \\sqrt 𝑦_{1} 2 + 𝑦2",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Consider the vectors\n\n𝒂= [ 1 1 ] , 𝒃= [ \\(\\frac{0}{3\\sqrt{2}\\})\n\nFor real-valued scalar variable 𝑥, the value of\n\nmin 𝑥‖𝒂𝑥-𝒃‖2 is ____________ (rounded off to two decimal places).\n\n‖⋅‖_{2} denotes the Euclidean norm, i.e., for 𝒚= [ 𝑦_{2} 𝑦_{1} ], ‖𝒚‖_{2} = \\sqrt 𝑦_{1} 2 + 𝑦2",
+          "content": "Consider the vectors\n\n𝒂= [ 1 1 ] , 𝒃= [ \\(\\frac{0}{3\\sqrt{2}}\\)\n\nFor real-valued scalar variable 𝑥, the value of\n\nmin 𝑥‖𝒂𝑥-𝒃‖2 is ____________ (rounded off to two decimal places).\n\n‖⋅‖_{2} denotes the Euclidean norm, i.e., for 𝒚= [ 𝑦_{2} 𝑦_{1} ], ‖𝒚‖_{2} = \\sqrt 𝑦_{1} 2 + 𝑦2",
           "confidence": "VERIFIED"
         }
       ],

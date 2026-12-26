@@ -18,7 +18,7 @@ function escapeHtml(text: string): string {
     .replace(/'/g, '&#039;');
 }
 
-export const LatexRenderer: React.FC<LatexRendererProps> = ({ content, className = '' }) => {
+export const LatexRenderer: React.FC<LatexRendererProps> = React.memo(({ content, className = '' }) => {
   const renderedHtml = useMemo(() => {
     if (!content) return '';
     if (content.trim() === '|') return '1';
@@ -505,19 +505,12 @@ export const LatexRenderer: React.FC<LatexRendererProps> = ({ content, className
       }
     );
 
-    // Restore the KaTeX HTML tokens recursively to handle any nested contexts safely
-    let hasToken = true;
+    // Restore the KaTeX HTML tokens in O(length) single-pass regex iterations (up to 10 for nested contexts)
     let iterations = 0;
-    while (hasToken && iterations < 10) {
-      hasToken = false;
+    const tokenPattern = /___KATEX_TOKEN_(\d+)___/g;
+    while (iterations < 10 && processed.includes('___KATEX_TOKEN_')) {
       iterations++;
-      mathTokens.forEach((html, i) => {
-        const token = `___KATEX_TOKEN_${i}___`;
-        if (processed.includes(token)) {
-          processed = processed.split(token).join(html);
-          hasToken = true;
-        }
-      });
+      processed = processed.replace(tokenPattern, (_, idxStr) => mathTokens[Number(idxStr)] ?? '');
     }
     // Clean any orphaned token artifacts
     processed = processed.replace(/\{\{__KATEX_TOKEN_\d+__\}\}|___KATEX_TOKEN_\d+___/g, '');
@@ -531,4 +524,4 @@ export const LatexRenderer: React.FC<LatexRendererProps> = ({ content, className
       dangerouslySetInnerHTML={{ __html: renderedHtml }}
     />
   );
-};
+});

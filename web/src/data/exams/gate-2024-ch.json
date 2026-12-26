@@ -1307,74 +1307,80 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "1",
-        "-1",
-        "\\(\\frac{𝑥2}{2}\\)",
-        "\\(\\frac{𝑥2}{2}\\)"
+        "\\(1\\)",
+        "\\(-1\\)",
+        "\\(\\frac{x^2}{2}\\)",
+        "\\(-\\frac{x^2}{2}\\)"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "1",
+          "text": "\\(1\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "text",
-              "content": "1",
+              "type": "math",
+              "latex": "1",
+              "content": "\\(1\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "text"
-          ]
+            "math"
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "B",
-          "text": "-1",
+          "text": "\\(-1\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "text",
-              "content": "-1",
+              "type": "math",
+              "latex": "-1",
+              "content": "\\(-1\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "text"
-          ]
+            "math"
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "C",
-          "text": "\\(\\frac{𝑥2}{2}\\)",
+          "text": "\\(\\frac{x^2}{2}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "\\frac{𝑥2}{2}",
-              "content": "\\(\\frac{𝑥2}{2}\\)",
+              "latex": "\\frac{x^2}{2}",
+              "content": "\\(\\frac{x^2}{2}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "math"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "D",
-          "text": "\\(\\frac{𝑥2}{2}\\)",
+          "text": "\\(-\\frac{x^2}{2}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "\\frac{𝑥2}{2}",
-              "content": "\\(\\frac{𝑥2}{2}\\)",
+              "latex": "-\\frac{x^2}{2}",
+              "content": "\\(-\\frac{x^2}{2}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "math"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         }
       ],
       "correctAnswer": "D",
@@ -1411,7 +1417,8 @@
         "confidence": 0.5,
         "reviewNotes": "Section fallback for Chemical Engineering"
       },
-      "topic": "Engineering Mathematics"
+      "topic": "Engineering Mathematics",
+      "verificationStatus": "VERIFIED"
     },
     {
       "id": "gate-2024-ch-q12",

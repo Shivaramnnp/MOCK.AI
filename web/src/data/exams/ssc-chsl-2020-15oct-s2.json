@@ -1581,11 +1581,11 @@
       "questionNumber": 29,
       "sectionId": "reasoning",
       "sectionName": "General Intelligence & Reasoning",
-      "questionText": "Three persons A, B and C had £360 altogether. A transferred half of the amount he had to B, and C transferred half of the amount he had to A. After the transfer, all of them have equal amounts. What is the total amount B had before the transfer?",
+      "questionText": "Three persons A, B and C had ₹360 altogether. A transferred half of the amount he had to B, and C transferred half of the amount he had to A. After the transfer, all of them have equal amounts. What is the total amount B had before the transfer?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Three persons A, B and C had £360 altogether. A transferred half of the amount he had to B, and C transferred half of the amount he had to A. After the transfer, all of them have equal amounts. What is the total amount B had before the transfer?",
+          "content": "Three persons A, B and C had ₹360 altogether. A transferred half of the amount he had to B, and C transferred half of the amount he had to A. After the transfer, all of them have equal amounts. What is the total amount B had before the transfer?",
           "confidence": "VERIFIED"
         }
       ],
@@ -1747,11 +1747,11 @@
       "questionNumber": 32,
       "sectionId": "reasoning",
       "sectionName": "General Intelligence & Reasoning",
-      "questionText": "Which of the following sequential order of operations will replace the *** signs and make the equation 12*3*6*8*4 =—4 correct?",
+      "questionText": "Which of the following sequential order of operations will replace the ‘*’ signs and make the equation 12 * 3 * 6 * 8 * 4 = –4 correct?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Which of the following sequential order of operations will replace the *** signs and make the equation 12*3*6*8*4 =—4 correct?",
+          "content": "Which of the following sequential order of operations will replace the ‘*’ signs and make the equation 12 * 3 * 6 * 8 * 4 = –4 correct?",
           "confidence": "VERIFIED"
         }
       ],
@@ -1759,10 +1759,10 @@
         "text"
       ],
       "options": [
-        "",
-        "",
-        "",
-        ""
+        "×, –, +, ÷",
+        "÷, ×, +, –",
+        "+, ÷, ×, –",
+        "–, ×, +, ÷"
       ],
       "optionImages": [
         "/exam-assets/ssc/chsl/2020/ssc-chsl-2020-15oct-s2/q32_opt_a.jpeg",
@@ -1773,86 +1773,66 @@
       "richOptions": [
         {
           "id": "A",
-          "text": "",
-          "imageUrl": "/exam-assets/ssc/chsl/2020/ssc-chsl-2020-15oct-s2/q32_opt_a.jpeg",
-          "displayMode": "IMAGE_ONLY",
-          "altText": "Option A figure",
-          "ocrText": "\\frac{ne}{oS ey}",
+          "text": "×, –, +, ÷",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
           "contentBlocks": [
             {
-              "type": "image",
-              "assetUrl": "/exam-assets/ssc/chsl/2020/ssc-chsl-2020-15oct-s2/q32_opt_a.jpeg",
-              "displayMode": "IMAGE_ONLY",
-              "altText": "Option A figure",
-              "ocrText": "\\frac{ne}{oS ey}",
+              "type": "text",
+              "content": "×, –, +, ÷",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "image"
+            "text"
           ]
         },
         {
           "id": "B",
-          "text": "",
-          "imageUrl": "/exam-assets/ssc/chsl/2020/ssc-chsl-2020-15oct-s2/q32_opt_b.jpeg",
-          "displayMode": "IMAGE_ONLY",
-          "altText": "Option B figure",
-          "ocrText": "\\frac{eX Tr -}{er}",
+          "text": "÷, ×, +, –",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
           "contentBlocks": [
             {
-              "type": "image",
-              "assetUrl": "/exam-assets/ssc/chsl/2020/ssc-chsl-2020-15oct-s2/q32_opt_b.jpeg",
-              "displayMode": "IMAGE_ONLY",
-              "altText": "Option B figure",
-              "ocrText": "\\frac{eX Tr -}{er}",
+              "type": "text",
+              "content": "÷, ×, +, –",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "image"
+            "text"
           ]
         },
         {
           "id": "C",
-          "text": "",
-          "imageUrl": "/exam-assets/ssc/chsl/2020/ssc-chsl-2020-15oct-s2/q32_opt_c.jpeg",
-          "displayMode": "IMAGE_ONLY",
-          "altText": "Option C figure",
-          "ocrText": "+4, %)",
+          "text": "+, ÷, ×, –",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
           "contentBlocks": [
             {
-              "type": "image",
-              "assetUrl": "/exam-assets/ssc/chsl/2020/ssc-chsl-2020-15oct-s2/q32_opt_c.jpeg",
-              "displayMode": "IMAGE_ONLY",
-              "altText": "Option C figure",
-              "ocrText": "+4, %)",
+              "type": "text",
+              "content": "+, ÷, ×, –",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "image"
+            "text"
           ]
         },
         {
           "id": "D",
-          "text": "",
-          "imageUrl": "/exam-assets/ssc/chsl/2020/ssc-chsl-2020-15oct-s2/q32_opt_d.jpeg",
-          "displayMode": "IMAGE_ONLY",
-          "altText": "Option D figure",
-          "ocrText": "pithy",
+          "text": "–, ×, +, ÷",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
           "contentBlocks": [
             {
-              "type": "image",
-              "assetUrl": "/exam-assets/ssc/chsl/2020/ssc-chsl-2020-15oct-s2/q32_opt_d.jpeg",
-              "displayMode": "IMAGE_ONLY",
-              "altText": "Option D figure",
-              "ocrText": "pithy",
+              "type": "text",
+              "content": "–, ×, +, ÷",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "image"
+            "text"
           ]
         }
       ],
@@ -3488,11 +3468,11 @@
       "questionNumber": 54,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "The average of sales of a furniture shop in the years 2015, 2016, 2017, 2018 is €16300, and that for years 2016, 2017, 2018, 2019 is £18450. If the sales in 2019 are €9200, then what are the sales in 2015?",
+      "questionText": "The average of sales of a furniture shop in the years 2015, 2016, 2017, 2018 is ₹16300, and that for years 2016, 2017, 2018, 2019 is ₹18450. If the sales in 2019 are ₹9200, then what are the sales in 2015?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "The average of sales of a furniture shop in the years 2015, 2016, 2017, 2018 is €16300, and that for years 2016, 2017, 2018, 2019 is £18450. If the sales in 2019 are €9200, then what are the sales in 2015?",
+          "content": "The average of sales of a furniture shop in the years 2015, 2016, 2017, 2018 is ₹16300, and that for years 2016, 2017, 2018, 2019 is ₹18450. If the sales in 2019 are ₹9200, then what are the sales in 2015?",
           "confidence": "VERIFIED"
         }
       ],
@@ -3817,11 +3797,11 @@
       "questionNumber": 60,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "If x=2 +/3 . then find the value of x* — 8x? + 16x?.",
+      "questionText": "If $x = 2 + \\sqrt{3}$, then find the value of $x^4 - 8x^3 + 16x^2$.",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "If x=2 +/3 . then find the value of x* — 8x? + 16x?.",
+          "content": "If $x = 2 + \\sqrt{3}$, then find the value of $x^4 - 8x^3 + 16x^2$.",
           "confidence": "VERIFIED"
         }
       ],
@@ -4076,11 +4056,11 @@
       "questionNumber": 63,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "In how many years and months will a sum of ¥24 becomes £56 at 16% simple interest per annum?",
+      "questionText": "In how many years and months will a sum of ₹24 becomes ₹56 at 16% simple interest per annum?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "In how many years and months will a sum of ¥24 becomes £56 at 16% simple interest per annum?",
+          "content": "In how many years and months will a sum of ₹24 becomes ₹56 at 16% simple interest per annum?",
           "confidence": "VERIFIED"
         }
       ],
@@ -4229,11 +4209,11 @@
       "questionNumber": 66,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "Find the value of sin? 35 + sin? 55.",
+      "questionText": "Find the value of $\\sin^2 35^\\circ + \\sin^2 55^\\circ$.",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Find the value of sin? 35 + sin? 55.",
+          "content": "Find the value of $\\sin^2 35^\\circ + \\sin^2 55^\\circ$.",
           "confidence": "VERIFIED"
         }
       ],
@@ -4562,11 +4542,11 @@
       "questionNumber": 72,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "Iftan@ + cot@ = 6, then find the value of tan?9 + cot76.",
+      "questionText": "If $\\tan\\theta + \\cot\\theta = 6$, then find the value of $\\tan^2\\theta + \\cot^2\\theta$.",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Iftan@ + cot@ = 6, then find the value of tan?9 + cot76.",
+          "content": "If $\\tan\\theta + \\cot\\theta = 6$, then find the value of $\\tan^2\\theta + \\cot^2\\theta$.",
           "confidence": "VERIFIED"
         }
       ],
@@ -4716,11 +4696,11 @@
       "questionNumber": 75,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "In a grocery store, an item with an MRP of £1,100 is on a discount counter with a special price of 979. What is the percentage of discount given for that item?",
+      "questionText": "In a grocery store, an item with an MRP of ₹1,100 is on a discount counter with a special price of 979. What is the percentage of discount given for that item?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "In a grocery store, an item with an MRP of £1,100 is on a discount counter with a special price of 979. What is the percentage of discount given for that item?",
+          "content": "In a grocery store, an item with an MRP of ₹1,100 is on a discount counter with a special price of 979. What is the percentage of discount given for that item?",
           "confidence": "VERIFIED"
         }
       ],

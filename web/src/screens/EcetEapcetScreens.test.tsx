@@ -34,11 +34,29 @@ describe('AP/TG ECET & AP/TG EAPCET UI Surfaces', () => {
       />
     );
 
-    expect(screen.getByRole('heading', { name: /TG ECET/i })).toBeTruthy();
+    expect(
+      screen.getByRole('heading', { name: /Telangana Engineering Common Entrance Test.*TG ECET/i })
+    ).toBeTruthy();
     expect(screen.getByText('200 MCQs')).toBeTruthy();
     expect(screen.getByText('180 Minutes')).toBeTruthy();
     expect(screen.getByText('+1 / 0 Marks')).toBeTruthy();
-    expect(screen.getByText(/No papers imported yet for TG ECET/i)).toBeTruthy();
+    expect(screen.getByText(/Previous-Year Papers \(11\)/i)).toBeTruthy();
+
+    cleanup();
+    render(
+      <ExamDetailScreen
+        examId="ap-eapcet"
+        onBack={vi.fn()}
+        onStartPaper={vi.fn()}
+      />
+    );
+    expect(
+      screen.getByRole('heading', { name: /Andhra Pradesh Engineering, Agriculture & Pharmacy.*AP EAPCET/i })
+    ).toBeTruthy();
+    expect(screen.getByText('160 MCQs')).toBeTruthy();
+    expect(screen.getByText('180 Minutes')).toBeTruthy();
+    expect(screen.getByText('+1 / 0 Marks')).toBeTruthy();
+    expect(screen.getByText(/No papers imported yet for AP EAPCET/i)).toBeTruthy();
   });
 
   it('renders ECET engineering branch selector (CSE, ECE, EEE, MECH, CIVIL) in TopicPracticeScreen', () => {

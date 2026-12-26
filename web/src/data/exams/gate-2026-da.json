@@ -2029,11 +2029,11 @@
       "questionNumber": 17,
       "sectionId": "da_core",
       "sectionName": "Data Science & Artificial Intelligence",
-      "questionText": "Let R(A,B,C,D,E) be a relational schema with functional dependency set \nF={ABC, CDE, EA}.  \nWhich of the following statements is correct?",
+      "questionText": "Let R(A,B,C,D,E) be a relational schema with functional dependency set \nF={A→BC, CD→E, E→A}.  \nWhich of the following statements is correct?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Let R(A,B,C,D,E) be a relational schema with functional dependency set \nF={ABC, CDE, EA}.  \nWhich of the following statements is correct?",
+          "content": "Let R(A,B,C,D,E) be a relational schema with functional dependency set \nF={A→BC, CD→E, E→A}.  \nWhich of the following statements is correct?",
           "confidence": "VERIFIED"
         }
       ],

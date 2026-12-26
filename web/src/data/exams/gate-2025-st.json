@@ -4096,11 +4096,11 @@
       "questionNumber": 39,
       "sectionId": "st_core",
       "sectionName": "Statistics",
-      "questionText": "Let 𝑋 be a random variable with the distribution function\n\n0 if 𝑥< 0 𝐹(𝑥) = { 𝛼(1 + 2𝑥^{2}) if 0 \\le 𝑥< 1 1 if 𝑥 \\ge 1,\n\nwhere 𝛼 is a real constant. If the median of 𝑋 is \\(\\frac{1}{\\sqrt{2}\\}) , then the value of 𝛼 equals",
+      "questionText": "Let 𝑋 be a random variable with the distribution function\n\n0 if 𝑥< 0 𝐹(𝑥) = { 𝛼(1 + 2𝑥^{2}) if 0 \\le 𝑥< 1 1 if 𝑥 \\ge 1,\n\nwhere 𝛼 is a real constant. If the median of 𝑋 is \\(\\frac{1}{\\sqrt{2}}\\) , then the value of 𝛼 equals",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Let 𝑋 be a random variable with the distribution function\n\n0 if 𝑥< 0 𝐹(𝑥) = { 𝛼(1 + 2𝑥^{2}) if 0 \\le 𝑥< 1 1 if 𝑥 \\ge 1,\n\nwhere 𝛼 is a real constant. If the median of 𝑋 is \\(\\frac{1}{\\sqrt{2}\\}) , then the value of 𝛼 equals",
+          "content": "Let 𝑋 be a random variable with the distribution function\n\n0 if 𝑥< 0 𝐹(𝑥) = { 𝛼(1 + 2𝑥^{2}) if 0 \\le 𝑥< 1 1 if 𝑥 \\ge 1,\n\nwhere 𝛼 is a real constant. If the median of 𝑋 is \\(\\frac{1}{\\sqrt{2}}\\) , then the value of 𝛼 equals",
           "confidence": "VERIFIED"
         }
       ],
@@ -4592,11 +4592,11 @@
       "questionNumber": 43,
       "sectionId": "st_core",
       "sectionName": "Statistics",
-      "questionText": "Let 𝑋_{1}, 𝑋_{2} be a random sample from a distribution having probability density function\n\n𝑓_{𝜃}(𝑥) = { \\(\\frac{1}{{}\\) 𝑒^{-𝑥} ^{𝜃} if 𝑥> 0 0 otherwise, where 𝜃 \\in (0, \\infty ) is an unknown parameter. For testing 𝐻_{0}: 𝜃 \\le 1 against 𝐻_{1}: 𝜃> 1, consider the test 𝜙(𝑋_{1}, 𝑋_{2}) = {1 if 𝑋^{1} > 1 0 otherwise. Then which one of the following tests has the same power function as 𝜙?",
+      "questionText": "Let \\(X_1, X_2\\) be a random sample from a distribution having probability density function \\(f_\\theta(x) = \\begin{cases} \\frac{1}{\\theta}e^{-x/\\theta} & \\text{if } x > 0 \\\\ 0 & \\text{otherwise} \\end{cases}\\), where \\(\\theta \\in (0, \\infty)\\) is an unknown parameter. For testing \\(H_0 : \\theta \\le 1\\) against \\(H_1 : \\theta > 1\\), consider the test \\(\\phi(X_1, X_2) = \\begin{cases} 1 & \\text{if } X_1 > 1 \\\\ 0 & \\text{otherwise} \\end{cases}\\). Then which one of the following tests has the same power function as \\(\\phi\\)?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Let 𝑋_{1}, 𝑋_{2} be a random sample from a distribution having probability density function\n\n𝑓_{𝜃}(𝑥) = { \\(\\frac{1}{{}\\) 𝑒^{-𝑥} ^{𝜃} if 𝑥> 0 0 otherwise, where 𝜃 \\in (0, \\infty ) is an unknown parameter. For testing 𝐻_{0}: 𝜃 \\le 1 against 𝐻_{1}: 𝜃> 1, consider the test 𝜙(𝑋_{1}, 𝑋_{2}) = {1 if 𝑋^{1} > 1 0 otherwise. Then which one of the following tests has the same power function as 𝜙?",
+          "content": "Let \\(X_1, X_2\\) be a random sample from a distribution having probability density function \\(f_\\theta(x) = \\begin{cases} \\frac{1}{\\theta}e^{-x/\\theta} & \\text{if } x > 0 \\\\ 0 & \\text{otherwise} \\end{cases}\\), where \\(\\theta \\in (0, \\infty)\\) is an unknown parameter. For testing \\(H_0 : \\theta \\le 1\\) against \\(H_1 : \\theta > 1\\), consider the test \\(\\phi(X_1, X_2) = \\begin{cases} 1 & \\text{if } X_1 > 1 \\\\ 0 & \\text{otherwise} \\end{cases}\\). Then which one of the following tests has the same power function as \\(\\phi\\)?",
           "confidence": "VERIFIED"
         }
       ],
@@ -4606,71 +4606,79 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "𝜙_{1}(𝑋_{1}, 𝑋_{2}) = { \\(\\frac{𝑋1+𝑋2-1}{{𝑋1+𝑋2}\\) if 𝑋_{1} + 𝑋_{2} > 1 0 otherwise",
-        "𝜙_{2}(𝑋_{1}, 𝑋_{2}) = { \\(\\frac{2𝑋1+2𝑋2-1}{{2(𝑋1+𝑋2)}\\) if 𝑋_{1} + 𝑋_{2} > 1 0 otherwise",
-        "𝜙_{3}(𝑋_{1}, 𝑋_{2}) = { \\(\\frac{3𝑋1+3𝑋2-1}{{3(𝑋1+𝑋2)}\\) if 𝑋_{1} + 𝑋_{2} > 1 0 otherwise",
-        "𝜙_{4}(𝑋_{1}, 𝑋_{2}) = { \\(\\frac{4𝑋1+4𝑋2-1}{{4(𝑋1+𝑋2)}\\) if 𝑋_{1} + 𝑋_{2} > 1 0 otherwise"
+        "\\(\\phi_1(X_1, X_2) = \\begin{cases} \\frac{X_1 + X_2 - 1}{X_1 + X_2} & \\text{if } X_1 + X_2 > 1 \\\\ 0 & \\text{otherwise} \\end{cases}\\)",
+        "\\(\\phi_2(X_1, X_2) = \\begin{cases} \\frac{2X_1 + 2X_2 - 1}{2(X_1 + X_2)} & \\text{if } X_1 + X_2 > 1 \\\\ 0 & \\text{otherwise} \\end{cases}\\)",
+        "\\(\\phi_3(X_1, X_2) = \\begin{cases} \\frac{3X_1 + 3X_2 - 1}{3(X_1 + X_2)} & \\text{if } X_1 + X_2 > 1 \\\\ 0 & \\text{otherwise} \\end{cases}\\)",
+        "\\(\\phi_4(X_1, X_2) = \\begin{cases} \\frac{4X_1 + 4X_2 - 1}{4(X_1 + X_2)} & \\text{if } X_1 + X_2 > 1 \\\\ 0 & \\text{otherwise} \\end{cases}\\)"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "𝜙_{1}(𝑋_{1}, 𝑋_{2}) = { \\(\\frac{𝑋1+𝑋2-1}{{𝑋1+𝑋2}\\) if 𝑋_{1} + 𝑋_{2} > 1 0 otherwise",
+          "text": "\\(\\phi_1(X_1, X_2) = \\begin{cases} \\frac{X_1 + X_2 - 1}{X_1 + X_2} & \\text{if } X_1 + X_2 > 1 \\\\ 0 & \\text{otherwise} \\end{cases}\\)",
           "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
           "contentBlocks": [
             {
-              "type": "text",
-              "content": "𝜙_{1}(𝑋_{1}, 𝑋_{2}) = { \\(\\frac{𝑋1+𝑋2-1}{{𝑋1+𝑋2}\\) if 𝑋_{1} + 𝑋_{2} > 1 0 otherwise",
+              "type": "math",
+              "latex": "\\phi_1(X_1, X_2) = \\begin{cases} \\frac{X_1 + X_2 - 1}{X_1 + X_2} & \\text{if } X_1 + X_2 > 1 \\\\ 0 & \\text{otherwise} \\end{cases}",
+              "content": "\\(\\phi_1(X_1, X_2) = \\begin{cases} \\frac{X_1 + X_2 - 1}{X_1 + X_2} & \\text{if } X_1 + X_2 > 1 \\\\ 0 & \\text{otherwise} \\end{cases}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "text"
+            "math"
           ]
         },
         {
           "id": "B",
-          "text": "𝜙_{2}(𝑋_{1}, 𝑋_{2}) = { \\(\\frac{2𝑋1+2𝑋2-1}{{2(𝑋1+𝑋2)}\\) if 𝑋_{1} + 𝑋_{2} > 1 0 otherwise",
+          "text": "\\(\\phi_2(X_1, X_2) = \\begin{cases} \\frac{2X_1 + 2X_2 - 1}{2(X_1 + X_2)} & \\text{if } X_1 + X_2 > 1 \\\\ 0 & \\text{otherwise} \\end{cases}\\)",
           "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
           "contentBlocks": [
             {
-              "type": "text",
-              "content": "𝜙_{2}(𝑋_{1}, 𝑋_{2}) = { \\(\\frac{2𝑋1+2𝑋2-1}{{2(𝑋1+𝑋2)}\\) if 𝑋_{1} + 𝑋_{2} > 1 0 otherwise",
+              "type": "math",
+              "latex": "\\phi_2(X_1, X_2) = \\begin{cases} \\frac{2X_1 + 2X_2 - 1}{2(X_1 + X_2)} & \\text{if } X_1 + X_2 > 1 \\\\ 0 & \\text{otherwise} \\end{cases}",
+              "content": "\\(\\phi_2(X_1, X_2) = \\begin{cases} \\frac{2X_1 + 2X_2 - 1}{2(X_1 + X_2)} & \\text{if } X_1 + X_2 > 1 \\\\ 0 & \\text{otherwise} \\end{cases}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "text"
+            "math"
           ]
         },
         {
           "id": "C",
-          "text": "𝜙_{3}(𝑋_{1}, 𝑋_{2}) = { \\(\\frac{3𝑋1+3𝑋2-1}{{3(𝑋1+𝑋2)}\\) if 𝑋_{1} + 𝑋_{2} > 1 0 otherwise",
+          "text": "\\(\\phi_3(X_1, X_2) = \\begin{cases} \\frac{3X_1 + 3X_2 - 1}{3(X_1 + X_2)} & \\text{if } X_1 + X_2 > 1 \\\\ 0 & \\text{otherwise} \\end{cases}\\)",
           "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
           "contentBlocks": [
             {
-              "type": "text",
-              "content": "𝜙_{3}(𝑋_{1}, 𝑋_{2}) = { \\(\\frac{3𝑋1+3𝑋2-1}{{3(𝑋1+𝑋2)}\\) if 𝑋_{1} + 𝑋_{2} > 1 0 otherwise",
+              "type": "math",
+              "latex": "\\phi_3(X_1, X_2) = \\begin{cases} \\frac{3X_1 + 3X_2 - 1}{3(X_1 + X_2)} & \\text{if } X_1 + X_2 > 1 \\\\ 0 & \\text{otherwise} \\end{cases}",
+              "content": "\\(\\phi_3(X_1, X_2) = \\begin{cases} \\frac{3X_1 + 3X_2 - 1}{3(X_1 + X_2)} & \\text{if } X_1 + X_2 > 1 \\\\ 0 & \\text{otherwise} \\end{cases}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "text"
+            "math"
           ]
         },
         {
           "id": "D",
-          "text": "𝜙_{4}(𝑋_{1}, 𝑋_{2}) = { \\(\\frac{4𝑋1+4𝑋2-1}{{4(𝑋1+𝑋2)}\\) if 𝑋_{1} + 𝑋_{2} > 1 0 otherwise",
+          "text": "\\(\\phi_4(X_1, X_2) = \\begin{cases} \\frac{4X_1 + 4X_2 - 1}{4(X_1 + X_2)} & \\text{if } X_1 + X_2 > 1 \\\\ 0 & \\text{otherwise} \\end{cases}\\)",
           "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
           "contentBlocks": [
             {
-              "type": "text",
-              "content": "𝜙_{4}(𝑋_{1}, 𝑋_{2}) = { \\(\\frac{4𝑋1+4𝑋2-1}{{4(𝑋1+𝑋2)}\\) if 𝑋_{1} + 𝑋_{2} > 1 0 otherwise",
+              "type": "math",
+              "latex": "\\phi_4(X_1, X_2) = \\begin{cases} \\frac{4X_1 + 4X_2 - 1}{4(X_1 + X_2)} & \\text{if } X_1 + X_2 > 1 \\\\ 0 & \\text{otherwise} \\end{cases}",
+              "content": "\\(\\phi_4(X_1, X_2) = \\begin{cases} \\frac{4X_1 + 4X_2 - 1}{4(X_1 + X_2)} & \\text{if } X_1 + X_2 > 1 \\\\ 0 & \\text{otherwise} \\end{cases}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "text"
+            "math"
           ]
         }
       ],
@@ -5088,11 +5096,11 @@
       "questionNumber": 47,
       "sectionId": "st_core",
       "sectionName": "Statistics",
-      "questionText": "Let {𝑥_{𝑛}}_{𝑛 \\ge 1} be a sequence defined as 𝑥_{𝑛}= 1 + \\(\\frac{1}{\\sqrt{2}\\}) + \\(\\frac{1}{\\sqrt{3}\\}) + ⋯+ _{ \\sqrt 𝑛}-2( \\sqrt 𝑛-1). 1 1 <u>1</u>\n\nThen which of the following options is/are correct?",
+      "questionText": "Let {𝑥_{𝑛}}_{𝑛 \\ge 1} be a sequence defined as 𝑥_{𝑛}= 1 + \\(\\frac{1}{\\sqrt{2}}\\) + \\(\\frac{1}{\\sqrt{3}}\\) + ⋯+ _{ \\sqrt 𝑛}-2( \\sqrt 𝑛-1). 1 1 <u>1</u>\n\nThen which of the following options is/are correct?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Let {𝑥_{𝑛}}_{𝑛 \\ge 1} be a sequence defined as 𝑥_{𝑛}= 1 + \\(\\frac{1}{\\sqrt{2}\\}) + \\(\\frac{1}{\\sqrt{3}\\}) + ⋯+ _{ \\sqrt 𝑛}-2( \\sqrt 𝑛-1). 1 1 <u>1</u>\n\nThen which of the following options is/are correct?",
+          "content": "Let {𝑥_{𝑛}}_{𝑛 \\ge 1} be a sequence defined as 𝑥_{𝑛}= 1 + \\(\\frac{1}{\\sqrt{2}}\\) + \\(\\frac{1}{\\sqrt{3}}\\) + ⋯+ _{ \\sqrt 𝑛}-2( \\sqrt 𝑛-1). 1 1 <u>1</u>\n\nThen which of the following options is/are correct?",
           "confidence": "VERIFIED"
         }
       ],

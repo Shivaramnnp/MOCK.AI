@@ -2136,11 +2136,11 @@
       "questionNumber": 40,
       "sectionId": "reasoning",
       "sectionName": "General Intelligence & Reasoning",
-      "questionText": "Which two mathematical operators should be interchanged to balance the following equation?  19-39«3+4+25+5=131",
+      "questionText": "Which two mathematical operators should be interchanged to balance the following equation?\n19 – 39 × 3 + 25 ÷ 5 = 131",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Which two mathematical operators should be interchanged to balance the following equation?  19-39«3+4+25+5=131",
+          "content": "Which two mathematical operators should be interchanged to balance the following equation?\n19 – 39 × 3 + 25 ÷ 5 = 131",
           "confidence": "VERIFIED"
         }
       ],
@@ -2148,13 +2148,78 @@
         "text"
       ],
       "options": [
-        "+ and +",
-        "+ and x",
-        "- and +",
-        "+ and x"
+        "+ and ÷",
+        "÷ and ×",
+        "– and ÷",
+        "+ and ×"
       ],
       "optionImages": null,
-      "richOptions": null,
+      "richOptions": [
+        {
+          "text": "+ and ÷",
+          "imageUrl": null,
+          "id": "A",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "+ and ÷",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        },
+        {
+          "text": "÷ and ×",
+          "imageUrl": null,
+          "id": "B",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "÷ and ×",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        },
+        {
+          "text": "– and ÷",
+          "imageUrl": null,
+          "id": "C",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "– and ÷",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        },
+        {
+          "text": "+ and ×",
+          "imageUrl": null,
+          "id": "D",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "+ and ×",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        }
+      ],
       "correctAnswer": "B",
       "correctAnswerIndex": 1,
       "explanation": "The official answer key provided by Staff Selection Commission is Option (B).",
@@ -2249,11 +2314,11 @@
       "questionNumber": 42,
       "sectionId": "reasoning",
       "sectionName": "General Intelligence & Reasoning",
-      "questionText": "JIKGI is related to OPLN in a certain way based on the English alphabetical order. In the same way. QRNP is related to VWSU. Which of the following is NOKM related to, following the same logic?",
+      "questionText": "JKGI is related to OPLN in a certain way based on the English alphabetical order. In the same way, QRNP is related to VWSU. Which of the following is NOKM related to, following the same logic?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "JIKGI is related to OPLN in a certain way based on the English alphabetical order. In the same way. QRNP is related to VWSU. Which of the following is NOKM related to, following the same logic?",
+          "content": "JKGI is related to OPLN in a certain way based on the English alphabetical order. In the same way, QRNP is related to VWSU. Which of the following is NOKM related to, following the same logic?",
           "confidence": "VERIFIED"
         }
       ],
@@ -2757,16 +2822,16 @@
         "image"
       ],
       "options": [
-        "8",
-        "A",
-        "A",
-        "A"
+        "[Option A figure — see source paper]",
+        "[Option B figure — see source paper]",
+        "[Option C figure — see source paper]",
+        "[Option D figure — see source paper]"
       ],
       "optionImages": null,
       "richOptions": null,
       "correctAnswer": "C",
       "correctAnswerIndex": 2,
-      "explanation": "The official answer key provided by Staff Selection Commission is Option (C).",
+      "explanation": "The official answer key provided by Staff Selection Commission is Option (C). Note: Options are graphical figures in the official source PDF; option images are not yet attached.",
       "diagramUrl": "/exam-assets/ssc/chsl/2023/ssc-chsl-2023-03aug-s4/q50_diag.jpeg",
       "diagramUrls": [
         "/exam-assets/ssc/chsl/2023/ssc-chsl-2023-03aug-s4/q50_diag.jpeg"
@@ -2785,7 +2850,7 @@
       "shift": "Shift 4",
       "tier": "Tier 1",
       "language": "English",
-      "verificationStatus": "VERIFIED",
+      "verificationStatus": "REVIEW_REQUIRED",
       "topic": "Logical Reasoning",
       "topicMetadata": {
         "primaryTopicId": "logical_reasoning",
@@ -3330,7 +3395,7 @@
         "4",
         "6",
         "5",
-        "S"
+        "3"
       ],
       "optionImages": null,
       "richOptions": null,
@@ -3415,11 +3480,11 @@
       "questionNumber": 63,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "If (a+b+c) + 0, then (a +b +c) (a? + b? + c7 — ab — be — ca) is equal to:",
+      "questionText": "If $(a + b + c) \\neq 0$, then $(a + b + c)(a^2 + b^2 + c^2 - ab - bc - ca)$ is equal to:",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "If (a+b+c) + 0, then (a +b +c) (a? + b? + c7 — ab — be — ca) is equal to:",
+          "content": "If $(a + b + c) \\neq 0$, then $(a + b + c)(a^2 + b^2 + c^2 - ab - bc - ca)$ is equal to:",
           "confidence": "VERIFIED"
         }
       ],
@@ -3837,11 +3902,11 @@
       "questionNumber": 71,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "If cosec8 = 1 =, find the value of cot?6.",
+      "questionText": "If $\\operatorname{cosec}\\theta = 1\\frac{7}{22}$, find the value of $\\cot^2\\theta$.",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "If cosec8 = 1 =, find the value of cot?6.",
+          "content": "If $\\operatorname{cosec}\\theta = 1\\frac{7}{22}$, find the value of $\\cot^2\\theta$.",
           "confidence": "VERIFIED"
         }
       ],
@@ -3887,11 +3952,11 @@
       "questionNumber": 72,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "lfx? = 270 +y? andx = (6+ y), then what is the value of (x + y)? (given thatx > 0 andy > 0)",
+      "questionText": "If $x^3 = 270 + y^3$ and $x = (6 + y)$, then what is the value of $(x + y)$? (given that $x > 0$ and $y > 0$)",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "lfx? = 270 +y? andx = (6+ y), then what is the value of (x + y)? (given thatx > 0 andy > 0)",
+          "content": "If $x^3 = 270 + y^3$ and $x = (6 + y)$, then what is the value of $(x + y)$? (given that $x > 0$ and $y > 0$)",
           "confidence": "VERIFIED"
         }
       ],

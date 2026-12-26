@@ -3071,11 +3071,11 @@
       "questionNumber": 25,
       "sectionId": "ce1_core",
       "sectionName": "Civil Engineering (Session 1)",
-      "questionText": "The following function is defined over the interval [-𝐿, 𝐿]:\n\n𝑓(𝑥) = 𝑝𝑥^{4} + 𝑞𝑥^{5}.\n\nIf it is expressed as a Fourier series,\n\n𝑓(𝑥) = 𝑎_{0} + \\sum {𝑎_{𝑛}sin (𝜋𝑥 𝑛=1 \\infty 𝐿) + 𝑏_{𝑛}cos (𝜋𝑥 𝐿)} ,\n\nwhich options amongst the following are true?",
+      "questionText": "The following function is defined over the interval $[-L, L]$:\n\n$$f(x) = px^4 + qx^5$$\n\nIf it is expressed as a Fourier series,\n\n$$f(x) = a_0 + \\sum_{n=1}^{\\infty} \\left\\{a_n \\sin\\left(\\frac{\\pi x}{L}\\right) + b_n \\cos\\left(\\frac{\\pi x}{L}\\right)\\right\\},$$\n\nwhich options amongst the following are true?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "The following function is defined over the interval [-𝐿, 𝐿]:\n\n𝑓(𝑥) = 𝑝𝑥^{4} + 𝑞𝑥^{5}.\n\nIf it is expressed as a Fourier series,\n\n𝑓(𝑥) = 𝑎_{0} + \\sum {𝑎_{𝑛}sin (𝜋𝑥 𝑛=1 \\infty 𝐿) + 𝑏_{𝑛}cos (𝜋𝑥 𝐿)} ,\n\nwhich options amongst the following are true?",
+          "content": "The following function is defined over the interval $[-L, L]$:\n\n$$f(x) = px^4 + qx^5$$\n\nIf it is expressed as a Fourier series,\n\n$$f(x) = a_0 + \\sum_{n=1}^{\\infty} \\left\\{a_n \\sin\\left(\\frac{\\pi x}{L}\\right) + b_n \\cos\\left(\\frac{\\pi x}{L}\\right)\\right\\},$$\n\nwhich options amongst the following are true?",
           "confidence": "VERIFIED"
         }
       ],
@@ -3085,10 +3085,10 @@
       "confidence": "VERIFIED",
       "questionType": "MSQ",
       "options": [
-        "",
-        "\\(𝑎_{𝑛}, 𝑛= 1, 2, ⋯, \\infty depend on 𝑞\\)",
-        "\\(𝑏_{𝑛}, 𝑛= 1, 2, ⋯, \\infty depend on 𝑝\\)",
-        ""
+        "\\(a_n, n = 1, 2, \\cdots, \\infty\\) depend on \\(p\\)",
+        "\\(a_n, n = 1, 2, \\cdots, \\infty\\) depend on \\(q\\)",
+        "\\(b_n, n = 1, 2, \\cdots, \\infty\\) depend on \\(p\\)",
+        "\\(b_n, n = 1, 2, \\cdots, \\infty\\) depend on \\(q\\)"
       ],
       "optionImages": [
         null,
@@ -3099,56 +3099,66 @@
       "richOptions": [
         {
           "id": "A",
-          "text": "",
+          "text": "\\(a_n, n = 1, 2, \\cdots, \\infty\\) depend on \\(p\\)",
           "imageUrl": null,
-          "contentBlocks": null,
-          "contentTypes": null
-        },
-        {
-          "id": "B",
-          "text": "\\(𝑎_{𝑛}, 𝑛= 1, 2, ⋯, \\infty depend on 𝑞\\)",
-          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
           "contentBlocks": [
             {
-              "type": "math",
-              "latex": "𝑎_{𝑛}, 𝑛= 1, 2, ⋯, \\infty depend on 𝑞",
-              "content": "\\(𝑎_{𝑛}, 𝑛= 1, 2, ⋯, \\infty depend on 𝑞\\)",
+              "type": "text",
+              "content": "\\(a_n, n = 1, 2, \\cdots, \\infty\\) depend on \\(p\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "math"
+            "text"
+          ]
+        },
+        {
+          "id": "B",
+          "text": "\\(a_n, n = 1, 2, \\cdots, \\infty\\) depend on \\(q\\)",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "\\(a_n, n = 1, 2, \\cdots, \\infty\\) depend on \\(q\\)",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
           ]
         },
         {
           "id": "C",
-          "text": "\\(𝑏_{𝑛}, 𝑛= 1, 2, ⋯, \\infty depend on 𝑝\\)",
+          "text": "\\(b_n, n = 1, 2, \\cdots, \\infty\\) depend on \\(p\\)",
           "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
           "contentBlocks": [
             {
-              "type": "math",
-              "latex": "𝑏_{𝑛}, 𝑛= 1, 2, ⋯, \\infty depend on 𝑝",
-              "content": "\\(𝑏_{𝑛}, 𝑛= 1, 2, ⋯, \\infty depend on 𝑝\\)",
+              "type": "text",
+              "content": "\\(b_n, n = 1, 2, \\cdots, \\infty\\) depend on \\(p\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "math"
+            "text"
           ]
         },
         {
           "id": "D",
-          "text": "",
-          "imageUrl": "/exam-assets/gate/2023/ce-1/q25_opt_d.png",
+          "text": "\\(b_n, n = 1, 2, \\cdots, \\infty\\) depend on \\(q\\)",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
           "contentBlocks": [
             {
-              "type": "image",
-              "assetUrl": "/exam-assets/gate/2023/ce-1/q25_opt_d.png",
+              "type": "text",
+              "content": "\\(b_n, n = 1, 2, \\cdots, \\infty\\) depend on \\(q\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "image"
+            "text"
           ]
         }
       ],
@@ -6351,11 +6361,11 @@
       "questionNumber": 56,
       "sectionId": "ce1_core",
       "sectionName": "Civil Engineering (Session 1)",
-      "questionText": "A soil having the average properties, bulk unit weight = 19 kN/m^{3}; angle of internal friction = 25 and cohesion = 15 kPa, is being formed on a rock slope existing at an inclination of 35 with the horizontal. The critical height (in m) of the soil formation up to which it would be stable without any failure is (round off to one decimal place).\n\n[Assume the soil is being formed parallel to the rock bedding plane and there is no ground water effect.]",
+      "questionText": "A soil having the average properties, bulk unit weight = 19 kN/m^{3}; angle of internal friction = 25° and cohesion = 15 kPa, is being formed on a rock slope existing at an inclination of 35° with the horizontal. The critical height (in m) of the soil formation up to which it would be stable without any failure is (round off to one decimal place).\n\n[Assume the soil is being formed parallel to the rock bedding plane and there is no ground water effect.]",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "A soil having the average properties, bulk unit weight = 19 kN/m^{3}; angle of internal friction = 25 and cohesion = 15 kPa, is being formed on a rock slope existing at an inclination of 35 with the horizontal. The critical height (in m) of the soil formation up to which it would be stable without any failure is (round off to one decimal place).\n\n[Assume the soil is being formed parallel to the rock bedding plane and there is no ground water effect.]",
+          "content": "A soil having the average properties, bulk unit weight = 19 kN/m^{3}; angle of internal friction = 25° and cohesion = 15 kPa, is being formed on a rock slope existing at an inclination of 35° with the horizontal. The critical height (in m) of the soil formation up to which it would be stable without any failure is (round off to one decimal place).\n\n[Assume the soil is being formed parallel to the rock bedding plane and there is no ground water effect.]",
           "confidence": "VERIFIED"
         }
       ],
@@ -6821,11 +6831,11 @@
       "questionNumber": 63,
       "sectionId": "ce1_core",
       "sectionName": "Civil Engineering (Session 1)",
-      "questionText": "A flocculator tank has a volume of 2800 m^{3.}The temperature of water in the tank is 15C, and the average velocity gradient maintained in the tank is 100/s. The temperature of water is reduced to 5C, but all other operating conditions including the power input are maintained as the same. The decrease in the average velocity gradient (in %) due to the reduction in water temperature is (round off to nearest integer).\n\n[Consider dynamic viscosity of water at 15C and 5C as 1.139 \\times 10^{-3} N-s/m^{2} and 518 \\times 10^{-3} N-s/m^{2}, respectively]",
+      "questionText": "A flocculator tank has a volume of 2800 m^{3.}The temperature of water in the tank is 15°C, and the average velocity gradient maintained in the tank is 100/s. The temperature of water is reduced to 5°C, but all other operating conditions including the power input are maintained as the same. The decrease in the average velocity gradient (in %) due to the reduction in water temperature is (round off to nearest integer).\n\n[Consider dynamic viscosity of water at 15°C and 5°C as 1.139 \\times 10^{-3} N-s/m^{2} and 518 \\times 10^{-3} N-s/m^{2}, respectively]",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "A flocculator tank has a volume of 2800 m^{3.}The temperature of water in the tank is 15C, and the average velocity gradient maintained in the tank is 100/s. The temperature of water is reduced to 5C, but all other operating conditions including the power input are maintained as the same. The decrease in the average velocity gradient (in %) due to the reduction in water temperature is (round off to nearest integer).\n\n[Consider dynamic viscosity of water at 15C and 5C as 1.139 \\times 10^{-3} N-s/m^{2} and 518 \\times 10^{-3} N-s/m^{2}, respectively]",
+          "content": "A flocculator tank has a volume of 2800 m^{3.}The temperature of water in the tank is 15°C, and the average velocity gradient maintained in the tank is 100/s. The temperature of water is reduced to 5°C, but all other operating conditions including the power input are maintained as the same. The decrease in the average velocity gradient (in %) due to the reduction in water temperature is (round off to nearest integer).\n\n[Consider dynamic viscosity of water at 15°C and 5°C as 1.139 \\times 10^{-3} N-s/m^{2} and 518 \\times 10^{-3} N-s/m^{2}, respectively]",
           "confidence": "VERIFIED"
         }
       ],

@@ -46,13 +46,15 @@ import { supabaseService } from './services/supabase';
 import { staffService } from './services/staffService';
 import { ExamService } from './services/examService';
 import { ExamSessionService } from './services/examSessionService';
+import { TimerAccommodationMode } from './services/exam/sectionalTimerPolicy';
 import { TopicPracticeCloudSync } from './services/practice/topicPracticeCloudSync';
 import { TopicPracticeService } from './services/practice/topicPracticeService';
 import { TopicClassificationStore } from './services/taxonomy/topicClassificationStore';
 import { getAllRegisteredTaxonomies } from './services/taxonomy/topicTaxonomy';
 import { clearDynamicPracticePapers } from './data/exams/catalog';
 import { ClassroomService } from './services/classroomService';
-import { ingestionService } from './services/ingestion/ingestionService';
+const getIngestionService = async () =>
+  (await import('./services/ingestion/ingestionService')).ingestionService;
 import { isIngestionError } from './types/ingestionErrors';
 import { CandidateApiClient } from './services/uadue/delivery/candidateApiClient';
 import { HttpCandidateDeliveryAdapter } from './services/uadue/delivery/httpCandidateDeliveryAdapter';
@@ -191,10 +193,9 @@ export const App: React.FC = () => {
 
   // Competitive Exams State
   const [selectedExamId, setSelectedExamId] = useState<string>('ssc-chsl');
-  const [activeExamPaper, setActiveExamPaper] = useState<ExamPaper | null>(() => {
-    return ExamService.getPaperById('ssc-chsl-2025-13nov-s2') || null;
-  });
+  const [activeExamPaper, setActiveExamPaper] = useState<ExamPaper | null>(null);
   const [activeExamSession, setActiveExamSession] = useState<ExamTestSession | null>(null);
+  const [activeTimerMode, setActiveTimerMode] = useState<TimerAccommodationMode>('standard');
   const [userActiveSessions, setUserActiveSessions] = useState<ExamTestSession[]>([]);
   const [topicPracticeInitialState, setTopicPracticeInitialState] = useState<{
     examId?: string;
@@ -353,6 +354,10 @@ export const App: React.FC = () => {
 
     // Subscribe to auth state changes (OAuth redirects, session refreshes, account switching, sign-out)
     const unsubscribeAuth = supabaseService.onAuthStateChange((user, event) => {
+      // Skip INITIAL_SESSION because checkAuthSession() already handles initial boot hydration
+      if (event === 'INITIAL_SESSION') {
+        return;
+      }
       if (event === 'PASSWORD_RECOVERY') {
         setIsPasswordRecoveryMode(true);
       }
@@ -417,7 +422,7 @@ export const App: React.FC = () => {
       if (isAuthenticated && profile.uid) {
         TopicPracticeCloudSync.flushPendingCloudSync(profile.uid, { forceRetry: true }).catch(() => {});
       }
-      TopicPracticeCloudSync.hydrateVerifiedClassificationsRemote()
+      TopicPracticeCloudSync.hydrateVerifiedClassificationsRemote(undefined, { force: true })
         .then((res) => {
           if (res.applied > 0) TopicPracticeService.clearIndexCache();
         })
@@ -427,8 +432,13 @@ export const App: React.FC = () => {
     return () => window.removeEventListener('online', handleOnline);
   }, [isAuthenticated, profile.uid]);
 
-  // Refresh active sessions on route changes to 'home'
+  // Refresh active sessions on subsequent route transitions back to 'home' (skip redundant initial mount call)
+  const hasMountedHomeRef = React.useRef(false);
   useEffect(() => {
+    if (!hasMountedHomeRef.current) {
+      hasMountedHomeRef.current = true;
+      return;
+    }
     if (currentRoute === 'home') {
       refreshUserActiveSessions();
     }
@@ -660,7 +670,7 @@ export const App: React.FC = () => {
     navigateTo('processing');
 
     try {
-      const res = await ingestionService.ingest('PDF', {
+      const res = await (await getIngestionService()).ingest('PDF', {
         file,
         fileName,
         byteSize: file.size,
@@ -698,7 +708,7 @@ export const App: React.FC = () => {
     navigateTo('processing');
 
     try {
-      const { report, ingestionResult } = await ingestionService.ingestPairedSources(
+      const { report, ingestionResult } = await (await getIngestionService()).ingestPairedSources(
         {
           questionPaper: data.questionPaperFile
             ? {
@@ -772,7 +782,7 @@ export const App: React.FC = () => {
     navigateTo('processing');
 
     try {
-      const res = await ingestionService.ingest(isPdf ? 'PDF' : 'Image', {
+      const res = await (await getIngestionService()).ingest(isPdf ? 'PDF' : 'Image', {
         base64Data: base64,
         mimeType,
         fileName,
@@ -803,7 +813,7 @@ export const App: React.FC = () => {
 
     try {
       const buffer = await file.arrayBuffer();
-      const res = await ingestionService.ingest('Docx', {
+      const res = await (await getIngestionService()).ingest('Docx', {
         arrayBuffer: buffer,
         fileName,
         fileType: file.type,
@@ -832,7 +842,7 @@ export const App: React.FC = () => {
     navigateTo('processing');
 
     try {
-      const res = await ingestionService.ingest(
+      const res = await (await getIngestionService()).ingest(
         'Topic',
         { topic, difficulty, count },
         { requestedCount: count, difficulty: difficulty as any }
@@ -861,7 +871,7 @@ export const App: React.FC = () => {
     navigateTo('processing');
 
     try {
-      const res = await ingestionService.ingest('WebUrl', { url });
+      const res = await (await getIngestionService()).ingest('WebUrl', { url });
 
       if (res.warnings && res.warnings.length > 0) {
         showToast(res.warnings[0], 'info');
@@ -886,7 +896,7 @@ export const App: React.FC = () => {
     navigateTo('processing');
 
     try {
-      const res = await ingestionService.ingest('YouTube', { url });
+      const res = await (await getIngestionService()).ingest('YouTube', { url });
 
       if (res.warnings && res.warnings.length > 0) {
         showToast(res.warnings[0], 'info');
@@ -917,7 +927,7 @@ export const App: React.FC = () => {
 
     try {
       const cameraInput = typeof payload === 'string' ? { base64Data: payload } : payload;
-      const res = await ingestionService.ingest('Camera', cameraInput);
+      const res = await (await getIngestionService()).ingest('Camera', cameraInput);
 
       if (res.warnings && res.warnings.length > 0) {
         showToast(res.warnings[0], 'info');
@@ -950,7 +960,7 @@ export const App: React.FC = () => {
 
     try {
       const audioInput = typeof payload === 'string' ? { transcript: payload } : payload;
-      const res = await ingestionService.ingest('Audio', audioInput);
+      const res = await (await getIngestionService()).ingest('Audio', audioInput);
 
       if (res.warnings && res.warnings.length > 0) {
         showToast(res.warnings[0], 'info');
@@ -971,7 +981,7 @@ export const App: React.FC = () => {
 
   const handleJsonSubmit = async (jsonText: string) => {
     try {
-      const res = await ingestionService.ingest('Json', { jsonText });
+      const res = await (await getIngestionService()).ingest('Json', { jsonText });
 
       if (res.warnings && res.warnings.length > 0) {
         showToast(res.warnings[0], 'info');
@@ -1295,7 +1305,7 @@ export const App: React.FC = () => {
               setTopicPracticeInitialState({ examId });
               navigateTo('topic_practice');
             }}
-            onStartPaper={(paper) => {
+            onStartPaper={(paper, options) => {
               const isAuth = Boolean(
                 (paper as any).isPresentationOnly ||
                 (paper as any).deliveryMode === 'AUTHORITATIVE'
@@ -1307,6 +1317,7 @@ export const App: React.FC = () => {
                 );
                 return;
               }
+              setActiveTimerMode(options?.timerMode || 'standard');
               setActiveExamPaper(paper);
               setActiveExamSession(null);
               navigateTo('exam_player');
@@ -1326,6 +1337,7 @@ export const App: React.FC = () => {
               navigateTo('explore_exam');
             }}
             onStartTest={(paper) => {
+              setActiveTimerMode('standard');
               setActiveExamPaper(paper);
               setActiveExamSession(null);
               navigateTo('exam_player');
@@ -1337,6 +1349,7 @@ export const App: React.FC = () => {
           <GateDaPrepContainer
             userId={profile.uid}
             onStartTest={(paper) => {
+              setActiveTimerMode('standard');
               setActiveExamPaper(paper);
               setActiveExamSession(null);
               navigateTo('exam_player');
@@ -1349,6 +1362,7 @@ export const App: React.FC = () => {
           <CompetitiveExamPlayerScreen
             paper={activeExamPaper}
             initialSession={activeExamSession}
+            timerMode={activeTimerMode}
             userId={profile.uid}
             user={profile}
             deliveryApiClient={deliveryApiClient}

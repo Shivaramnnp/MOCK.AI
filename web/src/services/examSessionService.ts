@@ -7,6 +7,11 @@ import {
   ExamResultSummary,
 } from '../types';
 import { supabaseService } from './supabase';
+import {
+  TimerAccommodationMode,
+  getSectionDurationSeconds,
+  resolveExamTimerPlan,
+} from './exam/sectionalTimerPolicy';
 
 const ACTIVE_LEGACY_KEY = 'mockai_active_exam_session';
 const USER_SESSIONS_PREFIX = 'mockai_user_sessions_';
@@ -133,10 +138,21 @@ export class ExamSessionService {
    * Local session is saved synchronously (0ms UI latency).
    * Remote session creation is staggered with randomized jitter (1s - 15s) to avoid 10,000 RPS burst.
    */
-  static createSession(paper: ExamPaper | ExamPresentationPaper, userId: string = 'guest'): ExamTestSession {
+  static createSession(
+    paper: ExamPaper | ExamPresentationPaper,
+    userId: string = 'guest',
+    options?: { timerMode?: TimerAccommodationMode }
+  ): ExamTestSession {
     const isUntimed = Boolean((paper as any).isUntimed);
+    const examTimerPlan = isUntimed
+      ? null
+      : resolveExamTimerPlan(paper, options?.timerMode || 'standard');
+    const sectionalPlan =
+      examTimerPlan?.kind === 'sectional_locked' ? examTimerPlan : null;
     const durationMinutes = isUntimed
       ? 0
+      : examTimerPlan
+      ? examTimerPlan.totalMinutes
       : Number.isFinite(paper.durationMinutes) && paper.durationMinutes > 0
       ? paper.durationMinutes
       : 60;
@@ -144,10 +160,15 @@ export class ExamSessionService {
     const now = Date.now();
     // Untimed practice sessions do not expire on a short timer (7-day safety TTL)
     const expiresAt = isUntimed ? now + 7 * 24 * 60 * 60 * 1000 : now + durationSeconds * 1000;
+    const initialSectionIndex = 0;
+    const initialSectionStart = sectionalPlan?.sections[0]?.startIndex ?? 0;
+    const initialSectionDuration = sectionalPlan
+      ? getSectionDurationSeconds(sectionalPlan, 0)
+      : undefined;
     const initialStatuses: Record<number, QuestionAttemptStatus> = {};
 
     for (let i = 0; i < paper.questions.length; i++) {
-      initialStatuses[i] = i === 0 ? 'NOT_ANSWERED' : 'NOT_VISITED';
+      initialStatuses[i] = i === initialSectionStart ? 'NOT_ANSWERED' : 'NOT_VISITED';
     }
 
     const session: ExamTestSession = {
@@ -169,13 +190,30 @@ export class ExamSessionService {
       timeRemainingSeconds: durationSeconds,
       elapsedSeconds: 0,
       isUntimed,
+      ...(sectionalPlan && initialSectionDuration !== undefined
+        ? {
+            timerMode: sectionalPlan.mode,
+            sectionalTimerEnabled: true,
+            activeSectionIndex: initialSectionIndex,
+            lockedSectionIds: [],
+            sectionStartedAt: now,
+            sectionDurationSeconds: initialSectionDuration,
+            sectionTimeRemainingSeconds: initialSectionDuration,
+            sectionExpiresAt: now + initialSectionDuration * 1000,
+          }
+        : examTimerPlan
+        ? {
+            timerMode: examTimerPlan.mode,
+            sectionalTimerEnabled: false,
+          }
+        : {}),
       userAnswers: {},
       userMsqAnswers: {},
       userNatAnswers: {},
       userDescriptiveAnswers: {},
       questionStatuses: initialStatuses,
-      currentQuestionIndex: 0,
-      currentSectionId: paper.sections[0]?.id || 'english',
+      currentQuestionIndex: initialSectionStart,
+      currentSectionId: sectionalPlan?.sections[0]?.sectionId || paper.sections[0]?.id || 'english',
       version: 1,
     };
 
@@ -227,6 +265,31 @@ export class ExamSessionService {
 
     const remaining = Math.max(0, Math.floor((expiresAt - now) / 1000));
     return Number.isFinite(remaining) ? remaining : 0;
+  }
+
+  /**
+   * Authoritative calculation of remaining seconds for the currently active locked section.
+   */
+  static calculateSectionRemainingSeconds(session: ExamTestSession): number {
+    if (!session.sectionalTimerEnabled) {
+      return this.calculateRemainingSeconds(session);
+    }
+    const maxSec = Number.isFinite(session.sectionDurationSeconds) && (session.sectionDurationSeconds || 0) > 0
+      ? Math.floor(session.sectionDurationSeconds!)
+      : Number.MAX_SAFE_INTEGER;
+    if (session.status === 'SUBMITTED' || session.status === 'COMPLETED' || session.status === 'PAUSED') {
+      return Number.isFinite(session.sectionTimeRemainingSeconds)
+        ? Math.max(0, Math.min(maxSec, Math.floor(session.sectionTimeRemainingSeconds!)))
+        : 0;
+    }
+    const secExpiresAt = Number(session.sectionExpiresAt);
+    if (!Number.isFinite(secExpiresAt) || secExpiresAt <= 0) {
+      return Number.isFinite(session.sectionTimeRemainingSeconds)
+        ? Math.max(0, Math.min(maxSec, Math.floor(session.sectionTimeRemainingSeconds!)))
+        : 0;
+    }
+    const remaining = Math.max(0, Math.floor((secExpiresAt - Date.now()) / 1000));
+    return Number.isFinite(remaining) ? Math.min(maxSec, remaining) : 0;
   }
 
   /**
@@ -567,11 +630,15 @@ export class ExamSessionService {
     await this.flushAutosave();
 
     const remainingSecs = this.calculateRemainingSeconds(session);
+    const sectionRemainingSecs = session.sectionalTimerEnabled
+      ? this.calculateSectionRemainingSeconds(session)
+      : undefined;
     const pausedSession: ExamTestSession = {
       ...session,
       status: 'PAUSED',
       lastSavedAt: Date.now(),
       timeRemainingSeconds: remainingSecs,
+      ...(sectionRemainingSecs !== undefined ? { sectionTimeRemainingSeconds: sectionRemainingSecs } : {}),
       version: (session.version || 1) + 1,
     };
 
@@ -612,12 +679,26 @@ export class ExamSessionService {
     }
 
     const now = Date.now();
+    const shouldResetSectionClock =
+      session.sectionalTimerEnabled &&
+      !isUntimedSession &&
+      (session.status === 'PAUSED' || !session.sectionExpiresAt || !Number.isFinite(Number(session.sectionExpiresAt)));
+    const secRemaining = shouldResetSectionClock
+      ? this.calculateSectionRemainingSeconds(session)
+      : undefined;
     const resumed: ExamTestSession = {
       ...session,
       status: 'IN_PROGRESS',
       isUntimed: isUntimedSession,
       timeRemainingSeconds: remaining,
       expiresAt: isUntimedSession ? now + 7 * 24 * 60 * 60 * 1000 : now + remaining * 1000,
+      ...(secRemaining !== undefined
+        ? {
+            sectionTimeRemainingSeconds: secRemaining,
+            sectionExpiresAt: now + secRemaining * 1000,
+            sectionStartedAt: now,
+          }
+        : {}),
       lastSavedAt: now,
       version: (session.version || 1) + 1,
     };

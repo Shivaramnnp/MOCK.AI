@@ -42,7 +42,7 @@ export type SupportedStateEntranceExamId =
   | 'ap-eapcet'
   | 'tg-eapcet';
 
-export type EcetBranchCode = 'cse' | 'ece' | 'eee' | 'mech' | 'civil';
+export type EcetBranchCode = EcetBranchMeta['code'];
 
 export interface EcetEapcetSourceInput {
   bytes?: Uint8Array | ArrayBuffer;
@@ -132,6 +132,15 @@ export function resolveEcetBranchMeta(rawBranch?: string): EcetBranchMeta {
     mech: 'mech',
     ce: 'civil',
     civil: 'civil',
+    age: 'age',
+    bsc: 'bsc',
+    bsm: 'bsm',
+    cer: 'cer',
+    che: 'che',
+    eie: 'eie',
+    met: 'met',
+    min: 'min',
+    phm: 'phm',
   };
   const code = aliasMap[norm];
   const matched = ECET_BRANCHES.find((b) => b.code === code);
@@ -210,6 +219,15 @@ function detectSectionHeading(text: string, isEcet: boolean, branchMeta?: EcetBr
       eee: /\b(?:EEE|ELECTRICAL\s*(?:AND|&)\s*ELECTRONICS(?:\s*ENGINEERING)?)\b/i,
       mech: /\b(?:MECH|MECHANICAL(?:\s*ENGINEERING)?)\b/i,
       civil: /\b(?:CIVIL(?:\s*ENGINEERING)?)\b/i,
+      age: /\b(?:AGE|AGRICULTURAL(?:\s*ENGINEERING)?)\b/i,
+      bsc: /\b(?:BSC|B\.?SC\.?\s*MATHEMATICS)\b/i,
+      bsm: /\b(?:BSM|B\.?SC\.?\s*MATHEMATICS)\b/i,
+      cer: /\b(?:CER|CERAMIC(?:\s*TECHNOLOGY)?)\b/i,
+      che: /\b(?:CHE|CHEMICAL(?:\s*ENGINEERING)?)\b/i,
+      eie: /\b(?:EIE|ELECTRONICS\s*(?:AND|&)\s*INSTRUMENTATION(?:\s*ENGINEERING)?)\b/i,
+      met: /\b(?:MET|METALLURGICAL(?:\s*ENGINEERING)?)\b/i,
+      min: /\b(?:MIN|MINING(?:\s*ENGINEERING)?)\b/i,
+      phm: /\b(?:PHM|PHARMACY|PHARMACEUTICS)\b/i,
     };
     if (
       /^(?:PART|SECTION|SUBJECT)\s*[-–:]?\s*(?:[IVX1-4]+|CORE)?/i.test(clean) &&

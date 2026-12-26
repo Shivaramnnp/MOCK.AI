@@ -545,11 +545,11 @@
       "questionNumber": 5,
       "sectionId": "ga",
       "sectionName": "General Aptitude",
-      "questionText": "The symbols , , , and are to be filled, one in each box, as shown below.\n\nThe rules for filling in the four symbols are as follows.\n\n1) Every row and every column must contain each of the four symbols. 2) Every 2 \\times 2 square delineated by bold lines must contain each of the four symbols.\n\nWhich symbol will occupy the box marked with ' ' in the partially filled figure?",
+      "questionText": "The symbols $\\bigcirc$, $*$, $\\triangle$, and $\\square$ are to be filled, one in each box, as shown below.\n\nThe rules for filling in the four symbols are as follows.\n\n1) Every row and every column must contain each of the four symbols.\n2) Every $2 \\times 2$ square delineated by bold lines must contain each of the four symbols.\n\nWhich symbol will occupy the box marked with '?' in the partially filled figure?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "The symbols , , , and are to be filled, one in each box, as shown below.\n\nThe rules for filling in the four symbols are as follows.\n\n1) Every row and every column must contain each of the four symbols. 2) Every 2 \\times 2 square delineated by bold lines must contain each of the four symbols.\n\nWhich symbol will occupy the box marked with ' ' in the partially filled figure?",
+          "content": "The symbols $\\bigcirc$, $*$, $\\triangle$, and $\\square$ are to be filled, one in each box, as shown below.\n\nThe rules for filling in the four symbols are as follows.\n\n1) Every row and every column must contain each of the four symbols.\n2) Every $2 \\times 2$ square delineated by bold lines must contain each of the four symbols.\n\nWhich symbol will occupy the box marked with '?' in the partially filled figure?",
           "confidence": "VERIFIED"
         },
         {
@@ -565,40 +565,72 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "",
-        "",
-        "",
-        ""
+        "○",
+        "*",
+        "△",
+        "□"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "",
+          "text": "○",
           "imageUrl": null,
-          "contentBlocks": null,
-          "contentTypes": null
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "○",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
         },
         {
           "id": "B",
-          "text": "",
+          "text": "*",
           "imageUrl": null,
-          "contentBlocks": null,
-          "contentTypes": null
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "*",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
         },
         {
           "id": "C",
-          "text": "",
+          "text": "△",
           "imageUrl": null,
-          "contentBlocks": null,
-          "contentTypes": null
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "△",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
         },
         {
           "id": "D",
-          "text": "",
+          "text": "□",
           "imageUrl": null,
-          "contentBlocks": null,
-          "contentTypes": null
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "□",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
         }
       ],
       "correctAnswer": "B",

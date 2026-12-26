@@ -28,7 +28,12 @@ import {
   StaffDefectStatus,
   ReportDefectParams,
 } from '../types';
-import { EXAM_PAPERS_MAP, COMPETITIVE_EXAMS_CATALOG } from '../data/exams/catalog';
+import {
+  EXAM_PAPERS_MAP,
+  PAPER_MANIFEST,
+  COMPETITIVE_EXAMS_CATALOG,
+  ensurePaperLoaded,
+} from '../data/exams/catalog';
 import {
   TopicClassificationStore,
   StaffClassificationAuditEntry,
@@ -74,6 +79,7 @@ export function canResetAllPaperTesting(email?: string | null): boolean {
 
 class StaffService {
   private authCache: Map<string, { status: StaffAuthStatus; timestamp: number }> = new Map();
+  private inFlightAuthChecks: Map<string, Promise<StaffAuthStatus>> = new Map();
   private readonly CACHE_TTL_MS = 60 * 1000; // 1 minute cache
 
   /**
@@ -85,10 +91,15 @@ class StaffService {
       return { isStaff: false, role: null, permissions: [] };
     }
 
-    // Check memory cache
+    // Check memory cache (includes negative results so non-staff users stop re-probing)
     const cached = this.authCache.get(userId);
     if (cached && Date.now() - cached.timestamp < this.CACHE_TTL_MS) {
       return cached.status;
+    }
+
+    const inFlight = this.inFlightAuthChecks.get(userId);
+    if (inFlight) {
+      return inFlight;
     }
 
     const client = supabaseService.getClient();
@@ -96,6 +107,7 @@ class StaffService {
       return { isStaff: false, role: null, permissions: [] };
     }
 
+    const checkPromise = (async (): Promise<StaffAuthStatus> => {
     try {
       const { data, error } = await client.rpc('get_staff_auth_status', {
         p_user_id: userId,
@@ -159,11 +171,21 @@ class StaffService {
         return status;
       }
 
-      return { isStaff: false, role: null, permissions: [] };
+      const nonStaffStatus: StaffAuthStatus = { isStaff: false, role: null, permissions: [] };
+      this.authCache.set(userId, { status: nonStaffStatus, timestamp: Date.now() });
+      return nonStaffStatus;
     } catch (err) {
       console.warn('[StaffService] Staff auth check fallback:', err);
-      return { isStaff: false, role: null, permissions: [] };
+      const nonStaffStatus: StaffAuthStatus = { isStaff: false, role: null, permissions: [] };
+      this.authCache.set(userId, { status: nonStaffStatus, timestamp: Date.now() });
+      return nonStaffStatus;
     }
+    })().finally(() => {
+      this.inFlightAuthChecks.delete(userId);
+    });
+
+    this.inFlightAuthChecks.set(userId, checkPromise);
+    return checkPromise;
   }
 
   /**
@@ -204,8 +226,10 @@ class StaffService {
   clearAuthCache(userId?: string) {
     if (userId) {
       this.authCache.delete(userId);
+      this.inFlightAuthChecks.delete(userId);
     } else {
       this.authCache.clear();
+      this.inFlightAuthChecks.clear();
     }
   }
 
@@ -710,31 +734,52 @@ class StaffService {
    * Get all papers eligible for staff testing with aggregated metrics.
    */
   async getStaffTestingSummaries(search?: string, statusFilter?: string): Promise<StaffPaperTestingSummary[]> {
-    const papers = Object.values(EXAM_PAPERS_MAP);
     const sessions = this.getAllLocalTestingSessions();
     const defects = this.getAllLocalDefects();
 
-    const summaries: StaffPaperTestingSummary[] = papers.map((paper) => {
-      const exam = COMPETITIVE_EXAMS_CATALOG.find((e) => e.id === paper.examId);
-      const session = sessions.find((s) => s.paperId === paper.id);
-      const paperDefects = defects.filter((d) => d.paperId === paper.id);
-      const unresolvedDefects = paperDefects.filter(
-        (d) => d.status !== 'approved' && d.status !== 'rejected'
-      );
+    // Index exams, sessions, and defects in O(N + M) Maps instead of O(N*M) linear scans
+    const examNameMap = new Map<string, string>();
+    for (const exam of COMPETITIVE_EXAMS_CATALOG) {
+      examNameMap.set(exam.id, exam.name);
+    }
 
-      const totalQuestions = paper.questions?.length || 0;
+    const sessionByPaper = new Map<string, StaffPaperTestingSession>();
+    for (const s of sessions) {
+      const existing = sessionByPaper.get(s.paperId);
+      if (!existing || (s.updatedAt && (!existing.updatedAt || s.updatedAt > existing.updatedAt))) {
+        sessionByPaper.set(s.paperId, s);
+      }
+    }
+
+    const defectCountsByPaper = new Map<string, { total: number; unresolved: number }>();
+    for (const d of defects) {
+      const entry = defectCountsByPaper.get(d.paperId) || { total: 0, unresolved: 0 };
+      entry.total++;
+      if (d.status !== 'approved' && d.status !== 'rejected') {
+        entry.unresolved++;
+      }
+      defectCountsByPaper.set(d.paperId, entry);
+    }
+
+    const summaries: StaffPaperTestingSummary[] = PAPER_MANIFEST.map((meta) => {
+      const session = sessionByPaper.get(meta.id);
+      const defectStats = defectCountsByPaper.get(meta.id) || { total: 0, unresolved: 0 };
+
+      const loadedPaper = EXAM_PAPERS_MAP[meta.id];
+      const totalQuestions = loadedPaper?.questions?.length || meta.totalQuestions || 0;
       const testedQuestions = session?.testedCount || 0;
-      let unclassifiedQuestions = 0;
-      if (Array.isArray(paper.questions)) {
-        for (const q of paper.questions) {
-          if (evaluateQuestionClassificationEligibility(q, paper, paper.examId).isStrictlyUnclassified) {
+      let unclassifiedQuestions = meta.unclassifiedCount ?? 0;
+      if (loadedPaper && Array.isArray(loadedPaper.questions)) {
+        unclassifiedQuestions = 0;
+        for (const q of loadedPaper.questions) {
+          if (evaluateQuestionClassificationEligibility(q, loadedPaper, loadedPaper.examId).isStrictlyUnclassified) {
             unclassifiedQuestions++;
           }
         }
       }
       let status: StaffPaperTestingSummary['status'] = 'NOT_STARTED';
 
-      if (unresolvedDefects.length > 0) {
+      if (defectStats.unresolved > 0) {
         status = 'HAS_DEFECTS';
       } else if (testedQuestions >= totalQuestions && totalQuestions > 0) {
         status = 'COMPLETED';
@@ -743,14 +788,14 @@ class StaffService {
       }
 
       return {
-        paperId: paper.id,
-        paperName: paper.title || paper.examName || paper.id,
-        examId: paper.examId,
-        examName: exam?.name || paper.examName || paper.examId.toUpperCase(),
+        paperId: meta.id,
+        paperName: meta.title || meta.examName || meta.id,
+        examId: meta.examId,
+        examName: examNameMap.get(meta.examId) || meta.examName || meta.examId.toUpperCase(),
         totalQuestions,
         testedQuestions,
-        reportedDefects: paperDefects.length,
-        unresolvedDefects: unresolvedDefects.length,
+        reportedDefects: defectStats.total,
+        unresolvedDefects: defectStats.unresolved,
         unclassifiedQuestions,
         status,
         lastTestedAt: session?.updatedAt,
@@ -849,7 +894,7 @@ class StaffService {
       return localExisting;
     }
 
-    const paper = EXAM_PAPERS_MAP[paperId];
+    const paper = EXAM_PAPERS_MAP[paperId] || (await ensurePaperLoaded(paperId));
     const initialSession: StaffPaperTestingSession = {
       sessionId: `sess_${paperId}_${staffId}`,
       paperId,
@@ -1353,7 +1398,9 @@ class StaffService {
     }
 
     // 3. Resolve previous classification provenance for audit trail & concurrency guard
-    const paper = params.paperId ? EXAM_PAPERS_MAP[params.paperId] : undefined;
+    const paper = params.paperId
+      ? EXAM_PAPERS_MAP[params.paperId] || (await ensurePaperLoaded(params.paperId))
+      : undefined;
     const question = paper?.questions?.find((q) => q.id === params.questionId);
     const prevEval = question
       ? evaluateQuestionClassificationEligibility(question, paper, paper?.examId)

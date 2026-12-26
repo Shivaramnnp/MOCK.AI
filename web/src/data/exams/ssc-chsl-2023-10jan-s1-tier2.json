@@ -1306,11 +1306,11 @@
       "questionNumber": 25,
       "sectionId": "quant",
       "sectionName": "Mathematical Abilities",
-      "questionText": "Simplify : (\\/¥343) x (/¥2i6) .",
+      "questionText": "Simplify : $\\left(\\sqrt[3]{\\sqrt[3]{343}}\\right)^3 \\times \\left(\\sqrt[3]{\\sqrt[3]{216}}\\right)^3$.",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Simplify : (\\/¥343) x (/¥2i6) .",
+          "content": "Simplify : $\\left(\\sqrt[3]{\\sqrt[3]{343}}\\right)^3 \\times \\left(\\sqrt[3]{\\sqrt[3]{216}}\\right)^3$.",
           "confidence": "VERIFIED"
         }
       ],
@@ -1320,11 +1320,78 @@
       "options": [
         "56",
         "42",
-        "42",
-        "423"
+        "$\\sqrt[3]{42}$",
+        "$42^3$"
       ],
       "optionImages": null,
-      "richOptions": null,
+      "richOptions": [
+        {
+          "text": "56",
+          "imageUrl": null,
+          "id": "A",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "56",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        },
+        {
+          "text": "42",
+          "imageUrl": null,
+          "id": "B",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "42",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        },
+        {
+          "text": "$\\sqrt[3]{42}$",
+          "imageUrl": null,
+          "id": "C",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "math",
+              "latex": "\\sqrt[3]{42}",
+              "content": "$\\sqrt[3]{42}$",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "math"
+          ]
+        },
+        {
+          "text": "$42^3$",
+          "imageUrl": null,
+          "id": "D",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "math",
+              "latex": "42^3",
+              "content": "$42^3$",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "math"
+          ]
+        }
+      ],
       "correctAnswer": "B",
       "correctAnswerIndex": 1,
       "explanation": "The official answer key provided by Staff Selection Commission is Option (B).",
@@ -2078,11 +2145,11 @@
       "questionNumber": 38,
       "sectionId": "reasoning",
       "sectionName": "General Intelligence & Reasoning",
-      "questionText": "What will come in place of ‘?’ in the following equation, if ‘+’ and ‘–‘ are interchanged\nand ‘×’ and ‘÷’ are interchanged?\n163 ÷ 5 + 147 × 7 − 19 = ?",
+      "questionText": "What will come in the place of the question mark (?) in the following equation, if ‘+’ and ‘–’ are interchanged and ‘×’ and ‘÷’ are interchanged?\n163 ÷ 5 + 147 × 7 – 19 = ?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "What will come in place of ‘?’ in the following equation, if ‘+’ and ‘–‘ are interchanged\nand ‘×’ and ‘÷’ are interchanged?\n163 ÷ 5 + 147 × 7 − 19 = ?",
+          "content": "What will come in the place of the question mark (?) in the following equation, if ‘+’ and ‘–’ are interchanged and ‘×’ and ‘÷’ are interchanged?\n163 ÷ 5 + 147 × 7 – 19 = ?",
           "confidence": "VERIFIED"
         }
       ],
@@ -2924,11 +2991,11 @@
       "questionNumber": 51,
       "sectionId": "reasoning",
       "sectionName": "General Intelligence & Reasoning",
-      "questionText": "What will come in place of ‘?’ in the following equation, if ‘+’ and ‘–‘ are interchanged\nand ‘×’ and ‘÷’ are interchanged?\n617 ÷ 3 − 84 + 515 × 5 = ?",
+      "questionText": "What will come in the place of the question mark (?) in the following equation, if ‘+’ and ‘–’ are interchanged and ‘×’ and ‘÷’ are interchanged?\n617 ÷ 3 – 84 + 515 × 5 = ?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "What will come in place of ‘?’ in the following equation, if ‘+’ and ‘–‘ are interchanged\nand ‘×’ and ‘÷’ are interchanged?\n617 ÷ 3 − 84 + 515 × 5 = ?",
+          "content": "What will come in the place of the question mark (?) in the following equation, if ‘+’ and ‘–’ are interchanged and ‘×’ and ‘÷’ are interchanged?\n617 ÷ 3 – 84 + 515 × 5 = ?",
           "confidence": "VERIFIED"
         }
       ],

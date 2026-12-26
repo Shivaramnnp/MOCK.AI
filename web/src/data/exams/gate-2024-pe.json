@@ -3102,72 +3102,80 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "Foldage = (1 2 \\(\\frac{intervalspacing}{shotintervalspacing}\\)",
-        "Foldage = (1 2) (number of geophones)( \\(\\frac{shotintervalspacing}{geophoneinterval}\\)",
-        "Foldage = (1 2) (number of shots)( \\(\\frac{shotintervalspacing}{geophoneinterval}\\)",
-        "Foldage = (1 2 \\(\\frac{intervalspacing}{shotintervalspacing}\\)"
+        "\\(\\mathrm{Foldage} = \\left(\\frac{1}{2}\\right)(\\text{number of geophones})\\left(\\frac{\\text{geophone interval spacing}}{\\text{shot interval spacing}}\\right)\\)",
+        "\\(\\mathrm{Foldage} = \\left(\\frac{1}{2}\\right)(\\text{number of geophones})\\left(\\frac{\\text{shot interval spacing}}{\\text{geophone interval spacing}}\\right)\\)",
+        "\\(\\mathrm{Foldage} = \\left(\\frac{1}{2}\\right)(\\text{number of shots})\\left(\\frac{\\text{shot interval spacing}}{\\text{geophone interval spacing}}\\right)\\)",
+        "\\(\\mathrm{Foldage} = \\left(\\frac{1}{2}\\right)(\\text{number of shots})\\left(\\frac{\\text{geophone interval spacing}}{\\text{shot interval spacing}}\\right)\\)"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "Foldage = (1 2 \\(\\frac{intervalspacing}{shotintervalspacing}\\)",
+          "text": "\\(\\mathrm{Foldage} = \\left(\\frac{1}{2}\\right)(\\text{number of geophones})\\left(\\frac{\\text{geophone interval spacing}}{\\text{shot interval spacing}}\\right)\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "text",
-              "content": "Foldage = (1 2 \\(\\frac{intervalspacing}{shotintervalspacing}\\)",
+              "type": "math",
+              "latex": "\\mathrm{Foldage} = \\left(\\frac{1}{2}\\right)(\\text{number of geophones})\\left(\\frac{\\text{geophone interval spacing}}{\\text{shot interval spacing}}\\right)",
+              "content": "\\(\\mathrm{Foldage} = \\left(\\frac{1}{2}\\right)(\\text{number of geophones})\\left(\\frac{\\text{geophone interval spacing}}{\\text{shot interval spacing}}\\right)\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "text"
-          ]
+            "math"
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "B",
-          "text": "Foldage = (1 2) (number of geophones)( \\(\\frac{shotintervalspacing}{geophoneinterval}\\)",
+          "text": "\\(\\mathrm{Foldage} = \\left(\\frac{1}{2}\\right)(\\text{number of geophones})\\left(\\frac{\\text{shot interval spacing}}{\\text{geophone interval spacing}}\\right)\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "text",
-              "content": "Foldage = (1 2) (number of geophones)( \\(\\frac{shotintervalspacing}{geophoneinterval}\\)",
+              "type": "math",
+              "latex": "\\mathrm{Foldage} = \\left(\\frac{1}{2}\\right)(\\text{number of geophones})\\left(\\frac{\\text{shot interval spacing}}{\\text{geophone interval spacing}}\\right)",
+              "content": "\\(\\mathrm{Foldage} = \\left(\\frac{1}{2}\\right)(\\text{number of geophones})\\left(\\frac{\\text{shot interval spacing}}{\\text{geophone interval spacing}}\\right)\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "text"
-          ]
+            "math"
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "C",
-          "text": "Foldage = (1 2) (number of shots)( \\(\\frac{shotintervalspacing}{geophoneinterval}\\)",
+          "text": "\\(\\mathrm{Foldage} = \\left(\\frac{1}{2}\\right)(\\text{number of shots})\\left(\\frac{\\text{shot interval spacing}}{\\text{geophone interval spacing}}\\right)\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "text",
-              "content": "Foldage = (1 2) (number of shots)( \\(\\frac{shotintervalspacing}{geophoneinterval}\\)",
+              "type": "math",
+              "latex": "\\mathrm{Foldage} = \\left(\\frac{1}{2}\\right)(\\text{number of shots})\\left(\\frac{\\text{shot interval spacing}}{\\text{geophone interval spacing}}\\right)",
+              "content": "\\(\\mathrm{Foldage} = \\left(\\frac{1}{2}\\right)(\\text{number of shots})\\left(\\frac{\\text{shot interval spacing}}{\\text{geophone interval spacing}}\\right)\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "text"
-          ]
+            "math"
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "D",
-          "text": "Foldage = (1 2 \\(\\frac{intervalspacing}{shotintervalspacing}\\)",
+          "text": "\\(\\mathrm{Foldage} = \\left(\\frac{1}{2}\\right)(\\text{number of shots})\\left(\\frac{\\text{geophone interval spacing}}{\\text{shot interval spacing}}\\right)\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "text",
-              "content": "Foldage = (1 2 \\(\\frac{intervalspacing}{shotintervalspacing}\\)",
+              "type": "math",
+              "latex": "\\mathrm{Foldage} = \\left(\\frac{1}{2}\\right)(\\text{number of shots})\\left(\\frac{\\text{geophone interval spacing}}{\\text{shot interval spacing}}\\right)",
+              "content": "\\(\\mathrm{Foldage} = \\left(\\frac{1}{2}\\right)(\\text{number of shots})\\left(\\frac{\\text{geophone interval spacing}}{\\text{shot interval spacing}}\\right)\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "text"
-          ]
+            "math"
+          ],
+          "displayMode": "TEXT_ONLY"
         }
       ],
       "correctAnswer": "A",
@@ -3204,7 +3212,8 @@
         "confidence": 0.5,
         "reviewNotes": "Section fallback for Petroleum Engineering"
       },
-      "topic": "Petroleum Exploration"
+      "topic": "Petroleum Exploration",
+      "verificationStatus": "VERIFIED"
     },
     {
       "id": "gate-2024-pe-q26",
@@ -3457,11 +3466,11 @@
       "questionNumber": 28,
       "sectionId": "pe_core",
       "sectionName": "Petroleum Engineering",
-      "questionText": "\\(\\frac{1}{\\sqrt{2}\\}) 0 \\(\\frac{1}{\\sqrt{2}\\}) For the given matrix 𝑄= [ 1 , which of the following statements is/are - \\(\\frac{1}{\\sqrt{2}\\}) 0 \\(\\frac{1}{\\sqrt{2}\\}) true?",
+      "questionText": "\\(\\frac{1}{\\sqrt{2}}\\) 0 \\(\\frac{1}{\\sqrt{2}}\\) For the given matrix 𝑄= [ 1 , which of the following statements is/are - \\(\\frac{1}{\\sqrt{2}}\\) 0 \\(\\frac{1}{\\sqrt{2}}\\) true?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "\\(\\frac{1}{\\sqrt{2}\\}) 0 \\(\\frac{1}{\\sqrt{2}\\}) For the given matrix 𝑄= [ 1 , which of the following statements is/are - \\(\\frac{1}{\\sqrt{2}\\}) 0 \\(\\frac{1}{\\sqrt{2}\\}) true?",
+          "content": "\\(\\frac{1}{\\sqrt{2}}\\) 0 \\(\\frac{1}{\\sqrt{2}}\\) For the given matrix 𝑄= [ 1 , which of the following statements is/are - \\(\\frac{1}{\\sqrt{2}}\\) 0 \\(\\frac{1}{\\sqrt{2}}\\) true?",
           "confidence": "VERIFIED"
         }
       ],

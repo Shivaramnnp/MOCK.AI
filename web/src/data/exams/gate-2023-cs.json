@@ -3766,11 +3766,11 @@
       "questionNumber": 31,
       "sectionId": "cs_core",
       "sectionName": "Computer Science & Information Technology",
-      "questionText": "The value of the definite integral 3 2 1 4x^{2}y -z^{3} dz dy dx -3 -2 -1 is . (Rounded oﬀto the nearest integer)",
+      "questionText": "The value of the definite integral 3 2 1 4x^{2}y -z^{3} dz dy dx -3 -2 -1 is . (Rounded offto the nearest integer)",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "The value of the definite integral 3 2 1 4x^{2}y -z^{3} dz dy dx -3 -2 -1 is . (Rounded oﬀto the nearest integer)",
+          "content": "The value of the definite integral 3 2 1 4x^{2}y -z^{3} dz dy dx -3 -2 -1 is . (Rounded offto the nearest integer)",
           "confidence": "VERIFIED"
         }
       ],
@@ -3886,11 +3886,11 @@
       "questionNumber": 33,
       "sectionId": "cs_core",
       "sectionName": "Computer Science & Information Technology",
-      "questionText": "Consider a 3-stage pipelined processor having a delay of 10 ns (nanoseconds), 20 ns, and 14 ns, for the first, second, and the third stages, respectively. Assume that there is no other delay and the processor does not suﬀer from any pipeline hazards. Also assume that one instruction is fetched every cycle.\n\nThe total execution time for executing 100 instructions on this processor is ns.",
+      "questionText": "Consider a 3-stage pipelined processor having a delay of 10 ns (nanoseconds), 20 ns, and 14 ns, for the first, second, and the third stages, respectively. Assume that there is no other delay and the processor does not suffer from any pipeline hazards. Also assume that one instruction is fetched every cycle.\n\nThe total execution time for executing 100 instructions on this processor is ns.",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Consider a 3-stage pipelined processor having a delay of 10 ns (nanoseconds), 20 ns, and 14 ns, for the first, second, and the third stages, respectively. Assume that there is no other delay and the processor does not suﬀer from any pipeline hazards. Also assume that one instruction is fetched every cycle.\n\nThe total execution time for executing 100 instructions on this processor is ns.",
+          "content": "Consider a 3-stage pipelined processor having a delay of 10 ns (nanoseconds), 20 ns, and 14 ns, for the first, second, and the third stages, respectively. Assume that there is no other delay and the processor does not suffer from any pipeline hazards. Also assume that one instruction is fetched every cycle.\n\nThe total execution time for executing 100 instructions on this processor is ns.",
           "confidence": "VERIFIED"
         }
       ],
@@ -3946,11 +3946,11 @@
       "questionNumber": 34,
       "sectionId": "cs_core",
       "sectionName": "Computer Science & Information Technology",
-      "questionText": "A keyboard connected to a computer is used at a rate of 1 keystroke per second. The computer system polls the keyboard every 10 ms (milli seconds) to check for a keystroke and consumes 100 μs (micro seconds) for each poll. If it is determined after polling that a key has been pressed, the system consumes an additional 200 μs to process the keystroke. Let T_{1} denote the fraction of a second spent in polling and processing a keystroke.\n\nIn an alternative implementation, the system uses interrupts instead of polling. An interrupt is raised for every keystroke. It takes a total of 1 ms for servicing an interrupt and processing a keystroke. Let T_{2} denote the fraction of a second spent in servicing the interrupt and processing a keystroke. The ratio \\(\\frac{T^{1}}{T^{2}}\\) is . (Rounded oﬀto one decimal place)",
+      "questionText": "A keyboard connected to a computer is used at a rate of 1 keystroke per second. The computer system polls the keyboard every 10 ms (milli seconds) to check for a keystroke and consumes 100 μs (micro seconds) for each poll. If it is determined after polling that a key has been pressed, the system consumes an additional 200 μs to process the keystroke. Let T_{1} denote the fraction of a second spent in polling and processing a keystroke.\n\nIn an alternative implementation, the system uses interrupts instead of polling. An interrupt is raised for every keystroke. It takes a total of 1 ms for servicing an interrupt and processing a keystroke. Let T_{2} denote the fraction of a second spent in servicing the interrupt and processing a keystroke. The ratio \\(\\frac{T^{1}}{T^{2}}\\) is . (Rounded offto one decimal place)",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "A keyboard connected to a computer is used at a rate of 1 keystroke per second. The computer system polls the keyboard every 10 ms (milli seconds) to check for a keystroke and consumes 100 μs (micro seconds) for each poll. If it is determined after polling that a key has been pressed, the system consumes an additional 200 μs to process the keystroke. Let T_{1} denote the fraction of a second spent in polling and processing a keystroke.\n\nIn an alternative implementation, the system uses interrupts instead of polling. An interrupt is raised for every keystroke. It takes a total of 1 ms for servicing an interrupt and processing a keystroke. Let T_{2} denote the fraction of a second spent in servicing the interrupt and processing a keystroke. The ratio \\(\\frac{T^{1}}{T^{2}}\\) is . (Rounded oﬀto one decimal place)",
+          "content": "A keyboard connected to a computer is used at a rate of 1 keystroke per second. The computer system polls the keyboard every 10 ms (milli seconds) to check for a keystroke and consumes 100 μs (micro seconds) for each poll. If it is determined after polling that a key has been pressed, the system consumes an additional 200 μs to process the keystroke. Let T_{1} denote the fraction of a second spent in polling and processing a keystroke.\n\nIn an alternative implementation, the system uses interrupts instead of polling. An interrupt is raised for every keystroke. It takes a total of 1 ms for servicing an interrupt and processing a keystroke. Let T_{2} denote the fraction of a second spent in servicing the interrupt and processing a keystroke. The ratio \\(\\frac{T^{1}}{T^{2}}\\) is . (Rounded offto one decimal place)",
           "confidence": "VERIFIED"
         }
       ],
@@ -6831,11 +6831,11 @@
       "questionNumber": 60,
       "sectionId": "cs_core",
       "sectionName": "Computer Science & Information Technology",
-      "questionText": "Consider the syntax directed translation given by the following grammar and se- mantic rules. Here N, I, F and B are non-terminals. N is the starting non-terminal, and #, 0 and 1 are lexical tokens corresponding to input letters \"#\", \"0\" and \"1\", respectively. X.val denotes the synthesized attribute (a numeric value) associated with a non-terminal X. I_{1} and F_{1} denote occurrences of I and F on the right h and side of a production, respectively. For the tokens 0 and 1, 0.val = 0 and 1.val = 1. N → I # F N.val = I.val + F.val I → I_{1} B I.val = (2 I_{1}.val) + B.val I → B I.val = B.val F → B F_{1} F.val = ^{1} _{2}(B.val + F_{1}.val) F → B F.val = ^{1} _{2}B.val B → 0 B.val = 0.val B → 1 B.val = 1.val The value computed by the translation scheme for the input string\n\n10#011\n\nis . (Rounded oﬀto three decimal places)",
+      "questionText": "Consider the syntax directed translation given by the following grammar and se- mantic rules. Here N, I, F and B are non-terminals. N is the starting non-terminal, and #, 0 and 1 are lexical tokens corresponding to input letters \"#\", \"0\" and \"1\", respectively. X.val denotes the synthesized attribute (a numeric value) associated with a non-terminal X. I_{1} and F_{1} denote occurrences of I and F on the right h and side of a production, respectively. For the tokens 0 and 1, 0.val = 0 and 1.val = 1. N → I # F N.val = I.val + F.val I → I_{1} B I.val = (2 I_{1}.val) + B.val I → B I.val = B.val F → B F_{1} F.val = ^{1} _{2}(B.val + F_{1}.val) F → B F.val = ^{1} _{2}B.val B → 0 B.val = 0.val B → 1 B.val = 1.val The value computed by the translation scheme for the input string\n\n10#011\n\nis . (Rounded offto three decimal places)",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Consider the syntax directed translation given by the following grammar and se- mantic rules. Here N, I, F and B are non-terminals. N is the starting non-terminal, and #, 0 and 1 are lexical tokens corresponding to input letters \"#\", \"0\" and \"1\", respectively. X.val denotes the synthesized attribute (a numeric value) associated with a non-terminal X. I_{1} and F_{1} denote occurrences of I and F on the right h and side of a production, respectively. For the tokens 0 and 1, 0.val = 0 and 1.val = 1. N → I # F N.val = I.val + F.val I → I_{1} B I.val = (2 I_{1}.val) + B.val I → B I.val = B.val F → B F_{1} F.val = ^{1} _{2}(B.val + F_{1}.val) F → B F.val = ^{1} _{2}B.val B → 0 B.val = 0.val B → 1 B.val = 1.val The value computed by the translation scheme for the input string\n\n10#011\n\nis . (Rounded oﬀto three decimal places)",
+          "content": "Consider the syntax directed translation given by the following grammar and se- mantic rules. Here N, I, F and B are non-terminals. N is the starting non-terminal, and #, 0 and 1 are lexical tokens corresponding to input letters \"#\", \"0\" and \"1\", respectively. X.val denotes the synthesized attribute (a numeric value) associated with a non-terminal X. I_{1} and F_{1} denote occurrences of I and F on the right h and side of a production, respectively. For the tokens 0 and 1, 0.val = 0 and 1.val = 1. N → I # F N.val = I.val + F.val I → I_{1} B I.val = (2 I_{1}.val) + B.val I → B I.val = B.val F → B F_{1} F.val = ^{1} _{2}(B.val + F_{1}.val) F → B F.val = ^{1} _{2}B.val B → 0 B.val = 0.val B → 1 B.val = 1.val The value computed by the translation scheme for the input string\n\n10#011\n\nis . (Rounded offto three decimal places)",
           "confidence": "VERIFIED"
         }
       ],
@@ -6891,7 +6891,7 @@
       "questionNumber": 61,
       "sectionId": "cs_core",
       "sectionName": "Computer Science & Information Technology",
-      "questionText": "Consider the following table named Student in a relational database. The primary key of this table is rollNum. Student\n\n| rollNum | name | gender | marks |\n| :--- | :--- | :--- | :--- |\n| 1 | Naman | M | 62 |\n| 2 | Aliya | F | 70 |\n| 3 | Aliya | F | 80 |\n| 4 | James | M | 82 |\n| 5 | Swati | F | 65 |\n\nThe SQL query below is executed on this database. SELECT * FROM Student WHERE gender = ‘F’ AND marks > 65; The number of rows returned by the query is . CS Page 57 of 83",
+      "questionText": "Consider the following table named Student in a relational database. The primary key of this table is rollNum. Student\n\n| rollNum | name | gender | marks |\n| :--- | :--- | :--- | :--- |\n| 1 | Naman | M | 62 |\n| 2 | Aliya | F | 70 |\n| 3 | Aliya | F | 80 |\n| 4 | James | M | 82 |\n| 5 | Swati | F | 65 |\n\nThe SQL query below is executed on this database. SELECT * FROM Student WHERE gender = ‘F’ AND marks > 65; The number of rows returned by the query is .",
       "contentBlocks": [
         {
           "type": "text",
@@ -7187,7 +7187,7 @@
       "questionNumber": 65,
       "sectionId": "cs_core",
       "sectionName": "Computer Science & Information Technology",
-      "questionText": "The forwarding table of a router is shown below.\n\n| Subnet Number | Subnet Mask | Interface ID |\n| :--- | :--- | :--- |\n| 200.150.0.0 | 255.255.0.0 | 1 |\n| 200.150.64.0 | 255.255.224.0 | 2 |\n| 200.150.68.0 | 255.255.255.0 | 3 |\n| 200.150.68.64 | 255.255.255.224 | 4 |\n| Default | 0 |\n\nA packet addressed to a destination address 200.150.68.118 arrives at the router. It will be forwarded to the interface with ID . CS Page 62 of 83",
+      "questionText": "The forwarding table of a router is shown below.\n\n| Subnet Number | Subnet Mask | Interface ID |\n| :--- | :--- | :--- |\n| 200.150.0.0 | 255.255.0.0 | 1 |\n| 200.150.64.0 | 255.255.224.0 | 2 |\n| 200.150.68.0 | 255.255.255.0 | 3 |\n| 200.150.68.64 | 255.255.255.224 | 4 |\n| Default | 0 |\n\nA packet addressed to a destination address 200.150.68.118 arrives at the router. It will be forwarded to the interface with ID .",
       "contentBlocks": [
         {
           "type": "text",

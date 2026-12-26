@@ -119,21 +119,41 @@ describe('AP/TG ECET & AP/TG EAPCET Integration + UADUE Ingestion Bridge', () =>
       expect(tgEapcet.defaultPattern.totalMarks).toBe(160);
     });
 
-    it('configures all 5 ECET core engineering branches (CSE, ECE, EEE, MECH, CIVIL) and taxonomies', () => {
-      expect(ECET_BRANCHES.map((b) => b.code)).toEqual(['cse', 'ece', 'eee', 'mech', 'civil']);
+    it('configures all 14 ECET branches (with dedicated CSE/ECE/EEE/MECH/CIVIL core taxonomies)', () => {
+      expect(ECET_BRANCHES.map((b) => b.code)).toEqual([
+        'cse',
+        'ece',
+        'eee',
+        'mech',
+        'civil',
+        'age',
+        'cer',
+        'che',
+        'eie',
+        'met',
+        'min',
+        'bsc',
+        'bsm',
+        'phm',
+      ]);
 
+      const coreFive = new Set(['cse', 'ece', 'eee', 'mech', 'civil']);
       for (const examId of ['ap-ecet', 'tg-ecet']) {
         const disciplines = getDisciplinesForExamination(examId);
-        expect(disciplines.length).toBe(6); // 5 branches + All Branches
+        expect(disciplines.length).toBe(ECET_BRANCHES.length + 1); // 14 branches + All Branches
         for (const branch of ECET_BRANCHES) {
           const tax = getExamTaxonomy(`${examId}-${branch.code}`);
           expect(tax).not.toBeNull();
-          expect(tax!.subjects.map((s) => s.id)).toEqual([
-            'mathematics',
-            'physics',
-            'chemistry',
-            branch.subjectId,
-          ]);
+          if (coreFive.has(branch.code)) {
+            expect(tax!.subjects.map((s) => s.id)).toEqual([
+              'mathematics',
+              'physics',
+              'chemistry',
+              branch.subjectId,
+            ]);
+          } else {
+            expect(tax!.subjects.length).toBeGreaterThanOrEqual(3);
+          }
         }
       }
 

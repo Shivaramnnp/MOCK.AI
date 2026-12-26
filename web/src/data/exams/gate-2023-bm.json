@@ -811,75 +811,80 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "\\(f ( ) x = x ^{2}2 x -\\)",
-        "\\(f ( ) x = x ^{.}2 x -\\)",
-        "f ( ) x = x 2 x -",
-        "\\(f ( ) x = x ^{.}2 x -\\)"
+        "\\(f(x) = x^2 2^{-|x|}\\)",
+        "\\(f(x) = x 2^{-|x|}\\)",
+        "\\(f(x) = |x| 2^{-x}\\)",
+        "\\(f(x) = x 2^{-x}\\)"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "\\(f ( ) x = x ^{2}2 x -\\)",
+          "text": "\\(f(x) = x^2 2^{-|x|}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "f ( ) x = x ^{2}2 x -",
-              "content": "\\(f ( ) x = x ^{2}2 x -\\)",
+              "latex": "f(x) = x^2 2^{-|x|}",
+              "content": "\\(f(x) = x^2 2^{-|x|}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "math"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "B",
-          "text": "\\(f ( ) x = x ^{.}2 x -\\)",
+          "text": "\\(f(x) = x 2^{-|x|}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "f ( ) x = x ^{.}2 x -",
-              "content": "\\(f ( ) x = x ^{.}2 x -\\)",
+              "latex": "f(x) = x 2^{-|x|}",
+              "content": "\\(f(x) = x 2^{-|x|}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "math"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "C",
-          "text": "f ( ) x = x 2 x -",
-          "imageUrl": null,
-          "contentBlocks": [
-            {
-              "type": "text",
-              "content": "f ( ) x = x 2 x -",
-              "confidence": "VERIFIED"
-            }
-          ],
-          "contentTypes": [
-            "text"
-          ]
-        },
-        {
-          "id": "D",
-          "text": "\\(f ( ) x = x ^{.}2 x -\\)",
+          "text": "\\(f(x) = |x| 2^{-x}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "f ( ) x = x ^{.}2 x -",
-              "content": "\\(f ( ) x = x ^{.}2 x -\\)",
+              "latex": "f(x) = |x| 2^{-x}",
+              "content": "\\(f(x) = |x| 2^{-x}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "math"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
+        },
+        {
+          "id": "D",
+          "text": "\\(f(x) = x 2^{-x}\\)",
+          "imageUrl": null,
+          "contentBlocks": [
+            {
+              "type": "math",
+              "latex": "f(x) = x 2^{-x}",
+              "content": "\\(f(x) = x 2^{-x}\\)",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "math"
+          ],
+          "displayMode": "TEXT_ONLY"
         }
       ],
       "correctAnswer": "A",
@@ -918,7 +923,8 @@
         "confidence": 0.7,
         "reviewNotes": "Automated classification: GATE General Aptitude syllabus"
       },
-      "topic": "Verbal Aptitude"
+      "topic": "Verbal Aptitude",
+      "verificationStatus": "VERIFIED"
     },
     {
       "id": "gate-2023-bm-q8",
@@ -2814,72 +2820,76 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "50 200",
-        "50 200",
-        "50 200",
-        "50 200"
+        "[Option A figure — see source paper]",
+        "[Option B figure — see source paper]",
+        "[Option C figure — see source paper]",
+        "[Option D figure — see source paper]"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "50 200",
+          "text": "[Option A figure — see source paper]",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "50 200",
+              "content": "[Option A figure — see source paper]",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "B",
-          "text": "50 200",
+          "text": "[Option B figure — see source paper]",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "50 200",
+              "content": "[Option B figure — see source paper]",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "C",
-          "text": "50 200",
+          "text": "[Option C figure — see source paper]",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "50 200",
+              "content": "[Option C figure — see source paper]",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "D",
-          "text": "50 200",
+          "text": "[Option D figure — see source paper]",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "50 200",
+              "content": "[Option D figure — see source paper]",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         }
       ],
       "correctAnswer": "B",
@@ -2890,7 +2900,7 @@
       "answerRange": null,
       "answerRanges": null,
       "isMta": false,
-      "explanation": "The official answer key provided by IIT Kanpur is Option (B).",
+      "explanation": "The official answer key provided by IIT Kanpur is Option (B). Note: Options are graphical figures in the official source PDF; option images are not yet attached.",
       "diagramUrl": "/exam-assets/gate/2023/bm/q23_diag.png",
       "diagramUrls": [
         "/exam-assets/gate/2023/bm/q23_diag.png"
@@ -2918,7 +2928,8 @@
         "confidence": 0.65,
         "reviewNotes": "Tentative match to Biomedical Engineering section"
       },
-      "topic": "Medical Instrumentation"
+      "topic": "Medical Instrumentation",
+      "verificationStatus": "REVIEW_REQUIRED"
     },
     {
       "id": "gate-2023-bm-q24",

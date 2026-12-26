@@ -1,4 +1,4 @@
-import { EXAM_PAPERS_MAP } from '../data/exams/catalog';
+import { EXAM_PAPERS_MAP, PAPER_MANIFEST_MAP, ensureAllPapersLoaded } from '../data/exams/catalog';
 import katex from 'katex';
 
 export interface AuditIssue {
@@ -61,7 +61,7 @@ async function verifyImageExists(url: string, timeoutMs: number = 3000): Promise
 
 export async function auditAllPapers(options: { checkImages?: boolean; concurrency?: number } = {}): Promise<AuditReport> {
   const { checkImages = true, concurrency = 25 } = options;
-  const papers = Object.values(EXAM_PAPERS_MAP);
+  const papers = await ensureAllPapersLoaded();
   const issues: AuditIssue[] = [];
 
   // Step 1: Collect structural issues and asset URLs
@@ -282,5 +282,5 @@ export async function auditAllPapers(options: { checkImages?: boolean; concurren
 if (typeof window !== 'undefined') {
   (window as any).__AUDIT_ALL_PAPERS__ = auditAllPapers;
   (window as any).__GET_PAPER__ = (id: string) => EXAM_PAPERS_MAP[id];
-  (window as any).__GET_ALL_PAPER_IDS__ = () => Object.keys(EXAM_PAPERS_MAP);
+  (window as any).__GET_ALL_PAPER_IDS__ = () => Object.keys(PAPER_MANIFEST_MAP);
 }

@@ -1945,21 +1945,21 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "- Re( )s ",
-        "Re( ) s  10",
-        "Re( ) s  1",
-        "1  Re( ) s  10"
+        "-∞< Re( )s <∞",
+        "Re( ) s ≥ 10",
+        "Re( ) s ≤ 1",
+        "1 ≤ Re( ) s ≤ 10"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "- Re( )s ",
+          "text": "-∞< Re( )s <∞",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "- Re( )s ",
+              "content": "-∞< Re( )s <∞",
               "confidence": "VERIFIED"
             }
           ],
@@ -1969,12 +1969,12 @@
         },
         {
           "id": "B",
-          "text": "Re( ) s  10",
+          "text": "Re( ) s ≥ 10",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "Re( ) s  10",
+              "content": "Re( ) s ≥ 10",
               "confidence": "VERIFIED"
             }
           ],
@@ -1984,12 +1984,12 @@
         },
         {
           "id": "C",
-          "text": "Re( ) s  1",
+          "text": "Re( ) s ≤ 1",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "Re( ) s  1",
+              "content": "Re( ) s ≤ 1",
               "confidence": "VERIFIED"
             }
           ],
@@ -1999,12 +1999,12 @@
         },
         {
           "id": "D",
-          "text": "1  Re( ) s  10",
+          "text": "1 ≤ Re( ) s ≤ 10",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "1  Re( ) s  10",
+              "content": "1 ≤ Re( ) s ≤ 10",
               "confidence": "VERIFIED"
             }
           ],
@@ -2459,76 +2459,80 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "\\(\\frac{𝐺(𝑠)}{1+2𝐺(𝑠)}\\)",
-        "\\(\\frac{𝐺(𝑠)}{1+2𝐺(𝑠)}\\)",
-        "\\(\\frac{𝐺(𝑠)}{1-2𝐺(𝑠)}\\)",
-        "\\(\\frac{𝐺(𝑠)}{1-2𝐺(𝑠)}\\)"
+        "\\(\\frac{G(s)}{1 + 2G(s)}\\)",
+        "\\(-\\frac{G(s)}{1 + 2G(s)}\\)",
+        "\\(\\frac{G(s)}{1 - 2G(s)}\\)",
+        "\\(-\\frac{G(s)}{1 - 2G(s)}\\)"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "\\(\\frac{𝐺(𝑠)}{1+2𝐺(𝑠)}\\)",
+          "text": "\\(\\frac{G(s)}{1 + 2G(s)}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "\\frac{𝐺(𝑠)}{1+2𝐺(𝑠)}",
-              "content": "\\(\\frac{𝐺(𝑠)}{1+2𝐺(𝑠)}\\)",
+              "latex": "\\frac{G(s)}{1 + 2G(s)}",
+              "content": "\\(\\frac{G(s)}{1 + 2G(s)}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "math"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "B",
-          "text": "\\(\\frac{𝐺(𝑠)}{1+2𝐺(𝑠)}\\)",
+          "text": "\\(-\\frac{G(s)}{1 + 2G(s)}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "\\frac{𝐺(𝑠)}{1+2𝐺(𝑠)}",
-              "content": "\\(\\frac{𝐺(𝑠)}{1+2𝐺(𝑠)}\\)",
+              "latex": "-\\frac{G(s)}{1 + 2G(s)}",
+              "content": "\\(-\\frac{G(s)}{1 + 2G(s)}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "math"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "C",
-          "text": "\\(\\frac{𝐺(𝑠)}{1-2𝐺(𝑠)}\\)",
+          "text": "\\(\\frac{G(s)}{1 - 2G(s)}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "\\frac{𝐺(𝑠)}{1-2𝐺(𝑠)}",
-              "content": "\\(\\frac{𝐺(𝑠)}{1-2𝐺(𝑠)}\\)",
+              "latex": "\\frac{G(s)}{1 - 2G(s)}",
+              "content": "\\(\\frac{G(s)}{1 - 2G(s)}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "math"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "D",
-          "text": "\\(\\frac{𝐺(𝑠)}{1-2𝐺(𝑠)}\\)",
+          "text": "\\(-\\frac{G(s)}{1 - 2G(s)}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "\\frac{𝐺(𝑠)}{1-2𝐺(𝑠)}",
-              "content": "\\(\\frac{𝐺(𝑠)}{1-2𝐺(𝑠)}\\)",
+              "latex": "-\\frac{G(s)}{1 - 2G(s)}",
+              "content": "\\(-\\frac{G(s)}{1 - 2G(s)}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "math"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         }
       ],
       "correctAnswer": "D",
@@ -2567,7 +2571,8 @@
         "confidence": 0.65,
         "reviewNotes": "Tentative match to Electrical Engineering section"
       },
-      "topic": "Signals and Systems"
+      "topic": "Signals and Systems",
+      "verificationStatus": "VERIFIED"
     },
     {
       "id": "gate-2024-ee-q21",

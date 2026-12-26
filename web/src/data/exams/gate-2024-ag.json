@@ -2611,72 +2611,80 @@
       "confidence": "VERIFIED",
       "questionType": "MSQ",
       "options": [
-        "\\(\\frac{d2y}{dx^{2}}\\) 0",
-        "\\(\\frac{d2y}{dx^{2}}\\) 0",
-        "\\(\\frac{d3y}{dx^{3}}\\) 0",
-        "\\(\\frac{d3y}{dx^{3}}\\) 0"
+        "\\(\\frac{d^2 y}{dx^2} \\neq 0\\)",
+        "\\(\\frac{d^2 y}{dx^2} = 0\\)",
+        "\\(\\frac{d^3 y}{dx^3} = 0\\)",
+        "\\(\\frac{d^3 y}{dx^3} \\neq 0\\)"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "\\(\\frac{d2y}{dx^{2}}\\) 0",
+          "text": "\\(\\frac{d^2 y}{dx^2} \\neq 0\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "text",
-              "content": "\\(\\frac{d2y}{dx^{2}}\\) 0",
+              "type": "math",
+              "latex": "\\frac{d^2 y}{dx^2} \\neq 0",
+              "content": "\\(\\frac{d^2 y}{dx^2} \\neq 0\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "text"
-          ]
+            "math"
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "B",
-          "text": "\\(\\frac{d2y}{dx^{2}}\\) 0",
+          "text": "\\(\\frac{d^2 y}{dx^2} = 0\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "text",
-              "content": "\\(\\frac{d2y}{dx^{2}}\\) 0",
+              "type": "math",
+              "latex": "\\frac{d^2 y}{dx^2} = 0",
+              "content": "\\(\\frac{d^2 y}{dx^2} = 0\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "text"
-          ]
+            "math"
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "C",
-          "text": "\\(\\frac{d3y}{dx^{3}}\\) 0",
+          "text": "\\(\\frac{d^3 y}{dx^3} = 0\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "text",
-              "content": "\\(\\frac{d3y}{dx^{3}}\\) 0",
+              "type": "math",
+              "latex": "\\frac{d^3 y}{dx^3} = 0",
+              "content": "\\(\\frac{d^3 y}{dx^3} = 0\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "text"
-          ]
+            "math"
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "D",
-          "text": "\\(\\frac{d3y}{dx^{3}}\\) 0",
+          "text": "\\(\\frac{d^3 y}{dx^3} \\neq 0\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "text",
-              "content": "\\(\\frac{d3y}{dx^{3}}\\) 0",
+              "type": "math",
+              "latex": "\\frac{d^3 y}{dx^3} \\neq 0",
+              "content": "\\(\\frac{d^3 y}{dx^3} \\neq 0\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "text"
-          ]
+            "math"
+          ],
+          "displayMode": "TEXT_ONLY"
         }
       ],
       "correctAnswer": "B;D",
@@ -2719,7 +2727,8 @@
         "confidence": 0.5,
         "reviewNotes": "Section fallback for Agricultural Engineering"
       },
-      "topic": "Engineering Mathematics"
+      "topic": "Engineering Mathematics",
+      "verificationStatus": "VERIFIED"
     },
     {
       "id": "gate-2024-ag-q22",

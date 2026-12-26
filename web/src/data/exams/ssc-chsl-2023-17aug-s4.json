@@ -1490,11 +1490,11 @@
       "questionNumber": 29,
       "sectionId": "reasoning",
       "sectionName": "General Intelligence & Reasoning",
-      "questionText": "What will come in the place of *?’ in the following equation. if ‘+’ and ‘—‘ are interchanged with ‘+ and *»°, respectively ? 88>8-17 x 16+40=?",
+      "questionText": "What will come in the place of the question mark (?) in the following equation, if ‘+’ and ‘÷’ are interchanged and ‘–’ and ‘×’ are interchanged?\n88 + 8 – 17 × 16 ÷ 40 = ?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "What will come in the place of *?’ in the following equation. if ‘+’ and ‘—‘ are interchanged with ‘+ and *»°, respectively ? 88>8-17 x 16+40=?",
+          "content": "What will come in the place of the question mark (?) in the following equation, if ‘+’ and ‘÷’ are interchanged and ‘–’ and ‘×’ are interchanged?\n88 + 8 – 17 × 16 ÷ 40 = ?",
           "confidence": "VERIFIED"
         }
       ],
@@ -1703,12 +1703,77 @@
       ],
       "options": [
         "KLHI",
-        "KLIM",
+        "KLJM",
         "KLIM",
         "JKHL"
       ],
       "optionImages": null,
-      "richOptions": null,
+      "richOptions": [
+        {
+          "text": "KLHI",
+          "imageUrl": null,
+          "id": "A",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "KLHI",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        },
+        {
+          "text": "KLJM",
+          "imageUrl": null,
+          "id": "B",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "KLJM",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        },
+        {
+          "text": "KLIM",
+          "imageUrl": null,
+          "id": "C",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "KLIM",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        },
+        {
+          "text": "JKHL",
+          "imageUrl": null,
+          "id": "D",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "JKHL",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        }
+      ],
       "correctAnswer": "C",
       "correctAnswerIndex": 2,
       "explanation": "The official answer key provided by Staff Selection Commission is Option (C).",
@@ -3085,11 +3150,11 @@
       "questionNumber": 56,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "If (y? + =) = 74 and y > 1, find the value of (y — ) y",
+      "questionText": "If $\\left(y^2 + \\frac{1}{y^2}\\right) = 74$ and $y > 1$, find the value of $\\left(y - \\frac{1}{y}\\right)$.",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "If (y? + =) = 74 and y > 1, find the value of (y — ) y",
+          "content": "If $\\left(y^2 + \\frac{1}{y^2}\\right) = 74$ and $y > 1$, find the value of $\\left(y - \\frac{1}{y}\\right)$.",
           "confidence": "VERIFIED"
         }
       ],
@@ -3288,11 +3353,11 @@
       "questionNumber": 60,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "What is the value of (1 - sin2A) cosec?A? Given A is an acute angle.",
+      "questionText": "What is the value of $(1 - \\sin^2 A)\\operatorname{cosec}^2 A$? Given $A$ is an acute angle.",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "What is the value of (1 - sin2A) cosec?A? Given A is an acute angle.",
+          "content": "What is the value of $(1 - \\sin^2 A)\\operatorname{cosec}^2 A$? Given $A$ is an acute angle.",
           "confidence": "VERIFIED"
         }
       ],
@@ -3858,11 +3923,11 @@
       "questionNumber": 71,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "If px + qy = 1landqx+py= ee , then (x? + y?)(p? + q”) is equal to:",
+      "questionText": "If $px + qy = 1$ and $qx + py = \\frac{2pq}{p^2 + q^2}$, then $(x^2 + y^2)(p^2 + q^2)$ is equal to:",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "If px + qy = 1landqx+py= ee , then (x? + y?)(p? + q”) is equal to:",
+          "content": "If $px + qy = 1$ and $qx + py = \\frac{2pq}{p^2 + q^2}$, then $(x^2 + y^2)(p^2 + q^2)$ is equal to:",
           "confidence": "VERIFIED"
         }
       ],

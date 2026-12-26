@@ -3355,11 +3355,11 @@
       "questionNumber": 58,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "If sinx — 3cosx = ¥3cosx, then the value of cot x is ;",
+      "questionText": "If $\\sin x - 3\\cos x = \\sqrt{3}\\cos x$, then the value of $\\cot x$ is ______.",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "If sinx — 3cosx = ¥3cosx, then the value of cot x is ;",
+          "content": "If $\\sin x - 3\\cos x = \\sqrt{3}\\cos x$, then the value of $\\cot x$ is ______.",
           "confidence": "VERIFIED"
         }
       ],
@@ -3367,10 +3367,10 @@
         "text"
       ],
       "options": [
-        "",
-        "",
-        "",
-        ""
+        "$3 - \\sqrt{3}$",
+        "$3 + \\sqrt{3}$",
+        "$\\sqrt{3}$",
+        "$\\frac{3 - \\sqrt{3}}{6}$"
       ],
       "optionImages": [
         "/exam-assets/ssc/chsl/2021/ssc-chsl-2021-31may-s1/q58_opt_a.jpeg",
@@ -3381,86 +3381,78 @@
       "richOptions": [
         {
           "id": "A",
-          "text": "",
-          "imageUrl": "/exam-assets/ssc/chsl/2021/ssc-chsl-2021-31may-s1/q58_opt_a.jpeg",
-          "displayMode": "IMAGE_ONLY",
+          "text": "$3 - \\sqrt{3}$",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
           "altText": "Option A figure",
           "ocrText": "3-3",
           "contentBlocks": [
             {
-              "type": "image",
-              "assetUrl": "/exam-assets/ssc/chsl/2021/ssc-chsl-2021-31may-s1/q58_opt_a.jpeg",
-              "displayMode": "IMAGE_ONLY",
-              "altText": "Option A figure",
-              "ocrText": "3-3",
+              "type": "math",
+              "latex": "3 - \\sqrt{3}",
+              "content": "$3 - \\sqrt{3}$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "image"
+            "math"
           ]
         },
         {
           "id": "B",
-          "text": "",
-          "imageUrl": "/exam-assets/ssc/chsl/2021/ssc-chsl-2021-31may-s1/q58_opt_b.jpeg",
-          "displayMode": "IMAGE_ONLY",
+          "text": "$3 + \\sqrt{3}$",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
           "altText": "Option B figure",
           "ocrText": "3+v3",
           "contentBlocks": [
             {
-              "type": "image",
-              "assetUrl": "/exam-assets/ssc/chsl/2021/ssc-chsl-2021-31may-s1/q58_opt_b.jpeg",
-              "displayMode": "IMAGE_ONLY",
-              "altText": "Option B figure",
-              "ocrText": "3+v3",
+              "type": "math",
+              "latex": "3 + \\sqrt{3}",
+              "content": "$3 + \\sqrt{3}$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "image"
+            "math"
           ]
         },
         {
           "id": "C",
-          "text": "",
-          "imageUrl": "/exam-assets/ssc/chsl/2021/ssc-chsl-2021-31may-s1/q58_opt_c.jpeg",
-          "displayMode": "IMAGE_ONLY",
+          "text": "$\\sqrt{3}$",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
           "altText": "Option C figure",
           "ocrText": "√3",
           "contentBlocks": [
             {
-              "type": "image",
-              "assetUrl": "/exam-assets/ssc/chsl/2021/ssc-chsl-2021-31may-s1/q58_opt_c.jpeg",
-              "displayMode": "IMAGE_ONLY",
-              "altText": "Option C figure",
-              "ocrText": "√3",
+              "type": "math",
+              "latex": "\\sqrt{3}",
+              "content": "$\\sqrt{3}$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "image"
+            "math"
           ]
         },
         {
           "id": "D",
-          "text": "",
-          "imageUrl": "/exam-assets/ssc/chsl/2021/ssc-chsl-2021-31may-s1/q58_opt_d.jpeg",
-          "displayMode": "IMAGE_ONLY",
+          "text": "$\\frac{3 - \\sqrt{3}}{6}$",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
           "altText": "Option D figure",
           "ocrText": "$\\frac{33}{6}\\text{ 3}$",
           "contentBlocks": [
             {
-              "type": "image",
-              "assetUrl": "/exam-assets/ssc/chsl/2021/ssc-chsl-2021-31may-s1/q58_opt_d.jpeg",
-              "displayMode": "IMAGE_ONLY",
-              "altText": "Option D figure",
-              "ocrText": "$\\frac{33}{6}\\text{ 3}$",
+              "type": "math",
+              "latex": "\\frac{3 - \\sqrt{3}}{6}",
+              "content": "$\\frac{3 - \\sqrt{3}}{6}$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "image"
+            "math"
           ]
         }
       ],

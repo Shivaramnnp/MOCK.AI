@@ -31,6 +31,7 @@ import {
   ECET_BRANCHES,
   GATE_DISCIPLINES,
   SSC_CHSL_TIERS,
+  ensurePapersForExamLoaded,
 } from '../data/exams/catalog';
 import {
   TopicPracticeService,
@@ -214,9 +215,18 @@ export const TopicPracticeScreen: React.FC<TopicPracticeScreenProps> = ({
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isGenerating, setIsGenerating] = useState<boolean>(false);
 
-  // Hydrate authoritative staff classifications (VERIFIED, REJECTED, PENDING_REVIEW) from Supabase
+  // Lazily load paper chunks ONLY for the currently selected exam + hydrate staff classifications
   useEffect(() => {
     let active = true;
+    ensurePapersForExamLoaded(effectiveExamId)
+      .then((loaded) => {
+        if (active && loaded.length > 0) {
+          TopicPracticeService.clearIndexCache();
+          setCatalogRevision((r) => r + 1);
+        }
+      })
+      .catch(() => {});
+
     TopicPracticeCloudSync.hydrateVerifiedClassificationsRemote(effectiveExamId)
       .then((res) => {
         if (active && res.applied > 0) {

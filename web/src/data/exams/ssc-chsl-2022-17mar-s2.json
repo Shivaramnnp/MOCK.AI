@@ -2510,7 +2510,7 @@
         "image"
       ],
       "options": [
-        "Il",
+        "11",
         "12",
         "9",
         "10"
@@ -3981,11 +3981,11 @@
       "questionNumber": 64,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "If sec X + cos X = 5/2, where x lies between 0° and 90°, then what is the value of sin?x ?",
+      "questionText": "If $\\sec x + \\cos x = 5/2$, where $x$ lies between $0^\\circ$ and $90^\\circ$, then what is the value of $\\sin^2 x$?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "If sec X + cos X = 5/2, where x lies between 0° and 90°, then what is the value of sin?x ?",
+          "content": "If $\\sec x + \\cos x = 5/2$, where $x$ lies between $0^\\circ$ and $90^\\circ$, then what is the value of $\\sin^2 x$?",
           "confidence": "VERIFIED"
         }
       ],
@@ -4452,11 +4452,11 @@
       "questionNumber": 71,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "Spt 221 ee.  i \\ 535 3 525  hat is the value of Se a = of —x—+ = of —:  eres ss",
+      "questionText": "What is the value of $\\frac{\\frac{5}{6}\\text{ of }\\frac{1}{3} \\times \\frac{12}{25} - \\frac{1}{3}\\text{ of }\\frac{5}{6} \\times \\frac{18}{25}}{\\frac{25}{12}\\text{ of }\\frac{1}{6} \\times \\frac{2}{5} + \\frac{3}{8}\\text{ of }\\frac{12}{25} \\times \\frac{5}{6}}$?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Spt 221 ee.  i \\ 535 3 525  hat is the value of Se a = of —x—+ = of —:  eres ss",
+          "content": "What is the value of $\\frac{\\frac{5}{6}\\text{ of }\\frac{1}{3} \\times \\frac{12}{25} - \\frac{1}{3}\\text{ of }\\frac{5}{6} \\times \\frac{18}{25}}{\\frac{25}{12}\\text{ of }\\frac{1}{6} \\times \\frac{2}{5} + \\frac{3}{8}\\text{ of }\\frac{12}{25} \\times \\frac{5}{6}}$?",
           "confidence": "VERIFIED"
         }
       ],
@@ -4464,10 +4464,10 @@
         "text"
       ],
       "options": [
-        "",
-        "",
-        "",
-        ""
+        "$-3/13$",
+        "$-5/13$",
+        "$-8/25$",
+        "$-3/25$"
       ],
       "optionImages": [
         "/exam-assets/ssc/chsl/2022/ssc-chsl-2022-17mar-s2/q71_opt_a.jpeg",
@@ -4478,86 +4478,78 @@
       "richOptions": [
         {
           "id": "A",
-          "text": "",
-          "imageUrl": "/exam-assets/ssc/chsl/2022/ssc-chsl-2022-17mar-s2/q71_opt_a.jpeg",
-          "displayMode": "IMAGE_ONLY",
+          "text": "$-3/13$",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
           "altText": "Option A figure",
           "ocrText": "3/13",
           "contentBlocks": [
             {
-              "type": "image",
-              "assetUrl": "/exam-assets/ssc/chsl/2022/ssc-chsl-2022-17mar-s2/q71_opt_a.jpeg",
-              "displayMode": "IMAGE_ONLY",
-              "altText": "Option A figure",
-              "ocrText": "3/13",
+              "type": "math",
+              "latex": "-3/13",
+              "content": "$-3/13$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "image"
+            "math"
           ]
         },
         {
           "id": "B",
-          "text": "",
-          "imageUrl": "/exam-assets/ssc/chsl/2022/ssc-chsl-2022-17mar-s2/q71_opt_b.jpeg",
-          "displayMode": "IMAGE_ONLY",
+          "text": "$-5/13$",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
           "altText": "Option B figure",
           "ocrText": "5/13",
           "contentBlocks": [
             {
-              "type": "image",
-              "assetUrl": "/exam-assets/ssc/chsl/2022/ssc-chsl-2022-17mar-s2/q71_opt_b.jpeg",
-              "displayMode": "IMAGE_ONLY",
-              "altText": "Option B figure",
-              "ocrText": "5/13",
+              "type": "math",
+              "latex": "-5/13",
+              "content": "$-5/13$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "image"
+            "math"
           ]
         },
         {
           "id": "C",
-          "text": "",
-          "imageUrl": "/exam-assets/ssc/chsl/2022/ssc-chsl-2022-17mar-s2/q71_opt_c.jpeg",
-          "displayMode": "IMAGE_ONLY",
+          "text": "$-8/25$",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
           "altText": "Option C figure",
           "ocrText": "8/25",
           "contentBlocks": [
             {
-              "type": "image",
-              "assetUrl": "/exam-assets/ssc/chsl/2022/ssc-chsl-2022-17mar-s2/q71_opt_c.jpeg",
-              "displayMode": "IMAGE_ONLY",
-              "altText": "Option C figure",
-              "ocrText": "8/25",
+              "type": "math",
+              "latex": "-8/25",
+              "content": "$-8/25$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "image"
+            "math"
           ]
         },
         {
           "id": "D",
-          "text": "",
-          "imageUrl": "/exam-assets/ssc/chsl/2022/ssc-chsl-2022-17mar-s2/q71_opt_d.jpeg",
-          "displayMode": "IMAGE_ONLY",
+          "text": "$-3/25$",
+          "imageUrl": null,
+          "displayMode": "TEXT_ONLY",
           "altText": "Option D figure",
           "ocrText": "B25",
           "contentBlocks": [
             {
-              "type": "image",
-              "assetUrl": "/exam-assets/ssc/chsl/2022/ssc-chsl-2022-17mar-s2/q71_opt_d.jpeg",
-              "displayMode": "IMAGE_ONLY",
-              "altText": "Option D figure",
-              "ocrText": "B25",
+              "type": "math",
+              "latex": "-3/25",
+              "content": "$-3/25$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "image"
+            "math"
           ]
         }
       ],
@@ -4788,11 +4780,11 @@
       "questionNumber": 74,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "If a=12, b =—7 and c =—5, then what is the value of a? + b? + c??",
+      "questionText": "If $a = 12, b = -7$ and $c = -5$, then what is the value of $a^3 + b^3 + c^3$?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "If a=12, b =—7 and c =—5, then what is the value of a? + b? + c??",
+          "content": "If $a = 12, b = -7$ and $c = -5$, then what is the value of $a^3 + b^3 + c^3$?",
           "confidence": "VERIFIED"
         }
       ],

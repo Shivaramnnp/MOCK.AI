@@ -1567,7 +1567,7 @@
         "int(X \\ A) \\subseteq X \\ A",
         "\\subseteq A",
         "\\partial A \\subseteq \\partial (int(A))",
-        "\\partial \u0000 \u0001 \\subseteq \\partial A"
+        "\\partial   \\subseteq \\partial A"
       ],
       "optionImages": null,
       "richOptions": [
@@ -1618,12 +1618,12 @@
         },
         {
           "id": "D",
-          "text": "\\partial \u0000 \u0001 \\subseteq \\partial A",
+          "text": "\\partial   \\subseteq \\partial A",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "\\partial \u0000 \u0001 \\subseteq \\partial A",
+              "content": "\\partial   \\subseteq \\partial A",
               "confidence": "VERIFIED"
             }
           ],
@@ -1673,11 +1673,11 @@
       "questionNumber": 14,
       "sectionId": "ma_core",
       "sectionName": "Mathematics",
-      "questionText": "Consider the following limit Z^{ \\infty } \\sqrt 1 cos(3x) + x^{2} + e^{-x/ε} \u0010 \u0011 lim x + 4 dx. ε ε→0 0\n\nWhich one of the following is correct?",
+      "questionText": "Consider the following limit Z^{ \\infty } \\sqrt 1 cos(3x) + x^{2} + e^{-x/ε}   lim x + 4 dx. ε ε→0 0\n\nWhich one of the following is correct?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Consider the following limit Z^{ \\infty } \\sqrt 1 cos(3x) + x^{2} + e^{-x/ε} \u0010 \u0011 lim x + 4 dx. ε ε→0 0\n\nWhich one of the following is correct?",
+          "content": "Consider the following limit Z^{ \\infty } \\sqrt 1 cos(3x) + x^{2} + e^{-x/ε}   lim x + 4 dx. ε ε→0 0\n\nWhich one of the following is correct?",
           "confidence": "VERIFIED"
         }
       ],
@@ -2534,11 +2534,11 @@
       "questionNumber": 21,
       "sectionId": "ma_core",
       "sectionName": "Mathematics",
-      "questionText": "Let  -1 2 1  A = -1 1 2    -1 1 2\n\nand b be a 3 \\times 1 real column vector. Consider the statements.\n\nThe Jacobi iteration method for the system (A + εI_{3})x = b converges for any I. initial approximation and ε > 0.\n\nThe Gauss-Seidel iteration method for the system (A + εI_{3})x = b converges for II. any initial approximation and ε > 0.\n\nWhich one of the following is correct?",
+      "questionText": "Let $$A = \\begin{pmatrix} 2 & -1 & 1 \\\\ 1 & 2 & -1 \\\\ -1 & 1 & 2 \\end{pmatrix}$$ and $\\mathbf{b}$ be a 3 \\times 1 real column vector. Consider the statements.\n\nThe Jacobi iteration method for the system (A + εI_{3})x = b converges for any I. initial approximation and ε > 0.\n\nThe Gauss-Seidel iteration method for the system (A + εI_{3})x = b converges for II. any initial approximation and ε > 0.\n\nWhich one of the following is correct?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Let  -1 2 1  A = -1 1 2    -1 1 2\n\nand b be a 3 \\times 1 real column vector. Consider the statements.\n\nThe Jacobi iteration method for the system (A + εI_{3})x = b converges for any I. initial approximation and ε > 0.\n\nThe Gauss-Seidel iteration method for the system (A + εI_{3})x = b converges for II. any initial approximation and ε > 0.\n\nWhich one of the following is correct?",
+          "content": "Let $$A = \\begin{pmatrix} 2 & -1 & 1 \\\\ 1 & 2 & -1 \\\\ -1 & 1 & 2 \\end{pmatrix}$$ and $\\mathbf{b}$ be a 3 \\times 1 real column vector. Consider the statements.\n\nThe Jacobi iteration method for the system (A + εI_{3})x = b converges for any I. initial approximation and ε > 0.\n\nThe Gauss-Seidel iteration method for the system (A + εI_{3})x = b converges for II. any initial approximation and ε > 0.\n\nWhich one of the following is correct?",
           "confidence": "VERIFIED"
         }
       ],
@@ -3165,11 +3165,11 @@
       "questionNumber": 26,
       "sectionId": "ma_core",
       "sectionName": "Mathematics",
-      "questionText": "1, ^{1} 2, 1 3, 1 \u0000 \u0001 Let p = 4 f (p) = 6 and f(λx) = λ^{3}f(x), for every λ \\in (0, \\infty ) and x \\in \\mathbb{R}^{4}. The value of\n\n\\(\\frac{ \\partial f}{ \\partial x1}\\) (p\\(\\frac{ \\partial f}{ \\partial x2}\\) (p\\(\\frac{ \\partial f}{ \\partial x3}\\) (p\\(\\frac{ \\partial f}{ \\partial x4}\\) (p)\n\nis equal to (answer in integer)",
+      "questionText": "1, ^{1} 2, 1 3, 1   Let p = 4 f (p) = 6 and f(λx) = λ^{3}f(x), for every λ \\in (0, \\infty ) and x \\in \\mathbb{R}^{4}. The value of\n\n\\(\\frac{ \\partial f}{ \\partial x1}\\) (p\\(\\frac{ \\partial f}{ \\partial x2}\\) (p\\(\\frac{ \\partial f}{ \\partial x3}\\) (p\\(\\frac{ \\partial f}{ \\partial x4}\\) (p)\n\nis equal to (answer in integer)",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "1, ^{1} 2, 1 3, 1 \u0000 \u0001 Let p = 4 f (p) = 6 and f(λx) = λ^{3}f(x), for every λ \\in (0, \\infty ) and x \\in \\mathbb{R}^{4}. The value of\n\n\\(\\frac{ \\partial f}{ \\partial x1}\\) (p\\(\\frac{ \\partial f}{ \\partial x2}\\) (p\\(\\frac{ \\partial f}{ \\partial x3}\\) (p\\(\\frac{ \\partial f}{ \\partial x4}\\) (p)\n\nis equal to (answer in integer)",
+          "content": "1, ^{1} 2, 1 3, 1   Let p = 4 f (p) = 6 and f(λx) = λ^{3}f(x), for every λ \\in (0, \\infty ) and x \\in \\mathbb{R}^{4}. The value of\n\n\\(\\frac{ \\partial f}{ \\partial x1}\\) (p\\(\\frac{ \\partial f}{ \\partial x2}\\) (p\\(\\frac{ \\partial f}{ \\partial x3}\\) (p\\(\\frac{ \\partial f}{ \\partial x4}\\) (p)\n\nis equal to (answer in integer)",
           "confidence": "VERIFIED"
         }
       ],
@@ -3705,11 +3705,11 @@
       "questionNumber": 35,
       "sectionId": "ma_core",
       "sectionName": "Mathematics",
-      "questionText": "through the unit sphere x^{2}+y^{2}+z^{2} = 1 x^{3}, y^{3}, z^{3}\u0001 \u0000 If the outward flux of F(x, y, z) =\n\n$$is απ, then α is equal to$$\n\n(round off to TWO decimal places)",
+      "questionText": "through the unit sphere x^{2}+y^{2}+z^{2} = 1 x^{3}, y^{3}, z^{3}  If the outward flux of F(x, y, z) =\n\n$$is απ, then α is equal to$$\n\n(round off to TWO decimal places)",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "through the unit sphere x^{2}+y^{2}+z^{2} = 1 x^{3}, y^{3}, z^{3}\u0001 \u0000 If the outward flux of F(x, y, z) =",
+          "content": "through the unit sphere x^{2}+y^{2}+z^{2} = 1 x^{3}, y^{3}, z^{3}  If the outward flux of F(x, y, z) =",
           "confidence": "VERIFIED"
         },
         {
@@ -3777,11 +3777,11 @@
       "questionNumber": 36,
       "sectionId": "ma_core",
       "sectionName": "Mathematics",
-      "questionText": "Let H = {z \\in C : Im(z) > 0} and D = {z \\in C : |z| < 1}. Then\n\n\u001a \u001b | f ^{′}(0)| : f is an analytic function from D to H and f(0) = i sup 2\n\nis equal to",
+      "questionText": "Let H = {z \\in C : Im(z) > 0} and D = {z \\in C : |z| < 1}. Then\n\n  | f ^{′}(0)| : f is an analytic function from D to H and f(0) = i sup 2\n\nis equal to",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Let H = {z \\in C : Im(z) > 0} and D = {z \\in C : |z| < 1}. Then\n\n\u001a \u001b | f ^{′}(0)| : f is an analytic function from D to H and f(0) = i sup 2\n\nis equal to",
+          "content": "Let H = {z \\in C : Im(z) > 0} and D = {z \\in C : |z| < 1}. Then\n\n  | f ^{′}(0)| : f is an analytic function from D to H and f(0) = i sup 2\n\nis equal to",
           "confidence": "VERIFIED"
         }
       ],
@@ -5012,11 +5012,11 @@
       "questionNumber": 46,
       "sectionId": "ma_core",
       "sectionName": "Mathematics",
-      "questionText": "Let D = {(x, y) \\in \\mathbb{R}^{2} : x > 0 and y > 0}. If the following second-order linear partial differential equation\n\ny_{2} \\partial ^{2}u \\partial x_{2} -x^{2} \\partial ^{2}u \\partial y_{2} + y \\partial u \\partial y = 0 on D\n\nis transformed to \u0013\\(\\frac{1}{2η}\\) \u0013\\(\\frac{1}{2ξ}\\) \\(\\frac{ \\partial 2u}{ \\partial η2}\\) \\partial η2 \\partial 2u \u0013 \\(\\frac{ \\partial u}{ \\partial η}\\) \u0012 \\partial η +\\(\\frac{ \\partial u}{ \\partial ξ}\\) a \\partial u \\partial η + b \\partial u + 2η + 2ξ = 0 on D \\partial ξ^{2} \\partial ξ\n\nfor some a, b \\in \\mathbb{R}, via the co-ordinate transform η =\\(\\frac{x2}{2}\\) 2 and ξ =\\(\\frac{y2}{2}\\) 2 , then which one of the following is correct?",
+      "questionText": "Let D = {(x, y) \\in \\mathbb{R}^{2} : x > 0 and y > 0}. If the following second-order linear partial differential equation\n\ny_{2} \\partial ^{2}u \\partial x_{2} -x^{2} \\partial ^{2}u \\partial y_{2} + y \\partial u \\partial y = 0 on D\n\nis transformed to \\(\\frac{1}{2η}\\) \\(\\frac{1}{2ξ}\\) \\(\\frac{ \\partial 2u}{ \\partial η2}\\) \\partial η2 \\partial 2u  \\(\\frac{ \\partial u}{ \\partial η}\\)  \\partial η +\\(\\frac{ \\partial u}{ \\partial ξ}\\) a \\partial u \\partial η + b \\partial u + 2η + 2ξ = 0 on D \\partial ξ^{2} \\partial ξ\n\nfor some a, b \\in \\mathbb{R}, via the co-ordinate transform η =\\(\\frac{x2}{2}\\) 2 and ξ =\\(\\frac{y2}{2}\\) 2 , then which one of the following is correct?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Let D = {(x, y) \\in \\mathbb{R}^{2} : x > 0 and y > 0}. If the following second-order linear partial differential equation\n\ny_{2} \\partial ^{2}u \\partial x_{2} -x^{2} \\partial ^{2}u \\partial y_{2} + y \\partial u \\partial y = 0 on D\n\nis transformed to \u0013\\(\\frac{1}{2η}\\) \u0013\\(\\frac{1}{2ξ}\\) \\(\\frac{ \\partial 2u}{ \\partial η2}\\) \\partial η2 \\partial 2u \u0013 \\(\\frac{ \\partial u}{ \\partial η}\\) \u0012 \\partial η +\\(\\frac{ \\partial u}{ \\partial ξ}\\) a \\partial u \\partial η + b \\partial u + 2η + 2ξ = 0 on D \\partial ξ^{2} \\partial ξ\n\nfor some a, b \\in \\mathbb{R}, via the co-ordinate transform η =\\(\\frac{x2}{2}\\) 2 and ξ =\\(\\frac{y2}{2}\\) 2 , then which one of the following is correct?",
+          "content": "Let D = {(x, y) \\in \\mathbb{R}^{2} : x > 0 and y > 0}. If the following second-order linear partial differential equation\n\ny_{2} \\partial ^{2}u \\partial x_{2} -x^{2} \\partial ^{2}u \\partial y_{2} + y \\partial u \\partial y = 0 on D\n\nis transformed to \\(\\frac{1}{2η}\\) \\(\\frac{1}{2ξ}\\) \\(\\frac{ \\partial 2u}{ \\partial η2}\\) \\partial η2 \\partial 2u  \\(\\frac{ \\partial u}{ \\partial η}\\)  \\partial η +\\(\\frac{ \\partial u}{ \\partial ξ}\\) a \\partial u \\partial η + b \\partial u + 2η + 2ξ = 0 on D \\partial ξ^{2} \\partial ξ\n\nfor some a, b \\in \\mathbb{R}, via the co-ordinate transform η =\\(\\frac{x2}{2}\\) 2 and ξ =\\(\\frac{y2}{2}\\) 2 , then which one of the following is correct?",
           "confidence": "VERIFIED"
         }
       ],
@@ -5135,11 +5135,11 @@
       "questionNumber": 47,
       "sectionId": "ma_core",
       "sectionName": "Mathematics",
-      "questionText": "Let \\(\\ell^p = \\left\\{ x = (x_n)_{n \\ge 1} : x_n \\in \\mathbb{R},\\; \\|x\\|_p = \\left( \\sum_{n=1}^\\infty |x_n|^p \right)^{1/p} < \\infty \right\\}\\) for \\(p = 1, 2\\). Let \\(C_{00} = \\{ (x_n)_{n \\ge 1} : x_n = 0 \text{ for all but finitely many } n \\ge 1 \\}\\).\n\nFor \\(x = (x_n)_{n \\ge 1} \\in C_{00}\\), define \\(f(x) = \\sum_{n=1}^\\infty \frac{x_n}{\\sqrt{n}}\\). Consider the following statements.\n\nI. There exists a continuous linear functional \\(F\\) on \\((\\ell^1, \\|\\cdot\\|_1)\\) such that \\(F = f\\) on \\(C_{00}\\).\n\nII. There exists a continuous linear functional \\(G\\) on \\((\\ell^2, \\|\\cdot\\|_2)\\) such that \\(G = f\\) on \\(C_{00}\\).\n\nWhich one of the following is correct?",
+      "questionText": "Let \\(\\ell^p = \\left\\{ x = (x_n)_{n \\ge 1} : x_n \\in \\mathbb{R},\\; \\|x\\|_p = \\left( \\sum_{n=1}^\\infty |x_n|^p \right)^{1/p} < \\infty \right\\}\\) for \\(p = 1, 2\\). Let \\(C_{00} = \\{ (x_n)_{n \\ge 1} : x_n = 0 \text{ for all but finitely many } n \\ge 1 \\}\\).\n\nFor \\(x = (x_n)_{n \\ge 1} \\in C_{00}\\), define \\(f(x) = \\sum_{n=1}^\\infty \\frac{x_n}{\\sqrt{n}}\\). Consider the following statements.\n\nI. There exists a continuous linear functional \\(F\\) on \\((\\ell^1, \\|\\cdot\\|_1)\\) such that \\(F = f\\) on \\(C_{00}\\).\n\nII. There exists a continuous linear functional \\(G\\) on \\((\\ell^2, \\|\\cdot\\|_2)\\) such that \\(G = f\\) on \\(C_{00}\\).\n\nWhich one of the following is correct?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Let \\(\\ell^p = \\left\\{ x = (x_n)_{n \\ge 1} : x_n \\in \\mathbb{R},\\; \\|x\\|_p = \\left( \\sum_{n=1}^\\infty |x_n|^p \right)^{1/p} < \\infty \right\\}\\) for \\(p = 1, 2\\). Let \\(C_{00} = \\{ (x_n)_{n \\ge 1} : x_n = 0 \text{ for all but finitely many } n \\ge 1 \\}\\).\n\nFor \\(x = (x_n)_{n \\ge 1} \\in C_{00}\\), define \\(f(x) = \\sum_{n=1}^\\infty \frac{x_n}{\\sqrt{n}}\\). Consider the following statements.\n\nI. There exists a continuous linear functional \\(F\\) on \\((\\ell^1, \\|\\cdot\\|_1)\\) such that \\(F = f\\) on \\(C_{00}\\).\n\nII. There exists a continuous linear functional \\(G\\) on \\((\\ell^2, \\|\\cdot\\|_2)\\) such that \\(G = f\\) on \\(C_{00}\\).\n\nWhich one of the following is correct?",
+          "content": "Let \\(\\ell^p = \\left\\{ x = (x_n)_{n \\ge 1} : x_n \\in \\mathbb{R},\\; \\|x\\|_p = \\left( \\sum_{n=1}^\\infty |x_n|^p \right)^{1/p} < \\infty \right\\}\\) for \\(p = 1, 2\\). Let \\(C_{00} = \\{ (x_n)_{n \\ge 1} : x_n = 0 \text{ for all but finitely many } n \\ge 1 \\}\\).\n\nFor \\(x = (x_n)_{n \\ge 1} \\in C_{00}\\), define \\(f(x) = \\sum_{n=1}^\\infty \\frac{x_n}{\\sqrt{n}}\\). Consider the following statements.\n\nI. There exists a continuous linear functional \\(F\\) on \\((\\ell^1, \\|\\cdot\\|_1)\\) such that \\(F = f\\) on \\(C_{00}\\).\n\nII. There exists a continuous linear functional \\(G\\) on \\((\\ell^2, \\|\\cdot\\|_2)\\) such that \\(G = f\\) on \\(C_{00}\\).\n\nWhich one of the following is correct?",
           "confidence": "VERIFIED"
         }
       ],
@@ -6325,72 +6325,76 @@
       "confidence": "VERIFIED",
       "questionType": "MSQ",
       "options": [
-        "        1 0 0 0 0 2 0 0 0 0 2 1 0 0 0 2",
-        "        1 0 0 0 0 2 1 0 0 0 2 1 0 0 0 2",
-        "        1 1 0 0 0 1 0 0 0 0 2 1 0 0 0 2",
-        "        1 1 0 0 0 1 0 0 0 0 2 0 0 0 0 2"
+        "$\\begin{pmatrix} 1 & 0 & 0 & 0 \\\\ 0 & 2 & 0 & 0 \\\\ 0 & 0 & 2 & 1 \\\\ 0 & 0 & 0 & 2 \\end{pmatrix}$",
+        "$\\begin{pmatrix} 1 & 0 & 0 & 0 \\\\ 0 & 2 & 1 & 0 \\\\ 0 & 0 & 2 & 1 \\\\ 0 & 0 & 0 & 2 \\end{pmatrix}$",
+        "$\\begin{pmatrix} 1 & 1 & 0 & 0 \\\\ 0 & 1 & 0 & 0 \\\\ 0 & 0 & 2 & 1 \\\\ 0 & 0 & 0 & 2 \\end{pmatrix}$",
+        "$\\begin{pmatrix} 1 & 1 & 0 & 0 \\\\ 0 & 1 & 0 & 0 \\\\ 0 & 0 & 2 & 0 \\\\ 0 & 0 & 0 & 2 \\end{pmatrix}$"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "        1 0 0 0 0 2 0 0 0 0 2 1 0 0 0 2",
+          "text": "$\\begin{pmatrix} 1 & 0 & 0 & 0 \\\\ 0 & 2 & 0 & 0 \\\\ 0 & 0 & 2 & 1 \\\\ 0 & 0 & 0 & 2 \\end{pmatrix}$",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "        1 0 0 0 0 2 0 0 0 0 2 1 0 0 0 2",
+              "content": "$\\begin{pmatrix} 1 & 0 & 0 & 0 \\\\ 0 & 2 & 0 & 0 \\\\ 0 & 0 & 2 & 1 \\\\ 0 & 0 & 0 & 2 \\end{pmatrix}$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "B",
-          "text": "        1 0 0 0 0 2 1 0 0 0 2 1 0 0 0 2",
+          "text": "$\\begin{pmatrix} 1 & 0 & 0 & 0 \\\\ 0 & 2 & 1 & 0 \\\\ 0 & 0 & 2 & 1 \\\\ 0 & 0 & 0 & 2 \\end{pmatrix}$",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "        1 0 0 0 0 2 1 0 0 0 2 1 0 0 0 2",
+              "content": "$\\begin{pmatrix} 1 & 0 & 0 & 0 \\\\ 0 & 2 & 1 & 0 \\\\ 0 & 0 & 2 & 1 \\\\ 0 & 0 & 0 & 2 \\end{pmatrix}$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "C",
-          "text": "        1 1 0 0 0 1 0 0 0 0 2 1 0 0 0 2",
+          "text": "$\\begin{pmatrix} 1 & 1 & 0 & 0 \\\\ 0 & 1 & 0 & 0 \\\\ 0 & 0 & 2 & 1 \\\\ 0 & 0 & 0 & 2 \\end{pmatrix}$",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "        1 1 0 0 0 1 0 0 0 0 2 1 0 0 0 2",
+              "content": "$\\begin{pmatrix} 1 & 1 & 0 & 0 \\\\ 0 & 1 & 0 & 0 \\\\ 0 & 0 & 2 & 1 \\\\ 0 & 0 & 0 & 2 \\end{pmatrix}$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "D",
-          "text": "        1 1 0 0 0 1 0 0 0 0 2 0 0 0 0 2",
+          "text": "$\\begin{pmatrix} 1 & 1 & 0 & 0 \\\\ 0 & 1 & 0 & 0 \\\\ 0 & 0 & 2 & 0 \\\\ 0 & 0 & 0 & 2 \\end{pmatrix}$",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "        1 1 0 0 0 1 0 0 0 0 2 0 0 0 0 2",
+              "content": "$\\begin{pmatrix} 1 & 1 & 0 & 0 \\\\ 0 & 1 & 0 & 0 \\\\ 0 & 0 & 2 & 0 \\\\ 0 & 0 & 0 & 2 \\end{pmatrix}$",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "text"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         }
       ],
       "correctAnswer": "A;D",
@@ -6933,7 +6937,7 @@
       "questionNumber": 65,
       "sectionId": "ma_core",
       "sectionName": "Mathematics",
-      "questionText": "$$\\text{Let} k ∈\\text{R} and \\text{D} = {(r, θ) : 0 < r < 2, 0 < θ < π}. \\text{Let} u(r, θ) be the solution of the$$\n\nfollowing boundary value problem\n\n\\(\\frac{ \\partial 2u}{ \\partial r2}\\) \\(\\frac{ \\partial 2u}{r2 \\partial θ2}\\) \\partial r2 \\(\\frac{1 \\partial u}{r \\partial r}\\) \\partial r \\(\\frac{1 \\partial 2u}{r2 \\partial θ2}\\) (r, θ) \\in D, \\partial θ2, r 0 \\le r \\le 2,\n\n$$u(r, 0) = u(r, π) = 0,$$\n\nu(2, θ) = k sin(2θ),\n\n$$0 < θ < π.$$\n\n$$1, π$$\n\n\u0010 \u0011 If u = 2, then the value of k is equal to (round off to TWO decimal 4 places)",
+      "questionText": "$$\\text{Let} k ∈\\text{R} and \\text{D} = {(r, θ) : 0 < r < 2, 0 < θ < π}. \\text{Let} u(r, θ) be the solution of the$$\n\nfollowing boundary value problem\n\n\\(\\frac{ \\partial 2u}{ \\partial r2}\\) \\(\\frac{ \\partial 2u}{r2 \\partial θ2}\\) \\partial r2 \\(\\frac{1 \\partial u}{r \\partial r}\\) \\partial r \\(\\frac{1 \\partial 2u}{r2 \\partial θ2}\\) (r, θ) \\in D, \\partial θ2, r 0 \\le r \\le 2,\n\n$$u(r, 0) = u(r, π) = 0,$$\n\nu(2, θ) = k sin(2θ),\n\n$$0 < θ < π.$$\n\n$$1, π$$\n\n  If u = 2, then the value of k is equal to (round off to TWO decimal 4 places)",
       "contentBlocks": [
         {
           "type": "relational_algebra",
@@ -6967,7 +6971,7 @@
         },
         {
           "type": "text",
-          "content": "\u0010 \u0011 If u = 2, then the value of k is equal to (round off to TWO decimal 4 places)",
+          "content": "  If u = 2, then the value of k is equal to (round off to TWO decimal 4 places)",
           "confidence": "VERIFIED"
         }
       ],

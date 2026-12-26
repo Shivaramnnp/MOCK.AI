@@ -772,10 +772,23 @@ def ingest_pdf(pdf_path: Path, level: str, stage: str, write_files: bool = True)
 
         diagram_urls: List[str] = []
         stem_disk_paths: List[Path] = []
+        xref_counts: Dict[int, int] = defaultdict(int)
+        for _im in stem_or_opt_images:
+            xref_counts[_im["xref"]] += 1
+
         for s_i, im in enumerate(sorted(stem_imgs, key=lambda x: (x["vy0"], x["x0"]))):
             suffix = "" if len(stem_imgs) == 1 else f"_{s_i + 1}"
             fname = f"q{q_seq}_diag{suffix}.png"
-            png_bytes = extract_png_bytes(doc, im["xref"])
+            # Render by PDF bbox clip to avoid PyMuPDF/TCS iON xref aliasing across distinct same-size images;
+            # fall back to raw xref extraction only when a unique xref overflows the page width.
+            pg = doc[im["page"]]
+            overflows_page = im["bbox"][2] > pg.rect.width + 1.0 or im["bbox"][0] < -1.0
+            if overflows_page and xref_counts[im["xref"]] == 1:
+                png_bytes = extract_png_bytes(doc, im["xref"])
+            else:
+                clip_r = fitz.Rect(im["bbox"]) & pg.rect
+                pix = pg.get_pixmap(matrix=fitz.Matrix(3.0, 3.0), clip=clip_r, alpha=False)
+                png_bytes = pix.tobytes("png")
             disk_p = (assets_dir / fname) if write_files else (temp_dir / f"{paper_id}_{fname}")
             disk_p.write_bytes(png_bytes)
             stem_disk_paths.append(disk_p)
@@ -815,7 +828,11 @@ def ingest_pdf(pdf_path: Path, level: str, stage: str, write_files: bool = True)
             if slot_imgs:
                 # If multiple inline images in same option, render combined crop or first image
                 if len(slot_imgs) == 1:
-                    png_bytes = extract_png_bytes(doc, slot_imgs[0]["xref"])
+                    # Render by PDF bbox clip to avoid PyMuPDF/TCS iON xref aliasing across distinct same-size images
+                    pg = doc[slot_imgs[0]["page"]]
+                    clip_r = fitz.Rect(slot_imgs[0]["bbox"]) & pg.rect
+                    pix = pg.get_pixmap(matrix=fitz.Matrix(3.0, 3.0), clip=clip_r, alpha=False)
+                    png_bytes = pix.tobytes("png")
                 else:
                     pg = doc[slot_imgs[0]["page"]]
                     ux0 = min(x["bbox"][0] for x in slot_imgs)

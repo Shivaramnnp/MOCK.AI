@@ -9902,72 +9902,80 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "\\(\\frac{1}{𝑇𝐻}\\) 𝑇_{𝐿}",
-        "\\(\\frac{1}{-𝑇𝐻}\\) 𝑇_{𝐿}",
-        "\\(\\frac{1}{𝑇𝐿}\\) 𝑇_{𝐻}",
-        "\\(\\frac{1}{𝑇𝐿}\\) 𝑇_{𝐻}"
+        "\\(\\frac{1}{\\frac{T_H}{T_L} - 1}\\)",
+        "\\(\\frac{1}{1 - \\frac{T_H}{T_L}}\\)",
+        "\\(\\frac{1}{\\frac{T_L}{T_H} - 1}\\)",
+        "\\(\\frac{1}{\\frac{T_L}{T_H} + 1}\\)"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "\\(\\frac{1}{𝑇𝐻}\\) 𝑇_{𝐿}",
+          "text": "\\(\\frac{1}{\\frac{T_H}{T_L} - 1}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "text",
-              "content": "\\(\\frac{1}{𝑇𝐻}\\) 𝑇_{𝐿}",
+              "type": "math",
+              "latex": "\\frac{1}{\\frac{T_H}{T_L} - 1}",
+              "content": "\\(\\frac{1}{\\frac{T_H}{T_L} - 1}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "text"
-          ]
+            "math"
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "B",
-          "text": "\\(\\frac{1}{-𝑇𝐻}\\) 𝑇_{𝐿}",
+          "text": "\\(\\frac{1}{1 - \\frac{T_H}{T_L}}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "text",
-              "content": "\\(\\frac{1}{-𝑇𝐻}\\) 𝑇_{𝐿}",
+              "type": "math",
+              "latex": "\\frac{1}{1 - \\frac{T_H}{T_L}}",
+              "content": "\\(\\frac{1}{1 - \\frac{T_H}{T_L}}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "text"
-          ]
+            "math"
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "C",
-          "text": "\\(\\frac{1}{𝑇𝐿}\\) 𝑇_{𝐻}",
+          "text": "\\(\\frac{1}{\\frac{T_L}{T_H} - 1}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "text",
-              "content": "\\(\\frac{1}{𝑇𝐿}\\) 𝑇_{𝐻}",
+              "type": "math",
+              "latex": "\\frac{1}{\\frac{T_L}{T_H} - 1}",
+              "content": "\\(\\frac{1}{\\frac{T_L}{T_H} - 1}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "text"
-          ]
+            "math"
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "D",
-          "text": "\\(\\frac{1}{𝑇𝐿}\\) 𝑇_{𝐻}",
+          "text": "\\(\\frac{1}{\\frac{T_L}{T_H} + 1}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
-              "type": "text",
-              "content": "\\(\\frac{1}{𝑇𝐿}\\) 𝑇_{𝐻}",
+              "type": "math",
+              "latex": "\\frac{1}{\\frac{T_L}{T_H} + 1}",
+              "content": "\\(\\frac{1}{\\frac{T_L}{T_H} + 1}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
-            "text"
-          ]
+            "math"
+          ],
+          "displayMode": "TEXT_ONLY"
         }
       ],
       "correctAnswer": "A",
@@ -10004,7 +10012,8 @@
         "confidence": 0.9,
         "reviewNotes": "Automated match to Engineering Sciences official syllabus section"
       },
-      "topic": "Section E: Thermodynamics"
+      "topic": "Section E: Thermodynamics",
+      "verificationStatus": "VERIFIED"
     },
     {
       "id": "gate-2025-xe-q94",
@@ -12489,7 +12498,7 @@
         "Same",
         "Higher",
         "Lower",
-        "Exactly 2 times"
+        "Exactly √2 times"
       ],
       "optionImages": null,
       "richOptions": [
@@ -12540,12 +12549,12 @@
         },
         {
           "id": "D",
-          "text": "Exactly 2 times",
+          "text": "Exactly √2 times",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "text",
-              "content": "Exactly 2 times",
+              "content": "Exactly √2 times",
               "confidence": "VERIFIED"
             }
           ],
@@ -14942,11 +14951,11 @@
       "questionNumber": 142,
       "sectionId": "xe_g",
       "sectionName": "Section G: Food Technology",
-      "questionText": "Which of the following sequence of events occurs during formation of egg-white gel?\n\nAssume: P_{N}: Native protein; P_{D}: Denatured protein; P_{A}: Aggregated protein; P_{G}: Protein gel →: forward reaction; : reversible reaction; ∆: heating; \\nabla : cooling",
+      "questionText": "Which of the following sequence of events occurs during formation of egg-white gel?\n\nAssume: P_{N}: Native protein; P_{D}: Denatured protein; P_{A}: Aggregated protein; P_{G}: Protein gel →: forward reaction; ⇌: reversible reaction; ∆: heating; \\nabla : cooling",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Which of the following sequence of events occurs during formation of egg-white gel?\n\nAssume: P_{N}: Native protein; P_{D}: Denatured protein; P_{A}: Aggregated protein; P_{G}: Protein gel →: forward reaction; : reversible reaction; ∆: heating; \\nabla : cooling",
+          "content": "Which of the following sequence of events occurs during formation of egg-white gel?\n\nAssume: P_{N}: Native protein; P_{D}: Denatured protein; P_{A}: Aggregated protein; P_{G}: Protein gel →: forward reaction; ⇌: reversible reaction; ∆: heating; \\nabla : cooling",
           "confidence": "VERIFIED"
         }
       ],
@@ -18190,11 +18199,11 @@
       "questionNumber": 171,
       "sectionId": "xe_h",
       "sectionName": "Section H: Atmospheric and Oceanic Sciences",
-      "questionText": "In hot weather, a human body cools by the evaporation of sweat from its skin. The amount of water that must evaporate to cool the body by 1 C is ____________ % of the body mass. (Round off to two decimal places.) [Assume that latent heat of vaporization of water is 2.25 \\times 10^{6} J kg^{-1} and specific heat capacities of both human body and liquid water is 4.2 \\times 10^{3} J K^{-1}kg^{-1}.]",
+      "questionText": "In hot weather, a human body cools by the evaporation of sweat from its skin. The amount of water that must evaporate to cool the body by 1 °C is ____________ % of the body mass. (Round off to two decimal places.) [Assume that latent heat of vaporization of water is 2.25 \\times 10^{6} J kg^{-1} and specific heat capacities of both human body and liquid water is 4.2 \\times 10^{3} J K^{-1}kg^{-1}.]",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "In hot weather, a human body cools by the evaporation of sweat from its skin. The amount of water that must evaporate to cool the body by 1 C is ____________ % of the body mass. (Round off to two decimal places.) [Assume that latent heat of vaporization of water is 2.25 \\times 10^{6} J kg^{-1} and specific heat capacities of both human body and liquid water is 4.2 \\times 10^{3} J K^{-1}kg^{-1}.]",
+          "content": "In hot weather, a human body cools by the evaporation of sweat from its skin. The amount of water that must evaporate to cool the body by 1 °C is ____________ % of the body mass. (Round off to two decimal places.) [Assume that latent heat of vaporization of water is 2.25 \\times 10^{6} J kg^{-1} and specific heat capacities of both human body and liquid water is 4.2 \\times 10^{3} J K^{-1}kg^{-1}.]",
           "confidence": "VERIFIED"
         }
       ],

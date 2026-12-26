@@ -13,7 +13,12 @@ import {
   Save,
   RefreshCw,
 } from 'lucide-react';
-import { getPapersForExam, COMPETITIVE_EXAMS_CATALOG } from '../../data/exams/catalog';
+import {
+  getPapersForExam,
+  getPaperMetadataForExam,
+  ensurePapersForExamLoaded,
+  COMPETITIVE_EXAMS_CATALOG,
+} from '../../data/exams/catalog';
 import { getExamTaxonomy } from '../../services/taxonomy/topicTaxonomy';
 import {
   getQuestionTopicMetadata,
@@ -127,6 +132,14 @@ export const TopicReviewQueue: React.FC<TopicReviewQueueProps> = ({
       .catch(() => {
         if (active) setHydrationNote('Cloud sync unavailable. Showing cached classifications.');
       });
+    ensurePapersForExamLoaded(selectedExamId)
+      .then((loaded) => {
+        if (active && loaded.length > 0) {
+          TopicPracticeService.clearIndexCache();
+          setRevision((r) => r + 1);
+        }
+      })
+      .catch(() => {});
     return () => {
       active = false;
     };
@@ -135,7 +148,7 @@ export const TopicReviewQueue: React.FC<TopicReviewQueueProps> = ({
   const taxonomy = useMemo(() => getExamTaxonomy(selectedExamId), [selectedExamId]);
 
   const examPapersList = useMemo(() => {
-    return getPapersForExam(selectedExamId).map((p) => ({ id: p.id, title: p.title }));
+    return getPaperMetadataForExam(selectedExamId).map((p) => ({ id: p.id, title: p.title }));
   }, [selectedExamId]);
 
   // Load all questions across papers for the selected exam (recomputes immediately after staff decisions)

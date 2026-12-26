@@ -811,75 +811,80 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "\\(f ( ) x = x ^{2}2 x -\\)",
-        "\\(f ( ) x = x ^{.}2 x -\\)",
-        "f ( ) x = x 2 x -",
-        "\\(f ( ) x = x ^{.}2 x -\\)"
+        "\\(f(x) = x^2 2^{-|x|}\\)",
+        "\\(f(x) = x 2^{-|x|}\\)",
+        "\\(f(x) = |x| 2^{-x}\\)",
+        "\\(f(x) = x 2^{-x}\\)"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "\\(f ( ) x = x ^{2}2 x -\\)",
+          "text": "\\(f(x) = x^2 2^{-|x|}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "f ( ) x = x ^{2}2 x -",
-              "content": "\\(f ( ) x = x ^{2}2 x -\\)",
+              "latex": "f(x) = x^2 2^{-|x|}",
+              "content": "\\(f(x) = x^2 2^{-|x|}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "math"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "B",
-          "text": "\\(f ( ) x = x ^{.}2 x -\\)",
+          "text": "\\(f(x) = x 2^{-|x|}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "f ( ) x = x ^{.}2 x -",
-              "content": "\\(f ( ) x = x ^{.}2 x -\\)",
+              "latex": "f(x) = x 2^{-|x|}",
+              "content": "\\(f(x) = x 2^{-|x|}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "math"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "C",
-          "text": "f ( ) x = x 2 x -",
-          "imageUrl": null,
-          "contentBlocks": [
-            {
-              "type": "text",
-              "content": "f ( ) x = x 2 x -",
-              "confidence": "VERIFIED"
-            }
-          ],
-          "contentTypes": [
-            "text"
-          ]
-        },
-        {
-          "id": "D",
-          "text": "\\(f ( ) x = x ^{.}2 x -\\)",
+          "text": "\\(f(x) = |x| 2^{-x}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "f ( ) x = x ^{.}2 x -",
-              "content": "\\(f ( ) x = x ^{.}2 x -\\)",
+              "latex": "f(x) = |x| 2^{-x}",
+              "content": "\\(f(x) = |x| 2^{-x}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "math"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
+        },
+        {
+          "id": "D",
+          "text": "\\(f(x) = x 2^{-x}\\)",
+          "imageUrl": null,
+          "contentBlocks": [
+            {
+              "type": "math",
+              "latex": "f(x) = x 2^{-x}",
+              "content": "\\(f(x) = x 2^{-x}\\)",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "math"
+          ],
+          "displayMode": "TEXT_ONLY"
         }
       ],
       "correctAnswer": "A",
@@ -918,7 +923,8 @@
         "confidence": 0.7,
         "reviewNotes": "Automated classification: GATE General Aptitude syllabus"
       },
-      "topic": "Verbal Aptitude"
+      "topic": "Verbal Aptitude",
+      "verificationStatus": "VERIFIED"
     },
     {
       "id": "gate-2023-cy-q8",
@@ -3442,7 +3448,7 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "Zero-point energy of a quantum mechanical harmonic oscillator of frequency \\(\\nu\\) is \\(\\frac{ℎ\\(\\nu\\)}{2}\\)",
+        "Zero-point energy of a quantum mechanical harmonic oscillator of frequency \\(\\nu\\) is \\(\\frac{ℎ\\nu}{2}\\)",
         "Energy level of a quantum mechanical rigid rotor is inversely proportional to its moment of inertia",
         "The time independent Schrödinger equation for Li^{2+} cannot be solved exactly",
         "Total angular momentum of an atomic system is equal to the sum of orbital angular momentum and spin angular momentum"
@@ -5639,76 +5645,80 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "\\(\\frac{𝐼𝑎}{𝑘1+𝑘2}\\)",
-        "\\(\\sqrt 𝐼_{𝑎}[P_{2}] 𝑘_{1} + 𝑘_{2}\\)",
-        "\\(\\frac{𝐼𝑎}{𝑘1+𝑘2}\\)",
-        "\\(\\frac{𝐼𝑎[P2]}{𝑘1+𝑘2}\\)"
+        "\\(\\sqrt{\\frac{I_a}{k_1 + k_2}}\\)",
+        "\\(\\sqrt{\\frac{I_a[\\mathrm{P}_2]}{k_1 + k_2}}\\)",
+        "\\(\\frac{I_a}{k_1 + k_2}\\)",
+        "\\(\\frac{I_a[\\mathrm{P}_2]}{k_1 + k_2}\\)"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "\\(\\frac{𝐼𝑎}{𝑘1+𝑘2}\\)",
+          "text": "\\(\\sqrt{\\frac{I_a}{k_1 + k_2}}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "\\frac{𝐼𝑎}{𝑘1+𝑘2}",
-              "content": "\\(\\frac{𝐼𝑎}{𝑘1+𝑘2}\\)",
+              "latex": "\\sqrt{\\frac{I_a}{k_1 + k_2}}",
+              "content": "\\(\\sqrt{\\frac{I_a}{k_1 + k_2}}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "math"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "B",
-          "text": "\\(\\sqrt 𝐼_{𝑎}[P_{2}] 𝑘_{1} + 𝑘_{2}\\)",
+          "text": "\\(\\sqrt{\\frac{I_a[\\mathrm{P}_2]}{k_1 + k_2}}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "\\sqrt 𝐼_{𝑎}[P_{2}] 𝑘_{1} + 𝑘_{2}",
-              "content": "\\(\\sqrt 𝐼_{𝑎}[P_{2}] 𝑘_{1} + 𝑘_{2}\\)",
+              "latex": "\\sqrt{\\frac{I_a[\\mathrm{P}_2]}{k_1 + k_2}}",
+              "content": "\\(\\sqrt{\\frac{I_a[\\mathrm{P}_2]}{k_1 + k_2}}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "math"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "C",
-          "text": "\\(\\frac{𝐼𝑎}{𝑘1+𝑘2}\\)",
+          "text": "\\(\\frac{I_a}{k_1 + k_2}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "\\frac{𝐼𝑎}{𝑘1+𝑘2}",
-              "content": "\\(\\frac{𝐼𝑎}{𝑘1+𝑘2}\\)",
+              "latex": "\\frac{I_a}{k_1 + k_2}",
+              "content": "\\(\\frac{I_a}{k_1 + k_2}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "math"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "D",
-          "text": "\\(\\frac{𝐼𝑎[P2]}{𝑘1+𝑘2}\\)",
+          "text": "\\(\\frac{I_a[\\mathrm{P}_2]}{k_1 + k_2}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "\\frac{𝐼𝑎[P2]}{𝑘1+𝑘2}",
-              "content": "\\(\\frac{𝐼𝑎[P2]}{𝑘1+𝑘2}\\)",
+              "latex": "\\frac{I_a[\\mathrm{P}_2]}{k_1 + k_2}",
+              "content": "\\(\\frac{I_a[\\mathrm{P}_2]}{k_1 + k_2}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "math"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         }
       ],
       "correctAnswer": "A",
@@ -5745,7 +5755,8 @@
         "confidence": 0.9,
         "reviewNotes": "Automated match to Chemistry official syllabus section"
       },
-      "topic": "Physical Chemistry"
+      "topic": "Physical Chemistry",
+      "verificationStatus": "VERIFIED"
     },
     {
       "id": "gate-2023-cy-q47",
@@ -7336,11 +7347,11 @@
       "questionNumber": 61,
       "sectionId": "cy_core",
       "sectionName": "Chemistry",
-      "questionText": "The intrinsic viscosity of a sample of polystyrene in toluene is 84 cm^{3}g^{-1} at 30 C. It follows Mark-Houwink equation with empirical constant values of 𝐾 = 1.05 10^{-2} cm^{3}g^{-1} and 𝑎 = 0.75. The molecular weight of the polymer is ________10^{3} g mol^{-1} (rounded off to the nearest integer)",
+      "questionText": "The intrinsic viscosity of a sample of polystyrene in toluene is 84 cm^{3}g^{-1} at 30 °C. It follows Mark-Houwink equation with empirical constant values of 𝐾 = 1.05× 10^{-2} cm^{3}g^{-1} and 𝑎 = 0.75. The molecular weight of the polymer is ________×10^{3} g mol^{-1} (rounded off to the nearest integer)",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "The intrinsic viscosity of a sample of polystyrene in toluene is 84 cm^{3}g^{-1} at 30 C. It follows Mark-Houwink equation with empirical constant values of 𝐾 = 1.05 10^{-2} cm^{3}g^{-1} and 𝑎 = 0.75. The molecular weight of the polymer is ________10^{3} g mol^{-1} (rounded off to the nearest integer)",
+          "content": "The intrinsic viscosity of a sample of polystyrene in toluene is 84 cm^{3}g^{-1} at 30 °C. It follows Mark-Houwink equation with empirical constant values of 𝐾 = 1.05× 10^{-2} cm^{3}g^{-1} and 𝑎 = 0.75. The molecular weight of the polymer is ________×10^{3} g mol^{-1} (rounded off to the nearest integer)",
           "confidence": "VERIFIED"
         }
       ],
@@ -7396,11 +7407,11 @@
       "questionNumber": 62,
       "sectionId": "cy_core",
       "sectionName": "Chemistry",
-      "questionText": "According to Debye-Hückel limiting law, the mean molal activity coefficient for 87 g K_{2}SO_{4} (molar mass = 174 g mol^{-1}) in 1 kg of water at 25 C is _________ (rounded off to two decimal places)",
+      "questionText": "According to Debye-Hückel limiting law, the mean molal activity coefficient for 87 g K_{2}SO_{4} (molar mass = 174 g mol^{-1}) in 1 kg of water at 25 °C is _________ (rounded off to two decimal places)",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "According to Debye-Hückel limiting law, the mean molal activity coefficient for 87 g K_{2}SO_{4} (molar mass = 174 g mol^{-1}) in 1 kg of water at 25 C is _________ (rounded off to two decimal places)",
+          "content": "According to Debye-Hückel limiting law, the mean molal activity coefficient for 87 g K_{2}SO_{4} (molar mass = 174 g mol^{-1}) in 1 kg of water at 25 °C is _________ (rounded off to two decimal places)",
           "confidence": "VERIFIED"
         }
       ],
@@ -7456,11 +7467,11 @@
       "questionNumber": 63,
       "sectionId": "cy_core",
       "sectionName": "Chemistry",
-      "questionText": "A solution is prepared by dissolving 128 g of naphthalene (C_{10}H_{8}) in 780 g of benzene (C_{6}H_{6}). The vapor pressure of pure benzene is 12.6 kPa at 25 C. Assuming that naphthalene in benzene is an ideal solution, the partial vapor pressure of benzene is _________kPa (rounded off to two decimal places)",
+      "questionText": "A solution is prepared by dissolving 128 g of naphthalene (C_{10}H_{8}) in 780 g of benzene (C_{6}H_{6}). The vapor pressure of pure benzene is 12.6 kPa at 25 °C. Assuming that naphthalene in benzene is an ideal solution, the partial vapor pressure of benzene is _________kPa (rounded off to two decimal places)",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "A solution is prepared by dissolving 128 g of naphthalene (C_{10}H_{8}) in 780 g of benzene (C_{6}H_{6}). The vapor pressure of pure benzene is 12.6 kPa at 25 C. Assuming that naphthalene in benzene is an ideal solution, the partial vapor pressure of benzene is _________kPa (rounded off to two decimal places)",
+          "content": "A solution is prepared by dissolving 128 g of naphthalene (C_{10}H_{8}) in 780 g of benzene (C_{6}H_{6}). The vapor pressure of pure benzene is 12.6 kPa at 25 °C. Assuming that naphthalene in benzene is an ideal solution, the partial vapor pressure of benzene is _________kPa (rounded off to two decimal places)",
           "confidence": "VERIFIED"
         }
       ],
@@ -7576,11 +7587,11 @@
       "questionNumber": 65,
       "sectionId": "cy_core",
       "sectionName": "Chemistry",
-      "questionText": "A solution of three non-interacting compounds P, Q, and R is taken in a cuvette of 1 cm path length. Their concentrations are [P] = 110^{-6} M, [Q] = 210^{-6}M, [R] = 310^{-6} M and the molar extinction coefficients at 300 nm are \\(\\epsilon\\)_{P}=110^{5} M^{-1}cm^{-1}, \\(\\epsilon\\)_{Q}= 210^{5} M^{-1}cm^{-1}and \\(\\epsilon\\)_{R}= 310^{5} M^{-1}cm^{-1}. The % transmittance at 300 nm is ____________ (rounded off to two decimal places)\n\nEND OF QUESTION PAPER",
+      "questionText": "A solution of three non-interacting compounds P, Q, and R is taken in a cuvette of 1 cm path length. Their concentrations are [P] = 1×10^{-6} M, [Q] = 2×10^{-6}M, [R] = 3×10^{-6} M and the molar extinction coefficients at 300 nm are \\(\\epsilon\\)_{P}=1×10^{5} M^{-1}cm^{-1}, \\(\\epsilon\\)_{Q}= 2×10^{5} M^{-1}cm^{-1}and \\(\\epsilon\\)_{R}= 3×10^{5} M^{-1}cm^{-1}. The % transmittance at 300 nm is ____________ (rounded off to two decimal places)\n\nEND OF QUESTION PAPER",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "A solution of three non-interacting compounds P, Q, and R is taken in a cuvette of 1 cm path length. Their concentrations are [P] = 110^{-6} M, [Q] = 210^{-6}M, [R] = 310^{-6} M and the molar extinction coefficients at 300 nm are \\(\\epsilon\\)_{P}=110^{5} M^{-1}cm^{-1}, \\(\\epsilon\\)_{Q}= 210^{5} M^{-1}cm^{-1}and \\(\\epsilon\\)_{R}= 310^{5} M^{-1}cm^{-1}. The % transmittance at 300 nm is ____________ (rounded off to two decimal places)\n\nEND OF QUESTION PAPER",
+          "content": "A solution of three non-interacting compounds P, Q, and R is taken in a cuvette of 1 cm path length. Their concentrations are [P] = 1×10^{-6} M, [Q] = 2×10^{-6}M, [R] = 3×10^{-6} M and the molar extinction coefficients at 300 nm are \\(\\epsilon\\)_{P}=1×10^{5} M^{-1}cm^{-1}, \\(\\epsilon\\)_{Q}= 2×10^{5} M^{-1}cm^{-1}and \\(\\epsilon\\)_{R}= 3×10^{5} M^{-1}cm^{-1}. The % transmittance at 300 nm is ____________ (rounded off to two decimal places)\n\nEND OF QUESTION PAPER",
           "confidence": "VERIFIED"
         }
       ],

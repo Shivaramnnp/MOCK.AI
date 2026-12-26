@@ -1879,11 +1879,11 @@
       "questionNumber": 35,
       "sectionId": "reasoning",
       "sectionName": "General Intelligence & Reasoning",
-      "questionText": "What will come in the place of *?’ in the following equation, if ‘*’ and ‘+* are interchanged ? 101+38-—78x3+9=?",
+      "questionText": "What will come in the place of the question mark (?) in the following equation, if ‘×’ and ‘÷’ are interchanged?\n101 + 38 – 78 × 3 ÷ 9 = ?",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "What will come in the place of *?’ in the following equation, if ‘*’ and ‘+* are interchanged ? 101+38-—78x3+9=?",
+          "content": "What will come in the place of the question mark (?) in the following equation, if ‘×’ and ‘÷’ are interchanged?\n101 + 38 – 78 × 3 ÷ 9 = ?",
           "confidence": "VERIFIED"
         }
       ],
@@ -3143,11 +3143,11 @@
       "questionNumber": 56,
       "sectionId": "quant",
       "sectionName": "Quantitative Aptitude",
-      "questionText": "Simplify the expression: (u-v)?+(v—w)3+(w-u)? (u2—v2)3 + (v2 -w?)? +(w?2 —u?)3",
+      "questionText": "Simplify the expression: $\\frac{(u - v)^3 + (v - w)^3 + (w - u)^3}{(u^2 - v^2)^3 + (v^2 - w^2)^3 + (w^2 - u^2)^3}$",
       "contentBlocks": [
         {
           "type": "text",
-          "content": "Simplify the expression: (u-v)?+(v—w)3+(w-u)? (u2—v2)3 + (v2 -w?)? +(w?2 —u?)3",
+          "content": "Simplify the expression: $\\frac{(u - v)^3 + (v - w)^3 + (w - u)^3}{(u^2 - v^2)^3 + (v^2 - w^2)^3 + (w^2 - u^2)^3}$",
           "confidence": "VERIFIED"
         }
       ],
@@ -3155,13 +3155,80 @@
         "text"
       ],
       "options": [
-        "(utv) eT",
+        "$\\frac{1}{(u+v)(v+w)(w+u)}$",
         "1",
-        "(utv) eT",
+        "$\\frac{3}{(u+v)(v+w)(w+u)}$",
         "0"
       ],
       "optionImages": null,
-      "richOptions": null,
+      "richOptions": [
+        {
+          "text": "$\\frac{1}{(u+v)(v+w)(w+u)}$",
+          "imageUrl": null,
+          "id": "A",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "math",
+              "latex": "\\frac{1}{(u+v)(v+w)(w+u)}",
+              "content": "$\\frac{1}{(u+v)(v+w)(w+u)}$",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "math"
+          ]
+        },
+        {
+          "text": "1",
+          "imageUrl": null,
+          "id": "B",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "1",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        },
+        {
+          "text": "$\\frac{3}{(u+v)(v+w)(w+u)}$",
+          "imageUrl": null,
+          "id": "C",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "math",
+              "latex": "\\frac{3}{(u+v)(v+w)(w+u)}",
+              "content": "$\\frac{3}{(u+v)(v+w)(w+u)}$",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "math"
+          ]
+        },
+        {
+          "text": "0",
+          "imageUrl": null,
+          "id": "D",
+          "displayMode": "TEXT_ONLY",
+          "contentBlocks": [
+            {
+              "type": "text",
+              "content": "0",
+              "confidence": "VERIFIED"
+            }
+          ],
+          "contentTypes": [
+            "text"
+          ]
+        }
+      ],
       "correctAnswer": "A",
       "correctAnswerIndex": 0,
       "explanation": "The official answer key provided by Staff Selection Commission is Option (A).",

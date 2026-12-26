@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { ContentBlock, ContentBlockType, DisplayMode } from '../types';
 import { LatexRenderer } from './LatexRenderer';
 import { ExamAsset } from './ExamAsset';
@@ -199,16 +199,16 @@ export function parseMarkdownContent(content: string): ParsedMarkdownBlock[] {
  * TextRenderer: Renders formatted academic text preserving paragraphs, line breaks,
  * inline math formulas, semantic tags (<u> for primary keys, <b>, <code>), and markdown tables.
  */
-export const TextRenderer: React.FC<{ content: string; className?: string; isOption?: boolean }> = ({
+export const TextRenderer: React.FC<{ content: string; className?: string; isOption?: boolean }> = React.memo(({
   content,
   className = '',
   isOption = false,
 }) => {
-  if (!content) return null;
-
   // Auto-heal isolated pipe OCR artifacts in options
-  const sanitizedContent = isOption && content.trim() === '|' ? '1' : content;
-  const blocks = parseMarkdownContent(sanitizedContent);
+  const sanitizedContent = isOption && content?.trim() === '|' ? '1' : content;
+  const blocks = useMemo(() => (sanitizedContent ? parseMarkdownContent(sanitizedContent) : []), [sanitizedContent]);
+
+  if (!content) return null;
 
   return (
     <div className={`${isOption ? 'space-y-1.5 text-left' : 'space-y-3'} ${className}`}>
@@ -238,7 +238,7 @@ export const TextRenderer: React.FC<{ content: string; className?: string; isOpt
       })}
     </div>
   );
-};
+});
 
 /**
  * MathRenderer: Renders display-mode or inline mathematical formulas via KaTeX.
@@ -546,7 +546,7 @@ export const MixedContentRenderer: React.FC<{
  * Main StructuredContentRenderer:
  * Renders structured content blocks if present; otherwise seamlessly falls back to LatexRenderer.
  */
-export const StructuredContentRenderer: React.FC<StructuredContentRendererProps> = ({
+export const StructuredContentRenderer: React.FC<StructuredContentRendererProps> = React.memo(({
   blocks,
   fallbackText = '',
   className = '',
@@ -575,7 +575,7 @@ export const StructuredContentRenderer: React.FC<StructuredContentRendererProps>
   }
 
   return null;
-};
+});
 
 /**
  * Helper to determine if a string only contains an option label or index.
@@ -613,7 +613,7 @@ export const OptionContentRenderer: React.FC<{
   displayMode?: DisplayMode;
   onZoomImage?: (url: string) => void;
   className?: string;
-}> = ({
+}> = React.memo(({
   blocks,
   fallbackText,
   image,
@@ -696,4 +696,4 @@ export const OptionContentRenderer: React.FC<{
       )}
     </div>
   );
-};
+});

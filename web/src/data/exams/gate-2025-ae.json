@@ -2612,76 +2612,80 @@
       "confidence": "VERIFIED",
       "questionType": "MCQ",
       "options": [
-        "\\(\\frac{force}{viscousforce}\\)",
-        "\\(\\frac{force}{elasticforce}\\)",
-        "\\(\\frac{force}{viscousforce}\\)",
-        "\\(\\frac{force}{inertiaforce}\\)"
+        "\\(\\sqrt{\\frac{\\text{inertia force}}{\\text{viscous force}}}\\)",
+        "\\(\\sqrt{\\frac{\\text{inertia force}}{\\text{elastic force}}}\\)",
+        "\\(\\sqrt{\\frac{\\text{elastic force}}{\\text{viscous force}}}\\)",
+        "\\(\\sqrt{\\frac{\\text{viscous force}}{\\text{inertia force}}}\\)"
       ],
       "optionImages": null,
       "richOptions": [
         {
           "id": "A",
-          "text": "\\(\\frac{force}{viscousforce}\\)",
+          "text": "\\(\\sqrt{\\frac{\\text{inertia force}}{\\text{viscous force}}}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "\\frac{force}{viscousforce}",
-              "content": "\\(\\frac{force}{viscousforce}\\)",
+              "latex": "\\sqrt{\\frac{\\text{inertia force}}{\\text{viscous force}}}",
+              "content": "\\(\\sqrt{\\frac{\\text{inertia force}}{\\text{viscous force}}}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "math"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "B",
-          "text": "\\(\\frac{force}{elasticforce}\\)",
+          "text": "\\(\\sqrt{\\frac{\\text{inertia force}}{\\text{elastic force}}}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "\\frac{force}{elasticforce}",
-              "content": "\\(\\frac{force}{elasticforce}\\)",
+              "latex": "\\sqrt{\\frac{\\text{inertia force}}{\\text{elastic force}}}",
+              "content": "\\(\\sqrt{\\frac{\\text{inertia force}}{\\text{elastic force}}}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "math"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "C",
-          "text": "\\(\\frac{force}{viscousforce}\\)",
+          "text": "\\(\\sqrt{\\frac{\\text{elastic force}}{\\text{viscous force}}}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "\\frac{force}{viscousforce}",
-              "content": "\\(\\frac{force}{viscousforce}\\)",
+              "latex": "\\sqrt{\\frac{\\text{elastic force}}{\\text{viscous force}}}",
+              "content": "\\(\\sqrt{\\frac{\\text{elastic force}}{\\text{viscous force}}}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "math"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         },
         {
           "id": "D",
-          "text": "\\(\\frac{force}{inertiaforce}\\)",
+          "text": "\\(\\sqrt{\\frac{\\text{viscous force}}{\\text{inertia force}}}\\)",
           "imageUrl": null,
           "contentBlocks": [
             {
               "type": "math",
-              "latex": "\\frac{force}{inertiaforce}",
-              "content": "\\(\\frac{force}{inertiaforce}\\)",
+              "latex": "\\sqrt{\\frac{\\text{viscous force}}{\\text{inertia force}}}",
+              "content": "\\(\\sqrt{\\frac{\\text{viscous force}}{\\text{inertia force}}}\\)",
               "confidence": "VERIFIED"
             }
           ],
           "contentTypes": [
             "math"
-          ]
+          ],
+          "displayMode": "TEXT_ONLY"
         }
       ],
       "correctAnswer": "B",
@@ -2718,7 +2722,8 @@
         "confidence": 0.65,
         "reviewNotes": "Tentative match to Aerospace Engineering section"
       },
-      "topic": "Aerodynamics & Compressible Flow"
+      "topic": "Aerodynamics & Compressible Flow",
+      "verificationStatus": "VERIFIED"
     },
     {
       "id": "gate-2025-ae-q22",

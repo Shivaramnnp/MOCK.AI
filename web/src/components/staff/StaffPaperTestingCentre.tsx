@@ -43,7 +43,12 @@ import {
   STAFF_DEFECT_CATEGORY_LABELS,
 } from '../../types';
 import { staffService, canResetAllPaperTesting } from '../../services/staffService';
-import { EXAM_PAPERS_MAP, COMPETITIVE_EXAMS_CATALOG } from '../../data/exams/catalog';
+import {
+  EXAM_PAPERS_MAP,
+  COMPETITIVE_EXAMS_CATALOG,
+  ensurePaperLoaded,
+  getPaperMetadata,
+} from '../../data/exams/catalog';
 import { LatexRenderer } from '../LatexRenderer';
 import { StructuredContentRenderer } from '../StructuredContentRenderer';
 import { TopicClassificationStore } from '../../services/taxonomy/topicClassificationStore';
@@ -83,6 +88,13 @@ export const StaffPaperTestingCentre: React.FC<StaffPaperTestingCentreProps> = (
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('ALL');
   const [examFilter, setExamFilter] = useState<string>('ALL');
+  const [summaryPage, setSummaryPage] = useState<number>(1);
+  const [loadedPaperRevision, setLoadedPaperRevision] = useState<number>(0);
+  const SUMMARY_PAGE_SIZE = 24;
+
+  useEffect(() => {
+    setSummaryPage(1);
+  }, [searchQuery, statusFilter, examFilter]);
 
   // Active Testing Session State
   const [session, setSession] = useState<StaffPaperTestingSession | null>(null);
@@ -195,10 +207,11 @@ export const StaffPaperTestingCentre: React.FC<StaffPaperTestingCentreProps> = (
     setSubmitError(null);
     setIsReportingDefect(false);
 
-    // 1. Instant optimistic session resolution from local storage/index
+    // 1. Instant optimistic session resolution from local storage/index + lightweight manifest
     const localSession = staffService.getLocalPaperTestingSession(paperId, staffId);
-    const paper = EXAM_PAPERS_MAP[paperId];
-    const totalQ = paper?.questions?.length || localSession?.totalQuestions || 1;
+    let paper = EXAM_PAPERS_MAP[paperId];
+    const meta = getPaperMetadata(paperId);
+    const totalQ = paper?.questions?.length || meta?.totalQuestions || localSession?.totalQuestions || 1;
 
     if (localSession) {
       setSession(localSession);
@@ -208,8 +221,8 @@ export const StaffPaperTestingCentre: React.FC<StaffPaperTestingCentreProps> = (
       const initialFallback: StaffPaperTestingSession = {
         sessionId: `sess_${paperId}_${staffId}`,
         paperId,
-        paperName: paper?.title || paper?.examName || paperId,
-        examId: paper?.examId || 'unknown',
+        paperName: paper?.title || meta?.title || paper?.examName || meta?.examName || paperId,
+        examId: paper?.examId || meta?.examId || 'unknown',
         staffId,
         currentQuestionIndex: 0,
         testedQuestionIds: [],
@@ -234,11 +247,16 @@ export const StaffPaperTestingCentre: React.FC<StaffPaperTestingCentreProps> = (
     }
 
     try {
-      const [activeSession, defects, hydrationRes] = await Promise.all([
+      const [loadedPaper, activeSession, defects, hydrationRes] = await Promise.all([
+        paper ? Promise.resolve(paper) : ensurePaperLoaded(paperId),
         staffService.getPaperTestingSession(paperId, staffId),
         staffService.getPaperDefects(paperId),
-        TopicPracticeCloudSync.hydrateVerifiedClassificationsRemote(paper?.examId).catch(() => ({ applied: 0 })),
+        TopicPracticeCloudSync.hydrateVerifiedClassificationsRemote(paper?.examId || meta?.examId).catch(() => ({ applied: 0 })),
       ]);
+      paper = loadedPaper || EXAM_PAPERS_MAP[paperId];
+      if (paper) {
+        setLoadedPaperRevision((r) => r + 1);
+      }
       setSession(activeSession);
       setPaperDefects(defects);
       if (hydrationRes && hydrationRes.applied > 0) {
@@ -312,7 +330,7 @@ export const StaffPaperTestingCentre: React.FC<StaffPaperTestingCentreProps> = (
   const currentPaper: ExamPaper | undefined = useMemo(() => {
     if (!activePaperId) return undefined;
     return EXAM_PAPERS_MAP[activePaperId];
-  }, [activePaperId]);
+  }, [activePaperId, loadedPaperRevision]);
 
   const currentQuestion = useMemo(() => {
     if (!currentPaper || !currentPaper.questions || currentPaper.questions.length === 0) return null;
@@ -333,26 +351,21 @@ export const StaffPaperTestingCentre: React.FC<StaffPaperTestingCentreProps> = (
     return evaluateQuestionClassificationEligibility(currentQuestion, currentPaper, currentPaper?.examId);
   }, [currentQuestion, currentPaper, classificationRevision]);
 
-  const unclassifiedQuestionIndices = useMemo(() => {
-    const indices = new Set<number>();
-    if (!currentPaper?.questions) return indices;
-    currentPaper.questions.forEach((q, idx) => {
-      if (evaluateQuestionClassificationEligibility(q, currentPaper, currentPaper.examId).isStrictlyUnclassified) {
-        indices.add(idx);
-      }
-    });
-    return indices;
-  }, [currentPaper, classificationRevision]);
-
-  const needsClassificationIndices = useMemo(() => {
-    const indices = new Set<number>();
-    if (!currentPaper?.questions) return indices;
-    currentPaper.questions.forEach((q, idx) => {
-      if (evaluateQuestionClassificationEligibility(q, currentPaper, currentPaper.examId).needsClassification) {
-        indices.add(idx);
-      }
-    });
-    return indices;
+  // Single-pass classification eligibility scan (was 2 full loops over every question)
+  const { unclassifiedQuestionIndices, needsClassificationIndices } = useMemo(() => {
+    const unclassified = new Set<number>();
+    const needs = new Set<number>();
+    if (currentPaper?.questions) {
+      currentPaper.questions.forEach((q, idx) => {
+        const res = evaluateQuestionClassificationEligibility(q, currentPaper, currentPaper.examId);
+        if (res.isStrictlyUnclassified) unclassified.add(idx);
+        if (res.needsClassification) needs.add(idx);
+      });
+    }
+    return {
+      unclassifiedQuestionIndices: unclassified,
+      needsClassificationIndices: needs,
+    };
   }, [currentPaper, classificationRevision]);
 
   const classificationExams = useMemo(() => getClassificationExaminations(), []);
@@ -2101,8 +2114,12 @@ export const StaffPaperTestingCentre: React.FC<StaffPaperTestingCentreProps> = (
           <p className="text-xs text-surface-muted">Try clearing the search or status filter.</p>
         </div>
       ) : (
+        <>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {filteredSummaries.map((summary) => {
+          {filteredSummaries
+            .slice((Math.min(summaryPage, Math.max(1, Math.ceil(filteredSummaries.length / SUMMARY_PAGE_SIZE))) - 1) * SUMMARY_PAGE_SIZE,
+              Math.min(summaryPage, Math.max(1, Math.ceil(filteredSummaries.length / SUMMARY_PAGE_SIZE))) * SUMMARY_PAGE_SIZE)
+            .map((summary) => {
             const percent = summary.totalQuestions > 0 ? Math.round((summary.testedQuestions / summary.totalQuestions) * 100) : 0;
             const hasUnresolved = summary.unresolvedDefects > 0;
 
@@ -2199,6 +2216,41 @@ export const StaffPaperTestingCentre: React.FC<StaffPaperTestingCentreProps> = (
             );
           })}
         </div>
+        {filteredSummaries.length > SUMMARY_PAGE_SIZE && (() => {
+          const totalPages = Math.max(1, Math.ceil(filteredSummaries.length / SUMMARY_PAGE_SIZE));
+          const safePage = Math.min(summaryPage, totalPages);
+          const start = (safePage - 1) * SUMMARY_PAGE_SIZE + 1;
+          const end = Math.min(safePage * SUMMARY_PAGE_SIZE, filteredSummaries.length);
+          return (
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-4">
+              <p className="text-xs text-surface-muted font-mono">
+                Showing {start}–{end} of {filteredSummaries.length} papers
+              </p>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  disabled={safePage <= 1}
+                  onClick={() => setSummaryPage((p) => Math.max(1, p - 1))}
+                  className="px-3 py-1.5 rounded-lg border border-surface-border dark:border-darkSurface-border bg-white dark:bg-darkSurface-elev1 text-xs font-bold disabled:opacity-40 cursor-pointer"
+                >
+                  Previous
+                </button>
+                <span className="text-xs font-mono font-bold text-surface-text dark:text-darkSurface-text px-2">
+                  Page {safePage} / {totalPages}
+                </span>
+                <button
+                  type="button"
+                  disabled={safePage >= totalPages}
+                  onClick={() => setSummaryPage((p) => Math.min(totalPages, p + 1))}
+                  className="px-3 py-1.5 rounded-lg border border-surface-border dark:border-darkSurface-border bg-white dark:bg-darkSurface-elev1 text-xs font-bold disabled:opacity-40 cursor-pointer"
+                >
+                  Next
+                </button>
+              </div>
+            </div>
+          );
+        })()}
+        </>
       )}
     </div>
   );
